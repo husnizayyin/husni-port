@@ -9,8 +9,8 @@ export function WorkstationBenchFigure() {
     <IsoThemeScope>
       <Plate
         fig="Fig 01"
-        title="Full-stack developer bench"
-        hint="Click stack card, device, or type keys"
+        title="Developer bench"
+        hint="Click stack, node, or type"
         readout="ALL · $ pnpm turbo build --all"
         keys={[
           { mark: 'lit', label: 'Active target node (Workstation · Mobile · Linux/DB)' },

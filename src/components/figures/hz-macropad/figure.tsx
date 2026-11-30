@@ -9,9 +9,9 @@ export function HzMacropadFigure() {
     <IsoThemeScope>
       <Plate
         fig="Fig 03"
-        title="HZ macro-pad & clock"
-        hint="Press 3D H·Z / Mail / Top · Turn knob"
-        readout="JKT 10:00:00 WIB · READY · JAKARTA BASE"
+        title="HZ macro-pad"
+        hint="Press keys · Turn knob"
+        readout="JKT 10:00:00 WIB · READY"
         keys={[
           { mark: 'lit', label: 'Active 3D monogram relief & timezone needle' },
           { mark: 'raised', label: 'Hot-swap macro keys (Copy Email · Zone · Top ↑)' },

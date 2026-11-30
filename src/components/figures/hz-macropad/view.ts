@@ -22,7 +22,7 @@ export const CASE: Plan = { x: -74, y: -34, w: 154, d: 96, r: 6.5 };
 export const CASE_PLINTH = 4.2;
 export const CASE_TOP = 15.2;
 
-export const OLED_PLAN: Plan = { x: -62, y: -25, w: 80, d: 24, r: 2.5 };
+export const OLED_PLAN: Plan = { x: -62, y: -27, w: 80, d: 22, r: 2.5 };
 
 export const KNOB_CENTER: Flat = [48, -13];
 export const KNOB_R = 13.5;
@@ -42,4 +42,4 @@ export const P = fitProjection(
 
 export const at = (pt: Point3): Flat => iso(pt, P);
 export const KEY_PRESS_VEC = axisVector(P, [0, 0, -2.4]);
-export const oledTopTransform = topMatrix([OLED_PLAN.x + 4, OLED_PLAN.y + 5], CASE_TOP + 0.2, P, 'x');
+export const oledTopTransform = topMatrix([OLED_PLAN.x + 6, OLED_PLAN.y + 4.5], CASE_TOP + 0.2, P, 'x');

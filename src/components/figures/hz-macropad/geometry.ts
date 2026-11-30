@@ -159,10 +159,10 @@ export const CHASSIS_ART = {
   dialTicksMinor: DIAL_TICKS.minor,
   dialTicksMajor: DIAL_TICKS.major,
   knobSkirt: cylinder(KX, KY, KNOB_R + 1.2, CASE_TOP, KNOB_BASE_H, P, 40, 0.4),
-  knobBody: cylinder(KX, KY, KNOB_R, CASE_TOP + KNOB_BASE_H, KNOB_H, P, 44, 0.7),
-  knobKnurl: knurl(KX, KY, KNOB_R, CASE_TOP + KNOB_BASE_H + 2, KNOB_TOP - 0.8, 44, P, 0),
+  knobBody: cylinder(KX, KY, KNOB_R, CASE_TOP + KNOB_BASE_H, KNOB_H, P, 44),
+  knobKnurl: knurl(KX, KY, KNOB_R, CASE_TOP + KNOB_BASE_H, KNOB_TOP, 44, P, 0),
   knobBand: sideArc(KX, KY, KNOB_R, CASE_TOP + KNOB_BASE_H + 2, P, 36),
-  knobTopBand: sideArc(KX, KY, KNOB_R, KNOB_TOP - 0.8, P, 36),
+  knobTopBand: sideArc(KX, KY, KNOB_R, KNOB_TOP - 1.2, P, 36),
   knobTopRing: ring(KX, KY, KNOB_R - 2.2, KNOB_TOP, P, 36),
   knobCenterDot: [at([KX, KY, KNOB_TOP])],
 
