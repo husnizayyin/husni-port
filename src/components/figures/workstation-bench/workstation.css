@@ -1,0 +1,90 @@
+.wb-stage {
+  cursor: pointer;
+  user-select: none;
+}
+
+.wb-bezel {
+  fill: var(--anatomy-shade-0);
+}
+
+.wb-glass {
+  fill: #0d0e11;
+  transition: fill 200ms ease;
+}
+
+.husni-iso[data-theme="light"] .wb-glass {
+  fill: #16181d;
+}
+
+.wb-glass[data-active="true"] {
+  fill: #111318;
+}
+
+.wb-glow {
+  fill: #ffffff;
+  opacity: 0.04;
+}
+
+.wb-header-bar {
+  fill: #ffffff;
+  opacity: 0.08;
+}
+
+.wb-term-badge {
+  fill: #a1a1aa;
+  font-family: var(--anatomy-mono);
+  letter-spacing: 0.06em;
+}
+
+.wb-term-cmd {
+  fill: #f4f4f5;
+  font-family: var(--anatomy-mono);
+  letter-spacing: 0.02em;
+}
+
+.wb-term-sub {
+  fill: #71717a;
+  font-family: var(--anatomy-mono);
+  letter-spacing: 0.03em;
+}
+
+.wb-cursor {
+  fill: #ff5c1a;
+  animation: wb-blink 1.05s steps(1, end) infinite;
+}
+
+.wb-phone-ui-card {
+  fill: #ffffff;
+  opacity: 0.12;
+  transition: opacity 200ms ease, fill 200ms ease;
+}
+
+.wb-phone-ui-accent {
+  fill: #3fa98a;
+  opacity: 0.85;
+}
+
+.wb-phone-glass[data-active="true"] ~ g .wb-phone-ui-card,
+[data-phone-lit="true"] .wb-phone-ui-card {
+  opacity: 0.24;
+}
+
+.wb-key {
+  cursor: pointer;
+}
+
+@keyframes wb-blink {
+  0%, 48% {
+    opacity: 0.92;
+  }
+  49%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-cursor {
+    animation: none;
+    opacity: 0.9;
+  }
+}

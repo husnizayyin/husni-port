@@ -8,7 +8,7 @@
 
 .husni-iso .iso-plate {
   border-radius: 16px;
-  padding: 44px 20px 46px;
+  padding: 44px 20px 58px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   transition: background-color 220ms ease, box-shadow 220ms ease;
 }
@@ -26,8 +26,19 @@
   box-shadow: 0 0 0 2px #ff5c1a;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .husni-iso .iso-plate {
-    padding: 42px 12px 64px;
+    padding: 44px 14px 66px;
   }
+  .husni-iso .iso-plate-corner[data-corner="hint"] {
+    bottom: 18px;
+  }
+}
+
+.husni-iso .iso-plate-corners {
+  inset: 16px 18px;
+}
+
+.husni-iso .iso-plate-corner[data-corner="hint"] {
+  bottom: 16px;
 }

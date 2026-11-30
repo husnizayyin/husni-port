@@ -3,13 +3,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { PROFILE } from '@/data/profile';
-import {
-  FOCUS_PRESETS,
-  selectAllocationPreset,
-  useAllocationState,
-} from '@/components/figures/allocation-rig/store';
 import { useAppSound } from '@/context/SoundProvider';
-import { cn } from '@/lib/utils';
 
 function ScrubWord({
   word,
@@ -28,10 +22,9 @@ function ScrubWord({
   );
 }
 
-export function AboutPillars({ scopeFigure }: { scopeFigure?: React.ReactNode }) {
+export function AboutPillars() {
   const manifestoRef = useRef<HTMLHeadingElement>(null);
   const { playSound } = useAppSound();
-  const { presetIdx, shares, custom } = useAllocationState();
 
   const { scrollYProgress } = useScroll({
     target: manifestoRef,
@@ -39,7 +32,6 @@ export function AboutPillars({ scopeFigure }: { scopeFigure?: React.ReactNode })
   });
 
   const words = PROFILE.manifesto.split(' ');
-  const activePreset = FOCUS_PRESETS[presetIdx] ?? FOCUS_PRESETS[0]!;
 
   return (
     <section
@@ -122,87 +114,6 @@ export function AboutPillars({ scopeFigure }: { scopeFigure?: React.ReactNode })
             </motion.article>
           ))}
         </div>
-
-        {/* Interactive Engineering Focus Breakdown */}
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.55 }}
-          className="mt-8 rounded-3xl border border-zinc-200/90 bg-zinc-50/75 p-6 sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/40"
-        >
-          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-            <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#FF5C1A]">
-                Engineering Scope
-              </span>
-              <h3 className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
-                Project Focus & Delivery Distribution
-              </h3>
-              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                {activePreset.caption}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5">
-              {FOCUS_PRESETS.map((preset, idx) => {
-                const active = !custom && idx === presetIdx;
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onPointerDown={() => playSound('tick')}
-                    onClick={() => selectAllocationPreset(idx, true)}
-                    className={cn(
-                      'relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-                      active
-                        ? 'text-white dark:text-zinc-950'
-                        : 'border border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-                    )}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="velocity-preset-pill"
-                        transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                        className="absolute inset-0 -z-10 rounded-full bg-zinc-950 dark:bg-white"
-                      />
-                    )}
-                    <span className="relative z-10">{preset.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="mt-7 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-5">
-              {[
-                { label: 'Web Platforms & Storefronts', pct: shares[0], color: '#FF5C1A' },
-                { label: 'Mobile Apps (Flutter & Kotlin)', pct: shares[1], color: '#3FA98A' },
-                { label: 'Backend APIs & Enterprise DB', pct: shares[2], color: '#7B6CF6' },
-              ].map((bar) => (
-                <div key={bar.label}>
-                  <div className="mb-1.5 flex items-center justify-between text-xs font-medium">
-                    <span className="text-zinc-700 dark:text-zinc-300">{bar.label}</span>
-                    <span className="font-mono font-semibold text-zinc-950 dark:text-white">
-                      {bar.pct}%
-                    </span>
-                  </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-200/80 dark:bg-zinc-800">
-                    <motion.div
-                      animate={{ width: `${bar.pct}%` }}
-                      transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-                      className="h-full rounded-full"
-                      style={{ backgroundColor: bar.color }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="lg:col-span-7">{scopeFigure}</div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

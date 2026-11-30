@@ -10,76 +10,50 @@ import {
   REPO_CATEGORIES,
   type RepositoryItem,
 } from '@/data/repositories';
+import {
+  ROWS,
+  buildDeterministicYearDays,
+  hydrateLiveCommits,
+  setCommitYear,
+  useCommitMatrixState,
+  type ContributionDayItem,
+} from '@/components/figures/commit-matrix/store';
 import { useAppSound } from '@/context/SoundProvider';
 import { cn } from '@/lib/utils';
 
-interface ContributionDay {
-  date: string;
-  count: number;
-  level: number;
-}
-
 const YEARS = ['2026', '2025', '2024', '2023', '2022'] as const;
 
-function buildDeterministicYear(year: number): ContributionDay[] {
-  const days: ContributionDay[] = [];
-  const start = new Date(year, 0, 1);
-  const end = new Date(year, 11, 31);
-  let seed = year * 1337;
-  const nextRand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-
-  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    const r = nextRand();
-    const isWeekend = d.getDay() === 0 || d.getDay() === 6;
-    const activeChance = year >= 2025 ? (isWeekend ? 0.45 : 0.78) : isWeekend ? 0.25 : 0.52;
-    const count = r < activeChance ? Math.floor(nextRand() * 11) + 1 : 0;
-    const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 8 ? 3 : 4;
-    days.push({ date: `${y}-${m}-${day}`, count, level });
-  }
-  return days;
-}
-
-export function OpenSourceTelemetry() {
+export function OpenSourceTelemetry({
+  commitFigure,
+}: {
+  commitFigure?: React.ReactNode;
+}) {
   const { playSound } = useAppSound();
-  const [selectedYear, setSelectedYear] = useState<string>('2026');
-  const [contribMap, setContribMap] = useState<Record<string, ContributionDay[]>>({});
+  const matrixState = useCommitMatrixState();
+  const selectedYear = matrixState.year;
   const [totals, setTotals] = useState<Record<string, number>>(FALLBACK_CONTRIBUTION_TOTALS);
-  const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);
 
   const [repos, setRepos] = useState<RepositoryItem[]>(CURATED_REPOSITORIES);
   const [repoCategory, setRepoCategory] = useState<string>('All');
   const [search, setSearch] = useState<string>('');
 
-  // Populate deterministic matrix immediately, then hydrate from live API if reachable
   useEffect(() => {
-    const initialMap: Record<string, ContributionDay[]> = {};
-    YEARS.forEach((yr) => {
-      initialMap[yr] = buildDeterministicYear(Number(yr));
-    });
-    setContribMap(initialMap);
-
     let active = true;
     fetch('https://github-contributions-api.jogruber.de/v4/husnizayyin')
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (!active || !json?.contributions) return;
-        const grouped: Record<string, ContributionDay[]> = {};
+        const grouped: Record<string, ContributionDayItem[]> = {};
         YEARS.forEach((yr) => {
-          const filtered = (json.contributions as ContributionDay[]).filter((c) =>
+          const filtered = (json.contributions as ContributionDayItem[]).filter((c) =>
             c.date.startsWith(yr)
           );
-          grouped[yr] = filtered.length > 200 ? filtered : buildDeterministicYear(Number(yr));
+          grouped[yr] = filtered.length > 200 ? filtered : buildDeterministicYearDays(Number(yr));
         });
-        setContribMap(grouped);
         if (json.total) {
           setTotals((prev) => ({ ...prev, ...json.total }));
         }
+        hydrateLiveCommits(grouped, json.total);
       })
       .catch(() => {});
 
@@ -109,28 +83,11 @@ export function OpenSourceTelemetry() {
     };
   }, []);
 
-  const weeks = useMemo(() => {
-    const days = contribMap[selectedYear] ?? [];
-    const cols: (ContributionDay | null)[][] = [];
-    let current: (ContributionDay | null)[] = [];
-    if (days.length > 0) {
-      const [y, m, d] = days[0].date.split('-').map(Number);
-      const pad = new Date(y, m - 1, d).getDay();
-      for (let i = 0; i < pad; i++) current.push(null);
-    }
-    days.forEach((day) => {
-      current.push(day);
-      if (current.length === 7) {
-        cols.push(current);
-        current = [];
-      }
-    });
-    if (current.length > 0) {
-      while (current.length < 7) current.push(null);
-      cols.push(current);
-    }
-    return cols;
-  }, [contribMap, selectedYear]);
+  const activeBucket = useMemo(() => {
+    const list = matrixState.bucketsByYear[selectedYear] ?? [];
+    const [c, r] = matrixState.activeCell;
+    return list[c * ROWS + r] ?? null;
+  }, [matrixState.activeCell, matrixState.bucketsByYear, selectedYear]);
 
   const filteredRepos = useMemo(() => {
     return repos.filter((r) => {
@@ -146,14 +103,6 @@ export function OpenSourceTelemetry() {
     });
   }, [repos, repoCategory, search]);
 
-  const levelClasses = [
-    'bg-zinc-100 dark:bg-zinc-800/80',
-    'bg-orange-200 dark:bg-orange-950/90',
-    'bg-orange-300 dark:bg-orange-800/90',
-    'bg-[#FF7844] dark:bg-[#FF7844]',
-    'bg-[#FF5C1A] dark:bg-[#FF5C1A]',
-  ];
-
   return (
     <section
       id="opensource"
@@ -166,10 +115,10 @@ export function OpenSourceTelemetry() {
           <div>
             <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               <span className="h-2 w-2 rounded-full bg-[#FF5C1A]" />
-              <span>06 / Open Source & GitHub Activity</span>
+              <span>06 / Open Source &amp; GitHub Activity</span>
             </div>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white">
-              27+ public repositories & 3,766+ commits.
+              27+ public repositories &amp; 3,766+ commits.
             </h2>
           </div>
 
@@ -186,7 +135,7 @@ export function OpenSourceTelemetry() {
           </a>
         </div>
 
-        {/* Contribution Heatmap Card */}
+        {/* 3D Isometric Contribution Relief Card */}
         <div className="mt-10 rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-editorial-light sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/60 dark:shadow-editorial-dark">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -194,9 +143,9 @@ export function OpenSourceTelemetry() {
                 {(totals[selectedYear] ?? 1200).toLocaleString()} contributions in {selectedYear}
               </div>
               <div className="mt-0.5 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                {hoveredDay
-                  ? `${hoveredDay.count} commits on ${hoveredDay.date}`
-                  : 'Hover any cell or switch calendar year to inspect commit cadence'}
+                {activeBucket
+                  ? `Scanner locked on ${selectedYear} · ${activeBucket.label} — ${activeBucket.commits} commits`
+                  : 'Glide across the 3D matrix or switch calendar year to inspect commit cadence'}
               </div>
             </div>
 
@@ -208,7 +157,7 @@ export function OpenSourceTelemetry() {
                     key={yr}
                     type="button"
                     onPointerDown={() => playSound('tick')}
-                    onClick={() => setSelectedYear(yr)}
+                    onClick={() => setCommitYear(yr)}
                     className={cn(
                       'relative rounded-full px-3 py-1 font-mono text-xs font-medium transition-colors',
                       active
@@ -230,30 +179,7 @@ export function OpenSourceTelemetry() {
             </div>
           </div>
 
-          {/* Heatmap Scrollable Matrix */}
-          <div className="mt-6 overflow-x-auto pb-2">
-            <div className="inline-flex gap-[3px]">
-              {weeks.map((week, wIdx) => (
-                <div key={wIdx} className="flex flex-col gap-[3px]">
-                  {week.map((day, dIdx) =>
-                    day ? (
-                      <div
-                        key={day.date}
-                        onMouseEnter={() => setHoveredDay(day)}
-                        onMouseLeave={() => setHoveredDay(null)}
-                        className={cn(
-                          'h-3 w-3 rounded-[3px] transition-transform hover:scale-125',
-                          levelClasses[day.level] ?? levelClasses[0]
-                        )}
-                      />
-                    ) : (
-                      <div key={`empty-${wIdx}-${dIdx}`} className="h-3 w-3" />
-                    )
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+          {commitFigure ? <div className="mt-6">{commitFigure}</div> : null}
         </div>
 
         {/* Repository Filter + Search Bar */}

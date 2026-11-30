@@ -41,9 +41,9 @@ const FOOTER_LINKS = [
 ] as const;
 
 export function Footer({
-  chronometerFigure,
+  contactFigure,
 }: {
-  chronometerFigure?: React.ReactNode;
+  contactFigure?: React.ReactNode;
 }) {
   const { playSound } = useAppSound();
   const [clock, setClock] = useState<string>('--:--:--');
@@ -157,8 +157,8 @@ export function Footer({
             </dl>
           </div>
 
-          {/* Right Column (6 cols): 3D HZ Type-Chase & Live WIB Chronometer */}
-          <div className="lg:col-span-6">{chronometerFigure}</div>
+          {/* Right Column (6 cols): CNC HZ Macro-Pad & Timezone Console */}
+          <div className="lg:col-span-6">{contactFigure}</div>
         </div>
 
         {/* Bottom Architectural Colophon */}

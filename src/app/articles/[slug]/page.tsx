@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { HzChronometerFigure } from '@/components/figures/hz-chronometer/figure';
+import { HzMacroPadFigure } from '@/components/figures/hz-macropad/figure';
 import { ArticleDetailClient } from '@/components/articles/ArticleDetailClient';
 import { ARTICLES, getArticleBySlug, getSortedArticles } from '@/data/articles';
 import { PROFILE } from '@/data/profile';
@@ -146,7 +146,7 @@ export default function ArticleDetailPage({ params }: ArticlePageProps) {
       />
       <Navbar />
       <ArticleDetailClient article={article} relatedArticles={relatedArticles} />
-      <Footer chronometerFigure={<HzChronometerFigure />} />
+      <Footer contactFigure={<HzMacroPadFigure />} />
     </div>
   );
 }

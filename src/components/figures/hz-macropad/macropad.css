@@ -1,0 +1,56 @@
+.mp-stage {
+  cursor: pointer;
+  user-select: none;
+}
+
+.mp-oled-bg {
+  fill: #0d0f12;
+}
+
+.husni-iso[data-theme="light"] .mp-oled-bg {
+  fill: #18181b;
+}
+
+.mp-oled-zone {
+  fill: #a1a1aa;
+  font-family: var(--anatomy-mono);
+  letter-spacing: 0.08em;
+}
+
+.mp-oled-clock {
+  fill: #fafafa;
+  font-family: var(--anatomy-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.mp-oled-status {
+  fill: #3fa98a;
+  font-family: var(--anatomy-mono);
+  letter-spacing: 0.06em;
+}
+
+.mp-key {
+  cursor: pointer;
+}
+
+.mp-knob {
+  cursor: grab;
+}
+
+.mp-knob:active {
+  cursor: grabbing;
+}
+
+.mp-relief-top {
+  fill: var(--anatomy-top);
+  stroke: var(--anatomy-hi);
+  stroke-width: var(--anatomy-weight);
+  stroke-linejoin: round;
+}
+
+[data-lit] .mp-relief-top,
+.mp-relief-top[data-lit] {
+  fill: var(--anatomy-lit-top);
+  stroke: var(--anatomy-lit);
+}

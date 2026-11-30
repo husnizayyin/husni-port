@@ -7,9 +7,9 @@ import { ExperienceTimeline } from '@/components/sections/ExperienceTimeline';
 import { TechMatrix } from '@/components/sections/TechMatrix';
 import { OpenSourceTelemetry } from '@/components/sections/OpenSourceTelemetry';
 import { Footer } from '@/components/layout/Footer';
-import { AllocationFigure } from '@/components/figures/allocation-rig/figure';
-import { HzChronometerFigure } from '@/components/figures/hz-chronometer/figure';
-import { VernierDivider } from '@/components/figures/vernier-rail/art';
+import { WorkstationBenchFigure } from '@/components/figures/workstation-bench/figure';
+import { CommitMatrixFigure } from '@/components/figures/commit-matrix/figure';
+import { HzMacroPadFigure } from '@/components/figures/hz-macropad/figure';
 
 export default function HomePage() {
   return (
@@ -17,16 +17,14 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <VernierDivider code="AXIS 01" sectionLabel="Capabilities & Delivery Scale" />
-        <AboutPillars scopeFigure={<AllocationFigure />} />
+        <AboutPillars />
         <CaseStudies />
-        <VernierDivider code="AXIS 02" sectionLabel="Engineering Journal & Architecture" />
         <FeaturedArticles />
         <ExperienceTimeline />
-        <TechMatrix />
-        <OpenSourceTelemetry />
+        <TechMatrix benchFigure={<WorkstationBenchFigure />} />
+        <OpenSourceTelemetry commitFigure={<CommitMatrixFigure />} />
       </main>
-      <Footer chronometerFigure={<HzChronometerFigure />} />
+      <Footer contactFigure={<HzMacroPadFigure />} />
     </div>
   );
 }
