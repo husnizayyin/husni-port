@@ -8,7 +8,6 @@ import { TechMatrix } from '@/components/sections/TechMatrix';
 import { OpenSourceTelemetry } from '@/components/sections/OpenSourceTelemetry';
 import { Footer } from '@/components/layout/Footer';
 import { WorkstationBenchFigure } from '@/components/figures/workstation-bench/figure';
-import { CommitMatrixFigure } from '@/components/figures/commit-matrix/figure';
 import { HzMacroPadFigure } from '@/components/figures/hz-macropad/figure';
 
 export default function HomePage() {
@@ -22,7 +21,7 @@ export default function HomePage() {
         <FeaturedArticles />
         <ExperienceTimeline />
         <TechMatrix benchFigure={<WorkstationBenchFigure />} />
-        <OpenSourceTelemetry commitFigure={<CommitMatrixFigure />} />
+        <OpenSourceTelemetry />
       </main>
       <Footer contactFigure={<HzMacroPadFigure />} />
     </div>
