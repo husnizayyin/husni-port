@@ -248,9 +248,9 @@ export function CaseStudies() {
       className="relative border-b border-zinc-200/80 py-16 sm:py-24 lg:py-28 dark:border-zinc-900"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header + Quick Deck Index Selector */}
-        <div className="mx-auto max-w-5xl">
-          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        {/* Header + Quick Deck Index Selector (Aligned flush with max-w-7xl across all sections) */}
+        <div>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 <span className="h-2 w-2 rounded-full bg-[#FF5C1A]" />
