@@ -7,6 +7,9 @@ import { ExperienceTimeline } from '@/components/sections/ExperienceTimeline';
 import { TechMatrix } from '@/components/sections/TechMatrix';
 import { OpenSourceTelemetry } from '@/components/sections/OpenSourceTelemetry';
 import { Footer } from '@/components/layout/Footer';
+import { AllocationFigure } from '@/components/figures/allocation-rig/figure';
+import { HzChronometerFigure } from '@/components/figures/hz-chronometer/figure';
+import { VernierDivider } from '@/components/figures/vernier-rail/art';
 
 export default function HomePage() {
   return (
@@ -14,14 +17,16 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <AboutPillars />
+        <VernierDivider code="AXIS 01" sectionLabel="Capabilities & Delivery Scale" />
+        <AboutPillars scopeFigure={<AllocationFigure />} />
         <CaseStudies />
+        <VernierDivider code="AXIS 02" sectionLabel="Engineering Journal & Architecture" />
         <FeaturedArticles />
         <ExperienceTimeline />
         <TechMatrix />
         <OpenSourceTelemetry />
       </main>
-      <Footer />
+      <Footer chronometerFigure={<HzChronometerFigure />} />
     </div>
   );
 }

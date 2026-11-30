@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { HzChronometerFigure } from '@/components/figures/hz-chronometer/figure';
 import { ArticlesIndexClient } from '@/components/articles/ArticlesIndexClient';
 import { getSortedArticles } from '@/data/articles';
 
@@ -66,7 +67,7 @@ export default function ArticlesPage() {
       />
       <Navbar />
       <ArticlesIndexClient />
-      <Footer />
+      <Footer chronometerFigure={<HzChronometerFigure />} />
     </div>
   );
 }

@@ -1,0 +1,33 @@
+.husni-iso {
+  --anatomy-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.husni-iso .iso-figure {
+  margin: 0;
+}
+
+.husni-iso .iso-plate {
+  border-radius: 16px;
+  padding: 44px 20px 46px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.husni-iso[data-theme="light"] .iso-plate {
+  box-shadow: inset 0 0 0 1px rgba(24, 24, 27, 0.11);
+}
+
+.husni-iso .iso-stage[tabindex="0"] {
+  outline: none;
+  border-radius: 10px;
+}
+
+.husni-iso .iso-stage[tabindex="0"]:focus-visible {
+  box-shadow: 0 0 0 2px #ff5c1a;
+}
+
+@media (max-width: 560px) {
+  .husni-iso .iso-plate {
+    padding: 42px 12px 64px;
+  }
+}

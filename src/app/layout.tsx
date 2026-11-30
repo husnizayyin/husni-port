@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/jetbrains-mono';
+import '@/components/iso/iso.css';
+import '@/components/iso/husni-iso.css';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { SoundProvider } from '@/context/SoundProvider';

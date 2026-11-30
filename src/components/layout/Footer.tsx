@@ -40,7 +40,11 @@ const FOOTER_LINKS = [
   { label: 'GitHub', href: '/#opensource' },
 ] as const;
 
-export function Footer() {
+export function Footer({
+  chronometerFigure,
+}: {
+  chronometerFigure?: React.ReactNode;
+}) {
   const { playSound } = useAppSound();
   const [clock, setClock] = useState<string>('--:--:--');
 
@@ -65,9 +69,9 @@ export function Footer() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Asymmetric Editorial Contact Grid */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-          {/* Left Column (7 cols): Direct Pitch & Primary Action */}
-          <div className="lg:col-span-7">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          {/* Left Column (6 cols): Direct Pitch, Primary Action & Compact Spec Ledger */}
+          <div className="lg:col-span-6">
             <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               <span className="h-2 w-2 rounded-full bg-[#FF5C1A]" />
               <span>07 / Contact</span>
@@ -81,7 +85,7 @@ export function Footer() {
               Open to full-time software engineering roles and select technical engagements across web platforms, iOS/Android mobile applications, and internal enterprise systems.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <SoundButton
                 href={`mailto:${PROFILE.email}`}
                 variant="primary"
@@ -104,30 +108,18 @@ export function Footer() {
                 <span>Curriculum Vitae (PDF)</span>
               </SoundButton>
             </div>
-          </div>
 
-          {/* Right Column (5 cols): Structured Architectural Spec Table */}
-          <div className="lg:col-span-5">
-            <dl className="divide-y divide-zinc-200/80 overflow-hidden rounded-2xl border border-zinc-200/90 bg-zinc-50/50 dark:divide-zinc-800/80 dark:border-zinc-800/90 dark:bg-zinc-900/35">
-              <div className="flex items-center justify-between gap-4 px-5 py-4">
+            <dl className="mt-8 divide-y divide-zinc-200/80 overflow-hidden rounded-2xl border border-zinc-200/90 bg-zinc-50/50 dark:divide-zinc-800/80 dark:border-zinc-800/90 dark:bg-zinc-900/35">
+              <div className="flex items-center justify-between gap-4 px-5 py-3.5">
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Base
+                  Base &amp; Time
                 </dt>
-                <dd className="text-right text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                  {PROFILE.location}
+                <dd className="text-right font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100">
+                  {PROFILE.location} · {clock} {PROFILE.timezone}
                 </dd>
               </div>
 
-              <div className="flex items-center justify-between gap-4 px-5 py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Local Time
-                </dt>
-                <dd className="font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100">
-                  {clock} {PROFILE.timezone} (UTC+7)
-                </dd>
-              </div>
-
-              <div className="flex items-center justify-between gap-4 px-5 py-4">
+              <div className="flex items-center justify-between gap-4 px-5 py-3.5">
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   Engagement
                 </dt>
@@ -136,7 +128,7 @@ export function Footer() {
                 </dd>
               </div>
 
-              <div className="flex items-center justify-between gap-4 px-5 py-3.5">
+              <div className="flex items-center justify-between gap-4 px-5 py-3">
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   Profiles
                 </dt>
@@ -154,7 +146,7 @@ export function Footer() {
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.95 }}
                         onPointerDown={() => playSound('tick')}
-                        className={`flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 ${hoverClass}`}
+                        className={`flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 ${hoverClass}`}
                       >
                         <Icon className="h-4 w-4" />
                       </motion.a>
@@ -164,6 +156,9 @@ export function Footer() {
               </div>
             </dl>
           </div>
+
+          {/* Right Column (6 cols): 3D HZ Type-Chase & Live WIB Chronometer */}
+          <div className="lg:col-span-6">{chronometerFigure}</div>
         </div>
 
         {/* Bottom Architectural Colophon */}

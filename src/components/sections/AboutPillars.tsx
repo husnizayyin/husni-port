@@ -1,41 +1,15 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { PROFILE } from '@/data/profile';
+import {
+  FOCUS_PRESETS,
+  selectAllocationPreset,
+  useAllocationState,
+} from '@/components/figures/allocation-rig/store';
 import { useAppSound } from '@/context/SoundProvider';
 import { cn } from '@/lib/utils';
-
-const FOCUS_PRESETS = [
-  {
-    id: 'balanced',
-    label: 'Full-Stack Balance',
-    split: [36, 34, 30],
-    curve: 'M 0 130 C 90 118, 175 88, 260 62 C 345 36, 425 22, 500 12',
-    caption: 'End-to-end delivery combining Next.js web portals, Flutter mobile apps, and PostgreSQL APIs.',
-  },
-  {
-    id: 'mobile',
-    label: 'Mobile Apps',
-    split: [20, 62, 18],
-    curve: 'M 0 134 C 110 126, 195 92, 285 48 C 365 18, 435 12, 500 6',
-    caption: 'Cross-platform iOS & Android apps built with Flutter (BLoC/Riverpod), React Native, and Kotlin.',
-  },
-  {
-    id: 'web',
-    label: 'Web & E-Commerce',
-    split: [64, 18, 18],
-    curve: 'M 0 126 C 85 95, 175 68, 270 44 C 360 25, 430 18, 500 10',
-    caption: 'Fast SEO web platforms and custom storefronts on Next.js, React, Shopify Liquid, and Wix Studio.',
-  },
-  {
-    id: 'enterprise',
-    label: 'Business Systems',
-    split: [22, 20, 58],
-    curve: 'M 0 132 C 95 112, 180 76, 265 54 C 350 32, 430 16, 500 8',
-    caption: 'Multi-store retail POS/ERP, automated mining payroll, HRIS attendance, and database systems.',
-  },
-] as const;
 
 function ScrubWord({
   word,
@@ -54,10 +28,10 @@ function ScrubWord({
   );
 }
 
-export function AboutPillars() {
+export function AboutPillars({ scopeFigure }: { scopeFigure?: React.ReactNode }) {
   const manifestoRef = useRef<HTMLHeadingElement>(null);
   const { playSound } = useAppSound();
-  const [presetIdx, setPresetIdx] = useState(0);
+  const { presetIdx, shares, custom } = useAllocationState();
 
   const { scrollYProgress } = useScroll({
     target: manifestoRef,
@@ -65,7 +39,7 @@ export function AboutPillars() {
   });
 
   const words = PROFILE.manifesto.split(' ');
-  const activePreset = FOCUS_PRESETS[presetIdx];
+  const activePreset = FOCUS_PRESETS[presetIdx] ?? FOCUS_PRESETS[0]!;
 
   return (
     <section
@@ -172,13 +146,13 @@ export function AboutPillars() {
 
             <div className="flex flex-wrap gap-1.5">
               {FOCUS_PRESETS.map((preset, idx) => {
-                const active = idx === presetIdx;
+                const active = !custom && idx === presetIdx;
                 return (
                   <button
                     key={preset.id}
                     type="button"
                     onPointerDown={() => playSound('tick')}
-                    onClick={() => setPresetIdx(idx)}
+                    onClick={() => selectAllocationPreset(idx, true)}
                     className={cn(
                       'relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
                       active
@@ -203,9 +177,9 @@ export function AboutPillars() {
           <div className="mt-7 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               {[
-                { label: 'Web Platforms & Storefronts', pct: activePreset.split[0], color: '#FF5C1A' },
-                { label: 'Mobile Apps (Flutter & Kotlin)', pct: activePreset.split[1], color: '#3FA98A' },
-                { label: 'Backend APIs & Enterprise DB', pct: activePreset.split[2], color: '#7B6CF6' },
+                { label: 'Web Platforms & Storefronts', pct: shares[0], color: '#FF5C1A' },
+                { label: 'Mobile Apps (Flutter & Kotlin)', pct: shares[1], color: '#3FA98A' },
+                { label: 'Backend APIs & Enterprise DB', pct: shares[2], color: '#7B6CF6' },
               ].map((bar) => (
                 <div key={bar.label}>
                   <div className="mb-1.5 flex items-center justify-between text-xs font-medium">
@@ -226,39 +200,7 @@ export function AboutPillars() {
               ))}
             </div>
 
-            <div className="rounded-2xl border border-zinc-200/80 bg-white p-4 lg:col-span-7 dark:border-zinc-800 dark:bg-zinc-950/70">
-              <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-zinc-400">
-                <span>Week 01 → Week 12 Progress</span>
-                <span>Delivery Output</span>
-              </div>
-              <svg viewBox="0 0 500 145" className="h-32 w-full overflow-visible">
-                <defs>
-                  <linearGradient id="velocityGrad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#FF5C1A" />
-                    <stop offset="55%" stopColor="#7B6CF6" />
-                    <stop offset="100%" stopColor="#3FA98A" />
-                  </linearGradient>
-                </defs>
-                <line
-                  x1="0"
-                  y1="136"
-                  x2="500"
-                  y2="136"
-                  stroke="currentColor"
-                  className="text-zinc-200 dark:text-zinc-800"
-                  strokeDasharray="4 4"
-                />
-                <motion.path
-                  fill="none"
-                  stroke="url(#velocityGrad)"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  initial={{ d: activePreset.curve }}
-                  animate={{ d: activePreset.curve }}
-                  transition={{ type: 'spring', stiffness: 220, damping: 26 }}
-                />
-              </svg>
-            </div>
+            <div className="lg:col-span-7">{scopeFigure}</div>
           </div>
         </motion.div>
       </div>
