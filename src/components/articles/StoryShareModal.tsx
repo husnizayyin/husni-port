@@ -275,7 +275,7 @@ export function StoryShareModal({ article, open, onClose }: StoryShareModalProps
     ctx.fillText('husnizayn.com/articles', textX, footerY + 106);
 
     // Right Pill Badge inside Footer
-    const ctaText = 'READ ESSAY ↗';
+    const ctaText = 'READ MORE ↗';
     ctx.font = '600 22px "Schibsted Grotesk Variable", system-ui, sans-serif';
     const ctaW = ctx.measureText(ctaText).width + 52;
     const ctaH = 60;

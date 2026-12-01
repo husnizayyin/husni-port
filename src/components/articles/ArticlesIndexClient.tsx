@@ -105,7 +105,7 @@ export function ArticlesIndexClient() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search essays or stack..."
+                placeholder="Search articles or stack..."
                 className="w-full border-b border-[#E2E5EB] bg-transparent py-2 pl-6 pr-6 text-[13px] text-[#111318] placeholder:text-[#8B919E] focus:border-[#111318] focus:outline-none dark:border-zinc-800 dark:text-white dark:focus:border-white"
               />
               {query && (
@@ -164,7 +164,7 @@ export function ArticlesIndexClient() {
                     href={`/articles/${leadArticle.slug}`}
                     className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
                   >
-                    <span>Read Essay</span>
+                    <span>Read More</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
 
