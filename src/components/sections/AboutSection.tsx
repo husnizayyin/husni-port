@@ -7,17 +7,17 @@ import { PROFILE } from '@/data/profile';
 import { CircularPortfolioBadge } from '@/components/ui/CircularPortfolioBadge';
 
 const ABOUT_STATS = [
-  { value: '15+', label: 'Live Systems' },
-  { value: '5+', label: 'Years Experience' },
-  { value: '3,766+', label: 'GitHub Commits' },
-  { value: '27+', label: 'Public Repos' },
+  { value: '15+', label: 'Production Launches' },
+  { value: '5+ Yrs', label: 'Shipping Live Apps' },
+  { value: '4+', label: 'Industries Served' },
+  { value: 'SG & ID', label: 'Cross-Border Teams' },
 ] as const;
 
-const ABOUT_CHECKLIST = [
-  '5+ Years of Production Engineering',
-  'Focused on Web, Mobile & Enterprise Systems',
-  'Next.js, Flutter, React Native, Laravel & Shopify',
-  'Remote Software Engineer · Archangel Digital (SG)',
+const ABOUT_USPS = [
+  'End-to-End Ownership — Web, Mobile & Backend',
+  'Fast Time-to-Market Without Agency Bloat',
+  'Proven Across Retail, F&B, Mining & Logistics',
+  'Seamless Remote Delivery (APAC & EU Overlap)',
 ] as const;
 
 export function AboutSection() {
@@ -36,14 +36,14 @@ export function AboutSection() {
           className="rounded-[32px] bg-[#F4F5F7] p-6 sm:p-10 lg:p-12 dark:bg-zinc-900/65"
         >
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* LEFT COLUMN: Editorial Bio + 2x2 White Stat Cards */}
+            {/* LEFT COLUMN: Outcome-Driven Positioning + Buyer-Focused 2x2 Stats */}
             <div className="flex flex-col justify-between lg:col-span-4">
               <div>
-                <h2 className="font-serif text-[38px] font-normal leading-none tracking-[-0.015em] text-[#111318] sm:text-[44px] dark:text-white">
+                <h2 className="font-serif text-[38px] font-medium leading-none tracking-[-0.015em] text-[#111318] sm:text-[44px] dark:text-white">
                   About Me
                 </h2>
-                <p className="mt-5 text-[13.5px] leading-[1.7] text-[#525660] dark:text-zinc-400">
-                  I&apos;m a Software Engineer based in {PROFILE.location} with a passion for crafting reliable, scalable digital products. Over the past 5+ years, I&apos;ve helped teams across Singapore and Indonesia turn complex operations into fast web portals, cross-platform mobile apps, and internal ERP/HRIS systems.
+                <p className="mt-5 text-[14px] leading-[1.7] text-[#454A54] dark:text-zinc-300">
+                  Most teams lose months to slow handoffs between web, mobile, and backend developers. Over the past 5+ years, I&apos;ve helped founders and enterprises across Singapore and Indonesia ship 15+ production platforms—turning complex operations into fast, revenue-ready software.
                 </p>
               </div>
 
@@ -54,10 +54,10 @@ export function AboutSection() {
                     key={stat.label}
                     className="rounded-[20px] bg-white p-5 shadow-[0_1px_3px_rgba(17,19,24,0.03)] dark:bg-zinc-950/90"
                   >
-                    <div className="text-[28px] font-semibold leading-none tracking-[-0.03em] text-[#111318] sm:text-[32px] dark:text-white">
+                    <div className="text-[26px] font-bold leading-none tracking-[-0.03em] text-[#111318] sm:text-[30px] dark:text-white">
                       {stat.value}
                     </div>
-                    <div className="mt-2 text-[12px] text-[#646973] dark:text-zinc-400">
+                    <div className="mt-2 text-[12px] font-medium text-[#646973] dark:text-zinc-400">
                       {stat.label}
                     </div>
                   </div>
@@ -65,7 +65,7 @@ export function AboutSection() {
               </div>
             </div>
 
-            {/* MIDDLE COLUMN: White Impact Card + Framed Portrait */}
+            {/* MIDDLE COLUMN: White Business Impact Card + Closer Portrait Framing */}
             <div className="lg:col-span-4">
               <div className="flex h-full flex-col justify-between rounded-[24px] bg-white p-5 shadow-[0_2px_10px_rgba(17,19,24,0.03)] dark:bg-zinc-950/90">
                 <div>
@@ -74,34 +74,34 @@ export function AboutSection() {
                   </div>
 
                   <div className="mt-4 flex items-center gap-3.5">
-                    <div className="shrink-0 text-[34px] font-semibold leading-none tracking-[-0.03em] text-[#111318] dark:text-white">
-                      +30%
+                    <div className="shrink-0 text-[38px] font-bold leading-none tracking-[-0.03em] text-[#111318] dark:text-white">
+                      2x
                     </div>
-                    <p className="text-[11.5px] leading-[1.45] text-[#646973] dark:text-zinc-400">
-                      Operational efficiency gained via automated mining payroll &amp; biometric HRIS
+                    <p className="text-[12px] font-medium leading-[1.45] text-[#525660] dark:text-zinc-400">
+                      Faster time-to-market by owning Web, Mobile &amp; Backend under one roof
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-end justify-center overflow-hidden rounded-[18px] bg-[#ECEEF2] px-4 pt-5 dark:bg-zinc-900">
+                <div className="mt-6 flex items-end justify-center overflow-hidden rounded-[18px] bg-[#ECEEF2] pt-4 dark:bg-zinc-900">
                   <img
                     src="/husni-hero-cutout.png"
                     alt="Husni Zayyin Ansori Portrait"
                     loading="lazy"
-                    className="h-[250px] w-auto object-contain object-bottom sm:h-[270px]"
+                    className="h-[275px] w-full object-cover object-top sm:h-[295px]"
                   />
                 </div>
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Spinning Badge + Journey Story + Hairline + Checklist */}
+            {/* RIGHT COLUMN: Spinning CTA Badge + Strong Hire-Me USP + Buyer Checklist */}
             <div className="flex flex-col justify-between lg:col-span-4 lg:py-2">
               <div>
                 <CircularPortfolioBadge
                   href={PROFILE.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  label="DOWNLOAD CV • VIEW RESUME • "
+                  label="DOWNLOAD CV • HIRE ME • "
                 />
 
                 <div className="mt-8 flex items-start gap-3">
@@ -113,15 +113,18 @@ export function AboutSection() {
                       <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
                     </svg>
                   </span>
-                  <p className="text-[13px] leading-[1.68] text-[#525660] dark:text-zinc-400">
-                    My journey in software engineering began at {PROFILE.education.university}, building an integrated Warehouse &amp; Courier Management System—turning curiosity for real-world operations into a full-stack craft.
+                  <p className="text-[13.5px] leading-[1.68] text-[#454A54] dark:text-zinc-300">
+                    <strong className="font-semibold text-[#111318] dark:text-white">
+                      Hire one senior engineer instead of a fragmented team.
+                    </strong>{' '}
+                    I take products from architecture to live launch across Next.js, Flutter, Laravel, and Shopify—built to scale from day one.
                   </p>
                 </div>
               </div>
 
               <div className="mt-8 border-t border-[#E2E5EB] pt-6 dark:border-zinc-800">
                 <ul className="space-y-3">
-                  {ABOUT_CHECKLIST.map((item) => (
+                  {ABOUT_USPS.map((item) => (
                     <li
                       key={item}
                       className="flex items-center gap-2.5 text-[13px] font-medium text-[#111318] dark:text-zinc-200"
