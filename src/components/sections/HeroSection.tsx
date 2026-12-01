@@ -2,18 +2,40 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import type { IconType } from 'react-icons';
+import {
+  SiFlutter,
+  SiKotlin,
+  SiLaravel,
+  SiNextdotjs,
+  SiReact,
+  SiShopify,
+  SiSwift,
+} from 'react-icons/si';
 import { CircularPortfolioBadge } from '@/components/ui/CircularPortfolioBadge';
 
-const FLOATING_SKILLS_ROW_1 = [
-  { label: 'Next.js Web', rotate: '-rotate-3' },
-  { label: 'Flutter Apps', rotate: 'rotate-2' },
-  { label: 'Enterprise ERP', rotate: '-rotate-2' },
-];
+interface HeroSkillPill {
+  label: string;
+  Icon: IconType;
+  color: string;
+  rotate: string;
+}
 
-const FLOATING_SKILLS_ROW_2 = [
-  { label: 'Shopify Liquid', rotate: 'rotate-2' },
-  { label: 'React Native', rotate: '-rotate-2' },
-  { label: 'PostgreSQL', rotate: 'rotate-3' },
+const FLOATING_SKILL_ROWS: HeroSkillPill[][] = [
+  [
+    { label: 'Next JS', Icon: SiNextdotjs, color: '#111318', rotate: '-rotate-2' },
+    { label: 'Flutter', Icon: SiFlutter, color: '#02569B', rotate: 'rotate-2' },
+    { label: 'Laravel', Icon: SiLaravel, color: '#FF2D20', rotate: '-rotate-2' },
+  ],
+  [
+    { label: 'React Native', Icon: SiReact, color: '#0EA5E9', rotate: 'rotate-1' },
+    { label: 'React Js', Icon: SiReact, color: '#0EA5E9', rotate: '-rotate-2' },
+  ],
+  [
+    { label: 'Swift', Icon: SiSwift, color: '#F05138', rotate: '-rotate-2' },
+    { label: 'Kotlin', Icon: SiKotlin, color: '#7F52FF', rotate: 'rotate-2' },
+    { label: 'Shopify', Icon: SiShopify, color: '#65A30D', rotate: '-rotate-1' },
+  ],
 ];
 
 function FourPointStar({ className }: { className?: string }) {
@@ -81,35 +103,34 @@ export function HeroSection() {
                 </div>
               </motion.div>
 
-              {/* Playfully Tilted Pill Cluster */}
+              {/* Balanced 3-Row Tech Pill Cluster with Brand Icons */}
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.08 }}
-                className="mt-8 flex flex-col gap-3 sm:mt-9"
+                className="mt-8 flex flex-col gap-2.5 sm:mt-9"
               >
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {FLOATING_SKILLS_ROW_1.map((item) => (
-                    <span
-                      key={item.label}
-                      className={`inline-flex items-center gap-1.5 rounded-full bg-[#F4F5F7] px-3.5 py-2 text-[12px] font-medium text-[#111318] shadow-[0_1px_2px_rgba(17,19,24,0.05)] transition-transform duration-300 hover:rotate-0 sm:text-[13px] dark:bg-zinc-900 dark:text-zinc-200 ${item.rotate}`}
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#111318] dark:bg-zinc-300" />
-                      {item.label}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-2.5 pl-2">
-                  {FLOATING_SKILLS_ROW_2.map((item) => (
-                    <span
-                      key={item.label}
-                      className={`inline-flex items-center gap-1.5 rounded-full bg-[#F4F5F7] px-3.5 py-2 text-[12px] font-medium text-[#111318] shadow-[0_1px_2px_rgba(17,19,24,0.05)] transition-transform duration-300 hover:rotate-0 sm:text-[13px] dark:bg-zinc-900 dark:text-zinc-200 ${item.rotate}`}
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#111318] dark:bg-zinc-300" />
-                      {item.label}
-                    </span>
-                  ))}
-                </div>
+                {FLOATING_SKILL_ROWS.map((row, rowIdx) => (
+                  <div
+                    key={rowIdx}
+                    className={`flex flex-wrap items-center gap-2 ${rowIdx === 1 ? 'pl-3' : ''}`}
+                  >
+                    {row.map(({ label, Icon, color, rotate }) => (
+                      <span
+                        key={label}
+                        className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#ECEEF2] bg-[#F6F7F9] px-3.5 py-1.5 text-[12.5px] font-medium text-[#111318] shadow-[0_1px_2px_rgba(17,19,24,0.04)] transition-transform duration-300 hover:rotate-0 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 ${rotate}`}
+                      >
+                        <Icon
+                          className="h-3.5 w-3.5 shrink-0"
+                          style={{
+                            color: color === '#111318' ? 'currentColor' : color,
+                          }}
+                        />
+                        <span>{label}</span>
+                      </span>
+                    ))}
+                  </div>
+                ))}
               </motion.div>
 
               {/* Circular Spinning "View Portfolio" Badge */}
@@ -169,18 +190,16 @@ export function HeroSection() {
 
           {/* RIGHT COLUMN: Role Title, Sparkle + Readable Bio, Bold Statement */}
           <div className="relative z-20 flex flex-col justify-between py-2 lg:items-end lg:py-4">
-            {/* Top-Right Role Lockup */}
+            {/* Top-Right Role Lockup — Single Line, Shifted Slightly Left */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.06 }}
-              className="flex items-start gap-3.5 lg:self-end"
+              className="flex items-center gap-3 lg:self-start lg:-ml-6 xl:-ml-8"
             >
-              <GeometricBrandMark className="mt-2.5 h-7 w-7 shrink-0 text-[#111318] xl:h-8 xl:w-8 dark:text-white" />
-              <div className="font-serif text-[42px] font-medium leading-[1.02] tracking-[-0.015em] text-[#111318] sm:text-[48px] xl:text-[56px] dark:text-white">
-                Software
-                <br />
-                Engineer
+              <GeometricBrandMark className="h-6 w-6 shrink-0 text-[#111318] xl:h-7 xl:w-7 dark:text-white" />
+              <div className="whitespace-nowrap font-serif text-[34px] font-medium leading-none tracking-[-0.015em] text-[#111318] sm:text-[40px] lg:text-[38px] xl:text-[44px] dark:text-white">
+                Software Engineer
               </div>
             </motion.div>
 
