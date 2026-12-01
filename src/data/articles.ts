@@ -82,7 +82,7 @@ export const ARTICLES: Article[] = [
       'Shopify App',
       'Shopify Functions',
       'Online Store 2.0',
-      'PostgreSQL (Neon)',
+      'PostgreSQL',
       'Local Delivery',
       'Store Pickup',
     ],
