@@ -353,39 +353,48 @@ export function OpenSourceTelemetry() {
             </div>
           </div>
 
-          {/* Authentic 52×7 GitHub Contribution Calendar with Magnetic Ripple & Wave Sweep */}
+          {/* Authentic 52×7 GitHub Contribution Calendar — Scales edge-to-edge on wide screens */}
           <div
             className="relative mt-6 overflow-x-auto pb-2 pt-1"
             onMouseLeave={() => setHoveredCell(null)}
           >
-            <div className="inline-block min-w-max">
-              {/* Month Labels Row */}
-              <div className="relative mb-2 ml-8 h-4 font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
-                {monthLabels.map((m) => (
-                  <span
-                    key={`${selectedYear}-${m.label}-${m.col}`}
-                    style={{ left: `${m.col * 16}px` }}
-                    className="absolute top-0"
-                  >
-                    {m.label}
-                  </span>
-                ))}
+            <div className="w-full min-w-[740px]">
+              {/* Month Labels Row — Percentage-aligned to exact week columns */}
+              <div className="mb-2 flex items-center gap-2.5">
+                <div className="w-7 shrink-0" aria-hidden="true" />
+                <div className="relative h-4 flex-1 font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+                  {monthLabels.map((m) => (
+                    <span
+                      key={`${selectedYear}-${m.label}-${m.col}`}
+                      style={{ left: `${(m.col / Math.max(1, weeks.length)) * 100}%` }}
+                      className="absolute top-0 whitespace-nowrap"
+                    >
+                      {m.label}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <div className="flex items-start gap-2">
-                {/* Day-of-week Labels */}
-                <div className="grid grid-rows-7 gap-[4px] pt-[1px] font-mono text-[9.5px] leading-[12px] text-zinc-400 dark:text-zinc-500">
-                  <span className="h-3" />
-                  <span className="h-3">Mon</span>
-                  <span className="h-3" />
-                  <span className="h-3">Wed</span>
-                  <span className="h-3" />
-                  <span className="h-3">Fri</span>
-                  <span className="h-3" />
+              <div className="flex items-stretch gap-2.5">
+                {/* Day-of-week Labels — Auto-centered to dynamic row heights */}
+                <div className="grid w-7 shrink-0 grid-rows-7 gap-[4px] font-mono text-[9.5px] text-zinc-400 dark:text-zinc-500">
+                  <span className="flex items-center" />
+                  <span className="flex items-center">Mon</span>
+                  <span className="flex items-center" />
+                  <span className="flex items-center">Wed</span>
+                  <span className="flex items-center" />
+                  <span className="flex items-center">Fri</span>
+                  <span className="flex items-center" />
                 </div>
 
-                {/* 52-Week Matrix Columns */}
-                <div key={`${selectedYear}-${waveTick}`} className="inline-flex gap-[4px]">
+                {/* 52–53 Week Responsive Grid Columns */}
+                <div
+                  key={`${selectedYear}-${waveTick}`}
+                  style={{
+                    gridTemplateColumns: `repeat(${Math.max(1, weeks.length)}, minmax(0, 1fr))`,
+                  }}
+                  className="grid flex-1 gap-[4px]"
+                >
                   {weeks.map((week, wIdx) => (
                     <motion.div
                       key={wIdx}
@@ -396,11 +405,16 @@ export function OpenSourceTelemetry() {
                         delay: Math.min(wIdx * 0.009, 0.48),
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="flex flex-col gap-[4px]"
+                      className="grid grid-rows-7 gap-[4px]"
                     >
                       {week.map((day, dIdx) => {
                         if (!day) {
-                          return <div key={`empty-${wIdx}-${dIdx}`} className="h-3 w-3" />;
+                          return (
+                            <div
+                              key={`empty-${wIdx}-${dIdx}`}
+                              className="aspect-square w-full"
+                            />
+                          );
                         }
 
                         const isHovered =
@@ -411,14 +425,14 @@ export function OpenSourceTelemetry() {
                         if (hoveredCell && !isHovered) {
                           const dist = Math.hypot(hoveredCell.w - wIdx, hoveredCell.d - dIdx);
                           if (dist <= 1.15) {
-                            rippleScale = 1.26;
+                            rippleScale = 1.24;
                             rippleLift = -1;
                           } else if (dist <= 2.15) {
-                            rippleScale = 1.12;
+                            rippleScale = 1.11;
                             rippleLift = -0.5;
                           }
                         } else if (isHovered) {
-                          rippleScale = 1.52;
+                          rippleScale = 1.45;
                           rippleLift = -2;
                         }
 
@@ -441,7 +455,7 @@ export function OpenSourceTelemetry() {
                               transform: `translate3d(0, ${rippleLift}px, 0) scale(${rippleScale})`,
                             }}
                             className={cn(
-                              'relative h-3 w-3 rounded-[3px] transition-[transform,opacity,box-shadow] duration-200 ease-out focus:outline-none',
+                              'relative aspect-square w-full rounded-[3.5px] transition-[transform,opacity,box-shadow] duration-200 ease-out focus:outline-none',
                               levelClasses[day.level] ?? levelClasses[0],
                               isHovered &&
                                 'z-20 ring-2 ring-[#FF5C1A] ring-offset-1 ring-offset-white shadow-[0_0_12px_rgba(255,92,26,0.55)] dark:ring-offset-zinc-950',
