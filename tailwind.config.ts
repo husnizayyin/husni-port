@@ -12,13 +12,22 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['"Schibsted Grotesk Variable"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['"Schibsted Grotesk Variable"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', '"Fraunces Variable"', 'Georgia', 'Cambria', 'serif'],
+        display: ['"Cormorant Garamond"', '"Fraunces Variable"', 'Georgia', 'Cambria', 'serif'],
         mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
+        ink: {
+          DEFAULT: '#111318',
+          muted: '#646973',
+        },
+        surface: {
+          DEFAULT: '#F4F5F7',
+          subtle: '#F8F9FA',
+        },
         accent: {
-          DEFAULT: '#FF5C1A',
-          soft: '#FFF0EB',
+          DEFAULT: '#111318',
+          soft: '#F4F5F7',
           emerald: '#3FA98A',
           violet: '#7B6CF6',
         },

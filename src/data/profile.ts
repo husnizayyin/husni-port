@@ -58,9 +58,9 @@ export const PROFILE = {
 } as const;
 
 export const NAV_ITEMS = [
-  { id: 'work', label: 'Work' },
-  { id: 'articles', label: 'Articles' },
+  { id: 'about', label: 'About Me' },
+  { id: 'work', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'stack', label: 'Stack' },
-  { id: 'opensource', label: 'GitHub' },
+  { id: 'articles', label: 'Articles' },
+  { id: 'contact', label: 'Contact' },
 ] as const;

@@ -22,11 +22,24 @@
   }
 
   body {
-    @apply bg-white text-zinc-950 transition-colors duration-300 dark:bg-[#09090B] dark:text-zinc-50;
+    @apply bg-white text-[#111318] transition-colors duration-300 dark:bg-[#0B0C0F] dark:text-zinc-50;
   }
 
   ::selection {
-    background-color: #FF5C1A;
+    background-color: #111318;
     color: #FFFFFF;
   }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
 }

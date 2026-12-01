@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/fraunces';
 import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/jetbrains-mono';
-import '@/components/iso/iso.css';
-import '@/components/iso/husni-iso.css';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { RouteAnalyticsTracker } from '@/components/analytics/RouteAnalyticsTracker';
@@ -165,6 +164,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="relative" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
@@ -182,7 +187,7 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="relative min-h-screen bg-white font-sans text-zinc-950 antialiased selection:bg-[#FF5C1A] selection:text-white dark:bg-[#09090B] dark:text-zinc-50">
+      <body className="relative min-h-screen bg-white font-sans text-[#111318] antialiased selection:bg-[#111318] selection:text-white dark:bg-[#0B0C0F] dark:text-zinc-50 dark:selection:bg-white dark:selection:text-[#111318]">
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}

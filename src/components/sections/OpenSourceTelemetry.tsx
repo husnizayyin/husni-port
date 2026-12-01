@@ -114,7 +114,6 @@ export function OpenSourceTelemetry() {
 
   const [repos, setRepos] = useState<RepositoryItem[]>(CURATED_REPOSITORIES);
 
-  // Hydrate live GitHub contributions & repo stats
   useEffect(() => {
     let active = true;
     fetch('https://github-contributions-api.jogruber.de/v4/husnizayyin')
@@ -183,7 +182,6 @@ export function OpenSourceTelemetry() {
       cols.push(current);
     }
 
-    // Month header positions aligned to first week column containing each month
     const labels: Array<{ col: number; label: string }> = [];
     let lastMonth = -1;
     cols.forEach((col, cIdx) => {
@@ -198,7 +196,6 @@ export function OpenSourceTelemetry() {
       }
     });
 
-    // Yearly telemetry metrics from actual daily cadence
     let longestStreak = 0;
     let runningStreak = 0;
     let peakCount = 0;
@@ -228,12 +225,13 @@ export function OpenSourceTelemetry() {
 
   const pinnedRepos = useMemo(() => repos.slice(0, 4), [repos]);
 
+  // Monochrome editorial intensity scale
   const levelClasses = [
-    'bg-zinc-100 dark:bg-zinc-800/80',
-    'bg-orange-200 dark:bg-orange-950/90',
-    'bg-orange-300 dark:bg-orange-800/90',
-    'bg-[#FF7844] dark:bg-[#FF7844]',
-    'bg-[#FF5C1A] dark:bg-[#FF5C1A]',
+    'bg-[#ECEEF2] dark:bg-zinc-800/80',
+    'bg-[#CFD4DD] dark:bg-zinc-700',
+    'bg-[#9CA3AF] dark:bg-zinc-500',
+    'bg-[#4B5160] dark:bg-zinc-300',
+    'bg-[#111318] dark:bg-white',
   ];
 
   const handleSelectYear = (yr: string) => {
@@ -247,76 +245,60 @@ export function OpenSourceTelemetry() {
     <section
       id="opensource"
       aria-label="GitHub Telemetry and Open Source Repositories"
-      className="border-b border-zinc-200/80 py-16 sm:py-24 dark:border-zinc-900"
+      className="bg-white py-12 sm:py-20 dark:bg-[#0B0C0F]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:items-end md:text-left">
           <div>
-            <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              <span className="h-2 w-2 rounded-full bg-[#FF5C1A]" />
-              <span>05 / Open Source</span>
-            </div>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white">
-              GitHub activity &amp; selected repos.
+            <h2 className="font-serif text-[42px] font-normal leading-[1.06] tracking-[-0.02em] text-[#111318] sm:text-[52px] dark:text-white">
+              Open Source Activity
             </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#646973] sm:text-[15px] dark:text-zinc-400">
+              Consistent daily shipping and public repositories on GitHub.
+            </p>
           </div>
 
           <a
             href="https://github.com/husnizayyin"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 self-start rounded-full border border-zinc-200 bg-white px-4 py-2 font-mono text-xs font-medium text-zinc-900 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E2E5EB] bg-white px-5 py-2.5 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] hover:bg-[#111318] hover:text-white dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111318]"
           >
-            <SiGithub className="h-4 w-4" />
+            <SiGithub className="h-3.5 w-3.5" />
             <span>@husnizayyin</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
 
-        {/* Interactive Animated GitHub Contribution Timeline Card */}
+        {/* Heatmap Container */}
         <div
           ref={cardRef}
-          className="relative mt-10 overflow-hidden rounded-3xl border border-zinc-200/90 bg-white p-5 shadow-editorial-light sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/60 dark:shadow-editorial-dark"
+          className="relative mt-10 overflow-hidden rounded-[28px] bg-[#F4F5F7] p-5 sm:p-8 dark:bg-zinc-900/65"
         >
-          {/* Subtle Ambient Glow Header Accent */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-[#FF5C1A]/[0.06] blur-3xl dark:bg-[#FF5C1A]/[0.09]"
-          />
-
-          <div className="relative flex flex-wrap items-start justify-between gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-baseline gap-2.5">
-                <span className="font-display text-2xl font-bold tabular-nums tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
+                <span className="text-3xl font-semibold tabular-nums tracking-[-0.03em] text-[#111318] dark:text-white">
                   {animatedTotal.toLocaleString()}
                 </span>
-                <span className="text-sm font-medium text-zinc-600 sm:text-base dark:text-zinc-300">
+                <span className="text-sm text-[#525660] dark:text-zinc-300">
                   contributions in {selectedYear}
                 </span>
               </div>
 
-              <div className="mt-1 flex min-h-[1.25rem] items-center gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                <span
-                  className={cn(
-                    'h-1.5 w-1.5 rounded-full transition-colors',
-                    hoveredCell ? 'bg-[#FF5C1A]' : 'bg-emerald-500'
-                  )}
-                />
+              <div className="mt-1.5 flex min-h-[1.25rem] items-center gap-2 font-mono text-[11px] text-[#646973] dark:text-zinc-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#111318] dark:bg-white" />
                 {hoveredCell ? (
-                  <span className="text-zinc-900 dark:text-zinc-100">
+                  <span className="text-[#111318] dark:text-zinc-100">
                     <strong>{hoveredCell.day.count}</strong>{' '}
                     {hoveredCell.day.count === 1 ? 'commit' : 'commits'} on{' '}
                     {formatReadableDate(hoveredCell.day.date)}
                   </span>
                 ) : spotlightLevel !== null ? (
-                  <span>
-                    Highlighting intensity level {spotlightLevel} — hover any cell to inspect
-                  </span>
+                  <span>Highlighting intensity level {spotlightLevel}</span>
                 ) : (
-                  <span>
-                    Hover any day to inspect commit count, or switch year
-                  </span>
+                  <span>Hover any day to inspect commit count, or switch year</span>
                 )}
               </div>
             </div>
@@ -335,15 +317,15 @@ export function OpenSourceTelemetry() {
                     className={cn(
                       'relative rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors',
                       active
-                        ? 'text-white dark:text-zinc-950'
-                        : 'border border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-white'
+                        ? 'text-white dark:text-[#111318]'
+                        : 'bg-white text-[#525660] hover:text-[#111318] dark:bg-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                     )}
                   >
                     {active && (
                       <motion.span
-                        layoutId="gh-year-pill"
+                        layoutId="editorial-gh-year-pill"
                         transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-zinc-950 dark:bg-white"
+                        className="absolute inset-0 rounded-full bg-[#111318] dark:bg-white"
                       />
                     )}
                     <span className="relative z-10">{yr}</span>
@@ -353,16 +335,15 @@ export function OpenSourceTelemetry() {
             </div>
           </div>
 
-          {/* Authentic 52×7 GitHub Contribution Calendar — Scales edge-to-edge on wide screens */}
+          {/* 52x7 Heatmap Grid in White Inner Card */}
           <div
-            className="relative mt-6 overflow-x-auto pb-2 pt-1"
+            className="mt-6 overflow-x-auto rounded-[20px] bg-white p-4 sm:p-5 dark:bg-zinc-950/90"
             onMouseLeave={() => setHoveredCell(null)}
           >
-            <div className="w-full min-w-[740px]">
-              {/* Month Labels Row — Percentage-aligned to exact week columns */}
+            <div className="w-full min-w-[720px]">
               <div className="mb-2 flex items-center gap-2.5">
                 <div className="w-7 shrink-0" aria-hidden="true" />
-                <div className="relative h-4 flex-1 font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+                <div className="relative h-4 flex-1 font-mono text-[10px] text-[#8B919E] dark:text-zinc-500">
                   {monthLabels.map((m) => (
                     <span
                       key={`${selectedYear}-${m.label}-${m.col}`}
@@ -376,8 +357,7 @@ export function OpenSourceTelemetry() {
               </div>
 
               <div className="flex items-stretch gap-2.5">
-                {/* Day-of-week Labels — Auto-centered to dynamic row heights */}
-                <div className="grid w-7 shrink-0 grid-rows-7 gap-[4px] font-mono text-[9.5px] text-zinc-400 dark:text-zinc-500">
+                <div className="grid w-7 shrink-0 grid-rows-7 gap-[4px] font-mono text-[9.5px] text-[#8B919E] dark:text-zinc-500">
                   <span className="flex items-center" />
                   <span className="flex items-center">Mon</span>
                   <span className="flex items-center" />
@@ -387,7 +367,6 @@ export function OpenSourceTelemetry() {
                   <span className="flex items-center" />
                 </div>
 
-                {/* 52–53 Week Responsive Grid Columns */}
                 <div
                   key={`${selectedYear}-${waveTick}`}
                   style={{
@@ -398,12 +377,11 @@ export function OpenSourceTelemetry() {
                   {weeks.map((week, wIdx) => (
                     <motion.div
                       key={wIdx}
-                      initial={heatmapInView ? { opacity: 0, y: 8, scale: 0.85 } : false}
-                      animate={heatmapInView ? { opacity: 1, y: 0, scale: 1 } : undefined}
+                      initial={heatmapInView ? { opacity: 0, scale: 0.9 } : false}
+                      animate={heatmapInView ? { opacity: 1, scale: 1 } : undefined}
                       transition={{
-                        duration: 0.34,
-                        delay: Math.min(wIdx * 0.009, 0.48),
-                        ease: [0.22, 1, 0.36, 1],
+                        duration: 0.3,
+                        delay: Math.min(wIdx * 0.008, 0.4),
                       }}
                       className="grid grid-rows-7 gap-[4px]"
                     >
@@ -419,23 +397,6 @@ export function OpenSourceTelemetry() {
 
                         const isHovered =
                           hoveredCell?.w === wIdx && hoveredCell?.d === dIdx;
-                        let rippleScale = 1;
-                        let rippleLift = 0;
-
-                        if (hoveredCell && !isHovered) {
-                          const dist = Math.hypot(hoveredCell.w - wIdx, hoveredCell.d - dIdx);
-                          if (dist <= 1.15) {
-                            rippleScale = 1.24;
-                            rippleLift = -1;
-                          } else if (dist <= 2.15) {
-                            rippleScale = 1.11;
-                            rippleLift = -0.5;
-                          }
-                        } else if (isHovered) {
-                          rippleScale = 1.45;
-                          rippleLift = -2;
-                        }
-
                         const dimmed =
                           spotlightLevel !== null && day.level !== spotlightLevel;
 
@@ -444,21 +405,13 @@ export function OpenSourceTelemetry() {
                             key={day.date}
                             type="button"
                             aria-label={`${day.count} commits on ${day.date}`}
-                            onMouseEnter={() => {
-                              setHoveredCell({ w: wIdx, d: dIdx, day });
-                            }}
+                            onMouseEnter={() => setHoveredCell({ w: wIdx, d: dIdx, day })}
                             onFocus={() => setHoveredCell({ w: wIdx, d: dIdx, day })}
-                            onClick={() => {
-                              setHoveredCell({ w: wIdx, d: dIdx, day });
-                            }}
-                            style={{
-                              transform: `translate3d(0, ${rippleLift}px, 0) scale(${rippleScale})`,
-                            }}
+                            onClick={() => setHoveredCell({ w: wIdx, d: dIdx, day })}
                             className={cn(
-                              'relative aspect-square w-full rounded-[3.5px] transition-[transform,opacity,box-shadow] duration-200 ease-out focus:outline-none',
+                              'relative aspect-square w-full rounded-[3px] transition-transform duration-150 focus:outline-none',
                               levelClasses[day.level] ?? levelClasses[0],
-                              isHovered &&
-                                'z-20 ring-2 ring-[#FF5C1A] ring-offset-1 ring-offset-white shadow-[0_0_12px_rgba(255,92,26,0.55)] dark:ring-offset-zinc-950',
+                              isHovered && 'z-20 scale-125 ring-2 ring-[#111318] dark:ring-white',
                               dimmed && 'opacity-20'
                             )}
                           />
@@ -471,33 +424,32 @@ export function OpenSourceTelemetry() {
             </div>
           </div>
 
-          {/* Bottom Telemetry Insights + Interactive Intensity Legend */}
-          <div className="mt-5 flex flex-col justify-between gap-4 border-t border-zinc-100 pt-4 sm:flex-row sm:items-center dark:border-zinc-800/80">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-zinc-50 px-3 py-1 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
-                <Flame className="h-3.5 w-3.5 text-[#FF5C1A]" />
+          {/* Bottom Metrics + Intensity Legend */}
+          <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-mono text-[11px] text-[#525660] dark:bg-zinc-950 dark:text-zinc-300">
+                <Flame className="h-3.5 w-3.5 text-[#111318] dark:text-white" />
                 <span>
-                  Streak: <strong className="text-zinc-950 dark:text-white">{animatedStreak}d</strong>
+                  Streak: <strong className="text-[#111318] dark:text-white">{animatedStreak}d</strong>
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-zinc-50 px-3 py-1 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
-                <Zap className="h-3.5 w-3.5 text-[#3FA98A]" />
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-mono text-[11px] text-[#525660] dark:bg-zinc-950 dark:text-zinc-300">
+                <Zap className="h-3.5 w-3.5 text-[#111318] dark:text-white" />
                 <span>
-                  Peak: <strong className="text-zinc-950 dark:text-white">{stats.peakCount}/day</strong>
+                  Peak: <strong className="text-[#111318] dark:text-white">{stats.peakCount}/day</strong>
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-zinc-50 px-3 py-1 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
-                <GitCommitHorizontal className="h-3.5 w-3.5 text-[#7B6CF6]" />
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-mono text-[11px] text-[#525660] dark:bg-zinc-950 dark:text-zinc-300">
+                <GitCommitHorizontal className="h-3.5 w-3.5 text-[#111318] dark:text-white" />
                 <span>
                   Active:{' '}
-                  <strong className="text-zinc-950 dark:text-white">{animatedActiveDays} days</strong>
+                  <strong className="text-[#111318] dark:text-white">{animatedActiveDays} days</strong>
                 </span>
               </div>
             </div>
 
-            {/* Interactive Less ... More Spotlight Filter */}
             <div
-              className="flex items-center gap-1.5 font-mono text-[10.5px] text-zinc-500 dark:text-zinc-400"
+              className="flex items-center gap-1.5 font-mono text-[10.5px] text-[#646973] dark:text-zinc-400"
               onMouseLeave={() => setSpotlightLevel(null)}
             >
               <span>Less</span>
@@ -505,15 +457,13 @@ export function OpenSourceTelemetry() {
                 <button
                   key={lvl}
                   type="button"
-                  aria-label={`Highlight contribution intensity level ${lvl}`}
+                  aria-label={`Highlight intensity level ${lvl}`}
                   onMouseEnter={() => setSpotlightLevel(lvl)}
-                  onClick={() => {
-                    setSpotlightLevel((prev) => (prev === lvl ? null : lvl));
-                  }}
+                  onClick={() => setSpotlightLevel((prev) => (prev === lvl ? null : lvl))}
                   className={cn(
                     'h-3 w-3 rounded-[3px] transition-transform hover:scale-125',
                     levelClasses[lvl],
-                    spotlightLevel === lvl && 'ring-2 ring-zinc-900 dark:ring-white'
+                    spotlightLevel === lvl && 'ring-2 ring-[#111318] dark:ring-white'
                   )}
                 />
               ))}
@@ -522,22 +472,22 @@ export function OpenSourceTelemetry() {
           </div>
         </div>
 
-        {/* Curated 4 Pinned Repositories */}
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+        {/* 4 Curated Pinned Repositories */}
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
           {pinnedRepos.map((repo) => (
             <a
               key={repo.name}
               href={repo.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-3xl border border-zinc-200/80 bg-white p-6 transition-colors hover:border-zinc-400 dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-600"
+              className="group flex flex-col justify-between rounded-[24px] border border-[#ECEEF2] bg-white p-6 transition-all hover:border-[#D0D4DC] hover:shadow-[0_10px_30px_-14px_rgba(17,19,24,0.08)] dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-700"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-[#FF5C1A]">
+                  <span className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#111318] dark:bg-zinc-800 dark:text-zinc-200">
                     {repo.language}
                   </span>
-                  <div className="flex items-center gap-3 font-mono text-xs text-zinc-500">
+                  <div className="flex items-center gap-3 font-mono text-xs text-[#646973]">
                     {repo.stars > 0 && (
                       <span className="inline-flex items-center gap-1">
                         <Star className="h-3 w-3" />
@@ -550,24 +500,24 @@ export function OpenSourceTelemetry() {
                         {repo.forks}
                       </span>
                     )}
-                    <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:group-hover:text-white" />
+                    <ArrowUpRight className="h-4 w-4 text-[#8B919E] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#111318] dark:group-hover:text-white" />
                   </div>
                 </div>
 
-                <h3 className="mt-3 font-mono text-base font-semibold text-zinc-950 group-hover:text-[#FF5C1A] dark:text-white">
+                <h3 className="mt-4 font-mono text-base font-semibold text-[#111318] dark:text-white">
                   {repo.name}
                 </h3>
 
-                <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p className="mt-2 text-[13px] leading-[1.65] text-[#525660] dark:text-zinc-400">
                   {repo.description}
                 </p>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-zinc-100 pt-4 dark:border-zinc-800/80">
+              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[#ECEEF2] pt-4 dark:border-zinc-800/80">
                 {repo.topics.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                    className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 font-mono text-[10px] text-[#646973] dark:bg-zinc-950 dark:text-zinc-400"
                   >
                     #{t}
                   </span>

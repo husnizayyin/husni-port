@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { FaGooglePlay } from 'react-icons/fa6';
 import { CASE_STUDIES } from '@/data/experience';
@@ -10,47 +11,49 @@ export function CaseStudies() {
   return (
     <section
       id="work"
-      aria-label="Selected Work and Production Systems"
-      className="border-b border-zinc-200/80 py-16 sm:py-24 dark:border-zinc-900"
+      aria-label="Selected Projects and Production Systems"
+      className="bg-white py-16 sm:py-24 dark:bg-[#0B0C0F]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div>
-            <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              <span className="h-2 w-2 rounded-full bg-[#FF5C1A]" />
-              <span>01 / Selected Work</span>
-            </div>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white">
-              Production systems shipped.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            15 live web platforms, mobile apps, Shopify systems, and internal ERP/HRIS tools built for teams in Singapore and Indonesia.
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        {/* Centered Editorial Serif Header (Matches "Selected Projects" in reference) */}
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-serif text-[44px] font-normal leading-[1.05] tracking-[-0.02em] text-[#111318] sm:text-[54px] lg:text-[62px] dark:text-white">
+            Selected Projects
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-[#646973] sm:text-[15px] dark:text-zinc-400">
+            15+ live web platforms, mobile apps, Shopify systems, and internal ERP/HRIS tools shipped for teams across Singapore and Indonesia.
           </p>
         </div>
 
-        {/* Flagship Visual Feature: Veyronix Shopify App */}
-        <article className="mt-10 overflow-hidden rounded-3xl border border-zinc-200/90 bg-white shadow-editorial-light dark:border-zinc-800/90 dark:bg-zinc-900/50 dark:shadow-editorial-dark">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-10">
+        {/* Flagship Feature Card: Veyronix Shopify App */}
+        <motion.article
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.5 }}
+          className="mt-12 overflow-hidden rounded-[32px] bg-[#F4F5F7] p-5 sm:p-8 lg:p-10 dark:bg-zinc-900/65"
+        >
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="flex flex-col justify-between lg:col-span-5">
               <div>
-                <div className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#FF5C1A]">
-                  <span>Flagship Build</span>
-                  <span className="text-zinc-300 dark:text-zinc-700">/</span>
-                  <span className="text-zinc-500 dark:text-zinc-400">Shopify App Store</span>
+                <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[11px] font-medium text-[#111318] shadow-[0_1px_2px_rgba(17,19,24,0.04)] dark:bg-zinc-950 dark:text-zinc-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#111318] dark:bg-white" />
+                  <span>Flagship Build · Shopify App Store</span>
                 </div>
-                <h3 className="mt-3 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
+
+                <h3 className="mt-5 font-serif text-[32px] font-normal leading-[1.12] tracking-[-0.015em] text-[#111318] sm:text-[36px] dark:text-white">
                   Veyronix — Local Delivery &amp; Store Pickup Engine
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  End-to-end Shopify app combining Theme App Extensions, Checkout UI validation, slot-capacity throttling, postal-code rate zones, and kitchen prep sheets for F&amp;B merchants.
+
+                <p className="mt-4 text-[13.5px] leading-[1.7] text-[#525660] dark:text-zinc-400">
+                  End-to-end Shopify app combining Online Store 2.0 Theme App Extensions, server-side Checkout UI validation, real-time slot-capacity throttling, postal-code rate zones, and printable kitchen prep sheets for F&amp;B merchants.
                 </p>
-                <div className="mt-5 flex flex-wrap gap-1.5">
+
+                <div className="mt-5 flex flex-wrap gap-2">
                   {['Remix', 'TypeScript', 'Shopify Functions', 'Prisma', 'Polaris'].map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                      className="rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#525660] dark:bg-zinc-950 dark:text-zinc-300"
                     >
                       {tag}
                     </span>
@@ -58,20 +61,20 @@ export function CaseStudies() {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-zinc-100 pt-5 dark:border-zinc-800/80">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/articles/building-veyronix-shopify-pickup-and-local-delivery-app"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
                 >
-                  <span>Read Architecture Breakdown</span>
+                  <span>Read Case Study</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
 
-            <div className="relative border-t border-zinc-200/80 bg-zinc-50 p-4 sm:p-6 lg:col-span-7 lg:border-l lg:border-t-0 dark:border-zinc-800/80 dark:bg-zinc-950/60">
-              <div className="overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex items-center justify-between border-b border-zinc-200/80 bg-zinc-50/90 px-3.5 py-2 font-mono text-[10px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400">
+            <div className="lg:col-span-7">
+              <div className="overflow-hidden rounded-[22px] border border-[#E5E7EB]/80 bg-white shadow-[0_12px_40px_-16px_rgba(17,19,24,0.1)] dark:border-zinc-800 dark:bg-zinc-950">
+                <div className="flex items-center justify-between border-b border-[#ECEEF2] bg-[#FAFAFB] px-4 py-2.5 font-mono text-[10px] text-[#646973] dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400">
                   <span>admin.shopify.com / apps / veyronix</span>
                   <span>PRODUCTION UI</span>
                 </div>
@@ -84,54 +87,56 @@ export function CaseStudies() {
               </div>
             </div>
           </div>
-        </article>
+        </motion.article>
 
-        {/* Compact 2x2 Production Systems Grid */}
+        {/* 2x2 Production Systems Editorial Grid */}
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {CASE_STUDIES.map((cs) => (
-            <article
+          {CASE_STUDIES.map((cs, idx) => (
+            <motion.article
               key={cs.id}
-              className="flex flex-col justify-between rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-editorial-light transition-colors hover:border-zinc-400 sm:p-7 dark:border-zinc-800/90 dark:bg-zinc-900/50 dark:shadow-editorial-dark dark:hover:border-zinc-600"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
+              className="group flex flex-col justify-between rounded-[28px] border border-[#ECEEF2] bg-[#F8F9FA] p-6 transition-colors hover:border-[#D0D4DC] hover:bg-[#F4F5F7] sm:p-8 dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-700"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                  <span className="flex items-center gap-2 font-semibold text-zinc-900 dark:text-zinc-100">
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: cs.accent }}
-                    />
-                    {cs.client}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#646973] dark:text-zinc-400">
+                  <span className="inline-flex items-center gap-2 font-medium text-[#111318] dark:text-zinc-100">
+                    <span className="font-mono text-[11px] text-[#8B919E]">{cs.index}</span>
+                    <span>·</span>
+                    <span>{cs.client}</span>
                   </span>
-                  <span>{cs.period}</span>
+                  <span className="font-mono text-[11px]">{cs.period}</span>
                 </div>
 
-                <h3 className="mt-3 text-xl font-bold leading-snug tracking-tight text-zinc-950 dark:text-white">
+                <h3 className="mt-4 font-serif text-[26px] font-normal leading-[1.18] tracking-[-0.015em] text-[#111318] sm:text-[28px] dark:text-white">
                   {cs.title}
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p className="mt-3 text-[13.5px] leading-[1.68] text-[#525660] dark:text-zinc-400">
                   {cs.summary}
                 </p>
 
-                {/* Deliverables List */}
-                <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {/* Deliverables White Cards */}
+                <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {cs.deliverables.map((item) => {
                     const inner = (
                       <>
                         <div className="min-w-0">
-                          <div className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                          <div className="truncate text-[12.5px] font-semibold text-[#111318] dark:text-zinc-100">
                             {item.name}
                           </div>
-                          <div className="truncate font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                          <div className="mt-0.5 truncate font-mono text-[10px] text-[#646973] dark:text-zinc-400">
                             {item.stack}
                           </div>
                         </div>
                         {item.url && (
-                          <span className="shrink-0 text-zinc-400 transition-colors group-hover/link:text-[#FF5C1A]">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F4F5F7] text-[#111318] transition-colors group-hover/link:bg-[#111318] group-hover/link:text-white dark:bg-zinc-800 dark:text-zinc-200 dark:group-hover/link:bg-white dark:group-hover/link:text-[#111318]">
                             {item.linkType === 'play' ? (
-                              <FaGooglePlay className="h-3 w-3" />
+                              <FaGooglePlay className="h-2.5 w-2.5" />
                             ) : (
-                              <ArrowUpRight className="h-3.5 w-3.5" />
+                              <ArrowUpRight className="h-3 w-3" />
                             )}
                           </span>
                         )}
@@ -145,7 +150,7 @@ export function CaseStudies() {
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/link flex items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-3 py-2.5 transition-colors hover:border-zinc-400 hover:bg-white dark:border-zinc-800/80 dark:bg-zinc-950/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900"
+                          className="group/link flex items-center justify-between gap-2 rounded-[16px] bg-white px-3.5 py-2.5 shadow-[0_1px_2px_rgba(17,19,24,0.03)] transition-all hover:-translate-y-0.5 hover:shadow-sm dark:bg-zinc-950/90"
                         >
                           {inner}
                         </a>
@@ -155,7 +160,7 @@ export function CaseStudies() {
                     return (
                       <div
                         key={item.name}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/60 bg-zinc-50/40 px-3 py-2.5 dark:border-zinc-800/60 dark:bg-zinc-950/30"
+                        className="flex items-center justify-between gap-2 rounded-[16px] bg-white/75 px-3.5 py-2.5 dark:bg-zinc-950/60"
                       >
                         {inner}
                       </div>
@@ -164,22 +169,22 @@ export function CaseStudies() {
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-zinc-100 pt-4 font-mono text-[11px] text-zinc-500 dark:border-zinc-800/80 dark:text-zinc-400">
+              <div className="mt-6 flex items-center justify-between border-t border-[#E5E7EB] pt-4 text-xs text-[#646973] dark:border-zinc-800 dark:text-zinc-400">
                 <span>
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  <strong className="font-semibold text-[#111318] dark:text-white">
                     {cs.heroMetric}
                   </strong>{' '}
                   · {cs.location}
                 </span>
                 <a
                   href="#experience"
-                  className="inline-flex items-center gap-1 font-medium text-zinc-700 transition-colors hover:text-[#FF5C1A] dark:text-zinc-300 dark:hover:text-[#FF7844]"
+                  className="inline-flex items-center gap-1 font-medium text-[#111318] transition-opacity hover:opacity-70 dark:text-zinc-200"
                 >
                   <span>Role details</span>
-                  <ArrowUpRight className="h-3 w-3" />
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>

@@ -1,48 +1,40 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { ArrowUp, ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy, FileText } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import { PROFILE } from '@/data/profile';
-import { SoundButton } from '@/components/ui/SoundButton';
 
-const PLATFORM_STYLES: Record<
+const SOCIAL_ICONS: Record<
   (typeof PROFILE.socials)[number]['id'],
-  { Icon: React.ComponentType<{ className?: string }>; hoverClass: string }
+  React.ComponentType<{ className?: string }>
 > = {
-  linkedin: {
-    Icon: FaLinkedinIn,
-    hoverClass:
-      'hover:border-[#0A66C2] hover:text-[#0A66C2] dark:hover:border-[#0A66C2] dark:hover:text-[#3897F0]',
-  },
-  github: {
-    Icon: SiGithub,
-    hoverClass:
-      'hover:border-zinc-900 hover:text-zinc-950 dark:hover:border-white dark:hover:text-white',
-  },
-  x: {
-    Icon: FaXTwitter,
-    hoverClass:
-      'hover:border-zinc-900 hover:text-zinc-950 dark:hover:border-white dark:hover:text-white',
-  },
+  linkedin: FaLinkedinIn,
+  github: SiGithub,
+  x: FaXTwitter,
 };
 
 const FOOTER_LINKS = [
-  { label: 'Work', href: '/#work' },
-  { label: 'Articles', href: '/articles' },
+  { label: 'About Me', href: '/#about' },
+  { label: 'Projects', href: '/#work' },
   { label: 'Experience', href: '/#experience' },
+  { label: 'Articles', href: '/articles' },
   { label: 'Stack', href: '/#stack' },
-  { label: 'GitHub', href: '/#opensource' },
 ] as const;
 
-export function Footer({
-  contactFigure,
-}: {
-  contactFigure?: React.ReactNode;
-}) {
+export function Footer() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(PROFILE.email).catch(() => {});
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   const handleBackToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -51,96 +43,102 @@ export function Footer({
     <footer
       id="contact"
       aria-label="Contact and Footer"
-      className="border-t border-zinc-200/80 bg-white pt-16 pb-12 sm:pt-24 sm:pb-16 dark:border-zinc-900 dark:bg-[#09090B]"
+      className="bg-white pt-10 pb-12 sm:pt-16 sm:pb-16 dark:bg-[#0B0C0F]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Asymmetric Editorial Contact Grid */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          {/* Left Column (6 cols): Direct Pitch & Clean Actions */}
-          <div className="lg:col-span-6">
-            <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              <span className="h-2 w-2 rounded-full bg-[#FF5C1A]" />
-              <span>06 / Contact</span>
-            </div>
-
-            <h2 className="mt-4 max-w-xl text-3xl font-bold leading-[1.12] tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white">
-              Let&apos;s discuss your next engineering build.
-            </h2>
-
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
-              Open to full-time software engineering roles and select technical engagements across web platforms, iOS/Android apps, and enterprise systems. Remote global with APAC &amp; EU overlap.
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <SoundButton
-                href={`mailto:${PROFILE.email}`}
-                variant="primary"
-                className="w-full sm:w-auto"
-              >
-                <span>{PROFILE.email}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </SoundButton>
-
-              <SoundButton
-                href={PROFILE.cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-                className="w-full sm:w-auto"
-              >
-                <FileText className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
-                <span>CV (PDF)</span>
-              </SoundButton>
-            </div>
-
-            <div className="mt-7 flex items-center gap-2.5">
-              {PROFILE.socials.map((s) => {
-                const { Icon, hoverClass } = PLATFORM_STYLES[s.id];
-                return (
-                  <motion.a
-                    key={s.id}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    title={s.label}
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className={`flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 ${hoverClass}`}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </motion.a>
-                );
-              })}
-              <span className="ml-2 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-                Use the macro-pad to check timezone overlap or copy email →
-              </span>
-            </div>
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        {/* Signature Dark Obsidian Editorial CTA Card */}
+        <div className="relative overflow-hidden rounded-[32px] bg-[#111318] px-6 py-12 text-center text-white sm:px-12 sm:py-16 lg:px-20 lg:py-20 dark:bg-zinc-900">
+          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-medium text-zinc-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span>{PROFILE.availability} · {PROFILE.location} ({PROFILE.timezone})</span>
           </div>
 
-          {/* Right Column (6 cols): CNC HZ Macro-Pad & Timezone Console */}
-          <div className="lg:col-span-6">{contactFigure}</div>
+          <h2 className="mx-auto mt-6 max-w-2xl font-serif text-[38px] font-normal leading-[1.08] tracking-[-0.02em] text-white sm:text-[50px] lg:text-[58px]">
+            Let&apos;s Build Something
+            <br />
+            Remarkable Together.
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
+            Open to full-time software engineering roles and select technical engagements across web platforms, iOS/Android apps, and enterprise systems.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-zinc-200"
+            >
+              <span>{PROFILE.email}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-medium text-white transition-colors hover:bg-white/10"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Email Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>Copy Email</span>
+                </>
+              )}
+            </button>
+
+            <a
+              href={PROFILE.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-medium text-white transition-colors hover:bg-white/10"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span>Download CV</span>
+            </a>
+          </div>
+
+          <div className="mt-9 flex items-center justify-center gap-3">
+            {PROFILE.socials.map((s) => {
+              const Icon = SOCIAL_ICONS[s.id];
+              return (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-zinc-300 transition-all hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#111318]"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Bottom Architectural Colophon */}
-        <div className="mt-14 flex flex-col justify-between gap-6 border-t border-zinc-200/80 pt-8 sm:mt-16 md:flex-row md:items-center dark:border-zinc-900">
+        {/* Minimal Editorial Colophon */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-5 border-t border-[#ECEEF2] pt-8 sm:flex-row dark:border-zinc-900">
           <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-950 font-display text-xs font-semibold text-white dark:bg-white dark:text-zinc-950">
-              HZ
+            <span className="font-serif text-[22px] font-medium text-[#111318] dark:text-white">
+              Husni
             </span>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400">
-              <span className="font-semibold text-zinc-900 dark:text-zinc-200">{PROFILE.name}</span>
-              <span className="mx-2 text-zinc-300 dark:text-zinc-700">·</span>
-              <span>© {new Date().getFullYear()}</span>
-            </div>
+            <span className="text-xs text-[#8B919E]">·</span>
+            <span className="text-xs text-[#646973] dark:text-zinc-400">
+              © {new Date().getFullYear()} {PROFILE.name}
+            </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[#646973] dark:text-zinc-400">
             {FOOTER_LINKS.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                className="transition-colors hover:text-[#111318] dark:hover:text-white"
               >
                 {item.label}
               </Link>
@@ -149,7 +147,7 @@ export function Footer({
             <button
               type="button"
               onClick={handleBackToTop}
-              className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-zinc-700 transition-colors hover:text-[#FF5C1A] dark:text-zinc-300 dark:hover:text-[#FF5C1A]"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#111318] transition-opacity hover:opacity-70 dark:text-white"
             >
               <span>Top</span>
               <ArrowUp className="h-3.5 w-3.5" />
