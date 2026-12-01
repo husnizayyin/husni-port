@@ -431,7 +431,7 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
                       </p>
                     </div>
                     <div className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-[#111318] dark:text-zinc-200">
-                      <span>Read essay</span>
+                      <span>Read More</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </div>
                   </Link>

@@ -162,9 +162,9 @@ export function StoryShareModal({ article, open, onClose }: StoryShareModalProps
 
     // 3. Framed Real Hero Image (16:10 editorial showcase)
     const imgFrameX = padX;
-    const imgFrameY = metaY + 52;
+    const imgFrameY = metaY + 46;
     const imgFrameW = W - padX * 2;
-    const imgFrameH = 560;
+    const imgFrameH = 600;
 
     drawRoundedRect(ctx, imgFrameX, imgFrameY, imgFrameW, imgFrameH, 36);
     ctx.fillStyle = surface;
@@ -198,36 +198,52 @@ export function StoryShareModal({ article, open, onClose }: StoryShareModalProps
     }
 
     // 4. Editorial Serif Headline
-    const titleStartY = imgFrameY + imgFrameH + 106;
+    const titleStartY = imgFrameY + imgFrameH + 102;
     ctx.fillStyle = ink;
-    ctx.font = '500 68px "Cormorant Garamond", "Fraunces Variable", Georgia, serif';
+    ctx.font = '500 70px "Cormorant Garamond", "Fraunces Variable", Georgia, serif';
     const titleLines = wrapLines(ctx, article.title, W - padX * 2, 4);
     let cursorY = titleStartY;
     for (const line of titleLines) {
       ctx.fillText(line, padX, cursorY);
-      cursorY += 80;
+      cursorY += 82;
     }
 
-    // 5. Concise Standfirst / Excerpt
-    cursorY += 20;
-    ctx.fillStyle = muted;
-    ctx.font = '400 30px "Schibsted Grotesk Variable", system-ui, sans-serif';
-    const excerptLines = wrapLines(ctx, article.excerpt, W - padX * 2, 3);
-    for (const line of excerptLines) {
-      ctx.fillText(line, padX, cursorY);
-      cursorY += 46;
-    }
-
-    // 6. Subtle Stack Line
-    cursorY += 28;
-    ctx.fillStyle = muted;
-    ctx.font = '500 22px "JetBrains Mono Variable", monospace';
-    const tagsLine = article.tags.slice(0, 4).join('  ·  ');
-    ctx.fillText(tagsLine, padX, cursorY);
-
-    // 7. Bottom Author + CTA Card (Safe above IG Story reply bar)
+    // 5. Generous Full Excerpt (Up to 5 lines so there is no dead whitespace)
     const footerH = 156;
     const footerY = H - padBottom - footerH;
+    const tagsRowY = footerY - 82;
+
+    cursorY += 22;
+    ctx.fillStyle = muted;
+    ctx.font = '400 32px "Schibsted Grotesk Variable", system-ui, sans-serif';
+    const fullCopy =
+      article.subtitle.length >= article.excerpt.length
+        ? article.subtitle
+        : article.excerpt;
+    const availableForExcerpt = Math.max(150, tagsRowY - cursorY - 36);
+    const maxExcerptLines = Math.max(3, Math.min(6, Math.floor(availableForExcerpt / 50)));
+    const excerptLines = wrapLines(ctx, fullCopy, W - padX * 2, maxExcerptLines);
+    for (const line of excerptLines) {
+      ctx.fillText(line, padX, cursorY);
+      cursorY += 50;
+    }
+
+    // 6. Clean Pill Tags Anchored Above Footer (Strictly Bounded Within Right Margin)
+    ctx.font = '500 22px "JetBrains Mono Variable", monospace';
+    let tagX = padX;
+    const maxTagRight = W - padX;
+    for (const tag of article.tags.slice(0, 5)) {
+      const tw = ctx.measureText(tag).width + 38;
+      if (tagX + tw > maxTagRight) break;
+      drawRoundedRect(ctx, tagX, tagsRowY - 34, tw, 48, 24);
+      ctx.fillStyle = surface;
+      ctx.fill();
+      ctx.fillStyle = muted;
+      ctx.fillText(tag, tagX + 19, tagsRowY - 3);
+      tagX += tw + 14;
+    }
+
+    // 7. Bottom Author + CTA Card (Safe above IG Story reply bar)
     drawRoundedRect(ctx, padX, footerY, W - padX * 2, footerH, 32);
     ctx.fillStyle = surface;
     ctx.fill();

@@ -129,7 +129,7 @@ export function ShareArticleBar({ article, variant = 'compact' }: ShareArticleBa
           className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#111318] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
         >
           <FaInstagram className="h-3.5 w-3.5" />
-          <span>IG Story 9:16</span>
+          <span>Instagram</span>
         </button>
 
         <button
