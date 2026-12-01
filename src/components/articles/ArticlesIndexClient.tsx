@@ -3,8 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, Clock, Globe, Search } from 'lucide-react';
-import { SiGithub } from 'react-icons/si';
+import { ArrowLeft, ArrowUpRight, Search, X } from 'lucide-react';
 import { ARTICLE_CATEGORIES, getSortedArticles } from '@/data/articles';
 import { cn } from '@/lib/utils';
 
@@ -30,178 +29,265 @@ export function ArticlesIndexClient() {
     });
   }, [allSorted, selectedCategory, query]);
 
+  const showLeadFeature = selectedCategory === 'All' && query.trim() === '' && filtered.length > 0;
+  const leadArticle = showLeadFeature ? filtered[0] : null;
+  const listArticles = showLeadFeature ? filtered.slice(1) : filtered;
+
   return (
-    <main id="main-content" className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-6 sm:pt-36 lg:px-8">
-      {/* Breadcrumb Back Link */}
-      <div className="mb-8">
+    <main
+      id="main-content"
+      className="bg-white pb-20 pt-10 sm:pb-28 sm:pt-14 dark:bg-[#0B0C0F]"
+    >
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        {/* Minimal Editorial Back Link */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#646973] transition-colors hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Portfolio</span>
         </Link>
-      </div>
 
-      {/* Page Header */}
-      <div className="border-b border-zinc-200/80 pb-10 dark:border-zinc-900">
-        <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[#FF5C1A]">
-          <span className="h-2 w-2 rounded-full bg-[#FF5C1A]" />
-          <span>Engineering Journal & Case Notes</span>
-        </div>
-        <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">
-          Articles & Production Breakdowns.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-          Comprehensive write-ups documenting real Singapore & regional web platforms, bespoke Shopify/Wix e-commerce engines, video pipelines, and mobile architectures.
-        </p>
-
-        {/* Filter Pills & Search */}
-        <div className="mt-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap gap-1.5">
-            {ARTICLE_CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={cn(
-                    'relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-                    active
-                      ? 'text-white dark:text-zinc-950'
-                      : 'border border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="articles-cat-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-zinc-950 dark:bg-white"
-                    />
-                  )}
-                  <span className="relative z-10">{cat}</span>
-                </button>
-              );
-            })}
+        {/* Editorial Masthead */}
+        <header className="mt-8 border-b border-[#ECEEF2] pb-10 dark:border-zinc-800/80">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <h1 className="font-serif text-[46px] font-medium leading-[1.02] tracking-[-0.02em] text-[#111318] sm:text-[60px] lg:text-[68px] dark:text-white">
+                Engineering Journal
+              </h1>
+            </div>
+            <div className="lg:col-span-5 lg:pb-1">
+              <p className="text-[14.5px] leading-[1.7] text-[#525660] dark:text-zinc-400">
+                Architecture breakdowns, production trade-offs, and technical notes from live web platforms, mobile apps, and Shopify engines across Singapore and Indonesia.
+              </p>
+            </div>
           </div>
 
-          <div className="relative w-full lg:w-72">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search articles, domains, or tech..."
-              className="w-full rounded-full border border-zinc-200 bg-white py-2 pl-9 pr-4 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-zinc-600"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Articles List */}
-      <motion.div layout className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <AnimatePresence mode="popLayout">
-          {filtered.map((article) => (
-            <motion.article
-              layout
-              key={article.slug}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200/90 bg-white p-5 shadow-editorial-light transition-colors hover:border-zinc-400 sm:p-7 lg:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/65 dark:shadow-editorial-dark dark:hover:border-zinc-600"
+          {/* Minimal Underline Category Tabs + Quiet Search Input */}
+          <div className="mt-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div
+              className="flex flex-wrap items-center gap-x-6 gap-y-2.5"
+              role="tablist"
+              aria-label="Filter articles by category"
             >
-              <div
-                className="absolute inset-x-0 top-0 h-1"
-                style={{ backgroundColor: article.accent }}
-              />
-
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-zinc-900 dark:text-zinc-100">
-                      {article.category}
-                    </span>
-                    <span>•</span>
-                    <span>{article.publishedAt}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {article.liveUrl && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-[10px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-                        <Globe className="h-2.5 w-2.5" />
-                        PRODUCTION
-                      </span>
+              {ARTICLE_CATEGORIES.map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={cn(
+                      'relative pb-2 text-[13px] font-medium transition-colors',
+                      active
+                        ? 'text-[#111318] dark:text-white'
+                        : 'text-[#646973] hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white'
                     )}
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px]">
-                      <Clock className="h-3 w-3" />
-                      {article.readTime}
+                  >
+                    {cat}
+                    {active && (
+                      <motion.span
+                        layoutId="articles-underline-tab"
+                        transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                        className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#111318] dark:bg-white"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative w-full lg:w-64">
+              <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8B919E]" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search essays or stack..."
+                className="w-full border-b border-[#E2E5EB] bg-transparent py-2 pl-6 pr-6 text-[13px] text-[#111318] placeholder:text-[#8B919E] focus:border-[#111318] focus:outline-none dark:border-zinc-800 dark:text-white dark:focus:border-white"
+              />
+              {query && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setQuery('')}
+                  className="absolute right-0 top-1/2 -translate-y-1/2 text-[#8B919E] hover:text-[#111318] dark:hover:text-white"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {/* Lead Featured Essay (Shown on default "All" view) */}
+        {leadArticle && (
+          <motion.section
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            aria-label="Featured Article"
+            className="mt-10 overflow-hidden rounded-[28px] bg-[#F4F5F7] p-6 sm:p-8 lg:p-10 dark:bg-zinc-900/65"
+          >
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="flex flex-col justify-between lg:col-span-6">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#646973] dark:text-zinc-400">
+                    <span className="font-semibold text-[#111318] dark:text-white">
+                      Latest · {leadArticle.category}
                     </span>
+                    <span>·</span>
+                    <span>{leadArticle.publishedAt}</span>
+                    <span>·</span>
+                    <span>{leadArticle.readTime}</span>
+                  </div>
+
+                  <Link href={`/articles/${leadArticle.slug}`} className="group mt-4 block">
+                    <h2 className="font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.015em] text-[#111318] transition-opacity group-hover:opacity-75 sm:text-[38px] dark:text-white">
+                      {leadArticle.title}
+                    </h2>
+                  </Link>
+
+                  <p className="mt-4 text-[14.5px] leading-[1.7] text-[#525660] dark:text-zinc-400">
+                    {leadArticle.subtitle}
+                  </p>
+
+                  <div className="mt-5 font-mono text-[11px] text-[#646973] dark:text-zinc-500">
+                    {leadArticle.tags.slice(0, 4).join('  ·  ')}
                   </div>
                 </div>
 
-                <Link
-                  href={`/articles/${article.slug}`}
-                  className="mt-4 block"
-                >
-                  <h2 className="text-xl font-bold leading-snug tracking-tight text-zinc-950 transition-colors group-hover:text-[#FF5C1A] sm:text-2xl dark:text-white dark:group-hover:text-[#FF7844]">
-                    {article.title}
-                  </h2>
-                </Link>
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Link
+                    href={`/articles/${leadArticle.slug}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+                  >
+                    <span>Read Essay</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
 
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {article.subtitle}
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {article.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-0.5 text-[11px] font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                  {leadArticle.liveUrl && (
+                    <a
+                      href={leadArticle.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#525660] underline-offset-4 transition-colors hover:text-[#111318] hover:underline dark:text-zinc-400 dark:hover:text-white"
                     >
-                      {tag}
-                    </span>
-                  ))}
+                      <span>{leadArticle.liveDomain ?? 'Live Demo'}</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-5 dark:border-zinc-800/80">
-                <div className="flex items-center gap-3">
-                  {article.liveUrl ? (
-                    <a
-                      href={article.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-600 transition-colors hover:text-[#FF5C1A] dark:text-zinc-400 dark:hover:text-[#FF7844]"
-                    >
-                      <Globe className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
-                      <span>{article.liveDomain ?? article.liveUrl}</span>
-                    </a>
-                  ) : article.repoUrl ? (
-                    <a
-                      href={article.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
-                    >
-                      <SiGithub className="h-3.5 w-3.5" />
-                      <span>{article.repoName}</span>
-                    </a>
-                  ) : null}
-                </div>
-
+              {leadArticle.heroImage && (
                 <Link
-                  href={`/articles/${article.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                  href={`/articles/${leadArticle.slug}`}
+                  className="group block overflow-hidden rounded-[20px] border border-[#E5E7EB]/80 bg-white shadow-[0_12px_36px_-18px_rgba(17,19,24,0.12)] lg:col-span-6 dark:border-zinc-800 dark:bg-zinc-950"
                 >
-                  <span>Read Full Article</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={leadArticle.heroImage.src}
+                    alt={leadArticle.heroImage.alt}
+                    className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
+                  />
                 </Link>
-              </div>
-            </motion.article>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+              )}
+            </div>
+          </motion.section>
+        )}
+
+        {/* Editorial Archive Rows */}
+        <section aria-label="All Articles" className="mt-8 sm:mt-12">
+          <div className="mb-2 flex items-center justify-between text-xs text-[#8B919E]">
+            <span>
+              {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
+              {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
+            </span>
+          </div>
+
+          {listArticles.length === 0 && !leadArticle ? (
+            <div className="border-t border-[#ECEEF2] py-16 text-center dark:border-zinc-800">
+              <p className="font-serif text-2xl text-[#111318] dark:text-white">
+                No matching articles found.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('All');
+                  setQuery('');
+                }}
+                className="mt-4 text-xs font-medium text-[#111318] underline underline-offset-4 dark:text-white"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            <div className="divide-y divide-[#ECEEF2] border-t border-[#ECEEF2] dark:divide-zinc-800/80 dark:border-zinc-800/80">
+              <AnimatePresence mode="popLayout">
+                {listArticles.map((article) => (
+                  <motion.article
+                    layout
+                    key={article.slug}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="group grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:items-start md:gap-8"
+                  >
+                    {/* Left Metadata Column */}
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#646973] md:col-span-3 md:flex-col md:items-start md:gap-1.5 md:pt-1.5 dark:text-zinc-400">
+                      <span className="font-medium text-[#111318] dark:text-zinc-200">
+                        {article.publishedAt}
+                      </span>
+                      <span className="md:hidden">·</span>
+                      <span>{article.category}</span>
+                      <span className="md:hidden">·</span>
+                      <span className="font-mono text-[11px] text-[#8B919E]">
+                        {article.readTime}
+                      </span>
+                    </div>
+
+                    {/* Center Editorial Content */}
+                    <div className="md:col-span-7">
+                      <Link href={`/articles/${article.slug}`} className="block">
+                        <h2 className="font-serif text-[26px] font-medium leading-[1.18] tracking-[-0.015em] text-[#111318] transition-opacity group-hover:opacity-70 sm:text-[30px] dark:text-white">
+                          {article.title}
+                        </h2>
+                      </Link>
+                      <p className="mt-2.5 text-[14px] leading-[1.68] text-[#525660] dark:text-zinc-400">
+                        {article.subtitle}
+                      </p>
+                      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#8B919E]">
+                        {article.liveDomain && (
+                          <span className="text-[#111318] dark:text-zinc-300">
+                            {article.liveDomain}
+                          </span>
+                        )}
+                        {article.liveDomain && <span>/</span>}
+                        <span>{article.tags.slice(0, 3).join(' · ')}</span>
+                      </div>
+                    </div>
+
+                    {/* Right Minimal Arrow Action */}
+                    <div className="flex items-center md:col-span-2 md:justify-end md:pt-1">
+                      <Link
+                        href={`/articles/${article.slug}`}
+                        aria-label={`Read ${article.title}`}
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E5EB] text-[#111318] transition-all group-hover:border-[#111318] group-hover:bg-[#111318] group-hover:text-white dark:border-zinc-800 dark:text-zinc-200 dark:group-hover:border-white dark:group-hover:bg-white dark:group-hover:text-[#111318]"
+                      >
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </Link>
+                    </div>
+                  </motion.article>
+                ))}
+              </AnimatePresence>
+            </div>
+          )}
+        </section>
+      </div>
     </main>
   );
 }

@@ -3,18 +3,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Check,
-  CheckCircle2,
-  Clock,
-  Copy,
-  Globe,
-} from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, Copy, Globe } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import type { Article } from '@/data/articles';
-import { SoundButton } from '@/components/ui/SoundButton';
 import { trackEvent } from '@/lib/analytics';
 import { ShareArticleBar } from './ShareArticleBar';
 
@@ -23,8 +14,16 @@ interface ArticleDetailClientProps {
   relatedArticles: Article[];
 }
 
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
 export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailClientProps) {
   const [copiedFile, setCopiedFile] = useState<string | null>(null);
+  const [readProgress, setReadProgress] = useState<number>(0);
   const hasTrackedRead75 = useRef(false);
 
   useEffect(() => {
@@ -39,12 +38,13 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
     });
 
     const handleScroll = () => {
-      if (hasTrackedRead75.current) return;
       const doc = document.documentElement;
       const scrollable = doc.scrollHeight - window.innerHeight;
       if (scrollable <= 0) return;
-      const ratio = window.scrollY / scrollable;
-      if (ratio >= 0.75) {
+      const ratio = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      setReadProgress(ratio);
+
+      if (!hasTrackedRead75.current && ratio >= 0.75) {
         hasTrackedRead75.current = true;
         trackEvent('article_read_75', {
           article_slug: article.slug,
@@ -54,6 +54,7 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [article.slug, article.title, article.category, article.readTime, article.publishedIso]);
@@ -73,329 +74,369 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
   };
 
   return (
-    <main id="main-content" className="mx-auto max-w-4xl px-4 pb-24 pt-28 sm:px-6 sm:pt-36 lg:px-8">
-      {/* Top Breadcrumb Navigation */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/articles"
-          className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>All Articles</span>
-        </Link>
-
-        <div className="flex items-center gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-          <span>{article.publishedAt}</span>
-          <span>•</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5" />
-            {article.readTime}
-          </span>
-        </div>
+    <main id="main-content" className="relative bg-white pb-20 pt-10 sm:pb-28 sm:pt-14 dark:bg-[#0B0C0F]">
+      {/* Subtle 2px Reading Progress Line pinned beneath sticky Navbar */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-x-0 top-[72px] z-30 h-[2px] bg-transparent"
+      >
+        <div
+          className="h-full bg-[#111318] transition-[width] duration-75 dark:bg-white"
+          style={{ width: `${(readProgress * 100).toFixed(1)}%` }}
+        />
       </div>
 
-      {/* Article Header */}
-      <motion.header
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className="border-b border-zinc-200/80 pb-10 dark:border-zinc-800"
-      >
-        <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-semibold text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
-          <span
-            className="h-2 w-2 rounded-full"
-            style={{ backgroundColor: article.accent }}
-          />
-          <span>{article.category}</span>
-        </div>
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
+        {/* Top Navigation Row */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/articles"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#646973] transition-colors hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>All Articles</span>
+          </Link>
 
-        <h1 className="mt-4 text-3xl font-bold leading-[1.15] tracking-tight text-zinc-950 sm:text-4xl lg:text-[2.75rem] dark:text-white">
-          {article.title}
-        </h1>
-
-        <p className="mt-4 text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
-          {article.subtitle}
-        </p>
-
-        {/* Source Repository & Live Website Actions */}
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          {article.liveUrl && (
-            <SoundButton
-              href={article.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="primary"
-              soundVariant="click"
-              onClick={() =>
-                trackEvent('article_outbound_click', {
-                  article_slug: article.slug,
-                  destination_type: 'live_website_top',
-                  destination_url: article.liveUrl,
-                })
-              }
-            >
-              <Globe className="h-4 w-4" />
-              <span>{article.liveCtaLabel ?? `Visit ${article.liveDomain ?? 'Live Website'}`}</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </SoundButton>
-          )}
-
-          {article.repoUrl && article.repoName && (
-            <SoundButton
-              href={article.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-              soundVariant="tick"
-              onClick={() =>
-                trackEvent('article_outbound_click', {
-                  article_slug: article.slug,
-                  destination_type: 'github_repo',
-                  destination_url: article.repoUrl,
-                })
-              }
-            >
-              <SiGithub className="h-4 w-4" />
-              <span>{article.repoName}</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </SoundButton>
-          )}
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-1.5">
-          {article.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-zinc-200/80 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-            >
-              {tag}
+          <div className="flex items-center gap-2.5 text-xs text-[#646973] dark:text-zinc-400">
+            <span className="font-medium text-[#111318] dark:text-zinc-200">
+              {article.category}
             </span>
-          ))}
+            <span>·</span>
+            <span>{article.publishedAt}</span>
+            <span>·</span>
+            <span className="font-mono text-[11px]">{article.readTime}</span>
+          </div>
         </div>
 
-        <div className="mt-7 border-t border-zinc-100 pt-5 dark:border-zinc-800/70">
-          <ShareArticleBar article={article} variant="compact" />
-        </div>
-      </motion.header>
-
-      {/* Key Takeaways Summary Box */}
-      {article.heroImage && (
-        <motion.figure
-          initial={{ opacity: 0, y: 16 }}
+        {/* Editorial Article Masthead */}
+        <motion.header
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.05 }}
-          className="mt-10 overflow-hidden rounded-3xl border border-zinc-200/90 bg-zinc-50/70 shadow-editorial-light dark:border-zinc-800/90 dark:bg-zinc-900/50 dark:shadow-editorial-dark"
+          transition={{ duration: 0.45 }}
+          className="mx-auto mt-10 max-w-[820px] border-b border-[#ECEEF2] pb-10 text-left dark:border-zinc-800/80"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={article.heroImage.src}
-            alt={article.heroImage.alt}
-            className="block h-auto w-full"
-          />
-          {article.heroImage.caption && (
-            <figcaption className="border-t border-zinc-200/80 px-5 py-3.5 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800/80 dark:text-zinc-400">
-              {article.heroImage.caption}
-            </figcaption>
-          )}
-        </motion.figure>
-      )}
+          <h1 className="font-serif text-[36px] font-medium leading-[1.08] tracking-[-0.02em] text-[#111318] sm:text-[48px] lg:text-[54px] dark:text-white">
+            {article.title}
+          </h1>
 
-      <motion.section
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.08 }}
-        aria-label="Key Takeaways"
-        className="mt-10 rounded-3xl border border-zinc-200/90 bg-zinc-50/80 p-6 sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/50"
-      >
-        <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
-          Key Engineering Takeaways
-        </h2>
-        <ul className="mt-4 space-y-3">
-          {article.keyTakeaways.map((point) => (
-            <li
-              key={point}
-              className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
-            >
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3FA98A]" />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
-      </motion.section>
+          <p className="mt-5 text-[16.5px] leading-[1.68] text-[#525660] sm:text-[18px] dark:text-zinc-400">
+            {article.subtitle}
+          </p>
 
-      {/* Full Article Body */}
-      <div className="mt-12 space-y-12">
-        {article.sections.map((sec) => (
-          <section key={sec.heading} className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
-              {sec.heading}
-            </h2>
+          {/* Actions + Inline Share */}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              {article.liveUrl && (
+                <a
+                  href={article.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('article_outbound_click', {
+                      article_slug: article.slug,
+                      destination_type: 'live_website_top',
+                      destination_url: article.liveUrl,
+                    })
+                  }
+                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                  <span>{article.liveCtaLabel ?? `Visit ${article.liveDomain ?? 'Live Website'}`}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
 
-            {sec.paragraphs.map((p, i) => (
-              <p
-                key={i}
-                className="text-base leading-relaxed text-zinc-700 dark:text-zinc-300"
-              >
-                {p}
-              </p>
-            ))}
+              {article.repoUrl && article.repoName && (
+                <a
+                  href={article.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('article_outbound_click', {
+                      article_slug: article.slug,
+                      destination_type: 'github_repo',
+                      destination_url: article.repoUrl,
+                    })
+                  }
+                  className="inline-flex items-center gap-2 rounded-full border border-[#E2E5EB] bg-white px-4 py-2.5 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-white"
+                >
+                  <SiGithub className="h-3.5 w-3.5" />
+                  <span>{article.repoName}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
 
-            {sec.bullets && (
-              <ul className="mt-4 space-y-2.5 rounded-2xl border border-zinc-200/70 bg-white p-5 dark:border-zinc-800/80 dark:bg-zinc-900/40">
-                {sec.bullets.map((b) => (
-                  <li
-                    key={b}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
-                  >
+            <ShareArticleBar article={article} variant="compact" />
+          </div>
+        </motion.header>
+
+        {/* Wide Breakout Hero Figure */}
+        {article.heroImage && (
+          <motion.figure
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="mx-auto mt-10 max-w-[1000px]"
+          >
+            <div className="overflow-hidden rounded-[24px] border border-[#ECEEF2] bg-[#F4F5F7] p-2 sm:p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={article.heroImage.src}
+                alt={article.heroImage.alt}
+                className="block h-auto w-full rounded-[16px]"
+              />
+            </div>
+            {article.heroImage.caption && (
+              <figcaption className="mx-auto mt-3 max-w-[760px] text-center text-xs leading-relaxed text-[#646973] dark:text-zinc-400">
+                {article.heroImage.caption}
+              </figcaption>
+            )}
+          </motion.figure>
+        )}
+
+        {/* 2-Column Editorial Reading Grid: Sticky Minimal TOC + 720px Reading Measure */}
+        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Left Sticky Table of Contents & Stack Metadata (Desktop) */}
+          <aside className="hidden lg:col-span-3 lg:block">
+            <div className="sticky top-28 space-y-8">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8B919E]">
+                  Contents
+                </div>
+                <nav aria-label="Table of contents" className="mt-3.5 space-y-2.5 border-l border-[#ECEEF2] pl-4 dark:border-zinc-800">
+                  {article.sections.map((sec) => (
+                    <a
+                      key={sec.heading}
+                      href={`#${slugifyHeading(sec.heading)}`}
+                      className="block text-[12.5px] leading-snug text-[#646973] transition-colors hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
+                    >
+                      {sec.heading}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+
+              <div className="border-t border-[#ECEEF2] pt-6 dark:border-zinc-800">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8B919E]">
+                  Topics
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {article.tags.map((tag) => (
                     <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: article.accent }}
-                    />
-                    <span>{b}</span>
+                      key={tag}
+                      className="rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-medium text-[#525660] dark:bg-zinc-900 dark:text-zinc-400"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* Main Reading Column */}
+          <div className="lg:col-span-8 lg:col-start-5">
+            {/* Editorial Key Takeaways Summary */}
+            <section
+              aria-label="Key Takeaways"
+              className="rounded-[24px] bg-[#F4F5F7] p-6 sm:p-8 dark:bg-zinc-900/65"
+            >
+              <h2 className="font-serif text-[22px] font-medium text-[#111318] dark:text-white">
+                Key Engineering Takeaways
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {article.keyTakeaways.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-3 text-[14.5px] leading-[1.68] text-[#3B3F47] dark:text-zinc-300"
+                  >
+                    <span className="mt-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#111318] text-white dark:bg-white dark:text-[#111318]">
+                      <Check className="h-2.5 w-2.5 stroke-[3]" />
+                    </span>
+                    <span>{point}</span>
                   </li>
                 ))}
               </ul>
+            </section>
+
+            {/* Full Article Sections */}
+            <div className="mt-12 space-y-12">
+              {article.sections.map((sec) => (
+                <section
+                  key={sec.heading}
+                  id={slugifyHeading(sec.heading)}
+                  className="scroll-mt-28 space-y-5"
+                >
+                  <h2 className="font-serif text-[28px] font-medium leading-[1.18] tracking-[-0.015em] text-[#111318] sm:text-[34px] dark:text-white">
+                    {sec.heading}
+                  </h2>
+
+                  {sec.paragraphs.map((p, i) => (
+                    <p
+                      key={i}
+                      className="text-[16px] leading-[1.82] text-[#2F333B] dark:text-zinc-300"
+                    >
+                      {p}
+                    </p>
+                  ))}
+
+                  {sec.bullets && (
+                    <ul className="space-y-3 border-l-2 border-[#111318] pl-5 dark:border-zinc-600">
+                      {sec.bullets.map((b) => (
+                        <li
+                          key={b}
+                          className="text-[15px] leading-[1.72] text-[#3B3F47] dark:text-zinc-300"
+                        >
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {sec.images && sec.images.length > 0 && (
+                    <div className="mt-6 space-y-6">
+                      {sec.images.map((img) => (
+                        <figure key={img.src}>
+                          <div className="overflow-hidden rounded-[20px] border border-[#ECEEF2] bg-[#F4F5F7] p-2 dark:border-zinc-800 dark:bg-zinc-900/60">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={img.src}
+                              alt={img.alt}
+                              loading="lazy"
+                              className="block h-auto w-full rounded-[14px]"
+                            />
+                          </div>
+                          {img.caption && (
+                            <figcaption className="mt-2.5 text-xs leading-relaxed text-[#646973] dark:text-zinc-400">
+                              {img.caption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+
+                  {sec.code && (
+                    <div className="overflow-hidden rounded-[20px] border border-zinc-800 bg-[#111318] text-zinc-100">
+                      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+                        <span className="font-mono text-[11px] text-zinc-400">
+                          {sec.code.filename}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopySnippet(sec.code!.filename, sec.code!.snippet)
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                        >
+                          {copiedFile === sec.code.filename ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-emerald-400" />
+                              <span>Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>Copy</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                      <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-zinc-200">
+                        <code>{sec.code.snippet}</code>
+                      </pre>
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+
+            {/* Quiet Live Product Strip */}
+            {article.liveUrl && (
+              <section
+                aria-label="Explore Live Application"
+                className="mt-14 flex flex-col items-start justify-between gap-5 rounded-[24px] bg-[#F4F5F7] p-6 sm:flex-row sm:items-center sm:p-8 dark:bg-zinc-900/65"
+              >
+                <div>
+                  <div className="font-mono text-[11px] text-[#646973] dark:text-zinc-400">
+                    {article.liveDomain ?? article.liveUrl}
+                  </div>
+                  <h3 className="mt-1 font-serif text-[24px] font-medium leading-snug text-[#111318] dark:text-white">
+                    Inspect the live production platform.
+                  </h3>
+                </div>
+
+                <a
+                  href={article.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('article_outbound_click', {
+                      article_slug: article.slug,
+                      destination_type: 'live_website_bottom',
+                      destination_url: article.liveUrl,
+                    })
+                  }
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+                >
+                  <span>Open Live Site</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </section>
             )}
 
-            {sec.images && sec.images.length > 0 && (
-              <div className="mt-6 space-y-6">
-                {sec.images.map((img) => (
-                  <figure
-                    key={img.src}
-                    className="overflow-hidden rounded-2xl border border-zinc-200/90 bg-zinc-50/70 shadow-sm dark:border-zinc-800/90 dark:bg-zinc-900/50"
+            {/* Minimal Editorial Share Footer */}
+            <div className="mt-12">
+              <ShareArticleBar article={article} variant="footer" />
+            </div>
+
+            {/* Continue Reading — Clean Hairline Editorial Links */}
+            <section
+              aria-label="More Articles"
+              className="mt-16 border-t border-[#ECEEF2] pt-10 dark:border-zinc-800/80"
+            >
+              <div className="flex items-baseline justify-between">
+                <h2 className="font-serif text-[28px] font-medium text-[#111318] dark:text-white">
+                  Continue Reading
+                </h2>
+                <Link
+                  href="/articles"
+                  className="text-xs font-medium text-[#525660] underline-offset-4 transition-colors hover:text-[#111318] hover:underline dark:text-zinc-400 dark:hover:text-white"
+                >
+                  View all essays →
+                </Link>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                {relatedArticles.map((rel) => (
+                  <Link
+                    key={rel.slug}
+                    href={`/articles/${rel.slug}`}
+                    className="group flex flex-col justify-between rounded-[22px] border border-[#ECEEF2] bg-white p-6 transition-colors hover:border-[#111318]/40 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:hover:border-zinc-600"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      loading="lazy"
-                      className="block h-auto w-full"
-                    />
-                    {img.caption && (
-                      <figcaption className="border-t border-zinc-200/80 px-4 py-3 text-xs leading-relaxed text-zinc-600 sm:px-5 dark:border-zinc-800/80 dark:text-zinc-400">
-                        {img.caption}
-                      </figcaption>
-                    )}
-                  </figure>
+                    <div>
+                      <div className="text-xs text-[#646973] dark:text-zinc-400">
+                        {rel.category} · {rel.readTime}
+                      </div>
+                      <h3 className="mt-2.5 font-serif text-[22px] font-medium leading-[1.22] text-[#111318] transition-opacity group-hover:opacity-75 dark:text-white">
+                        {rel.title}
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-[#525660] dark:text-zinc-400">
+                        {rel.excerpt}
+                      </p>
+                    </div>
+                    <div className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-[#111318] dark:text-zinc-200">
+                      <span>Read essay</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </div>
+                  </Link>
                 ))}
               </div>
-            )}
-
-            {sec.code && (
-              <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 text-zinc-100">
-                <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-2.5">
-                  <span className="font-mono text-xs text-zinc-400">
-                    {sec.code.filename}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleCopySnippet(sec.code!.filename, sec.code!.snippet)
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white"
-                  >
-                    {copiedFile === sec.code.filename ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-400" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-                <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-zinc-200">
-                  <code>{sec.code.snippet}</code>
-                </pre>
-              </div>
-            )}
-          </section>
-        ))}
-      </div>
-
-      {/* End-of-Article Live Product CTA */}
-      {article.liveUrl && (
-        <section
-          aria-label="Explore Live Application"
-          className="mt-14 flex flex-col items-start justify-between gap-5 rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-editorial-light sm:flex-row sm:items-center sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/60 dark:shadow-editorial-dark"
-        >
-          <div className="max-w-xl">
-            <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              Live Product &amp; Interactive Preview
-            </div>
-            <h3 className="mt-1.5 text-lg font-bold tracking-tight text-zinc-950 sm:text-xl dark:text-white">
-              Try the live storefront demo and inspect the full documentation.
-            </h3>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400">
-              {article.liveDomain ?? article.liveUrl}
-            </p>
+            </section>
           </div>
-
-          <SoundButton
-            href={article.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="primary"
-            soundVariant="click"
-            className="w-full shrink-0 sm:w-auto"
-            onClick={() =>
-              trackEvent('article_outbound_click', {
-                article_slug: article.slug,
-                destination_type: 'live_website_bottom',
-                destination_url: article.liveUrl,
-              })
-            }
-          >
-            <Globe className="h-4 w-4" />
-            <span>{article.liveCtaLabel ?? `Visit ${article.liveDomain ?? 'Live Website'}`}</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </SoundButton>
-        </section>
-      )}
-
-      {/* Social Share Card with Live OpenGraph Image & Description Preview */}
-      <ShareArticleBar article={article} variant="card" />
-
-      {/* Continue Reading Section */}
-      <section
-        aria-label="More Articles"
-        className="mt-20 border-t border-zinc-200/80 pt-12 dark:border-zinc-800"
-      >
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-zinc-950 dark:text-white">
-            More Engineering Articles
-          </h2>
-          <Link
-            href="/articles"
-            className="text-xs font-semibold text-[#FF5C1A] hover:underline"
-          >
-            Browse all →
-          </Link>
         </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {relatedArticles.map((rel) => (
-            <Link
-              key={rel.slug}
-              href={`/articles/${rel.slug}`}
-              className="group rounded-3xl border border-zinc-200/90 bg-white p-6 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600"
-            >
-              <div className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                {rel.category} · {rel.readTime}
-              </div>
-              <h3 className="mt-2 text-base font-bold text-zinc-950 transition-colors group-hover:text-[#FF5C1A] dark:text-white">
-                {rel.title}
-              </h3>
-              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                {rel.excerpt}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      </div>
     </main>
   );
 }
