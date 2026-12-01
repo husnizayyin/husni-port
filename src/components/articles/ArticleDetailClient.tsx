@@ -86,125 +86,42 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
         />
       </div>
 
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        {/* Top Navigation Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/articles"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#646973] transition-colors hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>All Articles</span>
-          </Link>
-
-          <div className="flex items-center gap-2.5 text-xs text-[#646973] dark:text-zinc-400">
-            <span className="font-medium text-[#111318] dark:text-zinc-200">
-              {article.category}
-            </span>
-            <span>·</span>
-            <span>{article.publishedAt}</span>
-            <span>·</span>
-            <span className="font-mono text-[11px]">{article.readTime}</span>
-          </div>
-        </div>
-
-        {/* Editorial Article Masthead */}
-        <motion.header
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="mx-auto mt-10 max-w-[820px] border-b border-[#ECEEF2] pb-10 text-left dark:border-zinc-800/80"
-        >
-          <h1 className="font-serif text-[36px] font-medium leading-[1.08] tracking-[-0.02em] text-[#111318] sm:text-[48px] lg:text-[54px] dark:text-white">
-            {article.title}
-          </h1>
-
-          <p className="mt-5 text-[16.5px] leading-[1.68] text-[#525660] sm:text-[18px] dark:text-zinc-400">
-            {article.subtitle}
-          </p>
-
-          {/* Actions + Inline Share */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              {article.liveUrl && (
-                <a
-                  href={article.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('article_outbound_click', {
-                      article_slug: article.slug,
-                      destination_type: 'live_website_top',
-                      destination_url: article.liveUrl,
-                    })
-                  }
-                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
-                >
-                  <Globe className="h-3.5 w-3.5" />
-                  <span>{article.liveCtaLabel ?? `Visit ${article.liveDomain ?? 'Live Website'}`}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-
-              {article.repoUrl && article.repoName && (
-                <a
-                  href={article.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('article_outbound_click', {
-                      article_slug: article.slug,
-                      destination_type: 'github_repo',
-                      destination_url: article.repoUrl,
-                    })
-                  }
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E2E5EB] bg-white px-4 py-2.5 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-white"
-                >
-                  <SiGithub className="h-3.5 w-3.5" />
-                  <span>{article.repoName}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </div>
-
-            <ShareArticleBar article={article} variant="compact" />
-          </div>
-        </motion.header>
-
-        {/* Wide Breakout Hero Figure */}
-        {article.heroImage && (
-          <motion.figure
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.05 }}
-            className="mx-auto mt-10 max-w-[1000px]"
-          >
-            <div className="overflow-hidden rounded-[24px] border border-[#ECEEF2] bg-[#F4F5F7] p-2 sm:p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={article.heroImage.src}
-                alt={article.heroImage.alt}
-                className="block h-auto w-full rounded-[16px]"
-              />
-            </div>
-            {article.heroImage.caption && (
-              <figcaption className="mx-auto mt-3 max-w-[760px] text-center text-xs leading-relaxed text-[#646973] dark:text-zinc-400">
-                {article.heroImage.caption}
-              </figcaption>
-            )}
-          </motion.figure>
-        )}
-
-        {/* 2-Column Editorial Reading Grid: Sticky Minimal TOC + 720px Reading Measure */}
-        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left Sticky Table of Contents & Stack Metadata (Desktop) */}
-          <aside className="hidden lg:col-span-3 lg:block">
-            <div className="sticky top-28 space-y-8">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        {/* Unified 12-Column Editorial Grid — Header, Hero Image & Body Share Exact Same Left & Right Edges */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Sticky Sidebar: Back Link, Metadata, TOC & Topics */}
+          <aside className="lg:col-span-3">
+            <div className="lg:sticky lg:top-28 lg:space-y-8">
               <div>
+                <Link
+                  href="/articles"
+                  className="inline-flex items-center gap-2 text-xs font-medium text-[#646973] transition-colors hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>All Articles</span>
+                </Link>
+
+                <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#646973] lg:flex-col lg:items-start lg:gap-1.5 dark:text-zinc-400">
+                  <span className="font-semibold text-[#111318] dark:text-zinc-200">
+                    {article.category}
+                  </span>
+                  <span className="lg:hidden">·</span>
+                  <span>{article.publishedAt}</span>
+                  <span className="lg:hidden">·</span>
+                  <span className="font-mono text-[11px] text-[#8B919E]">
+                    {article.readTime}
+                  </span>
+                </div>
+              </div>
+
+              <div className="hidden border-t border-[#ECEEF2] pt-6 lg:block dark:border-zinc-800">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8B919E]">
                   Contents
                 </div>
-                <nav aria-label="Table of contents" className="mt-3.5 space-y-2.5 border-l border-[#ECEEF2] pl-4 dark:border-zinc-800">
+                <nav
+                  aria-label="Table of contents"
+                  className="mt-3.5 space-y-2.5 border-l border-[#ECEEF2] pl-4 dark:border-zinc-800"
+                >
                   {article.sections.map((sec) => (
                     <a
                       key={sec.heading}
@@ -217,7 +134,7 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
                 </nav>
               </div>
 
-              <div className="border-t border-[#ECEEF2] pt-6 dark:border-zinc-800">
+              <div className="hidden border-t border-[#ECEEF2] pt-6 lg:block dark:border-zinc-800">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8B919E]">
                   Topics
                 </div>
@@ -235,12 +152,99 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
             </div>
           </aside>
 
-          {/* Main Reading Column */}
-          <div className="lg:col-span-8 lg:col-start-5">
+          {/* Main Reading Column — Flush Alignment from Title through Hero Image to Content */}
+          <div className="lg:col-span-9">
+            {/* Editorial Article Header */}
+            <motion.header
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="border-b border-[#ECEEF2] pb-8 dark:border-zinc-800/80"
+            >
+              <h1 className="font-serif text-[36px] font-medium leading-[1.08] tracking-[-0.02em] text-[#111318] sm:text-[46px] lg:text-[52px] dark:text-white">
+                {article.title}
+              </h1>
+
+              <p className="mt-4 text-[16px] leading-[1.68] text-[#525660] sm:text-[17.5px] dark:text-zinc-400">
+                {article.subtitle}
+              </p>
+
+              {/* Actions + Inline Share */}
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {article.liveUrl && (
+                    <a
+                      href={article.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent('article_outbound_click', {
+                          article_slug: article.slug,
+                          destination_type: 'live_website_top',
+                          destination_url: article.liveUrl,
+                        })
+                      }
+                      className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+                    >
+                      <Globe className="h-3.5 w-3.5" />
+                      <span>{article.liveCtaLabel ?? `Visit ${article.liveDomain ?? 'Live Website'}`}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+
+                  {article.repoUrl && article.repoName && (
+                    <a
+                      href={article.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent('article_outbound_click', {
+                          article_slug: article.slug,
+                          destination_type: 'github_repo',
+                          destination_url: article.repoUrl,
+                        })
+                      }
+                      className="inline-flex items-center gap-2 rounded-full border border-[#E2E5EB] bg-white px-4 py-2.5 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-white"
+                    >
+                      <SiGithub className="h-3.5 w-3.5" />
+                      <span>{article.repoName}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+
+                <ShareArticleBar article={article} variant="compact" />
+              </div>
+            </motion.header>
+
+            {/* Flush-Aligned Real Hero Figure (Zero Horizontal Padding Mismatch) */}
+            {article.heroImage && (
+              <motion.figure
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.05 }}
+                className="mt-8"
+              >
+                <div className="overflow-hidden rounded-[22px] border border-[#ECEEF2] bg-[#F4F5F7] dark:border-zinc-800 dark:bg-zinc-900/60">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={article.heroImage.src}
+                    alt={article.heroImage.alt}
+                    className="block h-auto w-full object-cover"
+                  />
+                </div>
+                {article.heroImage.caption && (
+                  <figcaption className="mt-3 text-xs leading-relaxed text-[#646973] dark:text-zinc-400">
+                    {article.heroImage.caption}
+                  </figcaption>
+                )}
+              </motion.figure>
+            )}
+
             {/* Editorial Key Takeaways Summary */}
             <section
               aria-label="Key Takeaways"
-              className="rounded-[24px] bg-[#F4F5F7] p-6 sm:p-8 dark:bg-zinc-900/65"
+              className="mt-10 rounded-[24px] bg-[#F4F5F7] p-6 sm:p-8 dark:bg-zinc-900/65"
             >
               <h2 className="font-serif text-[22px] font-medium text-[#111318] dark:text-white">
                 Key Engineering Takeaways

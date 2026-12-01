@@ -25,7 +25,10 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
   }
 
   const canonicalUrl = `${SITE_URL}/articles/${article.slug}`;
-  const ogImageUrl = `${SITE_URL}/og-image.jpg`;
+  const ogImageUrl = article.heroImage
+    ? `${SITE_URL}${article.heroImage.src}`
+    : `${SITE_URL}/og-image.jpg`;
+  const ogImageAlt = article.heroImage?.alt ?? article.title;
 
   return {
     title: article.title,
@@ -47,9 +50,9 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
       images: [
         {
           url: ogImageUrl,
-          width: 1983,
-          height: 793,
-          alt: article.title,
+          width: 1600,
+          height: 900,
+          alt: ogImageAlt,
         },
       ],
     },
@@ -75,14 +78,17 @@ export default function ArticleDetailPage({ params }: ArticlePageProps) {
     .slice(0, 2);
 
   const canonicalUrl = `${SITE_URL}/articles/${article.slug}`;
-  const ogImageUrl = `${SITE_URL}/og-image.jpg`;
-  const schemaImages = [
-    ogImageUrl,
-    ...(article.heroImage ? [`${SITE_URL}${article.heroImage.src}`] : []),
-    ...article.sections.flatMap((s) =>
-      (s.images ?? []).map((img) => `${SITE_URL}${img.src}`)
-    ),
-  ];
+  const primaryImageUrl = article.heroImage
+    ? `${SITE_URL}${article.heroImage.src}`
+    : `${SITE_URL}/og-image.jpg`;
+  const schemaImages = Array.from(
+    new Set([
+      primaryImageUrl,
+      ...article.sections.flatMap((s) =>
+        (s.images ?? []).map((img) => `${SITE_URL}${img.src}`)
+      ),
+    ])
+  );
 
   const articleJsonLd = {
     '@context': 'https://schema.org',

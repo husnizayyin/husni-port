@@ -235,32 +235,49 @@ export function ArticlesIndexClient() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.25 }}
-                    className="group grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:items-start md:gap-8"
+                    className="group grid grid-cols-1 gap-5 py-8 md:grid-cols-12 md:items-center md:gap-8"
                   >
-                    {/* Left Metadata Column */}
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#646973] md:col-span-3 md:flex-col md:items-start md:gap-1.5 md:pt-1.5 dark:text-zinc-400">
-                      <span className="font-medium text-[#111318] dark:text-zinc-200">
-                        {article.publishedAt}
-                      </span>
-                      <span className="md:hidden">·</span>
-                      <span>{article.category}</span>
-                      <span className="md:hidden">·</span>
-                      <span className="font-mono text-[11px] text-[#8B919E]">
-                        {article.readTime}
-                      </span>
+                    {/* Left Real Hero Thumbnail */}
+                    <div className="md:col-span-4">
+                      <Link
+                        href={`/articles/${article.slug}`}
+                        className="block overflow-hidden rounded-[18px] border border-[#ECEEF2] bg-[#F4F5F7] dark:border-zinc-800 dark:bg-zinc-900"
+                      >
+                        {article.heroImage && (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={article.heroImage.src}
+                            alt={article.heroImage.alt}
+                            loading="lazy"
+                            className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                        )}
+                      </Link>
                     </div>
 
                     {/* Center Editorial Content */}
                     <div className="md:col-span-7">
-                      <Link href={`/articles/${article.slug}`} className="block">
-                        <h2 className="font-serif text-[26px] font-medium leading-[1.18] tracking-[-0.015em] text-[#111318] transition-opacity group-hover:opacity-70 sm:text-[30px] dark:text-white">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#646973] dark:text-zinc-400">
+                        <span className="font-medium text-[#111318] dark:text-zinc-200">
+                          {article.category}
+                        </span>
+                        <span>·</span>
+                        <span>{article.publishedAt}</span>
+                        <span>·</span>
+                        <span className="font-mono text-[11px] text-[#8B919E]">
+                          {article.readTime}
+                        </span>
+                      </div>
+
+                      <Link href={`/articles/${article.slug}`} className="mt-2.5 block">
+                        <h2 className="font-serif text-[25px] font-medium leading-[1.18] tracking-[-0.015em] text-[#111318] transition-opacity group-hover:opacity-70 sm:text-[29px] dark:text-white">
                           {article.title}
                         </h2>
                       </Link>
-                      <p className="mt-2.5 text-[14px] leading-[1.68] text-[#525660] dark:text-zinc-400">
+                      <p className="mt-2.5 line-clamp-2 text-[14px] leading-[1.66] text-[#525660] dark:text-zinc-400">
                         {article.subtitle}
                       </p>
-                      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#8B919E]">
+                      <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#8B919E]">
                         {article.liveDomain && (
                           <span className="text-[#111318] dark:text-zinc-300">
                             {article.liveDomain}
@@ -272,7 +289,7 @@ export function ArticlesIndexClient() {
                     </div>
 
                     {/* Right Minimal Arrow Action */}
-                    <div className="flex items-center md:col-span-2 md:justify-end md:pt-1">
+                    <div className="flex items-center md:col-span-1 md:justify-end">
                       <Link
                         href={`/articles/${article.slug}`}
                         aria-label={`Read ${article.title}`}

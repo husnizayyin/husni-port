@@ -228,6 +228,12 @@ export const ARTICLES: Article[] = [
     accent: '#FF5C1A',
     liveUrl: 'https://parentguide.sg/',
     liveDomain: 'parentguide.sg',
+    heroImage: {
+      src: '/articles/parentguide-sg.png',
+      alt: 'ParentGuide.sg Singapore family and education discovery platform',
+      caption:
+        'ParentGuide.sg — SEO-first Next.js education, enrichment, and family discovery portal built for Singapore parents.',
+    },
     tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Technical SEO', 'AI Advisor'],
     keyTakeaways: [
       'Structured hyper-local editorial taxonomy across Singapore neighborhoods (Marine Parade, Bukit Merah, Queenstown, Toa Payoh) for high-intent organic search visibility.',
@@ -309,6 +315,12 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     accent: '#3FA98A',
     liveUrl: 'https://retirewell.com.sg/',
     liveDomain: 'retirewell.com.sg',
+    heroImage: {
+      src: '/articles/retirewell-sg.png',
+      alt: 'RetireWell.com.sg 365-day active ageing events and healthcare directory platform',
+      caption:
+        'RetireWell.com.sg — accessible Next.js active ageing directory uniting 365-day community events and vetted allied-health providers.',
+    },
     tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Event Booking', 'Accessibility'],
     keyTakeaways: [
       'Unified three active-ageing pillars—Health, Wealth, and Lifestyle—into one accessible Next.js web platform tailored for seniors and caregivers in Singapore.',
@@ -391,6 +403,12 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     accent: '#7B6CF6',
     liveUrl: 'https://sgat-ten.vercel.app/homepage',
     liveDomain: 'sgat-ten.vercel.app',
+    heroImage: {
+      src: '/articles/sgat-portal.png',
+      alt: 'SGAT Temple Singapore digital sanctuary web portal',
+      caption:
+        'SGAT Digital Portal — institutional Next.js platform powering facility walkthroughs, pooja bookings, and community membership.',
+    },
     tags: ['Next.js', 'React', 'TypeScript', 'Vercel', 'Booking Workflows', 'Institutional Portal'],
     keyTakeaways: [
       'Translated a six-level physical temple complex (Ground Floor, Level 2, and Levels 3–6 Cultural Hub) into an intuitive interactive web walkthrough.',
@@ -460,7 +478,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
   },
   {
     slug: 'custom-shopify-bento-catering-engine-tora-tora-tora-singapore',
-    title: 'Engineering Delivery.ToraToraTora.sg: Custom Shopify Liquid Bento & Corporate Catering Storefront',
+    title: 'Building Tora Tora Tora’s Bento & Corporate Catering Engine on Shopify Liquid',
     subtitle:
       'Transforming Shopify into a perishable kitchen dispatch engine with lunch & dinner delivery windows, $150 free-delivery incentives, and rapid corporate bento ordering.',
     excerpt:
@@ -473,6 +491,12 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     accent: '#F59E0B',
     liveUrl: 'https://delivery.toratoratora.sg/',
     liveDomain: 'delivery.toratoratora.sg',
+    heroImage: {
+      src: '/articles/tora-bento-shopify.png',
+      alt: 'Tora Tora Tora Singapore custom Shopify Liquid bento catering storefront',
+      caption:
+        'Tora Tora Tora Delivery — custom Shopify Liquid bento catering and scheduled delivery storefront in Singapore.',
+    },
     tags: ['Shopify Liquid', 'F&B E-Commerce', 'Time-Slot Checkout', 'AJAX Cart', 'JavaScript'],
     keyTakeaways: [
       'Customized Shopify Liquid for perishable kitchen operations with strict Lunch (11:45am–2:00pm) and Dinner (6:00pm–10:30pm) delivery timeslot selection.',
@@ -541,7 +565,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
   },
   {
     slug: 'hospitality-web-architecture-toratoratora-sg-rooftop-izakaya',
-    title: 'Designing ToraToraTora.sg: Hospitality Brand Experience, Reservations & Cross-Domain Funnels',
+    title: 'Crafting Tora Tora Tora’s Rooftop Izakaya Web Experience & Reservation Funnel',
     subtitle:
       'How we crafted the digital flagship for East Singapore’s rooftop Japanese Izakaya & Sake Bar on Wix Studio—uniting table bookings, private dining, and delivery handoffs.',
     excerpt:
@@ -554,6 +578,12 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     accent: '#EF4444',
     liveUrl: 'https://www.toratoratora.sg/',
     liveDomain: 'toratoratora.sg',
+    heroImage: {
+      src: '/articles/tora-izakaya-web.png',
+      alt: 'Tora Tora Tora Singapore rooftop Japanese izakaya hospitality website',
+      caption:
+        'Tora Tora Tora Singapore — atmospheric rooftop izakaya brand experience and table reservation web platform.',
+    },
     tags: ['Wix Studio', 'Velo', 'Hospitality UX', 'Table Reservations', 'Local SEO', 'Cross-Domain Funnel'],
     keyTakeaways: [
       'Translated the playful, high-energy rooftop atmosphere of Oxley Bizhub 2’s Japanese Izakaya & Sake Bar into a fast, mobile-first hospitality showcase.',
@@ -629,6 +659,12 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     accent: '#EC4899',
     liveUrl: 'https://delish.sg/',
     liveDomain: 'delish.sg',
+    heroImage: {
+      src: '/articles/delish-sg.png',
+      alt: 'Delish Singapore occasion-driven Shopify catering storefront',
+      caption:
+        'Delish Singapore — occasion-driven Shopify Liquid catering storefront optimized for corporate, wedding, and festive orders.',
+    },
     tags: ['Shopify Liquid', 'E-Commerce UX', 'Custom Theme Sections', 'JavaScript', 'Catering Flow'],
     keyTakeaways: [
       'Shifted traditional food-catalog navigation to an occasion-first merchandising model ("The Boardroom", "The Tea Break", "The Home Party", and seasonal holiday collections).',
@@ -707,6 +743,12 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     accent: '#FF5C1A',
     repoName: 'husnizayyin/virals_reels',
     repoUrl: 'https://github.com/husnizayyin/virals_reels',
+    heroImage: {
+      src: '/articles/viralreels-studio.jpg',
+      alt: 'ViralReels Studio local-first 9:16 vertical video and AI captioning workstation',
+      caption:
+        'ViralReels Studio — local-first 9:16 video pipeline combining Whisper.cpp transcription, FFmpeg rendering, and frame-accurate captions.',
+    },
     tags: ['TypeScript', 'Whisper.cpp', 'BullMQ', 'Redis', 'FFmpeg', 'h264_qsv'],
     keyTakeaways: [
       'Eliminated 100% of recurring cloud speech-to-text API costs by running AVX2-optimized whisper.cpp locally.',
@@ -777,6 +819,12 @@ export const videoWorker = new Worker(
     accent: '#0284C7',
     repoName: 'husnizayyin/flutter_mvvm_riverpod',
     repoUrl: 'https://github.com/husnizayyin/flutter_mvvm_riverpod',
+    heroImage: {
+      src: '/articles/flutter-pos-architecture.jpg',
+      alt: 'Flutter Clean Architecture MVVM Riverpod and POS mobile inventory screens',
+      caption:
+        'Flutter Clean Architecture — production mobile POS and inventory patterns comparing MVVM + Riverpod with BLoC.',
+    },
     tags: ['Flutter', 'Dart', 'Riverpod', 'BLoC', 'Firebase', 'Supabase', 'MVVM'],
     keyTakeaways: [
       'MVVM + Riverpod + go_router excels for rapid product bootstrapping with compile-safe dependency injection and minimal boilerplate.',
@@ -844,6 +892,12 @@ export const videoWorker = new Worker(
     liveDomain: 'documentation-malika-go-app.vercel.app',
     repoName: 'husnizayyin/Documentation-MalikaGoApp',
     repoUrl: 'https://github.com/husnizayyin/Documentation-MalikaGoApp',
+    heroImage: {
+      src: '/articles/malikago-api-docs.jpg',
+      alt: 'MalikaGo interactive REST API documentation portal on desktop',
+      caption:
+        'MalikaGo API Documentation — structured REST API contracts and interactive reference portal for logistics and HRIS integrations.',
+    },
     tags: ['React', 'Vite', 'REST API Specs', 'HRIS Workflows', 'Vercel'],
     keyTakeaways: [
       'Organized complex workforce app specs into 9 dedicated domain routes: Login, Home, Attendance, Leave, Request, Approval, History, Employee, and Personal.',
@@ -909,6 +963,12 @@ export const videoWorker = new Worker(
     liveDomain: 'learn-js-v3.vercel.app',
     repoName: 'husnizayyin/LearnJs_v3',
     repoUrl: 'https://github.com/husnizayyin/LearnJs_v3',
+    heroImage: {
+      src: '/articles/learnjs-v3-docker.jpg',
+      alt: 'LearnJS v3 Dockerized full-stack React, Express, and Prisma learning platform',
+      caption:
+        'LearnJS v3 — containerized full-stack TypeScript platform built with React, Express, Prisma, and Docker Compose.',
+    },
     tags: ['React 18', 'Express', 'Prisma ORM', 'MySQL 8', 'Docker Compose', 'Tailwind CSS'],
     keyTakeaways: [
       'Paired Prisma ORM v6 with MySQL 8.0 to maintain strict schema migrations and clean relational queries in Express.',

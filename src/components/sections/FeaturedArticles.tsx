@@ -45,46 +45,52 @@ export function FeaturedArticles() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="group flex flex-col justify-between rounded-[28px] border border-[#ECEEF2] bg-white p-6 transition-all hover:border-[#D0D4DC] hover:shadow-[0_12px_36px_-16px_rgba(17,19,24,0.08)] sm:p-8 dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-700"
+              className="group flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#ECEEF2] bg-white transition-all hover:border-[#D0D4DC] hover:shadow-[0_12px_36px_-16px_rgba(17,19,24,0.08)] dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-700"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#646973] dark:text-zinc-400">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-[#F4F5F7] px-3 py-1 text-[11px] font-medium text-[#111318] dark:bg-zinc-800 dark:text-zinc-200">
-                      {article.category}
+                {article.heroImage && (
+                  <Link
+                    href={`/articles/${article.slug}`}
+                    className="block overflow-hidden border-b border-[#ECEEF2] bg-[#F4F5F7] dark:border-zinc-800/80 dark:bg-zinc-900"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={article.heroImage.src}
+                      alt={article.heroImage.alt}
+                      loading="lazy"
+                      className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </Link>
+                )}
+
+                <div className="p-6 pb-0 sm:p-8 sm:pb-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#646973] dark:text-zinc-400">
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-full bg-[#F4F5F7] px-3 py-1 text-[11px] font-medium text-[#111318] dark:bg-zinc-800 dark:text-zinc-200">
+                        {article.category}
+                      </span>
+                      <span className="text-[11px]">{article.publishedAt}</span>
+                    </div>
+
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                      <Clock className="h-3 w-3" />
+                      {article.readTime}
                     </span>
-                    <span className="text-[11px]">{article.publishedAt}</span>
                   </div>
 
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px]">
-                    <Clock className="h-3 w-3" />
-                    {article.readTime}
-                  </span>
-                </div>
+                  <Link href={`/articles/${article.slug}`} className="mt-5 block">
+                    <h3 className="font-serif text-[24px] font-medium leading-[1.2] tracking-[-0.01em] text-[#111318] transition-opacity group-hover:opacity-75 sm:text-[26px] dark:text-white">
+                      {article.title}
+                    </h3>
+                  </Link>
 
-                <Link href={`/articles/${article.slug}`} className="mt-5 block">
-                  <h3 className="font-serif text-[24px] font-normal leading-[1.2] tracking-[-0.01em] text-[#111318] transition-opacity group-hover:opacity-75 sm:text-[27px] dark:text-white">
-                    {article.title}
-                  </h3>
-                </Link>
-
-                <p className="mt-3 text-[13.5px] leading-[1.68] text-[#525660] dark:text-zinc-400">
-                  {article.excerpt}
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {article.tags.slice(0, 4).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11px] font-medium text-[#525660] dark:bg-zinc-950 dark:text-zinc-400"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  <p className="mt-3 line-clamp-2 text-[13.5px] leading-[1.68] text-[#525660] dark:text-zinc-400">
+                    {article.excerpt}
+                  </p>
                 </div>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#ECEEF2] pt-5 dark:border-zinc-800/80">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#ECEEF2] px-6 py-5 sm:px-8 dark:border-zinc-800/80">
                 {article.liveUrl ? (
                   <a
                     href={article.liveUrl}

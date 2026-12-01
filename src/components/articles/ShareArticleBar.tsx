@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import { Check, Link2, Share2 } from 'lucide-react';
-import { FaLinkedinIn, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
+import { FaInstagram, FaLinkedinIn, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
 import type { Article } from '@/data/articles';
 import { trackEvent } from '@/lib/analytics';
+import { StoryShareModal } from './StoryShareModal';
 
 const SITE_URL = 'https://www.husnizayn.com';
 
@@ -15,6 +16,7 @@ interface ShareArticleBarProps {
 
 export function ShareArticleBar({ article, variant = 'compact' }: ShareArticleBarProps) {
   const [copied, setCopied] = useState(false);
+  const [storyOpen, setStoryOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState(`${SITE_URL}/articles/${article.slug}`);
   const [canNativeShare, setCanNativeShare] = useState(false);
 
@@ -121,6 +123,17 @@ export function ShareArticleBar({ article, variant = 'compact' }: ShareArticleBa
 
         <button
           type="button"
+          onClick={() => setStoryOpen(true)}
+          aria-label="Create 9:16 Instagram Story image"
+          title="Download 9:16 Instagram Story OG Frame"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#111318] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+        >
+          <FaInstagram className="h-3.5 w-3.5" />
+          <span>IG Story 9:16</span>
+        </button>
+
+        <button
+          type="button"
           onClick={handleCopyLink}
           className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E2E5EB] bg-white px-3.5 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-white"
         >
@@ -148,6 +161,12 @@ export function ShareArticleBar({ article, variant = 'compact' }: ShareArticleBa
           </button>
         )}
       </div>
+
+      <StoryShareModal
+        article={article}
+        open={storyOpen}
+        onClose={() => setStoryOpen(false)}
+      />
     </div>
   );
 }
