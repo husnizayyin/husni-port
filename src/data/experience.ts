@@ -234,10 +234,9 @@ export const CAREER_TIMELINE: CareerEntry[] = [
     description:
       'Developed and led high-performance mobile application projects for multi-branch retail operations and customer loyalty ecosystems.',
     highlights: [
-      'Developed and led high-performance mobile application projects using Flutter and React Native, enhancing user engagement.',
-      'Collaborated with cross-functional teams to define application requirements and ensure seamless API integrations.',
-      'Implemented responsive designs, optimizing user experiences across various mobile devices and screen sizes.',
-      'Stayed updated with mobile development trends, incorporating innovative features to improve app functionality.',
+      'Architected and maintained the Daily A Team Flutter app powering attendance, shift schedules, and store ops across branches.',
+      'Built and shipped Triwarna Member and RKM Member apps in React Native with digital member cards, loyalty points, and store catalogs on Google Play.',
+      'Integrated mobile clients with Daily Enterprise (React, Laravel, MS SQL Server & MySQL) for real-time POS and inventory synchronization.',
     ],
     stack: ['Flutter', 'Dart', 'React Native', 'React.js', 'Laravel', 'MS SQL Server', 'MySQL'],
     metrics: [
@@ -278,9 +277,8 @@ export const CAREER_TIMELINE: CareerEntry[] = [
     description:
       'Developed native Android mobile applications using Kotlin with responsive layouts and seamless API integration.',
     highlights: [
-      'Developed mobile applications using Kotlin, enhancing user engagement for online bus ticketing.',
-      'Collaborated with cross-functional teams to define app requirements and ensure seamless API integrations.',
-      'Implemented responsive designs, optimizing user experiences across various Android devices and screen sizes.',
+      'Built the native Kotlin Android Bosbis intercity bus ticketing app with live route lookup and interactive seat selection.',
+      'Integrated RESTful booking and payment APIs with reliable error handling across unstable mobile networks.',
     ],
     stack: ['Kotlin', 'Android SDK', 'Java', 'RESTful APIs'],
     metrics: [

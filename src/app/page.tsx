@@ -1,6 +1,5 @@
 import { Navbar } from '@/components/layout/Navbar';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { AboutPillars } from '@/components/sections/AboutPillars';
 import { CaseStudies } from '@/components/sections/CaseStudies';
 import { FeaturedArticles } from '@/components/sections/FeaturedArticles';
 import { ExperienceTimeline } from '@/components/sections/ExperienceTimeline';
@@ -16,7 +15,6 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <AboutPillars />
         <CaseStudies />
         <FeaturedArticles />
         <ExperienceTimeline />

@@ -1,16 +1,14 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { ArrowUpRight, Flame, GitCommitHorizontal, GitFork, Search, Star, Zap } from 'lucide-react';
+import { motion, useInView } from 'framer-motion';
+import { ArrowUpRight, Flame, GitCommitHorizontal, GitFork, Star, Zap } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import {
   CURATED_REPOSITORIES,
   FALLBACK_CONTRIBUTION_TOTALS,
-  REPO_CATEGORIES,
   type RepositoryItem,
 } from '@/data/repositories';
-import { useAppSound } from '@/context/SoundProvider';
 import { cn } from '@/lib/utils';
 
 interface ContributionDay {
@@ -94,7 +92,6 @@ function useAnimatedNumber(target: number, durationMs = 480) {
 }
 
 export function OpenSourceTelemetry() {
-  const { playSound } = useAppSound();
   const cardRef = useRef<HTMLDivElement>(null);
   const heatmapInView = useInView(cardRef, { once: true, margin: '-80px' });
 
@@ -116,8 +113,6 @@ export function OpenSourceTelemetry() {
   const [spotlightLevel, setSpotlightLevel] = useState<number | null>(null);
 
   const [repos, setRepos] = useState<RepositoryItem[]>(CURATED_REPOSITORIES);
-  const [repoCategory, setRepoCategory] = useState<string>('All');
-  const [search, setSearch] = useState<string>('');
 
   // Hydrate live GitHub contributions & repo stats
   useEffect(() => {
@@ -231,19 +226,7 @@ export function OpenSourceTelemetry() {
   const animatedStreak = useAnimatedNumber(stats.longestStreak, 420);
   const animatedActiveDays = useAnimatedNumber(stats.activeDays, 460);
 
-  const filteredRepos = useMemo(() => {
-    return repos.filter((r) => {
-      const catOk = repoCategory === 'All' || r.category === repoCategory;
-      const q = search.trim().toLowerCase();
-      const searchOk =
-        !q ||
-        r.name.toLowerCase().includes(q) ||
-        r.description.toLowerCase().includes(q) ||
-        r.language.toLowerCase().includes(q) ||
-        r.topics.some((t) => t.toLowerCase().includes(q));
-      return catOk && searchOk;
-    });
-  }, [repos, repoCategory, search]);
+  const pinnedRepos = useMemo(() => repos.slice(0, 4), [repos]);
 
   const levelClasses = [
     'bg-zinc-100 dark:bg-zinc-800/80',
@@ -264,7 +247,7 @@ export function OpenSourceTelemetry() {
     <section
       id="opensource"
       aria-label="GitHub Telemetry and Open Source Repositories"
-      className="border-b border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-900"
+      className="border-b border-zinc-200/80 py-16 sm:py-24 dark:border-zinc-900"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -272,10 +255,10 @@ export function OpenSourceTelemetry() {
           <div>
             <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               <span className="h-2 w-2 rounded-full bg-[#FF5C1A]" />
-              <span>06 / Open Source &amp; GitHub Activity</span>
+              <span>05 / Open Source</span>
             </div>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white">
-              27+ public repositories &amp; 3,766+ commits.
+              GitHub activity &amp; selected repos.
             </h2>
           </div>
 
@@ -283,7 +266,6 @@ export function OpenSourceTelemetry() {
             href="https://github.com/husnizayyin"
             target="_blank"
             rel="noopener noreferrer"
-            onPointerDown={() => playSound('click')}
             className="inline-flex items-center gap-2 self-start rounded-full border border-zinc-200 bg-white px-4 py-2 font-mono text-xs font-medium text-zinc-900 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600"
           >
             <SiGithub className="h-4 w-4" />
@@ -333,7 +315,7 @@ export function OpenSourceTelemetry() {
                   </span>
                 ) : (
                   <span>
-                    Glide over cells for magnetic wave telemetry or switch calendar year
+                    Hover any day to inspect commit count, or switch year
                   </span>
                 )}
               </div>
@@ -349,7 +331,6 @@ export function OpenSourceTelemetry() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onPointerDown={() => playSound('tick')}
                     onClick={() => handleSelectYear(yr)}
                     className={cn(
                       'relative rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors',
@@ -454,7 +435,6 @@ export function OpenSourceTelemetry() {
                             }}
                             onFocus={() => setHoveredCell({ w: wIdx, d: dIdx, day })}
                             onClick={() => {
-                              playSound('tick');
                               setHoveredCell({ w: wIdx, d: dIdx, day });
                             }}
                             style={{
@@ -514,7 +494,6 @@ export function OpenSourceTelemetry() {
                   aria-label={`Highlight contribution intensity level ${lvl}`}
                   onMouseEnter={() => setSpotlightLevel(lvl)}
                   onClick={() => {
-                    playSound('tick');
                     setSpotlightLevel((prev) => (prev === lvl ? null : lvl));
                   }}
                   className={cn(
@@ -529,112 +508,60 @@ export function OpenSourceTelemetry() {
           </div>
         </div>
 
-        {/* Repository Filter + Search Bar */}
-        <div className="mt-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap gap-1.5">
-            {REPO_CATEGORIES.map((cat) => {
-              const active = repoCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onPointerDown={() => playSound('tick')}
-                  onClick={() => setRepoCategory(cat)}
-                  className={cn(
-                    'relative rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors',
-                    active
-                      ? 'text-white dark:text-zinc-950'
-                      : 'border border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="repo-cat-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-zinc-950 dark:bg-white"
-                    />
-                  )}
-                  <span className="relative z-10">{cat}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search repositories..."
-              className="w-full rounded-full border border-zinc-200 bg-white py-2 pl-9 pr-4 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-zinc-600"
-            />
-          </div>
-        </div>
-
-        {/* Curated Repositories Grid */}
-        <motion.div layout className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filteredRepos.map((repo) => (
-              <motion.a
-                layout
-                key={repo.name}
-                href={repo.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                whileHover={{ y: -4 }}
-                onPointerDown={() => playSound('click')}
-                className="group flex flex-col justify-between rounded-3xl border border-zinc-200/80 bg-white p-6 transition-colors hover:border-zinc-400 dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:hover:border-zinc-600"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-[#FF5C1A]">
-                      {repo.language}
-                    </span>
-                    <div className="flex items-center gap-3 font-mono text-xs text-zinc-500">
-                      {repo.stars > 0 && (
-                        <span className="inline-flex items-center gap-1">
-                          <Star className="h-3 w-3" />
-                          {repo.stars}
-                        </span>
-                      )}
-                      {repo.forks > 0 && (
-                        <span className="inline-flex items-center gap-1">
-                          <GitFork className="h-3 w-3" />
-                          {repo.forks}
-                        </span>
-                      )}
-                      <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:group-hover:text-white" />
-                    </div>
+        {/* Curated 4 Pinned Repositories */}
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {pinnedRepos.map((repo) => (
+            <a
+              key={repo.name}
+              href={repo.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col justify-between rounded-3xl border border-zinc-200/80 bg-white p-6 transition-colors hover:border-zinc-400 dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-600"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold text-[#FF5C1A]">
+                    {repo.language}
+                  </span>
+                  <div className="flex items-center gap-3 font-mono text-xs text-zinc-500">
+                    {repo.stars > 0 && (
+                      <span className="inline-flex items-center gap-1">
+                        <Star className="h-3 w-3" />
+                        {repo.stars}
+                      </span>
+                    )}
+                    {repo.forks > 0 && (
+                      <span className="inline-flex items-center gap-1">
+                        <GitFork className="h-3 w-3" />
+                        {repo.forks}
+                      </span>
+                    )}
+                    <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:group-hover:text-white" />
                   </div>
-
-                  <h3 className="mt-3 font-mono text-base font-semibold text-zinc-950 group-hover:text-[#FF5C1A] dark:text-white">
-                    {repo.name}
-                  </h3>
-
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {repo.description}
-                  </p>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-zinc-100 pt-4 dark:border-zinc-800/80">
-                  {repo.topics.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
-                    >
-                      #{t}
-                    </span>
-                  ))}
-                </div>
-              </motion.a>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                <h3 className="mt-3 font-mono text-base font-semibold text-zinc-950 group-hover:text-[#FF5C1A] dark:text-white">
+                  {repo.name}
+                </h3>
+
+                <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {repo.description}
+                </p>
+              </div>
+
+              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-zinc-100 pt-4 dark:border-zinc-800/80">
+                {repo.topics.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                  >
+                    #{t}
+                  </span>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

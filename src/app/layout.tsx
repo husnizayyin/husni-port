@@ -5,8 +5,6 @@ import '@/components/iso/iso.css';
 import '@/components/iso/husni-iso.css';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeProvider';
-import { SoundProvider } from '@/context/SoundProvider';
-import { CustomCursor } from '@/components/ui/CustomCursor';
 import { RouteAnalyticsTracker } from '@/components/analytics/RouteAnalyticsTracker';
 import { PROFILE } from '@/data/profile';
 
@@ -201,11 +199,8 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
           Skip to main content
         </a>
         <ThemeProvider>
-          <SoundProvider>
-            <RouteAnalyticsTracker />
-            <CustomCursor />
-            {children}
-          </SoundProvider>
+          <RouteAnalyticsTracker />
+          {children}
         </ThemeProvider>
       </body>
     </html>

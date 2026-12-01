@@ -4,11 +4,9 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
-import { useAppSound } from '@/context/SoundProvider';
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const { playSound } = useAppSound();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -19,7 +17,6 @@ export function ThemeToggle() {
 
   const handleToggle = () => {
     const nextIsDark = !isDark;
-    playSound(nextIsDark ? 'dark' : 'light');
     setTheme(nextIsDark ? 'dark' : 'light');
   };
 

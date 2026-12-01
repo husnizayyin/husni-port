@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUp, ArrowUpRight, FileText } from 'lucide-react';
@@ -8,8 +8,6 @@ import { SiGithub } from 'react-icons/si';
 import { FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import { PROFILE } from '@/data/profile';
 import { SoundButton } from '@/components/ui/SoundButton';
-import { useAppSound } from '@/context/SoundProvider';
-import { getJakartaTime } from '@/lib/utils';
 
 const PLATFORM_STYLES: Record<
   (typeof PROFILE.socials)[number]['id'],
@@ -33,10 +31,10 @@ const PLATFORM_STYLES: Record<
 };
 
 const FOOTER_LINKS = [
-  { label: 'Capabilities', href: '/#about' },
-  { label: 'Case Studies', href: '/#work' },
+  { label: 'Work', href: '/#work' },
   { label: 'Articles', href: '/articles' },
   { label: 'Experience', href: '/#experience' },
+  { label: 'Stack', href: '/#stack' },
   { label: 'GitHub', href: '/#opensource' },
 ] as const;
 
@@ -45,19 +43,7 @@ export function Footer({
 }: {
   contactFigure?: React.ReactNode;
 }) {
-  const { playSound } = useAppSound();
-  const [clock, setClock] = useState<string>('--:--:--');
-
-  useEffect(() => {
-    setClock(getJakartaTime());
-    const timer = window.setInterval(() => {
-      setClock(getJakartaTime());
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
   const handleBackToTop = () => {
-    playSound('tick');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -70,11 +56,11 @@ export function Footer({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Asymmetric Editorial Contact Grid */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          {/* Left Column (6 cols): Direct Pitch, Primary Action & Compact Spec Ledger */}
+          {/* Left Column (6 cols): Direct Pitch & Clean Actions */}
           <div className="lg:col-span-6">
             <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               <span className="h-2 w-2 rounded-full bg-[#FF5C1A]" />
-              <span>07 / Contact</span>
+              <span>06 / Contact</span>
             </div>
 
             <h2 className="mt-4 max-w-xl text-3xl font-bold leading-[1.12] tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white">
@@ -82,17 +68,16 @@ export function Footer({
             </h2>
 
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
-              Open to full-time software engineering roles and select technical engagements across web platforms, iOS/Android mobile applications, and internal enterprise systems.
+              Open to full-time software engineering roles and select technical engagements across web platforms, iOS/Android apps, and enterprise systems. Remote global with APAC &amp; EU overlap.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <SoundButton
                 href={`mailto:${PROFILE.email}`}
                 variant="primary"
-                soundVariant="click"
                 className="w-full sm:w-auto"
               >
-                <span>Send an Email</span>
+                <span>{PROFILE.email}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </SoundButton>
 
@@ -101,60 +86,36 @@ export function Footer({
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="secondary"
-                soundVariant="open"
                 className="w-full sm:w-auto"
               >
                 <FileText className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
-                <span>Curriculum Vitae (PDF)</span>
+                <span>CV (PDF)</span>
               </SoundButton>
             </div>
 
-            <dl className="mt-8 divide-y divide-zinc-200/80 overflow-hidden rounded-2xl border border-zinc-200/90 bg-zinc-50/50 dark:divide-zinc-800/80 dark:border-zinc-800/90 dark:bg-zinc-900/35">
-              <div className="flex items-center justify-between gap-4 px-5 py-3.5">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Base &amp; Time
-                </dt>
-                <dd className="text-right font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100">
-                  {PROFILE.location} · {clock} {PROFILE.timezone}
-                </dd>
-              </div>
-
-              <div className="flex items-center justify-between gap-4 px-5 py-3.5">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Engagement
-                </dt>
-                <dd className="text-right text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                  Remote Global · APAC &amp; EU Overlap
-                </dd>
-              </div>
-
-              <div className="flex items-center justify-between gap-4 px-5 py-3">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Profiles
-                </dt>
-                <dd className="flex items-center gap-2">
-                  {PROFILE.socials.map((s) => {
-                    const { Icon, hoverClass } = PLATFORM_STYLES[s.id];
-                    return (
-                      <motion.a
-                        key={s.id}
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={s.label}
-                        title={s.label}
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.95 }}
-                        onPointerDown={() => playSound('tick')}
-                        className={`flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 ${hoverClass}`}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </motion.a>
-                    );
-                  })}
-                </dd>
-              </div>
-            </dl>
+            <div className="mt-7 flex items-center gap-2.5">
+              {PROFILE.socials.map((s) => {
+                const { Icon, hoverClass } = PLATFORM_STYLES[s.id];
+                return (
+                  <motion.a
+                    key={s.id}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    title={s.label}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 ${hoverClass}`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </motion.a>
+                );
+              })}
+              <span className="ml-2 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+                Use the macro-pad to check timezone overlap or copy email →
+              </span>
+            </div>
           </div>
 
           {/* Right Column (6 cols): CNC HZ Macro-Pad & Timezone Console */}
@@ -179,7 +140,6 @@ export function Footer({
               <Link
                 key={item.label}
                 href={item.href}
-                onPointerDown={() => playSound('tick')}
                 className="transition-colors hover:text-zinc-950 dark:hover:text-white"
               >
                 {item.label}

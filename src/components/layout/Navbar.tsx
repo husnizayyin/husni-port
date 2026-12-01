@@ -3,10 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Volume2, VolumeX, Menu, X, ArrowUpRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '@/data/profile';
-import { useAppSound } from '@/context/SoundProvider';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { cn } from '@/lib/utils';
 
@@ -15,17 +14,9 @@ export function Navbar() {
   const isHome = pathname === '/';
   const isArticlesRoute = pathname?.startsWith('/articles');
 
-  const { soundEnabled, toggleSound, playSound } = useAppSound();
   const [activeSection, setActiveSection] = useState<string>('');
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,25 +53,24 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Scroll Velocity Hairline */}
-      <motion.div
-        style={{ scaleX }}
-        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#FF5C1A] via-[#7B6CF6] to-[#3FA98A]"
+      {/* Desktop Soft Top Fade Curtain behind floating bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-30 hidden h-20 bg-gradient-to-b from-white via-white/80 to-transparent lg:block dark:from-[#09090B] dark:via-[#09090B]/80 dark:to-transparent"
       />
 
-      <header className="fixed inset-x-0 top-4 z-40 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <header className="fixed inset-x-0 top-0 z-40 lg:top-4 lg:mx-auto lg:max-w-7xl lg:px-8">
         <div
           className={cn(
-            'flex items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-300 sm:px-5',
+            'flex items-center justify-between border-b px-4 py-2.5 transition-all duration-300 sm:px-6 lg:rounded-full lg:border lg:px-5',
             scrolled
-              ? 'border-zinc-200/90 bg-white/85 shadow-editorial-light backdrop-blur-xl dark:border-zinc-800/90 dark:bg-zinc-950/85 dark:shadow-editorial-dark'
-              : 'border-zinc-200/60 bg-white/70 backdrop-blur-md dark:border-zinc-800/60 dark:bg-zinc-950/70'
+              ? 'border-zinc-200/90 bg-white/95 shadow-sm backdrop-blur-xl lg:bg-white/90 lg:shadow-editorial-light dark:border-zinc-800/90 dark:bg-[#09090B]/95 lg:dark:bg-zinc-950/90 lg:dark:shadow-editorial-dark'
+              : 'border-zinc-200/70 bg-white/90 backdrop-blur-md lg:border-zinc-200/60 lg:bg-white/80 dark:border-zinc-800/70 dark:bg-[#09090B]/90 lg:dark:border-zinc-800/60 lg:dark:bg-zinc-950/80'
           )}
         >
           {/* Brand Signature */}
           <Link
             href={isHome ? '#top' : '/'}
-            onPointerDown={() => playSound('tick')}
             onClick={() => setActiveSection('')}
             className="group flex items-center gap-2.5"
           >
@@ -91,13 +81,13 @@ export function Navbar() {
               <span className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-white">
                 {PROFILE.shortName}
               </span>
-              <span className="hidden text-[11px] text-zinc-500 sm:block dark:text-zinc-400">
+              <span className="hidden font-mono text-[10px] uppercase tracking-wider text-zinc-500 sm:block dark:text-zinc-400">
                 Software Engineer
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation Pills */}
+          {/* Desktop Navigation */}
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {NAV_ITEMS.map((item) => {
               const isArticlesItem = item.id === 'articles';
@@ -114,7 +104,6 @@ export function Navbar() {
                 <Link
                   key={item.id}
                   href={href}
-                  onPointerDown={() => playSound('tick')}
                   onClick={() => {
                     if (!isArticlesItem && isHome) setActiveSection(item.id);
                   }}
@@ -138,40 +127,13 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Controls: Audio Feedback Toggle + Theme Switch + Hire CTA */}
+          {/* Controls: Theme Switch + Contact CTA */}
           <div className="flex items-center gap-2">
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.92 }}
-              onClick={toggleSound}
-              aria-label={soundEnabled ? 'Mute UI sounds' : 'Enable UI sounds'}
-              title={soundEnabled ? 'UI Sound Effects: ON' : 'UI Sound Effects: MUTED'}
-              className={cn(
-                'flex h-9 items-center gap-1.5 rounded-full border px-3 font-mono text-[11px] font-medium transition-colors max-[359px]:hidden',
-                soundEnabled
-                  ? 'border-zinc-200 bg-zinc-100/90 text-zinc-900 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
-                  : 'border-zinc-200/70 bg-transparent text-zinc-400 hover:text-zinc-700 dark:border-zinc-800/70 dark:text-zinc-500 dark:hover:text-zinc-300'
-              )}
-            >
-              {soundEnabled ? (
-                <>
-                  <Volume2 className="h-3.5 w-3.5 text-[#FF5C1A]" />
-                  <span className="hidden sm:inline">SFX</span>
-                </>
-              ) : (
-                <>
-                  <VolumeX className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">MUTE</span>
-                </>
-              )}
-            </motion.button>
-
             <ThemeToggle />
 
             <Link
               href={isHome ? '#contact' : '/#contact'}
-              onPointerDown={() => playSound('click')}
-              className="hidden items-center gap-1 rounded-full bg-zinc-950 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800 md:inline-flex lg:hidden xl:inline-flex dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+              className="hidden items-center gap-1 rounded-full bg-zinc-950 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800 sm:inline-flex dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -180,7 +142,6 @@ export function Navbar() {
             <button
               type="button"
               aria-label="Toggle mobile menu"
-              onPointerDown={() => playSound('tick')}
               onClick={() => setMobileOpen((v) => !v)}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 lg:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
             >
@@ -193,42 +154,40 @@ export function Navbar() {
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.98 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-zinc-200 bg-white/95 p-4 shadow-editorial-light backdrop-blur-xl lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95 dark:shadow-editorial-dark"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+              className="border-b border-zinc-200 bg-white/95 px-4 py-4 shadow-lg backdrop-blur-xl lg:hidden dark:border-zinc-800 dark:bg-[#09090B]/95"
             >
-              <div className="grid grid-cols-2 gap-2">
+              <nav aria-label="Mobile" className="flex flex-col gap-1">
                 {NAV_ITEMS.map((item) => {
-                  const href =
-                    item.id === 'articles'
-                      ? '/articles'
-                      : isHome
-                        ? `#${item.id}`
-                        : `/#${item.id}`;
+                  const isArticlesItem = item.id === 'articles';
+                  const href = isArticlesItem
+                    ? '/articles'
+                    : isHome
+                      ? `#${item.id}`
+                      : `/#${item.id}`;
                   return (
                     <Link
                       key={item.id}
                       href={href}
-                      onPointerDown={() => playSound('tick')}
                       onClick={() => setMobileOpen(false)}
-                      className="rounded-2xl border border-zinc-100 bg-zinc-50/70 px-4 py-3 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/70 dark:text-zinc-100"
+                      className="rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white"
                     >
                       {item.label}
                     </Link>
                   );
                 })}
-              </div>
-              <Link
-                href={isHome ? '#contact' : '/#contact'}
-                onPointerDown={() => playSound('click')}
-                onClick={() => setMobileOpen(false)}
-                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-2xl bg-zinc-950 py-3 text-sm font-medium text-white dark:bg-white dark:text-zinc-950"
-              >
-                <span>Start a Conversation</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
+                <Link
+                  href={isHome ? '#contact' : '/#contact'}
+                  onClick={() => setMobileOpen(false)}
+                  className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white dark:bg-white dark:text-zinc-950"
+                >
+                  <span>Let&apos;s Talk</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </nav>
             </motion.div>
           )}
         </AnimatePresence>

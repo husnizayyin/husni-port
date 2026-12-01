@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import type { Article } from '@/data/articles';
-import { useAppSound } from '@/context/SoundProvider';
 import { SoundButton } from '@/components/ui/SoundButton';
 import { trackEvent } from '@/lib/analytics';
 import { ShareArticleBar } from './ShareArticleBar';
@@ -25,7 +24,6 @@ interface ArticleDetailClientProps {
 }
 
 export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailClientProps) {
-  const { playSound } = useAppSound();
   const [copiedFile, setCopiedFile] = useState<string | null>(null);
   const hasTrackedRead75 = useRef(false);
 
@@ -61,7 +59,6 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
   }, [article.slug, article.title, article.category, article.readTime, article.publishedIso]);
 
   const handleCopySnippet = async (filename: string, code: string) => {
-    playSound('tick');
     trackEvent('article_code_copy', {
       article_slug: article.slug,
       code_filename: filename,
@@ -81,7 +78,6 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/articles"
-          onPointerDown={() => playSound('tick')}
           className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -374,7 +370,6 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
           </h2>
           <Link
             href="/articles"
-            onPointerDown={() => playSound('tick')}
             className="text-xs font-semibold text-[#FF5C1A] hover:underline"
           >
             Browse all →
@@ -386,7 +381,6 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
             <Link
               key={rel.slug}
               href={`/articles/${rel.slug}`}
-              onPointerDown={() => playSound('click')}
               className="group rounded-3xl border border-zinc-200/90 bg-white p-6 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600"
             >
               <div className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">

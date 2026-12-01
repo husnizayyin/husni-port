@@ -6,11 +6,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, Clock, Globe, Search } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { ARTICLE_CATEGORIES, getSortedArticles } from '@/data/articles';
-import { useAppSound } from '@/context/SoundProvider';
 import { cn } from '@/lib/utils';
 
 export function ArticlesIndexClient() {
-  const { playSound } = useAppSound();
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [query, setQuery] = useState<string>('');
 
@@ -38,7 +36,6 @@ export function ArticlesIndexClient() {
       <div className="mb-8">
         <Link
           href="/"
-          onPointerDown={() => playSound('tick')}
           className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -68,7 +65,6 @@ export function ArticlesIndexClient() {
                 <button
                   key={cat}
                   type="button"
-                  onPointerDown={() => playSound('tick')}
                   onClick={() => setSelectedCategory(cat)}
                   className={cn(
                     'relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
@@ -146,7 +142,6 @@ export function ArticlesIndexClient() {
 
                 <Link
                   href={`/articles/${article.slug}`}
-                  onPointerDown={() => playSound('click')}
                   className="mt-4 block"
                 >
                   <h2 className="text-xl font-bold leading-snug tracking-tight text-zinc-950 transition-colors group-hover:text-[#FF5C1A] sm:text-2xl dark:text-white dark:group-hover:text-[#FF7844]">
@@ -177,7 +172,6 @@ export function ArticlesIndexClient() {
                       href={article.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onPointerDown={() => playSound('tick')}
                       className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-600 transition-colors hover:text-[#FF5C1A] dark:text-zinc-400 dark:hover:text-[#FF7844]"
                     >
                       <Globe className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
@@ -188,7 +182,6 @@ export function ArticlesIndexClient() {
                       href={article.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onPointerDown={() => playSound('tick')}
                       className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                     >
                       <SiGithub className="h-3.5 w-3.5" />
@@ -199,7 +192,6 @@ export function ArticlesIndexClient() {
 
                 <Link
                   href={`/articles/${article.slug}`}
-                  onPointerDown={() => playSound('click')}
                   className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                 >
                   <span>Read Full Article</span>

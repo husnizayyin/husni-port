@@ -1,50 +1,50 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { TECH_CATEGORIES, TECH_STACK, type TechCategory } from '@/data/techStack';
 import {
   setBenchCategory,
   triggerBenchTech,
   useWorkstationState,
 } from '@/components/figures/workstation-bench/store';
-import { useAppSound } from '@/context/SoundProvider';
 import { cn } from '@/lib/utils';
 
+const GROUPED_CATEGORIES = TECH_CATEGORIES.filter((c) => c.id !== 'all');
+
 export function TechMatrix({ benchFigure }: { benchFigure?: React.ReactNode }) {
-  const { playSound } = useAppSound();
   const [activeCategory, setActiveCategory] = useState<TechCategory>('all');
   const { techName: selectedTech } = useWorkstationState();
-
-  const filteredStack = useMemo(() => {
-    if (activeCategory === 'all') return TECH_STACK;
-    return TECH_STACK.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
 
   const handleSelectCategory = (catId: TechCategory) => {
     setActiveCategory(catId);
     setBenchCategory(catId);
   };
 
+  const visibleGroups =
+    activeCategory === 'all'
+      ? GROUPED_CATEGORIES
+      : GROUPED_CATEGORIES.filter((c) => c.id === activeCategory);
+
   return (
     <section
       id="stack"
       aria-label="Technology Stack"
-      className="border-b border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-900"
+      className="border-b border-zinc-200/80 py-16 sm:py-24 dark:border-zinc-900"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               <span className="h-2 w-2 rounded-full bg-[#7B6CF6]" />
-              <span>05 / Technical Skills &amp; Tools</span>
+              <span>04 / Stack &amp; Bench</span>
             </div>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white">
-              Technologies &amp; tools I work with.
+              Core stack &amp; daily bench.
             </h2>
           </div>
 
-          {/* Filter Pills with Framer Motion layoutId */}
+          {/* Filter Pills synced to Fig 01 */}
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter technologies">
             {TECH_CATEGORIES.map((cat) => {
               const active = activeCategory === cat.id;
@@ -54,7 +54,6 @@ export function TechMatrix({ benchFigure }: { benchFigure?: React.ReactNode }) {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onPointerDown={() => playSound('tick')}
                   onClick={() => handleSelectCategory(cat.id)}
                   className={cn(
                     'relative rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors',
@@ -77,61 +76,54 @@ export function TechMatrix({ benchFigure }: { benchFigure?: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Interactive Isometric Developer Workstation, Mobile Dock & Server Blade */}
+        {/* Interactive Isometric Developer Workstation */}
         {benchFigure ? <div className="mt-10">{benchFigure}</div> : null}
 
-        {/* Spring-Animated Tech Grid (Synced with Workstation Bench) */}
-        <motion.div
-          layout
-          className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredStack.map((tech) => {
-              const Icon = tech.Icon;
-              const isSelected = selectedTech === tech.name;
-              return (
-                <motion.button
-                  layout
-                  type="button"
-                  key={tech.name}
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  whileHover={{ y: -3 }}
-                  onPointerDown={() => playSound('tick')}
-                  onClick={() => triggerBenchTech(tech.name, activeCategory)}
-                  className={cn(
-                    'group flex items-center gap-3.5 rounded-2xl border p-4 text-left transition-colors',
-                    isSelected
-                      ? 'border-[#FF5C1A] bg-orange-50/50 dark:border-[#FF5C1A] dark:bg-orange-950/20'
-                      : 'border-zinc-200/80 bg-white hover:border-zinc-400 dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:hover:border-zinc-600'
-                  )}
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-100 bg-zinc-50 transition-transform group-hover:scale-110 dark:border-zinc-800 dark:bg-zinc-950">
-                    <Icon
-                      className="h-5 w-5 transition-colors"
-                      style={{
-                        color:
-                          tech.color === '#18181B'
-                            ? 'currentColor'
-                            : tech.color,
-                      }}
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      {tech.name}
-                    </div>
-                    <div className="truncate font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-                      {tech.role}
-                    </div>
-                  </div>
-                </motion.button>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+        {/* Clean Technical Spec Ledger (Replaces cluttered 33-card grid) */}
+        <div className="mt-8 divide-y divide-zinc-200/80 overflow-hidden rounded-3xl border border-zinc-200/90 bg-white dark:divide-zinc-800/80 dark:border-zinc-800/90 dark:bg-zinc-900/50">
+          {visibleGroups.map((group) => {
+            const items = TECH_STACK.filter((item) => item.category === group.id);
+            return (
+              <div
+                key={group.id}
+                className="grid grid-cols-1 gap-3 px-5 py-4 sm:px-6 sm:py-5 lg:grid-cols-12 lg:items-center"
+              >
+                <div className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-zinc-500 lg:col-span-3 dark:text-zinc-400">
+                  {group.label}
+                </div>
+                <div className="flex flex-wrap gap-2 lg:col-span-9">
+                  {items.map((tech) => {
+                    const Icon = tech.Icon;
+                    const isSelected = selectedTech === tech.name;
+                    return (
+                      <button
+                        key={tech.name}
+                        type="button"
+                        onClick={() => triggerBenchTech(tech.name, tech.category)}
+                        title={tech.role}
+                        className={cn(
+                          'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+                          isSelected
+                            ? 'border-[#FF5C1A] bg-orange-50 text-zinc-950 dark:border-[#FF5C1A] dark:bg-orange-950/30 dark:text-white'
+                            : 'border-zinc-200/90 bg-zinc-50/80 text-zinc-800 hover:border-zinc-400 hover:bg-white dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-200 dark:hover:border-zinc-600'
+                        )}
+                      >
+                        <Icon
+                          className="h-3.5 w-3.5 shrink-0"
+                          style={{
+                            color:
+                              tech.color === '#18181B' ? 'currentColor' : tech.color,
+                          }}
+                        />
+                        <span>{tech.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

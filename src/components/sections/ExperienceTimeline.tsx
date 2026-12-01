@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { CAREER_TIMELINE } from '@/data/experience';
 import { PROFILE } from '@/data/profile';
-import { useAppSound } from '@/context/SoundProvider';
 import { asksForStillness } from '@/components/iso/react/live';
 import { cn } from '@/lib/utils';
 
@@ -45,7 +44,6 @@ function settle(state: SettleVal, target: number, dt: number, seconds: number, c
 const MOBILE_YEAR_SHORT = ['Now', "'25", "'22", "'20", "'19"] as const;
 
 export function ExperienceTimeline() {
-  const { playSound } = useAppSound();
   const [activeIdx, setActiveIdx] = useState<number>(0);
   const [direction, setDirection] = useState<number>(1);
   const activeIdxRef = useRef<number>(0);
@@ -230,7 +228,6 @@ export function ExperienceTimeline() {
     (nextIdx: number) => {
       const count = CAREER_TIMELINE.length;
       const bounded = ((nextIdx % count) + count) % count;
-      playSound('tick');
 
       if (typeof window !== 'undefined' && window.innerWidth >= 1024 && trackRef.current) {
         const track = trackRef.current;
@@ -248,7 +245,7 @@ export function ExperienceTimeline() {
         setActiveIdx(bounded);
       }
     },
-    [playSound]
+    []
   );
 
   const handleStageKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -287,7 +284,7 @@ export function ExperienceTimeline() {
               <div className="max-w-2xl">
                 <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   <span className="h-2 w-2 rounded-full bg-[#3FA98A]" />
-                  <span>04 / Work Experience</span>
+                  <span>03 / Career</span>
                 </div>
                 <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white">
                   Professional career &amp; experience.
@@ -297,8 +294,8 @@ export function ExperienceTimeline() {
                 </p>
               </div>
 
-              {/* Compact Desktop Step Controls */}
-              <div className="hidden items-center gap-2 sm:flex">
+              {/* Single Unified Step Controls (Mobile, Tablet & Desktop) */}
+              <div className="flex items-center gap-2">
                 <span className="mr-1 font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500">
                   0{activeIdx + 1} / 0{CAREER_TIMELINE.length}
                 </span>
@@ -306,7 +303,7 @@ export function ExperienceTimeline() {
                   type="button"
                   aria-label="Previous role"
                   onClick={() => selectRole(activeIdx - 1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 active:scale-95 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -314,7 +311,7 @@ export function ExperienceTimeline() {
                   type="button"
                   aria-label="Next role"
                   onClick={() => selectRole(activeIdx + 1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 active:scale-95 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -322,38 +319,10 @@ export function ExperienceTimeline() {
             </div>
 
             {/* Mobile / Tablet 5-Stop Interactive Timeline Rail (< lg) */}
-            <div className="mt-7 lg:hidden">
-              {/* Top Thumb Controls + Active Counter */}
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[10.5px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Tap stop or swipe card
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <span className="mr-1 font-mono text-[11px] font-semibold tabular-nums text-zinc-700 dark:text-zinc-300">
-                    0{activeIdx + 1} / 0{CAREER_TIMELINE.length}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Previous role"
-                    onClick={() => selectRole(activeIdx - 1)}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 active:scale-95 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next role"
-                    onClick={() => selectRole(activeIdx + 1)}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 active:scale-95 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
+            <div className="mt-6 lg:hidden">
               {/* Full-Width 5-Stop Visual Progress Rail */}
               <div
-                className="relative mt-3.5 rounded-2xl border border-zinc-200/85 bg-zinc-50/80 px-4 py-3.5 dark:border-zinc-800/85 dark:bg-zinc-900/55"
+                className="relative rounded-2xl border border-zinc-200/85 bg-zinc-50/80 px-4 py-3.5 dark:border-zinc-800/85 dark:bg-zinc-900/55"
                 role="tablist"
                 aria-label="Career timeline stops"
               >

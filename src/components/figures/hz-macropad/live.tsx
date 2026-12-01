@@ -10,7 +10,6 @@ import {
   type Spring,
 } from '@/components/iso/react/live';
 import { PROFILE } from '@/data/profile';
-import { useAppSound } from '@/context/SoundProvider';
 import { encoderPointerOf } from './geometry';
 import { HEIGHT, KEY_PRESS_VEC, KNOB_CENTER, KNOB_TOP, WIDTH, at } from './view';
 
@@ -80,7 +79,6 @@ export function HzMacropadLive({
   chassis,
   keys,
 }: HzMacropadLiveProps) {
-  const { playSound } = useAppSound();
   const { anchor, say } = useReadout<HTMLDivElement>();
   const stageRef = React.useRef<HTMLDivElement | null>(null);
   const inView = useInView(stageRef);
@@ -220,34 +218,28 @@ export function HzMacropadLive({
       startAnimLoop();
 
       if (index === 0) {
-        playSound('click');
         updateLitMonogram('h');
         flashStatus('3D H · HUSNI ZAYYIN');
       } else if (index === 1) {
-        playSound('click');
         updateLitMonogram('z');
         flashStatus('3D Z · SOFTWARE ENG');
       } else if (index === 2) {
-        playSound('tick');
         selectZone(zoneIdxRef.current + 1);
       } else if (index === 3) {
-        playSound('click');
         if (typeof navigator !== 'undefined' && navigator.clipboard) {
           navigator.clipboard.writeText(PROFILE.email).catch(() => {});
         }
         flashStatus('EMAIL COPIED ✓', 3200);
       } else if (index === 4) {
-        playSound('tick');
         flashStatus('@HUSNIZAYYIN · 27+ REPOS');
       } else if (index === 5) {
-        playSound('open');
         flashStatus('SCROLLING TO TOP ↑');
         if (typeof window !== 'undefined') {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       }
     },
-    [flashStatus, playSound, selectZone, startAnimLoop, updateLitMonogram]
+    [flashStatus, selectZone, startAnimLoop, updateLitMonogram]
   );
 
   // Bind DOM elements once
@@ -285,7 +277,6 @@ export function HzMacropadLive({
 
     const nearestIdx = clamped < -15 ? 0 : clamped < 50 ? 1 : 2;
     if (nearestIdx !== zoneIdxRef.current) {
-      playSound('tick');
       zoneIdxRef.current = nearestIdx;
       syncOledText();
     }
@@ -335,11 +326,9 @@ export function HzMacropadLive({
       triggerMacroKey(1);
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      playSound('tick');
       selectZone(zoneIdxRef.current + 1);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      playSound('tick');
       selectZone(zoneIdxRef.current - 1);
     }
   };

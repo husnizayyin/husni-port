@@ -3,7 +3,6 @@
 import * as React from 'react';
 import { IsoFigure } from '@/components/iso/react/draw';
 import { asksForStillness, useInView, useReadout } from '@/components/iso/react/live';
-import { useAppSound } from '@/context/SoundProvider';
 import {
   CATEGORY_SPECS,
   useWorkstationState,
@@ -65,7 +64,6 @@ export function WorkstationLive({
   mobile,
   keyboard,
 }: WorkstationLiveProps) {
-  const { playSound } = useAppSound();
   const benchState = useWorkstationState();
   const { anchor, say } = useReadout<HTMLDivElement>();
   const stageRef = React.useRef<HTMLDivElement | null>(null);
@@ -352,14 +350,13 @@ export function WorkstationLive({
       const idx = Number(keyGroup.getAttribute('data-key'));
       const code = keyCodes[idx];
       if (!code) return;
-      playSound('tick');
       pauseTourBriefly();
       typingQueueRef.current = '';
       pressKeyByCode(code, 0.11);
       if (code === 'Backspace') {
         typedLineRef.current = typedLineRef.current.slice(0, -1);
       } else if (code === 'Enter') {
-        typedLineRef.current = '';
+        executeTerminalLine();
       } else if (code.length === 1 && typedLineRef.current.length < MAX_CMD_LEN) {
         typedLineRef.current += code;
       }
@@ -371,11 +368,47 @@ export function WorkstationLive({
     const unitGroup = targetEl.closest('[data-unit]');
     if (unitGroup) {
       const unit = unitGroup.getAttribute('data-unit');
-      playSound('click');
       if (unit === 'mobile') runSpecCommand(CATEGORY_SPECS.mobile);
       else if (unit === 'server') runSpecCommand(CATEGORY_SPECS.backend);
       else runSpecCommand(CATEGORY_SPECS.frontend);
     }
+  };
+
+  const executeTerminalLine = () => {
+    const raw = typedLineRef.current.trim().toLowerCase();
+    if (!raw || raw === 'clear') {
+      typedLineRef.current = '';
+      return;
+    }
+    if (raw === 'help') {
+      currentSpecRef.current = {
+        ...currentSpecRef.current,
+        portLabel: 'try: web · mobile · backend · cloud',
+      };
+      typedLineRef.current = '';
+      return;
+    }
+    if (raw.includes('mob') || raw.includes('flut')) {
+      runSpecCommand(CATEGORY_SPECS.mobile);
+      return;
+    }
+    if (raw.includes('back') || raw.includes('api') || raw.includes('lara')) {
+      runSpecCommand(CATEGORY_SPECS.backend);
+      return;
+    }
+    if (raw.includes('web') || raw.includes('front') || raw.includes('next')) {
+      runSpecCommand(CATEGORY_SPECS.frontend);
+      return;
+    }
+    if (raw.includes('cloud') || raw.includes('dock') || raw.includes('dev')) {
+      runSpecCommand(CATEGORY_SPECS.tools);
+      return;
+    }
+    currentSpecRef.current = {
+      ...currentSpecRef.current,
+      portLabel: `ran "${raw.slice(0, 18)}" (ok)`,
+    };
+    typedLineRef.current = '';
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -384,7 +417,6 @@ export function WorkstationLive({
 
     if (e.key === 'Backspace') {
       e.preventDefault();
-      playSound('tick');
       pauseTourBriefly();
       typingQueueRef.current = '';
       pressKeyByCode('Backspace', 0.1);
@@ -396,11 +428,10 @@ export function WorkstationLive({
 
     if (e.key === 'Enter') {
       e.preventDefault();
-      playSound('click');
       pauseTourBriefly();
       typingQueueRef.current = '';
       pressKeyByCode('Enter', 0.12);
-      typedLineRef.current = '';
+      executeTerminalLine();
       syncScreenDom();
       startLoop();
       return;
@@ -408,7 +439,6 @@ export function WorkstationLive({
 
     if (e.key.length === 1) {
       e.preventDefault();
-      playSound('tick');
       pauseTourBriefly();
       typingQueueRef.current = '';
       if (typedLineRef.current.length >= MAX_CMD_LEN) {
@@ -429,10 +459,10 @@ export function WorkstationLive({
       }}
       tabIndex={0}
       role="application"
-      aria-label="Interactive developer workstation: click any device, keycap, or type commands"
+      aria-label="Interactive developer workstation: click any device, keycap, or type commands like help, web, mobile, backend"
       onClick={handleStageClick}
       onKeyDown={handleKeyDown}
-      className="wb-stage"
+      className="wb-stage focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF5C1A]/50"
     >
       <IsoFigure width={WIDTH} height={HEIGHT} label={label}>
         {bench}

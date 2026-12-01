@@ -5,17 +5,15 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, BookOpen, Clock, Globe } from 'lucide-react';
 import { ARTICLES, getLatestArticles } from '@/data/articles';
-import { useAppSound } from '@/context/SoundProvider';
 
 export function FeaturedArticles() {
-  const { playSound } = useAppSound();
   const latestFour = getLatestArticles(4);
 
   return (
     <section
       id="articles"
       aria-label="Featured Latest Articles"
-      className="border-b border-zinc-200/80 py-16 sm:py-24 lg:py-28 dark:border-zinc-900"
+      className="border-b border-zinc-200/80 py-16 sm:py-24 dark:border-zinc-900"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -23,19 +21,18 @@ export function FeaturedArticles() {
           <div>
             <div className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               <span className="h-2 w-2 rounded-full bg-[#FF5C1A]" />
-              <span>03 / Featured Articles</span>
+              <span>02 / Engineering Notes</span>
             </div>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white">
-              Latest engineering articles.
+              Production breakdowns &amp; articles.
             </h2>
             <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
-              In-depth architecture notes and product case write-ups from my latest live web, e-commerce, and full-stack deployments.
+              Architecture decisions, trade-offs, and implementation notes from real client deployments.
             </p>
           </div>
 
           <Link
             href="/articles"
-            onPointerDown={() => playSound('click')}
             className="inline-flex items-center gap-2 self-start rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-xs font-semibold text-zinc-950 transition-colors hover:border-zinc-400 hover:bg-zinc-50 sm:self-auto dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:border-zinc-600"
           >
             <BookOpen className="h-3.5 w-3.5 text-[#FF5C1A]" />
@@ -87,7 +84,6 @@ export function FeaturedArticles() {
 
                 <Link
                   href={`/articles/${article.slug}`}
-                  onPointerDown={() => playSound('click')}
                   className="mt-4 block"
                 >
                   <h3 className="text-xl font-bold leading-snug tracking-tight text-zinc-950 transition-colors group-hover:text-[#FF5C1A] sm:text-2xl dark:text-white dark:group-hover:text-[#FF7844]">
@@ -117,7 +113,6 @@ export function FeaturedArticles() {
                     href={article.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onPointerDown={() => playSound('tick')}
                     className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-600 transition-colors hover:text-[#FF5C1A] dark:text-zinc-400 dark:hover:text-[#FF7844]"
                   >
                     <Globe className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
@@ -131,7 +126,6 @@ export function FeaturedArticles() {
 
                 <Link
                   href={`/articles/${article.slug}`}
-                  onPointerDown={() => playSound('click')}
                   className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                 >
                   <span>Read Article</span>

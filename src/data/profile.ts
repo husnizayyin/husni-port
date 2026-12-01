@@ -10,48 +10,32 @@ export const PROFILE = {
   availability: 'Open to Remote & Full-Time Roles',
   email: 'husni.zayyin98@gmail.com',
   cvUrl: '/cv/CV-Husni-Zayyin-Ansori.pdf',
-  heroHeadline: 'Full-stack web platforms, mobile apps, and internal enterprise systems.',
+  heroHeadline:
+    'Software engineered for real operations—from consumer storefronts to internal ERP.',
   heroSubheadline:
-    'I design, build, and ship production software for teams across Singapore and Indonesia—from SEO-first Next.js portals and cross-platform Flutter applications to multi-branch retail POS, ERP, and automated HRIS platforms.',
-  manifesto: 'Engineering across web, mobile, and backend.',
-  manifestoSub:
-    'From customer-facing web portals and iOS/Android mobile apps to scalable APIs and internal enterprise systems.',
+    '5+ years shipping production Next.js platforms, Flutter & React Native apps, and Laravel/PostgreSQL back-office systems for teams across Singapore and Indonesia.',
   education: {
     university: 'Universitas 17 Agustus 1945 Surabaya',
     degree: 'Bachelor of Informatics Engineering',
     gpa: '3.31 / 4.00',
-    thesis: 'Final Project: Developed an integrated Warehouse Management System (WMS) and Courier Management System.',
+    thesis:
+      'Final Project: Developed an integrated Warehouse Management System (WMS) and Courier Management System.',
   },
-  metrics: [
-    { value: '5+ Years', label: 'Work Experience', detail: 'Remote & enterprise software teams' },
-    { value: '15 Products', label: 'Launched Live', detail: 'Across web, mobile & ERP systems' },
-    { value: '27+ Repos', label: 'GitHub Projects', detail: '3,766+ lifetime code contributions' },
-    { value: '+30% Gain', label: 'Process Efficiency', detail: 'Automated HRIS & payroll workflows' },
-  ],
-  pillars: [
+  ledger: [
     {
-      index: '01',
-      title: 'Web Application Development',
-      accent: '#FF5C1A',
-      summary:
-        'Developing fast, responsive websites, web portals, and custom e-commerce stores using Next.js, React, TypeScript, Shopify (Liquid), and Wix Studio (Velo).',
-      tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Shopify Liquid', 'Wix Studio'],
+      label: 'Currently',
+      value: 'Archangel Digital (SG)',
+      detail: 'Remote Software Engineer · Web, Mobile & Shopify',
     },
     {
-      index: '02',
-      title: 'Mobile App Development',
-      accent: '#3FA98A',
-      summary:
-        'Building smooth, reliable iOS and Android mobile apps with Flutter (BLoC, Riverpod & GetX) and React Native, as well as native Android apps with Kotlin.',
-      tags: ['Flutter', 'Dart', 'BLoC & GetX', 'React Native', 'Kotlin', 'SwiftUI'],
+      label: 'Production Track',
+      value: '15 Live Systems',
+      detail: 'Portals, mobile apps, POS/ERP & mining HRIS',
     },
     {
-      index: '03',
-      title: 'Backend APIs & Business Systems',
-      accent: '#7B6CF6',
-      summary:
-        'Creating secure REST APIs, relational databases, automated payroll & HRIS systems, multi-store retail POS/ERP platforms, and Linux server workflows.',
-      tags: ['Laravel', 'PostgreSQL', 'MySQL & MS SQL', 'REST APIs', 'Docker', 'Linux CLI'],
+      label: 'Open Source',
+      value: '3,766+ Commits',
+      detail: '27+ public repositories on GitHub',
     },
   ],
   socials: [
@@ -74,11 +58,9 @@ export const PROFILE = {
 } as const;
 
 export const NAV_ITEMS = [
-  { id: 'about', label: 'Capabilities' },
-  { id: 'work', label: 'Case Studies' },
+  { id: 'work', label: 'Work' },
   { id: 'articles', label: 'Articles' },
   { id: 'experience', label: 'Experience' },
-  { id: 'stack', label: 'Tech Stack' },
+  { id: 'stack', label: 'Stack' },
   { id: 'opensource', label: 'GitHub' },
-  { id: 'contact', label: 'Contact' },
 ] as const;

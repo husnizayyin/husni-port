@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useAppSound, type SoundVariant } from '@/context/SoundProvider';
 import { cn } from '@/lib/utils';
 
 interface SoundButtonProps {
@@ -13,7 +12,7 @@ interface SoundButtonProps {
   rel?: string;
   download?: boolean;
   onClick?: () => void;
-  soundVariant?: SoundVariant;
+  soundVariant?: string;
   variant?: 'primary' | 'secondary' | 'ghost';
   ariaLabel?: string;
   type?: 'button' | 'submit';
@@ -27,13 +26,10 @@ export function SoundButton({
   rel,
   download,
   onClick,
-  soundVariant = 'click',
   variant = 'primary',
   ariaLabel,
   type = 'button',
 }: SoundButtonProps) {
-  const { playSound } = useAppSound();
-
   const variantClasses = {
     primary:
       'bg-zinc-950 text-white border border-zinc-950 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:border-white dark:hover:bg-zinc-200',
@@ -60,7 +56,6 @@ export function SoundButton({
         whileHover={{ y: -1.5 }}
         whileTap={{ scale: 0.97 }}
         transition={{ type: 'spring', stiffness: 450, damping: 26 }}
-        onPointerDown={() => playSound(soundVariant)}
         onClick={() => onClick?.()}
         className={sharedClasses}
       >
@@ -76,7 +71,6 @@ export function SoundButton({
       whileHover={{ y: -1.5 }}
       whileTap={{ scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 450, damping: 26 }}
-      onPointerDown={() => playSound(soundVariant)}
       onClick={() => onClick?.()}
       className={sharedClasses}
     >
