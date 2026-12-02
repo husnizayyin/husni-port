@@ -96,45 +96,61 @@ function makeTextNode(text: string, format = 0) {
   };
 }
 
-function parseInlineNodes(input: string): Record<string, unknown>[] {
+function makeLinkNode(label: string, url: string, bold = false) {
+  return {
+    type: 'link',
+    id: crypto.randomUUID(),
+    direction: 'ltr',
+    format: '',
+    indent: 0,
+    version: 3,
+    fields: {
+      linkType: 'custom',
+      newTab: true,
+      url,
+    },
+    children: [makeTextNode(label, bold ? 1 : 0)],
+  };
+}
+
+function parseInlineNodes(input: string, inheritedFormat = 0): Record<string, unknown>[] {
   const nodes: Record<string, unknown>[] = [];
-  const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`/g;
+  // Order matters: bold-wrapped links first, then links, then bold, then italic, then inline code
+  const tokenRegex =
+    /\*\*\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)\*\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|\*([^*\n]+)\*|`([^`]+)`/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
   while ((match = tokenRegex.exec(input)) !== null) {
     if (match.index > lastIndex) {
-      nodes.push(makeTextNode(input.slice(lastIndex, match.index)));
+      nodes.push(makeTextNode(input.slice(lastIndex, match.index), inheritedFormat));
     }
 
     if (match[1] && match[2]) {
-      nodes.push({
-        type: 'link',
-        direction: 'ltr',
-        format: '',
-        indent: 0,
-        version: 3,
-        fields: {
-          linkType: 'custom',
-          newTab: true,
-          url: match[2],
-        },
-        children: [makeTextNode(match[1])],
-      });
-    } else if (match[3]) {
-      nodes.push(makeTextNode(match[3], 1));
-    } else if (match[4]) {
-      nodes.push(makeTextNode(match[4], 16));
+      // **[Label](https://...)**
+      nodes.push(makeLinkNode(match[1], match[2], true));
+    } else if (match[3] && match[4]) {
+      // [Label](https://...)
+      nodes.push(makeLinkNode(match[3], match[4], Boolean(inheritedFormat & 1)));
+    } else if (match[5]) {
+      // **bold** — recurse so any nested links or italics inside bold also become Lexical nodes
+      nodes.push(...parseInlineNodes(match[5], inheritedFormat | 1));
+    } else if (match[6]) {
+      // *italic*
+      nodes.push(...parseInlineNodes(match[6], inheritedFormat | 2));
+    } else if (match[7]) {
+      // `code`
+      nodes.push(makeTextNode(match[7], inheritedFormat | 16));
     }
 
     lastIndex = tokenRegex.lastIndex;
   }
 
   if (lastIndex < input.length) {
-    nodes.push(makeTextNode(input.slice(lastIndex)));
+    nodes.push(makeTextNode(input.slice(lastIndex), inheritedFormat));
   }
 
-  return nodes.length > 0 ? nodes : [makeTextNode(input)];
+  return nodes.length > 0 ? nodes : [makeTextNode(input, inheritedFormat)];
 }
 
 async function sectionsToLexical(

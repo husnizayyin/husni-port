@@ -200,7 +200,7 @@ export const getPublishedArticles = unstable_cache(
     return res.docs.map(mapArticle);
   },
   ['cms-published-articles'],
-  { tags: ['articles', 'portfolio-home'] }
+  { tags: ['articles', 'portfolio-home'], revalidate: 60 }
 );
 
 export const getPublishedArticleBySlug = unstable_cache(
@@ -221,7 +221,7 @@ export const getPublishedArticleBySlug = unstable_cache(
     return doc ? mapArticle(doc) : null;
   },
   ['cms-published-article-by-slug'],
-  { tags: ['articles'] }
+  { tags: ['articles'], revalidate: 60 }
 );
 
 export const getPortfolioCaseStudies = unstable_cache(
