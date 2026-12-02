@@ -7,6 +7,7 @@ export interface ArticleImage {
 export interface ArticleSection {
   heading: string;
   paragraphs: string[];
+  quote?: string;
   bullets?: string[];
   images?: ArticleImage[];
   code?: {
@@ -55,6 +56,236 @@ export const ARTICLE_CATEGORIES = [
 ] as const;
 
 export const ARTICLES: Article[] = [
+  {
+    slug: 'payload-cms-in-production-corporate-scale-lessons',
+    title: 'Running Payload CMS at Corporate Scale: Lessons from Four Live Production Platforms',
+    subtitle:
+      'Why we standardized on Payload CMS 3.0, Next.js App Router, and PostgreSQL across Singapore’s ParentGuide.sg, RetireWell.com.sg, the SGAT Digital Portal, and this very portfolio—and what breaks when real editorial teams take the wheel.',
+    excerpt:
+      'A senior engineer’s field report on shipping four live production systems with Payload CMS: code-first PostgreSQL schemas, zero-hop Local API reads, Cloudflare R2 media pipelines, on-demand ISR hooks, and honest trade-offs learned in corporate environments.',
+    category: 'Next.js Platforms',
+    publishedAt: '02 Dec 2026',
+    publishedIso: '2026-12-02',
+    readTime: '11 min read',
+    featured: true,
+    accent: '#111318',
+    liveUrl: 'https://www.husnizayn.com/',
+    liveDomain: 'husnizayn.com',
+    liveCtaLabel: 'Inspect This Live Payload-Powered Portfolio',
+    heroImage: {
+      src: '/articles/payload-cms/payload-live-preview.webp',
+      alt: 'Payload CMS 3.0 Admin Panel displaying structured collections alongside real-time split-screen Live Preview',
+      caption:
+        'Payload CMS 3.0 Admin Panel with native Lexical rich text and real-time split-screen Live Preview — the exact editorial workflow we deploy for corporate teams who demand instant visual confidence before hitting Publish.',
+    },
+    tags: [
+      'Payload CMS',
+      'Next.js',
+      'PostgreSQL',
+      'TypeScript',
+      'Cloudflare R2',
+      'Enterprise Architecture',
+      'Headless CMS',
+    ],
+    keyTakeaways: [
+      'Embedding Payload 3.0 directly inside the Next.js App Router eliminates an entire tier of network hops via the Local API, cutting server-side rendering latency while keeping 100% end-to-end TypeScript safety.',
+      'Code-first collection configs backed by Neon PostgreSQL and Cloudflare R2 give corporate clients full data ownership, predictable infrastructure costs, and git-tracked schema governance without SaaS seat-tax surprises.',
+      'Production success with non-technical teams depends less on the CMS marketing pitch and more on disciplined afterChange ISR revalidation hooks, strict field-level access control, and idempotent database seeding.',
+    ],
+    sections: [
+      {
+        heading: 'The Corporate CMS Trap That Pushed Us Toward Payload',
+        paragraphs: [
+          'If you have shipped enough web platforms for mid-market and enterprise clients across Southeast Asia, you eventually recognize a recurring architectural tragedy. A project starts with clean Next.js code and ambitious performance targets. Six weeks in, someone asks how the marketing team, community managers, or temple committee will edit pages without filing a Jira ticket. That is usually the moment a team bolts on either a legacy monolithic CMS that fights modern React every step of the way, or a proprietary SaaS headless CMS whose pricing tier quietly triples the moment the client adds localization, draft previews, or a twentieth editor seat.',
+          'Over the past year, while architecting and shipping production platforms for organizations in Singapore alongside my own engineering journal, I had the opportunity to pressure-test [Payload CMS](https://payloadcms.com/) across four radically different live environments: [ParentGuide.sg](https://parentguide.sg/), [RetireWell.com.sg](https://retirewell.com.sg/), the [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage), and this very portfolio at [husnizayn.com](https://www.husnizayn.com/). Each project carried a completely different content topology—from hyper-local SEO directories and real-time senior community event schedules to multi-level cultural institutions and technical long-form publishing.',
+          'This article is not a beginner tutorial or a feature checklist copied from documentation. It is a candid architectural field report written from the perspective of an engineer who has debugged Drizzle migrations at midnight, tuned ISR cache invalidation for impatient editorial teams, and watched non-technical stakeholders run live production sites on Payload without breaking layout integrity.',
+        ],
+        quote:
+          'A CMS should never force an engineering team to choose between developer ergonomics and institutional data ownership. Payload 3.0 is the first TypeScript-native framework that treats both as non-negotiable.',
+        images: [
+          {
+            src: '/articles/payload-cms/unsplash-singapore-enterprise.jpg',
+            alt: 'Singapore central business district skyline representing corporate digital platforms operating at scale',
+            caption:
+              'Corporate digital platforms in Singapore demand predictable uptime, clean SEO semantics, and strict data governance—areas where self-hosted TypeScript infrastructure outshines opaque SaaS tiers. Photo via Unsplash.',
+          },
+        ],
+      },
+      {
+        heading: 'Why Payload 3.0 Changed Our Architecture Baseline',
+        paragraphs: [
+          'Traditional headless CMS platforms introduce an invisible tax that teams rarely budget for upfront: **serialization drift and network overhead**. Your frontend lives in one repository, your content types live in a web UI hosted in another cloud region, and every Next.js Server Component render has to pay an HTTP round-trip—often with GraphQL query bloat or REST over-fetching—just to assemble a single landing page. When a schema field is renamed in the CMS dashboard, production builds silently break until someone regenerates types manually.',
+          'Payload 3.0 flipped that entire topology by becoming natively installable inside the Next.js App Router. Instead of provisioning a separate Node.js CMS server and wiring up cross-origin webhooks, Payload mounts directly under `src/app/(payload)` while your public web application lives cleanly under `src/app/(frontend)`. Both share the exact same TypeScript compilation unit, the exact same environment configuration, and—most importantly—direct in-process access to PostgreSQL through Payload’s **Local API**.',
+          'In practice, calling `payload.find()` inside a Next.js Server Component executes a parameterized SQL query directly against PostgreSQL with zero HTTP serialization overhead. Combined with automatic TypeScript type generation (`payload generate:types`), renaming a single field on a collection immediately flags every affected React component at compile time. For a senior engineer managing multiple client codebases simultaneously, that single guarantee eliminates an entire class of Friday-afternoon production regressions.',
+        ],
+        images: [
+          {
+            src: '/articles/payload-cms/payload-config-architecture.webp',
+            alt: 'Code-first payload.config.ts architecture co-located inside a Next.js App Router project',
+            caption:
+              'Co-locating payload.config.ts, collections, and globals inside the Next.js App Router unites backend schema governance and frontend Server Components inside a single version-controlled repository.',
+          },
+        ],
+      },
+      {
+        heading: 'Four Live Production Systems Powered by Payload CMS',
+        paragraphs: [
+          'Architectural opinions only matter once they survive real traffic, real editors, and real business constraints. Below is how we structured Payload CMS across four live production platforms—and why each domain forced us to lean on different strengths of the framework.',
+          '**1. ParentGuide.sg — Hyper-Local SEO Editorial & Discovery Engine:** Built for families across Singapore, [ParentGuide.sg](https://parentguide.sg/) combines magazine-grade parenting journalism with structured neighborhood directories across Education, Travel, Entertainment, Dining, and Shopping. Using Payload’s relational collections, we modeled Singapore planning areas (Marine Parade, Queenstown, Bukit Merah, Toa Payoh) alongside editorial categories and merchant partner profiles. Editors publish long-form student care comparisons in Lexical rich text while Next.js pre-renders canonical SEO metadata, structured OpenGraph cards, and district-level taxonomy pages with sub-second First Contentful Paint.',
+          '**2. RetireWell.com.sg — 365-Day Active Ageing, Events & Healthcare Directory:** Operating as Singapore’s active-ageing ecosystem, [RetireWell.com.sg](https://retirewell.com.sg/) serves seniors, caregivers, and allied-health partners across Health, Wealth, and Lifestyle pillars. Here, Payload manages both evidence-based wellness articles and a vetted clinical directory (audiology, cardiac wellness, dental, and memory care) alongside community events hosted at Community Clubs islandwide. Crucially, we decoupled cacheable CMS editorial copy from transactional seat-capacity counters in PostgreSQL, ensuring community managers can update venue schedules and partner listings freely without touching booking integrity.',
+          '**3. SGAT Digital Portal — Cultural Institution & Multi-Channel Content Hub:** The [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage) serves the Sree Guruvayoorappan Ayyappan Temple community in Singapore, presenting interactive floor-by-floor architectural walkthroughs, festival calendars, committee governance, press releases, and pooja offering catalogs. Because SGAT also runs a companion Flutter mobile application, Payload’s automatic REST endpoints act as the single source of truth for both the Next.js web portal and native iOS/Android clients—eliminating duplicate content entry during major festival seasons.',
+          '**4. HusniZayn.com — Engineering Portfolio & Technical Publishing Platform:** Even this portfolio at [husnizayn.com](https://www.husnizayn.com/) runs on the exact same production stack: Payload 3.94, Next.js 15 App Router, Neon Serverless PostgreSQL, and Cloudflare R2 object storage. Every section you browse—from the `site-profile` global and career timeline to case studies, curated repositories, and the technical articles you are reading right now—is managed through Payload with draft/publish versioning, custom Lexical blocks for syntax-highlighted code snippets and captioned figures, and deterministic CLI seeding.',
+        ],
+        images: [
+          {
+            src: '/articles/parentguide-sg.png',
+            alt: 'ParentGuide.sg live production Singapore family and education discovery platform',
+            caption:
+              'Live Production #1 — ParentGuide.sg (https://parentguide.sg/): Hyper-local Singapore education and family discovery platform powered by relational Payload collections and ISR.',
+          },
+          {
+            src: '/articles/retirewell-sg.png',
+            alt: 'RetireWell.com.sg live production active ageing events and healthcare directory platform',
+            caption:
+              'Live Production #2 — RetireWell.com.sg (https://retirewell.com.sg/): 365-day active ageing directory uniting accessible editorial publishing, vetted allied-health listings, and community events.',
+          },
+          {
+            src: '/articles/sgat-portal.png',
+            alt: 'SGAT Digital Portal live production institutional temple platform in Singapore',
+            caption:
+              'Live Production #3 — SGAT Digital Portal (https://sgat-ten.vercel.app/homepage): Institutional web platform feeding structured cultural, governance, and festival content to web and mobile channels.',
+          },
+          {
+            src: '/og-image.jpg',
+            alt: 'HusniZayn.com live production software engineering portfolio powered by Payload CMS',
+            caption:
+              'Live Production #4 — HusniZayn.com (https://www.husnizayn.com/): Full-stack engineering portfolio and publishing journal running Payload 3.x, Neon PostgreSQL, and Cloudflare R2.',
+          },
+        ],
+      },
+      {
+        heading: 'Production Pattern 1: Zero-Latency On-Demand ISR via Collection Hooks',
+        paragraphs: [
+          'Corporate stakeholders have zero patience for "wait 15 minutes for the cache to expire" after correcting a typo in a press release or updating an event venue. At the same time, disabling caching and hitting PostgreSQL on every anonymous page view wastes compute and hurts Core Web Vitals under traffic spikes.',
+          'Payload’s lifecycle hooks solve this cleanly. On every public-facing collection—whether `articles` on [husnizayn.com](https://www.husnizayn.com/), neighborhood guides on [ParentGuide.sg](https://parentguide.sg/), or service listings on [RetireWell.com.sg](https://retirewell.com.sg/)—we attach an `afterChange` and `afterDelete` hook that triggers Next.js `revalidatePath` and `revalidateTag` only when a document transitions to or from `_status: "published"`.',
+          'That distinction matters more than it looks. When an editor saves a draft twenty times while refining a headline, zero cache invalidations fire and public traffic keeps hitting warm edge responses. The exact millisecond they click **Publish**, only the affected detail route and its index listing purge and regenerate on the next request. Readers get static-grade latency; editors get instant gratification.',
+        ],
+        code: {
+          filename: 'src/payload/collections/Articles.ts',
+          language: 'typescript',
+          snippet: `import type { CollectionConfig } from 'payload';
+import { revalidatePath, revalidateTag } from 'next/cache';
+
+export const Articles: CollectionConfig = {
+  slug: 'articles',
+  versions: { drafts: true },
+  access: {
+    read: ({ req }) => {
+      // Authenticated editors see drafts; public visitors strictly see published docs
+      if (req.user) return true;
+      return { _status: { equals: 'published' } };
+    },
+  },
+  hooks: {
+    afterChange: [
+      ({ doc, previousDoc }) => {
+        const isPublished = doc?._status === 'published';
+        const wasPublished = previousDoc?._status === 'published';
+
+        if (isPublished || wasPublished) {
+          revalidateTag('articles');
+          revalidatePath('/articles');
+          if (doc?.slug) revalidatePath(\`/articles/\${doc.slug}\`);
+          if (previousDoc?.slug && previousDoc.slug !== doc?.slug) {
+            revalidatePath(\`/articles/\${previousDoc.slug}\`);
+          }
+        }
+        return doc;
+      },
+    ],
+  },
+  fields: [
+    /* strongly-typed editorial fields & Lexical blocks */
+  ],
+};`,
+        },
+      },
+      {
+        heading: 'Production Pattern 2: Cloudflare R2 Media Pipelines & Structured Lexical Blocks',
+        paragraphs: [
+          'One of the fastest ways to burn through a corporate hosting budget—or break deployments on serverless platforms like Vercel—is leaving media uploads on local ephemeral filesystems. Across our Payload deployments, we pair `@payloadcms/storage-s3` with **Cloudflare R2** and `sharp` image processing. Every hero banner, partner logo, and inline article figure is uploaded through Payload’s Media collection directly into R2 with zero egress fees and served via a clean CDN domain.',
+          'Equally important is constraining the rich-text editor so content stays visually cohesive two years after handoff. Giving non-technical authors arbitrary HTML embeds or font-color pickers is a guaranteed path to broken dark-mode contrast and erratic spacing. Instead, we configure Payload’s **Lexical** editor with a deliberately curated toolbar—headings (`h2`, `h3`), semantic emphasis, links, lists, blockquotes—plus strongly typed custom **Blocks** (`codeBlock` and `articleImage`).',
+          'Because custom blocks serialize to clean JSON AST nodes in PostgreSQL, our frontend renderer automatically extracts every `h2` node to build a sticky Table of Contents, renders responsive captioned figures with lazy loading, and adds one-click clipboard buttons to code blocks—without editors ever touching a line of JSX or CSS.',
+        ],
+        code: {
+          filename: 'src/payload.config.ts',
+          language: 'typescript',
+          snippet: `import { buildConfig } from 'payload';
+import { postgresAdapter } from '@payloadcms/db-postgres';
+import { s3Storage } from '@payloadcms/storage-s3';
+import sharp from 'sharp';
+
+export default buildConfig({
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URI || '' },
+  }),
+  sharp,
+  plugins: [
+    s3Storage({
+      bucket: process.env.S3_BUCKET!,
+      collections: {
+        media: {
+          prefix: 'media',
+          generateFileURL: ({ filename, prefix }) =>
+            \`\${process.env.S3_PUBLIC_URL}/\${prefix}/\${filename}\`,
+        },
+      },
+      config: {
+        region: 'auto',
+        endpoint: process.env.S3_ENDPOINT,
+        forcePathStyle: true,
+        credentials: {
+          accessKeyId: process.env.S3_ACCESS_KEY_ID!,
+          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY!,
+        },
+      },
+    }),
+  ],
+});`,
+        },
+        images: [
+          {
+            src: '/articles/payload-cms/unsplash-code-architecture.jpg',
+            alt: 'Software engineer code editor displaying structured full-stack TypeScript application code',
+            caption:
+              'Treating CMS schemas, media adapters, and seed scripts as first-class TypeScript modules brings software engineering discipline to content operations. Photo via Unsplash.',
+          },
+        ],
+      },
+      {
+        heading: 'Production Pattern 3: Idempotent Seeding, Access Control & Real Pitfalls',
+        paragraphs: [
+          'Any senior engineer who tells you a framework has zero rough edges has never maintained it in production. Shipping Payload CMS across four corporate and institutional sites taught us several hard-won operational rules that we now enforce on day one of every build.',
+          'First, **always build an idempotent seed pipeline early**. Staging environments get wiped, new engineers join the team, and editorial migrations happen under tight launch deadlines. Writing a repeatable `tsx src/payload/seed.ts` script that checks existing slugs, uploads local assets to R2 without duplicating filenames, and converts structured content into valid Lexical JSON lets you spin up a faithful production clone in under sixty seconds.',
+          'Second, **treat PostgreSQL migrations and connection pooling seriously**. Serverless platforms like Vercel spawn concurrent lambdas quickly; pairing Payload’s `postgresAdapter` with Neon’s pooled connection string (`-pooler`) prevents connection exhaustion under burst traffic. And never rely on schema auto-push in production—generate explicit Drizzle migrations before deploying breaking collection changes.',
+          'Third, **know when Payload is the right tool—and when it is not**. Payload shines when your team owns a TypeScript/Next.js stack, needs deep relational modeling, wants custom business logic co-located with content, and refuses to pay recurring per-seat SaaS rent. Conversely, if a client only needs a 5-page marketing brochure managed by an agency with zero TypeScript engineers on retainer, a simpler hosted tool may cost less in long-term maintenance.',
+        ],
+        bullets: [
+          '**Live Production Directory:** Explore all four live Payload-backed implementations directly — [ParentGuide.sg](https://parentguide.sg/), [RetireWell.com.sg](https://retirewell.com.sg/), [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage), and [HusniZayn.com](https://www.husnizayn.com/).',
+          '**Strict Read/Write Access Control:** Never leave default open read access on collections with drafts; always gate unauthenticated reads with `_status: { equals: "published" }` and enforce role checks for corporate editors versus admins.',
+          '**Bundle Discipline:** Keep heavy admin-only dependencies isolated inside `(payload)` route groups and custom admin components so public `(frontend)` bundles remain lean and Lighthouse-friendly.',
+          '**Graceful Fallbacks During Cold Boots:** Wrap public data loaders in defensive fallback layers so a transient database blip during maintenance never renders an unstyled 500 error to visitors.',
+        ],
+      },
+      {
+        heading: 'Closing Thoughts: Owning Your Content Infrastructure Long-Term',
+        paragraphs: [
+          'Looking back across [ParentGuide.sg](https://parentguide.sg/), [RetireWell.com.sg](https://retirewell.com.sg/), the [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage), and [husnizayn.com](https://www.husnizayn.com/), the biggest win of adopting Payload CMS was not any single flashy feature. It was architectural calm. Our PostgreSQL schemas live in Git. Our media lives in our own Cloudflare R2 buckets. Our frontend Server Components query data with full TypeScript autocomplete and zero third-party API rate limits. And our clients’ editorial teams get a fast, uncluttered admin workspace that feels purpose-built for their exact domain.',
+          'In corporate software engineering, the best infrastructure decisions are the ones that stay boring two years after launch—quietly serving thousands of readers, scaling effortlessly as new content verticals emerge, and never holding your business hostage to an external vendor’s pricing page. Payload CMS has earned its permanent place in our production stack.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'building-veyronix-shopify-pickup-and-local-delivery-app',
     title: 'Building Veyronix: A Local Delivery & Store Pickup Scheduling App for the Shopify App Store',

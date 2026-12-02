@@ -84,16 +84,57 @@ async function ensureMediaUploaded(
   return created.id;
 }
 
-function makeTextNode(text: string) {
+function makeTextNode(text: string, format = 0) {
   return {
     type: 'text',
     detail: 0,
-    format: 0,
+    format,
     mode: 'normal',
     style: '',
     text,
     version: 1,
   };
+}
+
+function parseInlineNodes(input: string): Record<string, unknown>[] {
+  const nodes: Record<string, unknown>[] = [];
+  const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = tokenRegex.exec(input)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(makeTextNode(input.slice(lastIndex, match.index)));
+    }
+
+    if (match[1] && match[2]) {
+      nodes.push({
+        type: 'link',
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+        version: 3,
+        fields: {
+          linkType: 'custom',
+          newTab: true,
+          url: match[2],
+        },
+        children: [makeTextNode(match[1])],
+      });
+    } else if (match[3]) {
+      nodes.push(makeTextNode(match[3], 1));
+    } else if (match[4]) {
+      nodes.push(makeTextNode(match[4], 16));
+    }
+
+    lastIndex = tokenRegex.lastIndex;
+  }
+
+  if (lastIndex < input.length) {
+    nodes.push(makeTextNode(input.slice(lastIndex)));
+  }
+
+  return nodes.length > 0 ? nodes : [makeTextNode(input)];
 }
 
 async function sectionsToLexical(
@@ -123,7 +164,18 @@ async function sectionsToLexical(
         textFormat: 0,
         textStyle: '',
         version: 1,
-        children: [makeTextNode(p)],
+        children: parseInlineNodes(p),
+      });
+    }
+
+    if (sec.quote) {
+      children.push({
+        type: 'quote',
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+        version: 1,
+        children: parseInlineNodes(sec.quote),
       });
     }
 
@@ -144,7 +196,7 @@ async function sectionsToLexical(
           format: '',
           indent: 0,
           version: 1,
-          children: [makeTextNode(b)],
+          children: parseInlineNodes(b),
         })),
       });
     }
