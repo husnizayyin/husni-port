@@ -57,6 +57,181 @@ export const ARTICLE_CATEGORIES = [
 
 export const ARTICLES: Article[] = [
   {
+    slug: 'perjalanan-karir-software-engineer-dari-bandung-jakarta-hingga-singapura',
+    title: 'Dari Toko Material hingga Pertambangan dan Singapura: Perjalanan Karir Saya Sebagai Software Engineer',
+    subtitle:
+      'Catatan jujur perjalanan lebih dari lima tahun membangun perangkat lunak produksi—dari aplikasi logistik dan ekosistem retail Anyar Group di Bandung, melewati masa transisi berat ke sektor pertambangan nikel Sinar Terang Mandiri Tbk di Jakarta, hingga berkarya secara remote untuk klien Singapura.',
+    excerpt:
+      'Kisah lengkap perjalanan karir Husni Zayyin Ansori sebagai Software Engineer: profil perusahaan tempat bertumbuh, produk nyata yang dirilis ke produksi, masa sulit saat berpindah industri, dan dampak terukur yang ditinggalkan di setiap fase.',
+    category: 'Full-Stack & DevOps',
+    publishedAt: '02 Dec 2026',
+    publishedIso: '2026-12-02',
+    readTime: '13 min read',
+    featured: true,
+    accent: '#0F172A',
+    liveUrl: 'https://www.linkedin.com/in/husnizayn/',
+    liveDomain: 'linkedin.com/in/husnizayn',
+    liveCtaLabel: 'Lihat Profil Lengkap di LinkedIn',
+    heroImage: {
+      src: '/husni-portrait-hd.jpg',
+      alt: 'Husni Zayyin Ansori — Software Engineer dengan pengalaman lebih dari 5 tahun di sistem Web, Mobile, dan Enterprise',
+      caption:
+        'Husni Zayyin Ansori — Perjalanan lima tahun lebih menapaki dunia rekayasa perangkat lunak lintas industri: logistik, retail modern, pertambangan nikel, hingga produk digital internasional di Singapura.',
+    },
+    tags: [
+      'Karir Software Engineer',
+      'Anyar Group',
+      'Sinar Terang Mandiri Tbk',
+      'Archangel Digital',
+      'Flutter & Next.js',
+      'Enterprise Systems',
+      'Kisah Karir',
+    ],
+    keyTakeaways: [
+      'Bertumbuh dari fondasi teknis magang Kotlin & Laravel (WMS/E-Ticketing) hingga memimpin pengembangan 4 produk mobile & ERP produksi di PT Anyar Retail Indonesia selama lebih dari tiga tahun.',
+      'Melewati fase transisi yang menantang saat berpindah dari zona nyaman industri retail ke ekosistem korporasi pertambangan PT Stars Global Resources Indonesia / PT Sinar Terang Mandiri Tbk (BEI: MINE) dan berhasil mendorong efisiensi operasional payroll hingga 30%.',
+      'Membawa disiplin engineering sistem enterprise Indonesia ke panggung internasional bersama Archangel Digital Studios Singapura dengan meluncurkan 6+ platform produksi lintas Next.js, Payload CMS, Flutter, dan Shopify.',
+    ],
+    sections: [
+      {
+        heading: 'Awal Perjalanan Engineering',
+        paragraphs: [
+          'Ketika orang melihat profil [LinkedIn saya](https://www.linkedin.com/in/husnizayn/) hari ini—deretan proyek web dan mobile yang berjalan di produksi, pengalaman bekerja lintas kota dari Surabaya, Tasikmalaya, Bandung, Jakarta, hingga bekerja jarak jauh untuk perusahaan di Singapura—sering kali yang terlihat hanyalah garis lurus yang tampak rapi. Padahal, realitas di balik layar jauh dari kata mulus. Di balik setiap baris kode yang akhirnya hidup di tangan ribuan pengguna, ada malam-malam panjang mengejar tenggat waktu, keraguan saat mengambil keputusan karir besar, hingga fase adaptasi yang benar-benar menguji mental.',
+          'Fondasi perjalanan saya dimulai di bangku kuliah Teknik Informatika, **Universitas 17 Agustus 1945 Surabaya**. Sejak awal, saya tidak terlalu tertarik pada kode yang hanya berhenti di tugas praktikum atau *mockup* presentasi. Saya selalu penasaran dengan satu pertanyaan sederhana: bagaimana perangkat lunak benar-benar menyelesaikan masalah operasional di lapangan? Pertanyaan itulah yang akhirnya mengarahkan tugas akhir saya pada perancangan sistem terintegrasi **Warehouse Management System (WMS)** dan **Courier Management System**—sebuah pilihan yang kelak membentuk cara saya memandang arsitektur perangkat lunak hingga hari ini.',
+          'Bagi saya, menjadi *Software Engineer* bukan sekadar menghafal sintaks bahasa pemrograman atau mengejar *framework* terbaru. Pekerjaan ini adalah tentang memahami alur kerja manusia—bagaimana kasir melayani antrean, bagaimana kurir melacak paket, bagaimana tim HR menghitung lembur pekerja tambang di lokasi terpencil, hingga bagaimana pemilik bisnis di luar negeri melayani pelanggan mereka secara daring.',
+        ],
+        quote:
+          'Kode terbaik bukanlah kode yang paling rumit dibaca oleh sesama programmer, melainkan kode yang diam-diam membuat pekerjaan puluhan hingga ribuan orang di lapangan menjadi jauh lebih ringan setiap harinya.',
+      },
+      {
+        heading: 'Langkah Pertama di Industri',
+        paragraphs: [
+          'Pelajaran pertama saya di dunia kerja nyata datang pada **Juli hingga Desember 2019** saat menjalani program magang sebagai *Mobile Developer* di **PT Media Baru Digital, Jakarta**. Di sana, saya terjun langsung mengembangkan aplikasi **Bosbis Ticket App** menggunakan **Kotlin** secara *native* di Android SDK. Untuk pertama kalinya, saya belajar bahwa aplikasi yang berjalan mulus di emulator laptop bisa berperilaku sangat berbeda saat dipakai penumpang bus antar-kota di jaringan seluler yang tidak stabil. Saya belajar merancang pemilihan kursi (*seat selection*) yang responsif di berbagai ukuran layar serta menangani *error handling* REST API dengan disiplin.',
+          'Setahun kemudian, pada **Juli hingga Desember 2020**, saya melanjutkan pengalaman magang sebagai *Full Stack Developer* di **PT HS Budiman, Tasikmalaya**—salah satu operator transportasi dan logistik yang sudah sangat dikenal di Jawa Barat. Di sini, skala tanggung jawab saya meluas dari sisi antarmuka ke tulang punggung operasional. Saya membangun **Warehouse Management System (WMS)** dan **Courier Management System** berbasis **Laravel dan MySQL**, sekaligus mengintegrasikan REST API *backend* dengan aplikasi mobile *E-Ticketing* armada bus.',
+          'Lebih dari sekadar menulis kode, pengalaman di PT HS Budiman mengajarkan satu keterampilan krusial yang sering diremehkan oleh engineer muda: **dokumentasi dan tata kelola operasional**. Saya ikut menyusun *Functional Specification Document (FSD)* serta *Standard Operating Procedure (SOP)* agar tim gudang dan operasional bisa mengadopsi sistem baru tanpa kebingungan. Dari dua fase awal ini, saya membawa pulang tiga produk produksi nyata dan keyakinan penuh untuk meniti karir secara profesional.',
+        ],
+      },
+      {
+        heading: 'Tiga Tahun di Anyar Group',
+        paragraphs: [
+          'Babak terpanjang dan paling membentuk karakter profesional saya dimulai pada **Mei 2022**, ketika saya bergabung dengan **PT Anyar Retail Indonesia** ([Anyar Group](https://anyargroup.co.id/)) di Bandung sebagai *Mobile Developer*. Bagi yang tinggal di Jawa Barat dan sekitarnya, nama Anyar Group bukan nama asing. Berawal dari sebuah toko besi sederhana di kawasan Cicadas, Bandung pada era 1970-an, perusahaan ini tumbuh konsisten hingga resmi terkonsolidasi sebagai Anyar Group pada 2007 dan berbadan hukum PT Anyar Retail Indonesia pada 2014.',
+          'Hari ini, [Anyar Group](https://anyargroup.co.id/) berdiri sebagai salah satu jaringan retail dan distribusi material bangunan modern terbesar dengan puluhan cabang di Jawa Barat, Jawa Tengah, dan sekitarnya—menaungi berbagai lini bisnis kuat seperti **RKM (Ritel Keramik & Material)**, **Triwarna** (spesialis cat dan *finishing*), **Lantai & Dinding**, **ABM (Anyar Building Material)**, serta **ABJ (Anyar Baja)**. Perusahaan ini juga memegang teguh budaya kerja **A-T.E.A.M** (*Achievement, Team Work, Engagement, Adaptif, Motivation*) yang benar-benar terasa dalam keseharian tim IT.',
+          'Selama **3 tahun 3 bulan** (Mei 2022 – Agustus 2025) di sana, peran saya berkembang jauh melampaui sekadar menulis tampilan aplikasi. Saya dipercaya memimpin pengembangan mobile dan integrasi API lintas **4 produk inti** yang menopang operasional toko setiap hari sekaligus loyalitas pelanggan di seluruh cabang:',
+        ],
+        bullets: [
+          '**[Daily A Team App](https://play.google.com/store/apps/details?id=id.co.anyargroup.hris) (Flutter & Dart):** Aplikasi operasional internal karyawan lintas cabang yang menangani presensi kehadiran, manajemen jadwal *shift*, hingga alur operasional toko harian.',
+          '**[Triwarna Member App](https://play.google.com/store/apps/details?id=id.co.triwarna.member) (React Native):** Aplikasi loyalitas pelanggan untuk jaringan toko cat Triwarna dengan kartu member digital, pencatatan poin belanja, dan katalog promo.',
+          '**[RKM Member App](https://play.google.com/store/apps/details?id=id.co.rkm.member) (React Native):** Aplikasi keanggotaan untuk supermarket bahan bangunan RKM yang menghubungkan pelanggan dengan penawaran cabang dan penukaran poin.',
+          '**Integrasi Daily Enterprise ERP (React.js, Laravel, MS SQL Server & MySQL):** Menyelaraskan data transaksi mobile secara *real-time* dengan sistem POS dan ERP terpusat di kantor pusat agar stok, poin pelanggan, dan laporan kehadiran cabang selalu sinkron.',
+        ],
+        images: [
+          {
+            src: '/articles/career-journey/anyar-retail-photo.jpg',
+            alt: 'Momen kebersamaan Husni Zayyin Ansori bersama seluruh tim IT PT Anyar Retail Indonesia (Anyar Group / RKM) di Bandung',
+            caption:
+              'Momen penuh kehangatan bersama rekan-rekan tim IT PT Anyar Retail Indonesia (Anyar Group) di Bandung—tempat saya bertumbuh selama lebih dari tiga tahun membangun ekosistem aplikasi retail RKM, Triwarna, dan Daily A Team.',
+          },
+        ],
+      },
+      {
+        heading: 'Dampak Nyata di Ekosistem Retail',
+        paragraphs: [
+          'Sebelum ekosistem aplikasi mobile ini matang dan terintegrasi erat dengan *Daily Enterprise ERP*, banyak proses di cabang retail bahan bangunan masih sangat bergantung pada verifikasi manual, kartu member fisik yang mudah hilang, dan rekap kehadiran lintas toko yang memakan waktu berhari-hari setiap akhir bulan. Ketika sebuah jaringan retail memiliki puluhan cabang aktif dengan ratusan karyawan dan ribuan transaksi harian, keterlambatan sinkronisasi data berarti kehilangan visibilitas bisnis.',
+          'Setelah **Daily A Team**, **Triwarna Member**, dan **RKM Member** berjalan stabil di Google Play Store dan terhubung langsung ke basis data MS SQL Server dan MySQL milik ERP pusat, perubahan operasionalnya sangat terasa. Tim cabang dan HR memperoleh data kehadiran serta jadwal *shift* secara terpusat tanpa rekap manual yang rawan selisih. Di sisi konsumen, program loyalitas pelanggan menjadi jauh lebih modern, transparan, dan mudah diakses langsung dari ponsel—mendorong retensi belanja berulang di gerai RKM maupun Triwarna.',
+          'Lebih dari pencapaian teknis, tiga tahun di Anyar Group memberi saya sesuatu yang sangat berharga: tim yang solid, lingkungan kerja yang suportif, dan rasa memiliki yang kuat. Justru karena rasa nyaman dan kehangatan itulah, keputusan untuk melangkah keluar menjadi salah satu momen paling berat dalam perjalanan karir saya.',
+        ],
+      },
+      {
+        heading: 'Masa Sulit Saat Berpindah Industri',
+        paragraphs: [
+          'Pada **Agustus 2025**, saya mengambil keputusan besar yang tidak pernah mudah: berpamitan dari PT Anyar Retail Indonesia di Bandung untuk menerima tantangan baru di Jakarta sebagai *Full Stack Developer* di **PT Stars Global Resources Indonesia**—entitas dalam grup perusahaan yang sama dengan **[PT Sinar Terang Mandiri Tbk](https://www.sinarterangmandiri.com/) (kode saham BEI: MINE)**.',
+          'Jujur saja, minggu-minggu pertama masa transisi ini adalah salah satu **fase paling sulit dalam karir saya**. Saya bukan sekadar berpindah kantor atau pindah kota dari Bandung ke Jakarta. Saya berpindah total dari zona nyaman yang sudah saya kuasai selama lebih dari tiga tahun—ekosistem retail modern dengan tim yang sudah sangat saya kenal—ke dunia **korporasi pertambangan nikel berskala publik (Tbk)** dengan ritme kerja, ekspektasi manajemen, dan kompleksitas bisnis yang sama sekali berbeda.',
+          'Ada beberapa tekanan nyata yang datang bersamaan pada masa itu. Pertama, **tekanan ekspektasi dan adaptasi domain**. Di industri pertambangan, struktur *shift* kerja lapangan, aturan lembur, tunjangan lokasi *site*, potongan pajak, dan kedisiplinan kehadiran memiliki tingkat kerumitan yang jauh lebih ketat dibandingkan retail biasa. Kesalahan kecil dalam logika perhitungan *payroll* bukan sekadar *bug* tampilan—itu menyangkut hak dan penghasilan ratusan hingga ribuan pekerja lapangan.',
+          'Kedua, **pergeseran peran teknis secara mendadak**. Setelah bertahun-tahun fokus utama saya berada di ranah *Mobile Engineering* (Flutter & React Native), kini saya harus langsung tancap gas sebagai *Full Stack Developer* yang memegang arsitektur *backend* **Laravel, PostgreSQL**, integrasi **biometrik pengenalan wajah (*facial recognition*)**, hingga perancangan RESTful API pelaporan untuk level manajemen. Tidak ada ruang untuk adaptasi yang lambat; sistem dituntut segera menjawab kebutuhan operasional perusahaan.',
+          'Ketiga, **beban mental meninggalkan lingkungan yang hangat**. Di malam-malam awal di Jakarta, sempat terlintas pertanyaan klasik yang hampir pasti pernah dirasakan setiap profesional saat mengambil risiko besar: *"Apakah keputusan saya meninggalkan tempat yang sudah sangat nyaman ini benar?"* Namun dari fase penuh tekanan itulah saya belajar prinsip manajemen yang sempat tertulis jelas di papan tulis ruang rapat kami saat orientasi di lapangan: **POAC** dan **"Trust, But Verify"**—bangun kepercayaan lewat eksekusi nyata, dan verifikasi setiap detail sistem dengan data.',
+        ],
+        quote:
+          'Zona nyaman membuat kita merasa aman, tetapi fase transisi yang paling tidak nyamanlah yang diam-diam menaikkan kapasitas kita sebagai seorang engineer.',
+        images: [
+          {
+            src: '/articles/career-journey/stars-global-photo.jpg',
+            alt: 'Husni Zayyin Ansori bersama tim di sesi penyelarasan budaya dan target kerja PT Stars Global Resources Indonesia / Sinar Terang Mandiri Tbk',
+            caption:
+              'Sesi penyelarasan visi, ekspektasi, dan prinsip POAC ("Trust But Verify") bersama tim di PT Stars Global Resources Indonesia / PT Sinar Terang Mandiri Tbk—momen krusial yang membentuk ketangguhan saya di lingkungan korporasi pertambangan.',
+          },
+        ],
+      },
+      {
+        heading: 'Kontribusi di Sinar Terang Mandiri Tbk',
+        paragraphs: [
+          'Untuk memahami seberapa besar bobot sistem yang kami bangun, penting melihat skala perusahaan ini. **[PT Sinar Terang Mandiri Tbk](https://www.sinarterangmandiri.com/)** (yang beroperasi bersama entitas **PT Stars Global Resources Indonesia**) berawal dari CV Sinar Terang di Manado sejak 1997, resmi menjadi PT pada 2004, dan mencatatkan sejarah penting dengan resmi melantai di Bursa Efek Indonesia (IPO) dengan kode saham **MINE** pada **10 Maret 2025**. Berkantor pusat di Treasury Tower, District 8 SCBD Jakarta Selatan, perusahaan ini merupakan penyedia jasa penunjang pertambangan terintegrasi berpengalaman lebih dari 20 tahun—khususnya di komoditas **nikel**.',
+          'Portofolio operasional mereka mencakup proyek-proyek tambang nikel strategis di kawasan timur Indonesia, mulai dari **PT Weda Bay Nickel** (Maluku Utara), **PT Sulawesi Cahaya Mineral / IMIP Morowali**, **PT Hengjaya Mineralindo** (Sulawesi Tengah), hingga rekam jejak kerja sama di wilayah operasional PT Aneka Tambang Tbk (Antam). Ketika sebuah perusahaan tambang melangkah menjadi emiten publik (`Tbk`), standar transparansi data SDM, akurasi kehadiran lapangan, dan kecepatan pelaporan finansial otomatis naik ke level tertinggi.',
+          'Di tengah masa transisi yang menantang tersebut, saya memfokuskan seluruh energi untuk mengeksekusi **2 sistem enterprise terintegrasi** yang langsung menyentuh titik paling krusial operasional HR dan keuangan:',
+        ],
+        bullets: [
+          '**Enterprise Biometric HRIS (Laravel & Facial Recognition):** Sistem absensi berbasis pengenalan wajah yang memverifikasi kehadiran karyawan secara akurat, menghilangkan celah manipulasi absensi manual, dan merapikan alur manajemen tenaga kerja.',
+          '**Automated Mining Payroll System (Laravel & PostgreSQL):** Mesin perhitungan penggajian otomatis yang dirancang khusus mengikuti aturan *shift* industri pertambangan, komponen tunjangan, serta kalkulasi pajak dan laporan penggajian bulanan.',
+          '**RESTful Reporting APIs:** Lapisan API pelaporan tenaga kerja dan finansial yang terstruktur agar tim manajemen mendapatkan akses data yang cepat dan akurat untuk pengambilan keputusan.',
+        ],
+      },
+      {
+        heading: 'Peningkatan Efisiensi Hingga 30%',
+        paragraphs: [
+          'Hasil dari kerja keras di fase transisi ini terbayar dengan dampak operasional yang sangat terukur. Sebelum otomatisasi diterapkan, proses verifikasi absensi dan perhitungan *payroll* dengan variabel *shift* tambang yang kompleks menyita waktu dan energi luar biasa dari tim HR setiap periode tutup buku—sekaligus menyimpan risiko kesalahan hitung manusia (*human error*).',
+          'Setelah sistem *Biometric HRIS* dan *Automated Payroll* berbasis Laravel dan PostgreSQL resmi berjalan di produksi, **efisiensi operasional pengolahan penggajian meningkat hingga 30%**. Verifikasi kehadiran yang dulunya terpecah kini terhubung langsung dengan kalkulasi gaji, sementara laporan manajemen yang sebelumnya harus dikompilasi manual kini tersedia secara terstruktur melalui REST API. Pengalaman intensif di PT Stars Global Resources Indonesia / PT Sinar Terang Mandiri Tbk inilah yang mematangkan saya sebagai *Full Stack Engineer* sejati—mampu bekerja di bawah tekanan korporasi publik dan tetap melahirkan sistem yang presisi.',
+        ],
+      },
+      {
+        heading: 'Melangkah ke Skala Internasional',
+        paragraphs: [
+          'Berbekal ketangguhan dari ekosistem retail Anyar Group dan disiplin sistem enterprise di Sinar Terang Mandiri Tbk, pintu berikutnya terbuka pada **Oktober 2025**. Saya bergabung secara *remote full-time* sebagai *Software Engineer* di **[Archangel Digital Studios](https://archangeldigitalstudios.com/)**, sebuah agensi pertumbuhan digital dan konsultansi teknologi berbasis di **Singapura** yang menyandang status resmi **Google Partner** dan **Meta Partner**.',
+          '[Archangel Digital Studios](https://archangeldigitalstudios.com/) melayani beragam sektor bisnis bernilai tinggi di Singapura dan kawasan regional—mulai dari grup restoran F&B, institusi pendidikan, layanan kesehatan & *active ageing*, hingga komunitas dan properti. Di lingkungan internasional ini, standar kualitasnya sangat jelas: waktu muat halaman harus secepat kilat, arsitektur Technical SEO harus rapi hingga level metadata, pengalaman pengguna (*UX*) harus bersih di perangkat mobile, dan *time-to-market* harus cepat tanpa mengorbankan kualitas kode.',
+          'Sejak bergabung di Archangel Digital Studios hingga hari ini, saya telah merancang, membangun, dan meluncurkan **lebih dari 6 produk digital produksi** lintas *stack* modern (**Next.js, React, TypeScript, Payload CMS, PostgreSQL, Flutter, Shopify Liquid, hingga Wix Studio Velo**):',
+        ],
+        bullets: [
+          '**[ParentGuide.sg](https://parentguide.sg/) (Next.js, Payload CMS & PostgreSQL):** Portal edukasi, direktori *student care*, dan gaya hidup keluarga di Singapura dengan arsitektur SEO *hyper-local* per distrik serta fitur *AI Advisor*.',
+          '**[RetireWell.com.sg](https://retirewell.com.sg/) (Next.js, Payload CMS & PostgreSQL):** Platform *active ageing* 365 hari untuk lansia di Singapura yang menyatukan pendaftaran acara komunitas *real-time* (dengan kontrol kapasitas kursi atomik) dan direktori layanan kesehatan terverifikasi.',
+          '**[SGAT Digital Portal](https://sgat-ten.vercel.app/homepage) & SGAT Mobile App (Next.js, Payload CMS & Flutter BLoC/GetX):** Portal institusi dan aplikasi mobile lintas platform iOS/Android untuk komunitas kuil di Singapura, mencakup tur fasilitas bertingkat, pemesanan upacara, kalender festival, dan manajemen donasi.',
+          '**[Tora Tora Tora Delivery](https://delivery.toratoratora.sg/) & [Delish Storefront](https://delish.sg/) (Shopify Liquid):** Kustomisasi penuh *storefront* F&B dan katering korporasi Singapura lengkap dengan pilihan slot waktu pengiriman (*lunch & dinner windows*), batas gratis ongkir dinamis, dan *AJAX cart* berkonversi tinggi.',
+          '**[Jiang Education](https://enrolment.jiang.edu.sg/) (Wix Studio Velo):** Portal pendaftaran kursus dan penjadwalan kelas interaktif untuk lembaga pendidikan di Singapura.',
+        ],
+        images: [
+          {
+            src: '/articles/payload-cms/unsplash-singapore-enterprise.jpg',
+            alt: 'Panorama distrik bisnis Singapura yang merepresentasikan pasar produk digital internasional tempat Archangel Digital Studios beroperasi',
+            caption:
+              'Melayani klien lintas industri di Singapura bersama Archangel Digital Studios menuntut standar tinggi pada performa Core Web Vitals, arsitektur SEO, dan reliabilitas sistem produksi. Foto via Unsplash.',
+          },
+          {
+            src: '/articles/parentguide-sg.png',
+            alt: 'Tampilan produksi ParentGuide.sg yang dibangun menggunakan Next.js, Payload CMS, dan PostgreSQL',
+            caption:
+              'Salah satu produk unggulan yang saya bangun di Singapura: ParentGuide.sg — platform discovery edukasi dan keluarga berbasis Next.js, Payload CMS, dan PostgreSQL.',
+          },
+          {
+            src: '/articles/tora-bento-shopify.png',
+            alt: 'Tampilan produksi Tora Tora Tora Delivery berbasis custom Shopify Liquid untuk katering korporasi Singapura',
+            caption:
+              'Tora Tora Tora Delivery (delivery.toratoratora.sg) — kustomisasi Shopify Liquid untuk operasional dapur restoran dan katering korporasi dengan slot waktu pengiriman ketat.',
+          },
+        ],
+      },
+      {
+        heading: 'Pelajaran dan Prinsip Engineering',
+        paragraphs: [
+          'Melihat kembali perjalanan dari aplikasi tiket bus pertama di Jakarta, gudang logistik di Tasikmalaya, puluhan cabang toko bahan bangunan Anyar Group di Bandung, kerasnya transisi ke sektor pertambangan nikel Sinar Terang Mandiri Tbk, hingga kini merilis platform web dan mobile untuk klien internasional di Singapura—semuanya membentuk **15+ sistem produksi nyata** yang saya syukuri setiap prosesnya.',
+          'Jika ada beberapa pelajaran terpenting yang ingin saya bagikan kepada sesama *Software Engineer*—terutama mereka yang saat ini sedang berada di persimpangan karir atau merasa gentar menghadapi transisi besar—maka inilah prinsip yang selalu saya pegang:',
+        ],
+        bullets: [
+          '**Pahami Bisnisnya, Bukan Hanya Kodenya:** Nilai seorang engineer melesat drastis saat ia memahami bagaimana bisnis menghasilkan pendapatan dan di mana titik kemacetan operasionalnya berada.',
+          '**Jangan Takut Keluar dari Zona Nyaman:** Masa transisi dari Anyar Retail ke Stars Global Resources Indonesia sempat terasa sangat berat, tetapi tanpa keberanian melewati fase itu, kapasitas *full-stack* dan ketangguhan mental saya tidak akan pernah terbentuk seperti sekarang.',
+          '**Fokus pada Dampak Terukur:** Baik itu sinkronisasi ERP puluhan cabang, peningkatan efisiensi *payroll* sebesar 30%, maupun kecepatan muat halaman SEO di Singapura—selalu ukur keberhasilan perangkat lunak dari perubahan nyata yang dirasakan penggunanya.',
+          '**Bangun Reputasi Lewat Konsistensi:** Di dunia teknologi yang berubah cepat, *framework* boleh berganti setiap dua tahun, tetapi integritas, kepemilikan tanggung jawab (*ownership*), dan kemampuan menuntaskan proyek hingga live produksi akan selalu dicari di pasar lokal maupun global.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'payload-cms-in-production-corporate-scale-lessons',
     title: 'Running Payload CMS at Corporate Scale: Lessons from Four Live Production Platforms',
     subtitle:
