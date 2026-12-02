@@ -3,13 +3,18 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, GraduationCap, MapPin } from 'lucide-react';
-import { CAREER_TIMELINE } from '@/data/experience';
-import { PROFILE } from '@/data/profile';
+import type { CmsCareerEntry, CmsProfile } from '@/lib/cms-types';
 import { cn } from '@/lib/utils';
 
-export function ExperienceTimeline() {
+interface ExperienceTimelineProps {
+  experiences: CmsCareerEntry[];
+  profile: CmsProfile;
+}
+
+export function ExperienceTimeline({ experiences, profile }: ExperienceTimelineProps) {
   const [activeIdx, setActiveIdx] = useState<number>(0);
-  const activeRole = CAREER_TIMELINE[activeIdx]!;
+  const activeRole = experiences[activeIdx];
+  if (!activeRole) return null;
 
   return (
     <section
@@ -37,7 +42,7 @@ export function ExperienceTimeline() {
               role="tablist"
               aria-label="Career roles"
             >
-              {CAREER_TIMELINE.map((item, idx) => {
+              {experiences.map((item, idx) => {
                 const isActive = idx === activeIdx;
                 return (
                   <button
@@ -170,16 +175,16 @@ export function ExperienceTimeline() {
                   Education
                 </div>
                 <h3 className="mt-1 font-serif text-[22px] font-normal leading-snug text-[#111318] sm:text-[24px] dark:text-white">
-                  {PROFILE.education.degree} · {PROFILE.education.university}
+                  {profile.education.degree} · {profile.education.university}
                 </h3>
                 <p className="mt-1 text-[13px] text-[#525660] dark:text-zinc-400">
-                  {PROFILE.education.thesis}
+                  {profile.education.thesis}
                 </p>
               </div>
             </div>
             <div className="shrink-0 rounded-[18px] bg-[#F4F5F7] px-5 py-3 text-left sm:text-right dark:bg-zinc-900">
               <div className="text-lg font-semibold text-[#111318] dark:text-white">
-                GPA {PROFILE.education.gpa}
+                GPA {profile.education.gpa}
               </div>
               <div className="font-mono text-[10px] uppercase tracking-wider text-[#646973] dark:text-zinc-400">
                 Informatics Engineering

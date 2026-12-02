@@ -2,12 +2,12 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Download, Moon, Sun, X } from 'lucide-react';
-import type { Article } from '@/data/articles';
-import { PROFILE } from '@/data/profile';
+import type { CmsArticle } from '@/lib/cms-types';
 import { trackEvent } from '@/lib/analytics';
 
 interface StoryShareModalProps {
-  article: Article;
+  article: CmsArticle;
+  authorName: string;
   open: boolean;
   onClose: () => void;
 }
@@ -81,7 +81,7 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
   });
 }
 
-export function StoryShareModal({ article, open, onClose }: StoryShareModalProps) {
+export function StoryShareModal({ article, authorName, open, onClose }: StoryShareModalProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [storyTheme, setStoryTheme] = useState<StoryTheme>('light');
   const [rendering, setRendering] = useState(false);
@@ -268,7 +268,7 @@ export function StoryShareModal({ article, open, onClose }: StoryShareModalProps
     const textX = avatarX + avatarSize + 26;
     ctx.fillStyle = ink;
     ctx.font = '600 28px "Schibsted Grotesk Variable", system-ui, sans-serif';
-    ctx.fillText(PROFILE.name, textX, footerY + 70);
+    ctx.fillText(authorName, textX, footerY + 70);
 
     ctx.fillStyle = muted;
     ctx.font = '400 23px "Schibsted Grotesk Variable", system-ui, sans-serif';
@@ -289,7 +289,7 @@ export function StoryShareModal({ article, open, onClose }: StoryShareModalProps
     ctx.fillText(ctaText, ctaX + 26, ctaY + 38);
 
     setRendering(false);
-  }, [article, storyTheme]);
+  }, [article, authorName, storyTheme]);
 
   useEffect(() => {
     if (open) {

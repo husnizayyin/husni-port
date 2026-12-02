@@ -1,10 +1,12 @@
 import type { MetadataRoute } from 'next';
-import { getSortedArticles } from '@/data/articles';
+import { getPublishedArticles } from '@/lib/cms';
 
 const SITE_URL = 'https://www.husnizayn.com';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const articles = getSortedArticles();
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await getPublishedArticles();
 
   const articleEntries: MetadataRoute.Sitemap = articles.map((article) => ({
     url: `${SITE_URL}/articles/${article.slug}`,

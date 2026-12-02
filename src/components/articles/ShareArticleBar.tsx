@@ -3,18 +3,19 @@
 import React, { useEffect, useState } from 'react';
 import { Check, Link2, Share2 } from 'lucide-react';
 import { FaInstagram, FaLinkedinIn, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
-import type { Article } from '@/data/articles';
+import type { CmsArticle } from '@/lib/cms-types';
 import { trackEvent } from '@/lib/analytics';
 import { StoryShareModal } from './StoryShareModal';
 
 const SITE_URL = 'https://www.husnizayn.com';
 
 interface ShareArticleBarProps {
-  article: Article;
+  article: CmsArticle;
+  authorName: string;
   variant?: 'compact' | 'footer';
 }
 
-export function ShareArticleBar({ article, variant = 'compact' }: ShareArticleBarProps) {
+export function ShareArticleBar({ article, authorName, variant = 'compact' }: ShareArticleBarProps) {
   const [copied, setCopied] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState(`${SITE_URL}/articles/${article.slug}`);
@@ -164,6 +165,7 @@ export function ShareArticleBar({ article, variant = 'compact' }: ShareArticleBa
 
       <StoryShareModal
         article={article}
+        authorName={authorName}
         open={storyOpen}
         onClose={() => setStoryOpen(false)}
       />

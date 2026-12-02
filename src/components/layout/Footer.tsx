@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { ArrowUp, ArrowUpRight, Check, Copy, FileText } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
-import { PROFILE } from '@/data/profile';
+import type { CmsProfile } from '@/lib/cms-types';
 
 const SOCIAL_ICONS: Record<
-  (typeof PROFILE.socials)[number]['id'],
+  CmsProfile['socials'][number]['id'],
   React.ComponentType<{ className?: string }>
 > = {
   linkedin: FaLinkedinIn,
@@ -24,12 +24,12 @@ const FOOTER_LINKS = [
   { label: 'Stack', href: '/#stack' },
 ] as const;
 
-export function Footer() {
+export function Footer({ profile }: { profile: CmsProfile }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(PROFILE.email).catch(() => {});
+      navigator.clipboard.writeText(profile.email).catch(() => {});
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
@@ -50,7 +50,7 @@ export function Footer() {
         <div className="relative overflow-hidden rounded-[32px] bg-[#111318] px-6 py-12 text-center text-white sm:px-12 sm:py-16 lg:px-20 lg:py-20 dark:bg-zinc-900">
           <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-medium text-zinc-300">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span>{PROFILE.availability} · {PROFILE.location} ({PROFILE.timezone})</span>
+            <span>{profile.availability} · {profile.location} ({profile.timezone})</span>
           </div>
 
           <h2 className="mx-auto mt-6 max-w-2xl font-serif text-[38px] font-normal leading-[1.08] tracking-[-0.02em] text-white sm:text-[50px] lg:text-[58px]">
@@ -65,10 +65,10 @@ export function Footer() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={`mailto:${PROFILE.email}`}
+              href={`mailto:${profile.email}`}
               className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-zinc-200"
             >
-              <span>{PROFILE.email}</span>
+              <span>{profile.email}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
 
@@ -91,7 +91,7 @@ export function Footer() {
             </button>
 
             <a
-              href={PROFILE.cvUrl}
+              href={profile.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-medium text-white transition-colors hover:bg-white/10"
@@ -102,7 +102,7 @@ export function Footer() {
           </div>
 
           <div className="mt-9 flex items-center justify-center gap-3">
-            {PROFILE.socials.map((s) => {
+            {profile.socials.map((s) => {
               const Icon = SOCIAL_ICONS[s.id];
               return (
                 <a
@@ -129,7 +129,7 @@ export function Footer() {
             </span>
             <span className="text-xs text-[#8B919E]">·</span>
             <span className="text-xs text-[#646973] dark:text-zinc-400">
-              © {new Date().getFullYear()} {PROFILE.name}
+              © {new Date().getFullYear()} {profile.name}
             </span>
           </div>
 

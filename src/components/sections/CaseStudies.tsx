@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { FaGooglePlay } from 'react-icons/fa6';
-import { CASE_STUDIES } from '@/data/experience';
+import type { CmsCaseStudy } from '@/lib/cms-types';
 
-export function CaseStudies() {
+export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
   return (
     <section
       id="work"
@@ -91,7 +91,7 @@ export function CaseStudies() {
 
         {/* 2x2 Production Systems Editorial Grid */}
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {CASE_STUDIES.map((cs, idx) => (
+          {caseStudies.map((cs, idx) => (
             <motion.article
               key={cs.id}
               initial={{ opacity: 0, y: 18 }}

@@ -1,30 +1,31 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, Check, Copy, Globe } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, Globe } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
-import type { Article } from '@/data/articles';
+import type { CmsArticle } from '@/lib/cms-types';
+import { extractTocHeadings } from '@/lib/lexical-utils';
 import { trackEvent } from '@/lib/analytics';
 import { ShareArticleBar } from './ShareArticleBar';
+import { LexicalArticleRenderer } from './LexicalArticleRenderer';
 
 interface ArticleDetailClientProps {
-  article: Article;
-  relatedArticles: Article[];
+  article: CmsArticle;
+  relatedArticles: CmsArticle[];
+  authorName: string;
 }
 
-function slugifyHeading(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-}
-
-export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailClientProps) {
+export function ArticleDetailClient({
+  article,
+  relatedArticles,
+  authorName,
+}: ArticleDetailClientProps) {
   const [copiedFile, setCopiedFile] = useState<string | null>(null);
   const [readProgress, setReadProgress] = useState<number>(0);
   const hasTrackedRead75 = useRef(false);
+  const tocHeadings = useMemo(() => extractTocHeadings(article.content), [article.content]);
 
   useEffect(() => {
     hasTrackedRead75.current = false;
@@ -122,10 +123,10 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
                   aria-label="Table of contents"
                   className="mt-3.5 space-y-2.5 border-l border-[#ECEEF2] pl-4 dark:border-zinc-800"
                 >
-                  {article.sections.map((sec) => (
+                  {tocHeadings.map((sec) => (
                     <a
-                      key={sec.heading}
-                      href={`#${slugifyHeading(sec.heading)}`}
+                      key={sec.id}
+                      href={`#${sec.id}`}
                       className="block text-[12.5px] leading-snug text-[#646973] transition-colors hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
                     >
                       {sec.heading}
@@ -213,7 +214,7 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
                   )}
                 </div>
 
-                <ShareArticleBar article={article} variant="compact" />
+                <ShareArticleBar article={article} authorName={authorName} variant="compact" />
               </div>
             </motion.header>
 
@@ -264,97 +265,12 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
               </ul>
             </section>
 
-            {/* Full Article Sections */}
-            <div className="mt-12 space-y-12">
-              {article.sections.map((sec) => (
-                <section
-                  key={sec.heading}
-                  id={slugifyHeading(sec.heading)}
-                  className="scroll-mt-28 space-y-5"
-                >
-                  <h2 className="font-serif text-[28px] font-medium leading-[1.18] tracking-[-0.015em] text-[#111318] sm:text-[34px] dark:text-white">
-                    {sec.heading}
-                  </h2>
-
-                  {sec.paragraphs.map((p, i) => (
-                    <p
-                      key={i}
-                      className="text-[16px] leading-[1.82] text-[#2F333B] dark:text-zinc-300"
-                    >
-                      {p}
-                    </p>
-                  ))}
-
-                  {sec.bullets && (
-                    <ul className="space-y-3 border-l-2 border-[#111318] pl-5 dark:border-zinc-600">
-                      {sec.bullets.map((b) => (
-                        <li
-                          key={b}
-                          className="text-[15px] leading-[1.72] text-[#3B3F47] dark:text-zinc-300"
-                        >
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {sec.images && sec.images.length > 0 && (
-                    <div className="mt-6 space-y-6">
-                      {sec.images.map((img) => (
-                        <figure key={img.src}>
-                          <div className="overflow-hidden rounded-[20px] border border-[#ECEEF2] bg-[#F4F5F7] p-2 dark:border-zinc-800 dark:bg-zinc-900/60">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={img.src}
-                              alt={img.alt}
-                              loading="lazy"
-                              className="block h-auto w-full rounded-[14px]"
-                            />
-                          </div>
-                          {img.caption && (
-                            <figcaption className="mt-2.5 text-xs leading-relaxed text-[#646973] dark:text-zinc-400">
-                              {img.caption}
-                            </figcaption>
-                          )}
-                        </figure>
-                      ))}
-                    </div>
-                  )}
-
-                  {sec.code && (
-                    <div className="overflow-hidden rounded-[20px] border border-zinc-800 bg-[#111318] text-zinc-100">
-                      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-                        <span className="font-mono text-[11px] text-zinc-400">
-                          {sec.code.filename}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleCopySnippet(sec.code!.filename, sec.code!.snippet)
-                          }
-                          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
-                        >
-                          {copiedFile === sec.code.filename ? (
-                            <>
-                              <Check className="h-3.5 w-3.5 text-emerald-400" />
-                              <span>Copied</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3.5 w-3.5" />
-                              <span>Copy</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                      <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-zinc-200">
-                        <code>{sec.code.snippet}</code>
-                      </pre>
-                    </div>
-                  )}
-                </section>
-              ))}
-            </div>
+            {/* Full Article Body (Lexical Rich Text + Custom Code & Figure Blocks) */}
+            <LexicalArticleRenderer
+              content={article.content}
+              copiedFile={copiedFile}
+              onCopySnippet={handleCopySnippet}
+            />
 
             {/* Quiet Live Product Strip */}
             {article.liveUrl && (
@@ -392,7 +308,7 @@ export function ArticleDetailClient({ article, relatedArticles }: ArticleDetailC
 
             {/* Minimal Editorial Share Footer */}
             <div className="mt-12">
-              <ShareArticleBar article={article} variant="footer" />
+              <ShareArticleBar article={article} authorName={authorName} variant="footer" />
             </div>
 
             {/* Continue Reading — Clean Hairline Editorial Links */}

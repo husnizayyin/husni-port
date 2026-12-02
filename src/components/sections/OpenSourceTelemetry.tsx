@@ -4,11 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ArrowUpRight, Flame, GitCommitHorizontal, GitFork, Star, Zap } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
-import {
-  CURATED_REPOSITORIES,
-  FALLBACK_CONTRIBUTION_TOTALS,
-  type RepositoryItem,
-} from '@/data/repositories';
+import type { CmsRepositoryItem } from '@/lib/cms-types';
 import { cn } from '@/lib/utils';
 
 interface ContributionDay {
@@ -91,7 +87,17 @@ function useAnimatedNumber(target: number, durationMs = 480) {
   return display;
 }
 
-export function OpenSourceTelemetry() {
+interface OpenSourceTelemetryProps {
+  repositories: CmsRepositoryItem[];
+  fallbackTotals: Record<string, number>;
+  githubHandle: string;
+}
+
+export function OpenSourceTelemetry({
+  repositories,
+  fallbackTotals,
+  githubHandle,
+}: OpenSourceTelemetryProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const heatmapInView = useInView(cardRef, { once: true, margin: '-80px' });
 
@@ -104,7 +110,7 @@ export function OpenSourceTelemetry() {
     });
     return map;
   });
-  const [totals, setTotals] = useState<Record<string, number>>(FALLBACK_CONTRIBUTION_TOTALS);
+  const [totals, setTotals] = useState<Record<string, number>>(fallbackTotals);
   const [hoveredCell, setHoveredCell] = useState<{
     w: number;
     d: number;
@@ -112,11 +118,11 @@ export function OpenSourceTelemetry() {
   } | null>(null);
   const [spotlightLevel, setSpotlightLevel] = useState<number | null>(null);
 
-  const [repos, setRepos] = useState<RepositoryItem[]>(CURATED_REPOSITORIES);
+  const [repos, setRepos] = useState<CmsRepositoryItem[]>(repositories);
 
   useEffect(() => {
     let active = true;
-    fetch('https://github-contributions-api.jogruber.de/v4/husnizayyin')
+    fetch(`https://github-contributions-api.jogruber.de/v4/${githubHandle}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (!active || !json?.contributions) return;
@@ -134,7 +140,7 @@ export function OpenSourceTelemetry() {
       })
       .catch(() => {});
 
-    fetch('https://api.github.com/users/husnizayyin/repos?sort=updated&per_page=30')
+    fetch(`https://api.github.com/users/${githubHandle}/repos?sort=updated&per_page=30`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (!active || !Array.isArray(data)) return;
@@ -158,7 +164,7 @@ export function OpenSourceTelemetry() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [githubHandle]);
 
   const days = useMemo(() => contribMap[selectedYear] ?? [], [contribMap, selectedYear]);
 
@@ -260,13 +266,13 @@ export function OpenSourceTelemetry() {
           </div>
 
           <a
-            href="https://github.com/husnizayyin"
+            href={`https://github.com/${githubHandle}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-[#E2E5EB] bg-white px-5 py-2.5 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] hover:bg-[#111318] hover:text-white dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111318]"
           >
             <SiGithub className="h-3.5 w-3.5" />
-            <span>@husnizayyin</span>
+            <span>@{githubHandle}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>

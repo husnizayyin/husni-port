@@ -2,13 +2,18 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { TECH_CATEGORIES, TECH_STACK, type TechCategory } from '@/data/techStack';
+import {
+  CMS_TECH_CATEGORIES,
+  type CmsTechCategory,
+  type CmsTechItem,
+} from '@/lib/cms-types';
+import { resolveTechIcon } from '@/lib/tech-icons';
 import { cn } from '@/lib/utils';
 
-const GROUPED_CATEGORIES = TECH_CATEGORIES.filter((c) => c.id !== 'all');
+const GROUPED_CATEGORIES = CMS_TECH_CATEGORIES.filter((c) => c.id !== 'all');
 
-export function TechMatrix() {
-  const [activeCategory, setActiveCategory] = useState<TechCategory>('all');
+export function TechMatrix({ techStack }: { techStack: CmsTechItem[] }) {
+  const [activeCategory, setActiveCategory] = useState<CmsTechCategory>('all');
 
   const visibleGroups =
     activeCategory === 'all'
@@ -38,7 +43,7 @@ export function TechMatrix() {
           role="tablist"
           aria-label="Filter technologies"
         >
-          {TECH_CATEGORIES.map((cat) => {
+          {CMS_TECH_CATEGORIES.map((cat) => {
             const active = activeCategory === cat.id;
             return (
               <button
@@ -70,7 +75,7 @@ export function TechMatrix() {
         {/* Grouped Editorial Stack Ledger */}
         <div className="mt-10 divide-y divide-[#ECEEF2] overflow-hidden rounded-[28px] border border-[#ECEEF2] bg-[#F8F9FA] dark:divide-zinc-800/80 dark:border-zinc-800/80 dark:bg-zinc-900/50">
           {visibleGroups.map((group) => {
-            const items = TECH_STACK.filter((item) => item.category === group.id);
+            const items = techStack.filter((item) => item.category === group.id);
             return (
               <div
                 key={group.id}
@@ -81,7 +86,7 @@ export function TechMatrix() {
                 </div>
                 <div className="flex flex-wrap gap-2 lg:col-span-9">
                   {items.map((tech) => {
-                    const Icon = tech.Icon;
+                    const Icon = resolveTechIcon(tech.iconKey);
                     return (
                       <div
                         key={tech.name}

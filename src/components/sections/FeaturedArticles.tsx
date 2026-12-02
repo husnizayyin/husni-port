@@ -4,10 +4,10 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Clock, Globe } from 'lucide-react';
-import { ARTICLES, getLatestArticles } from '@/data/articles';
+import type { CmsArticle } from '@/lib/cms-types';
 
-export function FeaturedArticles() {
-  const latestFour = getLatestArticles(4);
+export function FeaturedArticles({ articles }: { articles: CmsArticle[] }) {
+  const latestFour = articles.slice(0, 4);
 
   return (
     <section
@@ -31,7 +31,7 @@ export function FeaturedArticles() {
             href="/articles"
             className="inline-flex items-center gap-2 rounded-full border border-[#E2E5EB] bg-white px-5 py-2.5 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] hover:bg-[#111318] hover:text-white dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111318]"
           >
-            <span>View All Articles ({ARTICLES.length})</span>
+            <span>View All Articles ({articles.length})</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

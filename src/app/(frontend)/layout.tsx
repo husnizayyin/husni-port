@@ -5,7 +5,7 @@ import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { RouteAnalyticsTracker } from '@/components/analytics/RouteAnalyticsTracker';
-import { PROFILE } from '@/data/profile';
+import { getSiteProfile } from '@/lib/cms';
 
 const SITE_URL = 'https://www.husnizayn.com';
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-KP6MWCVL';
@@ -102,65 +102,63 @@ export const metadata: Metadata = {
   },
 };
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: 'Husni Zayyin Ansori',
-      alternateName: ['Husni Zayn', 'Husni Zayyin', 'husnizayn.com'],
-      description:
-        'Official portfolio and engineering journal of Husni Zayyin Ansori, Software Engineer based in Jakarta, Indonesia.',
-      inLanguage: ['en', 'id'],
-    },
-    {
-      '@type': 'Person',
-      '@id': `${SITE_URL}/#person`,
-      name: PROFILE.name,
-      alternateName: ['Husni Zayn', 'Husni Zayyin', 'husnizayyin'],
-      jobTitle: 'Software Engineer',
-      url: SITE_URL,
-      image: `${SITE_URL}/husni-portrait-hd.jpg`,
-      email: `mailto:${PROFILE.email}`,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Jakarta',
-        addressRegion: 'DKI Jakarta',
-        addressCountry: 'ID',
-      },
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: PROFILE.education.university,
-      },
-      knowsAbout: [
-        'Next.js',
-        'React',
-        'TypeScript',
-        'Flutter',
-        'React Native',
-        'Kotlin',
-        'Laravel',
-        'PostgreSQL',
-        'Shopify Liquid',
-        'Wix Studio Velo',
-        'System Architecture',
-      ],
-      sameAs: [
-        'https://www.linkedin.com/in/husnizayn/',
-        'https://github.com/husnizayyin',
-        'https://x.com/husnizayn',
-      ],
-    },
-  ],
-};
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const profile = await getSiteProfile();
+
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: profile.name,
+        alternateName: [profile.shortName, 'Husni Zayyin', 'husnizayn.com'],
+        description:
+          'Official portfolio and engineering journal of Husni Zayyin Ansori, Software Engineer based in Jakarta, Indonesia.',
+        inLanguage: ['en', 'id'],
+      },
+      {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#person`,
+        name: profile.name,
+        alternateName: [profile.shortName, 'Husni Zayyin', profile.githubHandle],
+        jobTitle: profile.role,
+        url: SITE_URL,
+        image: `${SITE_URL}/husni-portrait-hd.jpg`,
+        email: `mailto:${profile.email}`,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Jakarta',
+          addressRegion: 'DKI Jakarta',
+          addressCountry: 'ID',
+        },
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: profile.education.university,
+        },
+        knowsAbout: [
+          'Next.js',
+          'React',
+          'TypeScript',
+          'Flutter',
+          'React Native',
+          'Kotlin',
+          'Laravel',
+          'PostgreSQL',
+          'Shopify Liquid',
+          'Wix Studio Velo',
+          'System Architecture',
+        ],
+        sameAs: profile.socials.map((s) => s.href),
+      },
+    ],
+  };
+
   return (
     <html lang="en" className="relative" suppressHydrationWarning>
       <head>

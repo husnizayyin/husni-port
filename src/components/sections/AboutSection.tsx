@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Check, Globe } from 'lucide-react';
-import { PROFILE } from '@/data/profile';
+import type { CmsProfile } from '@/lib/cms-types';
 import { CircularPortfolioBadge } from '@/components/ui/CircularPortfolioBadge';
 
 const ABOUT_STATS = [
@@ -20,7 +20,7 @@ const ABOUT_USPS = [
   'Seamless Remote Delivery (APAC & EU Overlap)',
 ] as const;
 
-export function AboutSection() {
+export function AboutSection({ profile }: { profile: CmsProfile }) {
   return (
     <section
       id="about"
@@ -98,7 +98,7 @@ export function AboutSection() {
             <div className="flex flex-col justify-between lg:col-span-4 lg:py-2">
               <div>
                 <CircularPortfolioBadge
-                  href={PROFILE.cvUrl}
+                  href={profile.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   label="DOWNLOAD CV • HIRE ME • "

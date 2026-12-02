@@ -4,17 +4,19 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, Search, X } from 'lucide-react';
-import { ARTICLE_CATEGORIES, getSortedArticles } from '@/data/articles';
+import { CMS_ARTICLE_CATEGORIES, type CmsArticle } from '@/lib/cms-types';
 import { cn } from '@/lib/utils';
 
-export function ArticlesIndexClient() {
+interface ArticlesIndexClientProps {
+  articles: CmsArticle[];
+}
+
+export function ArticlesIndexClient({ articles }: ArticlesIndexClientProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [query, setQuery] = useState<string>('');
 
-  const allSorted = useMemo(() => getSortedArticles(), []);
-
   const filtered = useMemo(() => {
-    return allSorted.filter((a) => {
+    return articles.filter((a) => {
       const catMatch = selectedCategory === 'All' || a.category === selectedCategory;
       const q = query.trim().toLowerCase();
       const searchMatch =
@@ -27,7 +29,7 @@ export function ArticlesIndexClient() {
         a.tags.some((t) => t.toLowerCase().includes(q));
       return catMatch && searchMatch;
     });
-  }, [allSorted, selectedCategory, query]);
+  }, [articles, selectedCategory, query]);
 
   const showLeadFeature = selectedCategory === 'All' && query.trim() === '' && filtered.length > 0;
   const leadArticle = showLeadFeature ? filtered[0] : null;
@@ -70,7 +72,7 @@ export function ArticlesIndexClient() {
               role="tablist"
               aria-label="Filter articles by category"
             >
-              {ARTICLE_CATEGORIES.map((cat) => {
+              {CMS_ARTICLE_CATEGORIES.map((cat) => {
                 const active = selectedCategory === cat;
                 return (
                   <button

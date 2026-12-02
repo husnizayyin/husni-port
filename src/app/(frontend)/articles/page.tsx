@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ArticlesIndexClient } from '@/components/articles/ArticlesIndexClient';
-import { getSortedArticles } from '@/data/articles';
+import { getPublishedArticles, getSiteProfile } from '@/lib/cms';
 
 const SITE_URL = 'https://www.husnizayn.com';
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Engineering Articles & Architecture Case Notes',
@@ -37,8 +39,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ArticlesPage() {
-  const articles = getSortedArticles();
+export default async function ArticlesPage() {
+  const [articles, profile] = await Promise.all([
+    getPublishedArticles(),
+    getSiteProfile(),
+  ]);
 
   const collectionJsonLd = {
     '@context': 'https://schema.org',
@@ -65,8 +70,8 @@ export default function ArticlesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
       <Navbar />
-      <ArticlesIndexClient />
-      <Footer />
+      <ArticlesIndexClient articles={articles} />
+      <Footer profile={profile} />
     </div>
   );
 }
