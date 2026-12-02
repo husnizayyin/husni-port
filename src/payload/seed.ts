@@ -1,7 +1,8 @@
 import crypto from 'crypto';
+import fs from 'fs';
 import dotenv from 'dotenv';
 import path from 'path';
-import { getPayload } from 'payload';
+import { getPayload, type Payload } from 'payload';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
 
@@ -15,6 +16,74 @@ import type { TECH_ICON_KEYS } from './collections/TechStack';
 
 type TechIconKey = (typeof TECH_ICON_KEYS)[number];
 
+function getMimeType(filePath: string): string {
+  const ext = path.extname(filePath).toLowerCase();
+  if (ext === '.png') return 'image/png';
+  if (ext === '.jpg' || ext === '.jpeg') return 'image/jpeg';
+  if (ext === '.webp') return 'image/webp';
+  if (ext === '.svg') return 'image/svg+xml';
+  if (ext === '.pdf') return 'application/pdf';
+  return 'application/octet-stream';
+}
+
+function toMediaFilename(publicSrc: string): string {
+  const rel = publicSrc.replace(/^\/+/, '').replace(/^articles\//, '');
+  return rel.replace(/\//g, '-');
+}
+
+async function ensureMediaUploaded(
+  payload: Payload,
+  publicSrc: string,
+  alt: string,
+  caption: string | undefined,
+  cache: Map<string, number>
+): Promise<number | undefined> {
+  if (cache.has(publicSrc)) {
+    return cache.get(publicSrc);
+  }
+
+  const absPath = path.resolve(process.cwd(), 'public', publicSrc.replace(/^\/+/, ''));
+  if (!fs.existsSync(absPath)) {
+    console.warn(`  [warn] Local image not found: ${absPath}`);
+    return undefined;
+  }
+
+  const cleanFilename = toMediaFilename(publicSrc);
+
+  const existing = await payload.find({
+    collection: 'media',
+    where: { filename: { equals: cleanFilename } },
+    limit: 1,
+  });
+
+  if (existing.docs[0]) {
+    const id = existing.docs[0].id;
+    cache.set(publicSrc, id);
+    return id;
+  }
+
+  const buffer = fs.readFileSync(absPath);
+  const mimetype = getMimeType(absPath);
+
+  console.log(`  Uploading ${publicSrc} -> R2 (${cleanFilename})...`);
+  const created = await payload.create({
+    collection: 'media',
+    data: {
+      alt: alt || cleanFilename,
+      caption: caption || undefined,
+    },
+    file: {
+      data: buffer,
+      mimetype,
+      name: cleanFilename,
+      size: buffer.length,
+    },
+  });
+
+  cache.set(publicSrc, created.id);
+  return created.id;
+}
+
 function makeTextNode(text: string) {
   return {
     type: 'text',
@@ -27,7 +96,11 @@ function makeTextNode(text: string) {
   };
 }
 
-function sectionsToLexical(sections: ArticleSection[]) {
+async function sectionsToLexical(
+  sections: ArticleSection[],
+  payload: Payload,
+  mediaCache: Map<string, number>
+) {
   const children: { type: string; version: number; [k: string]: unknown }[] = [];
 
   for (const sec of sections) {
@@ -78,6 +151,13 @@ function sectionsToLexical(sections: ArticleSection[]) {
 
     if (sec.images && sec.images.length > 0) {
       for (const img of sec.images) {
+        const mediaId = await ensureMediaUploaded(
+          payload,
+          img.src,
+          img.alt,
+          img.caption,
+          mediaCache
+        );
         children.push({
           type: 'block',
           format: '',
@@ -86,6 +166,7 @@ function sectionsToLexical(sections: ArticleSection[]) {
             id: crypto.randomUUID(),
             blockName: '',
             blockType: 'articleImage',
+            ...(mediaId ? { media: mediaId } : {}),
             externalUrl: img.src,
             alt: img.alt,
             caption: img.caption ?? '',
@@ -177,14 +258,27 @@ async function seed() {
     },
   });
 
-  // 2. Seed Articles
-  console.log(`Seeding ${ARTICLES.length} articles...`);
+  // 2. Seed Articles + Upload All Article Images to R2 (Media Collection)
+  const mediaCache = new Map<string, number>();
+  console.log(`Seeding ${ARTICLES.length} articles & uploading images to Cloudflare R2...`);
   for (const article of ARTICLES) {
     const existing = await payload.find({
       collection: 'articles',
       where: { slug: { equals: article.slug } },
       limit: 1,
     });
+
+    const heroMediaId = article.heroImage
+      ? await ensureMediaUploaded(
+          payload,
+          article.heroImage.src,
+          article.heroImage.alt,
+          article.heroImage.caption,
+          mediaCache
+        )
+      : undefined;
+
+    const lexicalContent = await sectionsToLexical(article.sections, payload, mediaCache);
 
     const data = {
       slug: article.slug,
@@ -204,6 +298,7 @@ async function seed() {
       repoUrl: article.repoUrl,
       heroImage: article.heroImage
         ? {
+            ...(heroMediaId ? { media: heroMediaId } : {}),
             url: article.heroImage.src,
             alt: article.heroImage.alt,
             caption: article.heroImage.caption,
@@ -211,7 +306,7 @@ async function seed() {
         : undefined,
       tags: article.tags.map((tag) => ({ tag })),
       keyTakeaways: article.keyTakeaways.map((point) => ({ point })),
-      content: sectionsToLexical(article.sections),
+      content: lexicalContent,
       _status: 'published' as const,
     };
 
