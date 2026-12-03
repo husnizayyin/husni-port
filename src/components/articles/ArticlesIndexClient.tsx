@@ -4,16 +4,30 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, Search, X } from 'lucide-react';
-import { CMS_ARTICLE_CATEGORIES, type CmsArticle } from '@/lib/cms-types';
+import type { CmsArticle, CmsCategory } from '@/lib/cms-types';
 import { cn } from '@/lib/utils';
 
 interface ArticlesIndexClientProps {
   articles: CmsArticle[];
+  categories: CmsCategory[];
 }
 
-export function ArticlesIndexClient({ articles }: ArticlesIndexClientProps) {
+export function ArticlesIndexClient({
+  articles,
+  categories,
+}: ArticlesIndexClientProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [query, setQuery] = useState<string>('');
+
+  const activeCategoryObj = useMemo(
+    () => categories.find((c) => c.name === selectedCategory),
+    [categories, selectedCategory]
+  );
+
+  const categoryTabs = useMemo(
+    () => ['All', ...categories.map((c) => c.name)],
+    [categories]
+  );
 
   const filtered = useMemo(() => {
     return articles.filter((a) => {
@@ -72,7 +86,7 @@ export function ArticlesIndexClient({ articles }: ArticlesIndexClientProps) {
               role="tablist"
               aria-label="Filter articles by category"
             >
-              {CMS_ARTICLE_CATEGORIES.map((cat) => {
+              {categoryTabs.map((cat) => {
                 const active = selectedCategory === cat;
                 return (
                   <button
@@ -137,9 +151,18 @@ export function ArticlesIndexClient({ articles }: ArticlesIndexClientProps) {
               <div className="flex flex-col justify-between lg:col-span-6">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[#646973] dark:text-zinc-400">
-                    <span className="font-semibold text-[#111318] dark:text-white">
-                      Latest · {leadArticle.category}
-                    </span>
+                    {leadArticle.categoryObj ? (
+                      <Link
+                        href={`/articles/category/${leadArticle.categoryObj.slug}`}
+                        className="font-semibold text-[#111318] underline-offset-4 hover:underline dark:text-white"
+                      >
+                        Latest · {leadArticle.categoryObj.name}
+                      </Link>
+                    ) : (
+                      <span className="font-semibold text-[#111318] dark:text-white">
+                        Latest · {leadArticle.category}
+                      </span>
+                    )}
                     <span>·</span>
                     <span>{leadArticle.publishedAt}</span>
                     <span>·</span>
@@ -156,8 +179,16 @@ export function ArticlesIndexClient({ articles }: ArticlesIndexClientProps) {
                     {leadArticle.subtitle}
                   </p>
 
-                  <div className="mt-5 font-mono text-[11px] text-[#646973] dark:text-zinc-500">
-                    {leadArticle.tags.slice(0, 4).join('  ·  ')}
+                  <div className="mt-5 flex flex-wrap items-center gap-1.5">
+                    {leadArticle.tagItems.slice(0, 5).map((tag) => (
+                      <Link
+                        key={tag.slug}
+                        href={`/articles/tag/${tag.slug}`}
+                        className="rounded-full bg-white/80 px-2.5 py-0.5 font-mono text-[11px] text-[#525660] transition-colors hover:bg-[#111318] hover:text-white dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-white dark:hover:text-[#111318]"
+                      >
+                        #{tag.name}
+                      </Link>
+                    ))}
                   </div>
                 </div>
 
@@ -208,6 +239,15 @@ export function ArticlesIndexClient({ articles }: ArticlesIndexClientProps) {
               {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
               {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
             </span>
+            {activeCategoryObj && (
+              <Link
+                href={`/articles/category/${activeCategoryObj.slug}`}
+                className="inline-flex items-center gap-1 font-medium text-[#111318] underline-offset-4 hover:underline dark:text-zinc-200"
+              >
+                <span>Open {activeCategoryObj.name} archive</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            )}
           </div>
 
           {listArticles.length === 0 && !leadArticle ? (
@@ -260,9 +300,18 @@ export function ArticlesIndexClient({ articles }: ArticlesIndexClientProps) {
                     {/* Center Editorial Content */}
                     <div className="md:col-span-7">
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#646973] dark:text-zinc-400">
-                        <span className="font-medium text-[#111318] dark:text-zinc-200">
-                          {article.category}
-                        </span>
+                        {article.categoryObj ? (
+                          <Link
+                            href={`/articles/category/${article.categoryObj.slug}`}
+                            className="font-medium text-[#111318] underline-offset-4 hover:underline dark:text-zinc-200"
+                          >
+                            {article.categoryObj.name}
+                          </Link>
+                        ) : (
+                          <span className="font-medium text-[#111318] dark:text-zinc-200">
+                            {article.category}
+                          </span>
+                        )}
                         <span>·</span>
                         <span>{article.publishedAt}</span>
                         <span>·</span>
@@ -279,14 +328,21 @@ export function ArticlesIndexClient({ articles }: ArticlesIndexClientProps) {
                       <p className="mt-2.5 line-clamp-2 text-[14px] leading-[1.66] text-[#525660] dark:text-zinc-400">
                         {article.subtitle}
                       </p>
-                      <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#8B919E]">
+                      <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[#8B919E]">
                         {article.liveDomain && (
-                          <span className="text-[#111318] dark:text-zinc-300">
+                          <span className="mr-1 text-[#111318] dark:text-zinc-300">
                             {article.liveDomain}
                           </span>
                         )}
-                        {article.liveDomain && <span>/</span>}
-                        <span>{article.tags.slice(0, 3).join(' · ')}</span>
+                        {article.tagItems.slice(0, 4).map((tag) => (
+                          <Link
+                            key={tag.slug}
+                            href={`/articles/tag/${tag.slug}`}
+                            className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11px] text-[#525660] transition-colors hover:bg-[#111318] hover:text-white dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-white dark:hover:text-[#111318]"
+                          >
+                            #{tag.name}
+                          </Link>
+                        ))}
                       </div>
                     </div>
 

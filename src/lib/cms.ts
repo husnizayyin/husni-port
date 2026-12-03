@@ -4,10 +4,12 @@ import configPromise from '@payload-config';
 import type {
   Article as PayloadArticle,
   CaseStudy as PayloadCaseStudy,
+  Category as PayloadCategory,
   Experience as PayloadExperience,
   Media as PayloadMedia,
   Repository as PayloadRepository,
   SiteProfile as PayloadSiteProfile,
+  Tag as PayloadTag,
   TechStack as PayloadTechStack,
 } from '@/payload-types';
 import type {
@@ -15,9 +17,11 @@ import type {
   CmsArticleImage,
   CmsCareerEntry,
   CmsCaseStudy,
+  CmsCategory,
   CmsProfile,
   CmsRepositoryItem,
   CmsSeoMeta,
+  CmsTag,
   CmsTechItem,
   LexicalContent,
 } from './cms-types';
@@ -65,6 +69,27 @@ function mapSeoMeta(
   };
 }
 
+function mapTag(doc: PayloadTag): CmsTag {
+  return {
+    id: doc.id,
+    name: doc.name,
+    slug: doc.slug,
+    description: doc.description || undefined,
+    meta: mapSeoMeta(doc.meta),
+  };
+}
+
+function mapCategory(doc: PayloadCategory): CmsCategory {
+  return {
+    id: doc.id,
+    name: doc.name,
+    slug: doc.slug,
+    order: doc.order ?? 0,
+    description: doc.description || undefined,
+    meta: mapSeoMeta(doc.meta),
+  };
+}
+
 function mapArticle(doc: PayloadArticle): CmsArticle {
   const heroSrc = resolveMediaUrl(doc.heroImage?.media, doc.heroImage?.url);
   const heroImage: CmsArticleImage | undefined = heroSrc
@@ -80,12 +105,22 @@ function mapArticle(doc: PayloadArticle): CmsArticle {
       }
     : undefined;
 
+  const categoryObj =
+    doc.category && typeof doc.category === 'object'
+      ? mapCategory(doc.category)
+      : undefined;
+
+  const tagItems: CmsTag[] = (doc.tags ?? [])
+    .filter((t): t is PayloadTag => Boolean(t && typeof t === 'object' && 'slug' in t))
+    .map(mapTag);
+
   return {
     slug: doc.slug,
     title: doc.title,
     subtitle: doc.subtitle,
     excerpt: doc.excerpt,
-    category: doc.category,
+    category: categoryObj?.name || 'Engineering',
+    categoryObj,
     publishedAt: doc.publishedAt,
     publishedIso: doc.publishedIso,
     updatedAt: doc.updatedAt || undefined,
@@ -98,7 +133,8 @@ function mapArticle(doc: PayloadArticle): CmsArticle {
     repoName: doc.repoName || undefined,
     repoUrl: doc.repoUrl || undefined,
     heroImage,
-    tags: (doc.tags ?? []).map((t) => t.tag),
+    tags: tagItems.map((t) => t.name),
+    tagItems,
     keyTakeaways: (doc.keyTakeaways ?? []).map((k) => k.point),
     content: doc.content as unknown as LexicalContent,
     meta: mapSeoMeta(doc.meta),
@@ -329,4 +365,122 @@ export const getSiteProfile = unstable_cache(
   },
   ['cms-site-profile'],
   { tags: ['site-profile', 'portfolio-home'] }
+);
+
+export const getAllTags = unstable_cache(
+  async (): Promise<CmsTag[]> => {
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: 'tags',
+      sort: 'name',
+      limit: 500,
+      depth: 2,
+    });
+    return res.docs.map(mapTag);
+  },
+  ['cms-all-tags'],
+  { tags: ['tags', 'articles'], revalidate: 60 }
+);
+
+export const getTagBySlug = unstable_cache(
+  async (slug: string): Promise<CmsTag | null> => {
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: 'tags',
+      where: { slug: { equals: slug } },
+      limit: 1,
+      depth: 2,
+    });
+    return res.docs[0] ? mapTag(res.docs[0]) : null;
+  },
+  ['cms-tag-by-slug'],
+  { tags: ['tags'], revalidate: 60 }
+);
+
+export const getPublishedArticlesByTagSlug = unstable_cache(
+  async (
+    slug: string
+  ): Promise<{ tag: CmsTag; articles: CmsArticle[] } | null> => {
+    const tag = await getTagBySlug(slug);
+    if (!tag) return null;
+
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: 'articles',
+      where: {
+        and: [
+          { _status: { equals: 'published' } },
+          { tags: { contains: tag.id } },
+        ],
+      },
+      sort: '-publishedIso',
+      limit: 100,
+      depth: 2,
+    });
+    return {
+      tag,
+      articles: res.docs.map(mapArticle),
+    };
+  },
+  ['cms-published-articles-by-tag'],
+  { tags: ['tags', 'articles'], revalidate: 60 }
+);
+
+export const getAllCategories = unstable_cache(
+  async (): Promise<CmsCategory[]> => {
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: 'categories',
+      sort: 'order',
+      limit: 100,
+      depth: 2,
+    });
+    return res.docs.map(mapCategory);
+  },
+  ['cms-all-categories'],
+  { tags: ['categories', 'articles'], revalidate: 60 }
+);
+
+export const getCategoryBySlug = unstable_cache(
+  async (slug: string): Promise<CmsCategory | null> => {
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: 'categories',
+      where: { slug: { equals: slug } },
+      limit: 1,
+      depth: 2,
+    });
+    return res.docs[0] ? mapCategory(res.docs[0]) : null;
+  },
+  ['cms-category-by-slug'],
+  { tags: ['categories'], revalidate: 60 }
+);
+
+export const getPublishedArticlesByCategorySlug = unstable_cache(
+  async (
+    slug: string
+  ): Promise<{ category: CmsCategory; articles: CmsArticle[] } | null> => {
+    const category = await getCategoryBySlug(slug);
+    if (!category) return null;
+
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: 'articles',
+      where: {
+        and: [
+          { _status: { equals: 'published' } },
+          { category: { equals: category.id } },
+        ],
+      },
+      sort: '-publishedIso',
+      limit: 100,
+      depth: 2,
+    });
+    return {
+      category,
+      articles: res.docs.map(mapArticle),
+    };
+  },
+  ['cms-published-articles-by-category'],
+  { tags: ['categories', 'articles'], revalidate: 60 }
 );

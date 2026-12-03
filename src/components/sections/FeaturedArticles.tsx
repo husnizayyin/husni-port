@@ -66,9 +66,18 @@ export function FeaturedArticles({ articles }: { articles: CmsArticle[] }) {
                 <div className="p-6 pb-0 sm:p-8 sm:pb-0">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#646973] dark:text-zinc-400">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-[#F4F5F7] px-3 py-1 text-[11px] font-medium text-[#111318] dark:bg-zinc-800 dark:text-zinc-200">
-                        {article.category}
-                      </span>
+                      {article.categoryObj ? (
+                        <Link
+                          href={`/articles/category/${article.categoryObj.slug}`}
+                          className="rounded-full bg-[#F4F5F7] px-3 py-1 text-[11px] font-medium text-[#111318] transition-colors hover:bg-[#111318] hover:text-white dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-white dark:hover:text-[#111318]"
+                        >
+                          {article.categoryObj.name}
+                        </Link>
+                      ) : (
+                        <span className="rounded-full bg-[#F4F5F7] px-3 py-1 text-[11px] font-medium text-[#111318] dark:bg-zinc-800 dark:text-zinc-200">
+                          {article.category}
+                        </span>
+                      )}
                       <span className="text-[11px]">{article.publishedAt}</span>
                     </div>
 

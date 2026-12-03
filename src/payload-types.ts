@@ -68,6 +68,8 @@ export interface Config {
   blocks: {};
   collections: {
     articles: Article;
+    categories: Category;
+    tags: Tag;
     'case-studies': CaseStudy;
     experiences: Experience;
     'tech-stack': TechStack;
@@ -82,6 +84,8 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    tags: TagsSelect<false> | TagsSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     experiences: ExperiencesSelect<false> | ExperiencesSelect<true>;
     'tech-stack': TechStackSelect<false> | TechStackSelect<true>;
@@ -144,13 +148,10 @@ export interface Article {
   slug: string;
   subtitle: string;
   excerpt: string;
-  category:
-    | 'Next.js Platforms'
-    | 'E-Commerce & F&B'
-    | 'Hospitality & Web'
-    | 'Full-Stack & DevOps'
-    | 'Video & AI Systems'
-    | 'Mobile Architecture';
+  /**
+   * Select a dynamic category from Category Management.
+   */
+  category: number | Category;
   /**
    * Display date (e.g. 28 Nov 2026)
    */
@@ -179,12 +180,10 @@ export interface Article {
     alt?: string | null;
     caption?: string | null;
   };
-  tags?:
-    | {
-        tag: string;
-        id?: string | null;
-      }[]
-    | null;
+  /**
+   * Select one or more tags from Tag Management (multi-tag supported).
+   */
+  tags?: (number | Tag)[] | null;
   keyTakeaways?:
     | {
         point: string;
@@ -222,6 +221,38 @@ export interface Article {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Manage dynamic article categories and their individual SEO metadata.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  name: string;
+  /**
+   * URL slug for /articles/category/[slug] (auto-generated from name if blank).
+   */
+  slug: string;
+  /**
+   * Sort order for category tabs (lower appears first).
+   */
+  order?: number | null;
+  /**
+   * Short editorial summary shown on the category archive page and used as fallback SEO description.
+   */
+  description?: string | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -242,6 +273,34 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Manage article tags and their individual SEO metadata.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: number;
+  name: string;
+  /**
+   * URL slug for /articles/tag/[slug] (auto-generated from name if blank).
+   */
+  slug: string;
+  /**
+   * Short editorial summary shown on the tag archive page and used as fallback SEO description.
+   */
+  description?: string | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -475,6 +534,14 @@ export interface PayloadLockedDocument {
         value: number | Article;
       } | null)
     | ({
+        relationTo: 'categories';
+        value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'tags';
+        value: number | Tag;
+      } | null)
+    | ({
         relationTo: 'case-studies';
         value: number | CaseStudy;
       } | null)
@@ -568,12 +635,7 @@ export interface ArticlesSelect<T extends boolean = true> {
         alt?: T;
         caption?: T;
       };
-  tags?:
-    | T
-    | {
-        tag?: T;
-        id?: T;
-      };
+  tags?: T;
   keyTakeaways?:
     | T
     | {
@@ -591,6 +653,43 @@ export interface ArticlesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  order?: T;
+  description?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags_select".
+ */
+export interface TagsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

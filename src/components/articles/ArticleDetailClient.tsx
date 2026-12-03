@@ -103,9 +103,18 @@ export function ArticleDetailClient({
                 </Link>
 
                 <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#646973] lg:flex-col lg:items-start lg:gap-1.5 dark:text-zinc-400">
-                  <span className="font-semibold text-[#111318] dark:text-zinc-200">
-                    {article.category}
-                  </span>
+                  {article.categoryObj ? (
+                    <Link
+                      href={`/articles/category/${article.categoryObj.slug}`}
+                      className="font-semibold text-[#111318] underline-offset-4 hover:underline dark:text-zinc-200"
+                    >
+                      {article.categoryObj.name}
+                    </Link>
+                  ) : (
+                    <span className="font-semibold text-[#111318] dark:text-zinc-200">
+                      {article.category}
+                    </span>
+                  )}
                   <span className="lg:hidden">·</span>
                   <span>{article.publishedAt}</span>
                   <span className="lg:hidden">·</span>
@@ -140,13 +149,14 @@ export function ArticleDetailClient({
                   Topics
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {article.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-medium text-[#525660] dark:bg-zinc-900 dark:text-zinc-400"
+                  {article.tagItems.map((tag) => (
+                    <Link
+                      key={tag.slug}
+                      href={`/articles/tag/${tag.slug}`}
+                      className="rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-medium text-[#525660] transition-colors hover:bg-[#111318] hover:text-white dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-white dark:hover:text-[#111318]"
                     >
-                      {tag}
-                    </span>
+                      #{tag.name}
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -169,6 +179,21 @@ export function ArticleDetailClient({
               <p className="mt-4 text-[16px] leading-[1.68] text-[#525660] sm:text-[17.5px] dark:text-zinc-400">
                 {article.subtitle}
               </p>
+
+              {/* Clickable Mobile Tags */}
+              {article.tagItems.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-1.5 lg:hidden">
+                  {article.tagItems.map((tag) => (
+                    <Link
+                      key={tag.slug}
+                      href={`/articles/tag/${tag.slug}`}
+                      className="rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-medium text-[#525660] transition-colors hover:bg-[#111318] hover:text-white dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-white dark:hover:text-[#111318]"
+                    >
+                      #{tag.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
 
               {/* Actions + Inline Share */}
               <div className="mt-7 flex flex-wrap items-center justify-between gap-4">

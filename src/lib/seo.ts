@@ -2,7 +2,9 @@ import type {
   CmsArticle,
   CmsCareerEntry,
   CmsCaseStudy,
+  CmsCategory,
   CmsProfile,
+  CmsTag,
   CmsTechItem,
 } from './cms-types';
 
@@ -342,6 +344,91 @@ export function buildArticleDetailJsonLd(
             '@type': 'ListItem',
             position: 3,
             name: article.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildTaxonomyArchiveJsonLd(
+  kind: 'tag' | 'category',
+  term: CmsTag | CmsCategory,
+  articles: CmsArticle[],
+  profile: CmsProfile
+): Record<string, unknown> {
+  const pathPrefix = kind === 'tag' ? '/articles/tag' : '/articles/category';
+  const canonicalUrl = `${SITE_URL}${pathPrefix}/${term.slug}`;
+  const label = kind === 'tag' ? `Tag: ${term.name}` : term.name;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl}#collection`,
+        name: term.meta?.title || `${term.name} — ${profile.name}`,
+        url: canonicalUrl,
+        description:
+          term.meta?.description ||
+          term.description ||
+          `Engineering articles for ${term.name} by ${profile.name}.`,
+        isPartOf: {
+          '@id': `${SITE_URL}/#website`,
+        },
+        author: {
+          '@id': `${SITE_URL}/#person`,
+        },
+        about: {
+          '@type': 'Thing',
+          name: term.name,
+        },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: articles.length,
+          itemListElement: articles.map((article, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${SITE_URL}/articles/${article.slug}`,
+            item: {
+              '@type': ['TechArticle', 'BlogPosting'],
+              headline: article.title,
+              description: article.meta?.description || article.excerpt,
+              url: `${SITE_URL}/articles/${article.slug}`,
+              datePublished: `${article.publishedIso}T08:00:00+07:00`,
+              image: buildOgImageFromCms(
+                article.meta?.image,
+                article.heroImage?.src,
+                article.heroImage?.alt || article.title
+              ).url,
+              author: {
+                '@id': `${SITE_URL}/#person`,
+              },
+              articleSection: article.category,
+            },
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_URL,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Articles',
+            item: `${SITE_URL}/articles`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: label,
             item: canonicalUrl,
           },
         ],

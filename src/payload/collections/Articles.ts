@@ -17,15 +17,6 @@ import { CodeBlock } from '../blocks/CodeBlock';
 import { ArticleImageBlock } from '../blocks/ArticleImageBlock';
 import { revalidateArticleRoutes } from '../revalidate';
 
-export const ARTICLE_CATEGORY_OPTIONS = [
-  'Next.js Platforms',
-  'E-Commerce & F&B',
-  'Hospitality & Web',
-  'Full-Stack & DevOps',
-  'Video & AI Systems',
-  'Mobile Architecture',
-] as const;
-
 export const Articles: CollectionConfig = {
   slug: 'articles',
   admin: {
@@ -93,11 +84,13 @@ export const Articles: CollectionConfig = {
     },
     {
       name: 'category',
-      type: 'select',
+      type: 'relationship',
+      relationTo: 'categories',
       required: true,
-      options: ARTICLE_CATEGORY_OPTIONS.map((c) => ({ label: c, value: c })),
+      index: true,
       admin: {
         position: 'sidebar',
+        description: 'Select a dynamic category from Category Management.',
       },
     },
     {
@@ -201,14 +194,12 @@ export const Articles: CollectionConfig = {
     },
     {
       name: 'tags',
-      type: 'array',
-      fields: [
-        {
-          name: 'tag',
-          type: 'text',
-          required: true,
-        },
-      ],
+      type: 'relationship',
+      relationTo: 'tags',
+      hasMany: true,
+      admin: {
+        description: 'Select one or more tags from Tag Management (multi-tag supported).',
+      },
     },
     {
       name: 'keyTakeaways',

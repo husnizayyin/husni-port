@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ArticlesIndexClient } from '@/components/articles/ArticlesIndexClient';
-import { getPublishedArticles, getSiteProfile } from '@/lib/cms';
+import { getAllCategories, getPublishedArticles, getSiteProfile } from '@/lib/cms';
 import {
   SITE_URL,
   buildArticlesIndexJsonLd,
@@ -60,8 +60,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ArticlesPage() {
-  const [articles, profile] = await Promise.all([
+  const [articles, categories, profile] = await Promise.all([
     getPublishedArticles(),
+    getAllCategories(),
     getSiteProfile(),
   ]);
 
@@ -74,7 +75,7 @@ export default async function ArticlesPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionJsonLd) }}
       />
       <Navbar />
-      <ArticlesIndexClient articles={articles} />
+      <ArticlesIndexClient articles={articles} categories={categories} />
       <Footer profile={profile} />
     </div>
   );

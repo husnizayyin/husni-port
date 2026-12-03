@@ -33,6 +33,23 @@ export interface CmsSeoMeta {
   };
 }
 
+export interface CmsTag {
+  id: number;
+  name: string;
+  slug: string;
+  description?: string;
+  meta?: CmsSeoMeta;
+}
+
+export interface CmsCategory {
+  id: number;
+  name: string;
+  slug: string;
+  order: number;
+  description?: string;
+  meta?: CmsSeoMeta;
+}
+
 export interface CmsArticleImage {
   src: string;
   alt: string;
@@ -44,13 +61,8 @@ export interface CmsArticle {
   title: string;
   subtitle: string;
   excerpt: string;
-  category:
-    | 'Next.js Platforms'
-    | 'E-Commerce & F&B'
-    | 'Hospitality & Web'
-    | 'Full-Stack & DevOps'
-    | 'Video & AI Systems'
-    | 'Mobile Architecture';
+  category: string;
+  categoryObj?: CmsCategory;
   publishedAt: string;
   publishedIso: string;
   updatedAt?: string;
@@ -64,20 +76,11 @@ export interface CmsArticle {
   repoUrl?: string;
   heroImage?: CmsArticleImage;
   tags: string[];
+  tagItems: CmsTag[];
   keyTakeaways: string[];
   content: LexicalContent;
   meta?: CmsSeoMeta;
 }
-
-export const CMS_ARTICLE_CATEGORIES = [
-  'All',
-  'Next.js Platforms',
-  'E-Commerce & F&B',
-  'Hospitality & Web',
-  'Full-Stack & DevOps',
-  'Video & AI Systems',
-  'Mobile Architecture',
-] as const;
 
 export interface CmsCaseStudy {
   id: string;

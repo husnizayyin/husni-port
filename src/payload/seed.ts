@@ -12,6 +12,7 @@ import { TECH_STACK } from '../data/techStack';
 import { CURATED_REPOSITORIES, FALLBACK_CONTRIBUTION_TOTALS } from '../data/repositories';
 import { PROFILE } from '../data/profile';
 import { TECH_ICON_MAP } from '../lib/tech-icons';
+import { slugify } from '../lib/slugify';
 import type { TECH_ICON_KEYS } from './collections/TechStack';
 
 type TechIconKey = (typeof TECH_ICON_KEYS)[number];
@@ -351,6 +352,71 @@ async function seed() {
   });
 
   // 2. Seed Articles + Upload All Article Images to R2 (Media Collection)
+  const categoryCache = new Map<string, number>();
+  const tagCache = new Map<string, number>();
+
+  async function ensureCategoryId(rawName: string): Promise<number> {
+    const name = rawName.trim();
+    const slug = slugify(name);
+    if (categoryCache.has(slug)) return categoryCache.get(slug)!;
+    const existing = await payload.find({
+      collection: 'categories',
+      where: { slug: { equals: slug } },
+      limit: 1,
+    });
+    if (existing.docs[0]) {
+      categoryCache.set(slug, existing.docs[0].id);
+      return existing.docs[0].id;
+    }
+    const created = await payload.create({
+      collection: 'categories',
+      data: {
+        name,
+        slug,
+        meta: {
+          title: `${name} — Engineering Articles | Husni Zayyin Ansori`,
+          description: truncateSeo(
+            `Explore ${name} articles and production architecture case studies by Husni Zayyin Ansori.`
+          ),
+          ...(defaultOgMediaId ? { image: defaultOgMediaId } : {}),
+        },
+      },
+    });
+    categoryCache.set(slug, created.id);
+    return created.id;
+  }
+
+  async function ensureTagId(rawName: string): Promise<number> {
+    const name = rawName.trim();
+    const slug = slugify(name);
+    if (tagCache.has(slug)) return tagCache.get(slug)!;
+    const existing = await payload.find({
+      collection: 'tags',
+      where: { slug: { equals: slug } },
+      limit: 1,
+    });
+    if (existing.docs[0]) {
+      tagCache.set(slug, existing.docs[0].id);
+      return existing.docs[0].id;
+    }
+    const created = await payload.create({
+      collection: 'tags',
+      data: {
+        name,
+        slug,
+        meta: {
+          title: `${name} Articles & Engineering Notes | Husni Zayyin Ansori`,
+          description: truncateSeo(
+            `Production engineering articles and technical notes tagged with ${name} by Husni Zayyin Ansori.`
+          ),
+          ...(defaultOgMediaId ? { image: defaultOgMediaId } : {}),
+        },
+      },
+    });
+    tagCache.set(slug, created.id);
+    return created.id;
+  }
+
   console.log(`Seeding ${ARTICLES.length} articles & uploading images to Cloudflare R2...`);
   for (const article of ARTICLES) {
     const existing = await payload.find({
@@ -369,6 +435,11 @@ async function seed() {
         )
       : undefined;
 
+    const categoryId = await ensureCategoryId(article.category);
+    const tagIds = Array.from(
+      new Set(await Promise.all(article.tags.map((t) => ensureTagId(t))))
+    );
+
     const lexicalContent = await sectionsToLexical(article.sections, payload, mediaCache);
 
     const data = {
@@ -376,7 +447,7 @@ async function seed() {
       title: article.title,
       subtitle: article.subtitle,
       excerpt: article.excerpt,
-      category: article.category,
+      category: categoryId,
       publishedAt: article.publishedAt,
       publishedIso: article.publishedIso,
       readTime: article.readTime,
@@ -395,7 +466,7 @@ async function seed() {
             caption: article.heroImage.caption,
           }
         : undefined,
-      tags: article.tags.map((tag) => ({ tag })),
+      tags: tagIds,
       keyTakeaways: article.keyTakeaways.map((point) => ({ point })),
       content: lexicalContent,
       meta: {

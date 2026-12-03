@@ -11,6 +11,8 @@ import type { Plugin } from 'payload';
 import { Users } from './payload/collections/Users';
 import { Media } from './payload/collections/Media';
 import { Articles } from './payload/collections/Articles';
+import { Categories } from './payload/collections/Categories';
+import { Tags } from './payload/collections/Tags';
 import { CaseStudies } from './payload/collections/CaseStudies';
 import { Experiences } from './payload/collections/Experiences';
 import { TechStack } from './payload/collections/TechStack';
@@ -39,7 +41,7 @@ const hasS3Config = Boolean(
 
 const plugins: Plugin[] = [
   seoPlugin({
-    collections: ['articles', 'case-studies'],
+    collections: ['articles', 'case-studies', 'tags', 'categories'],
     globals: ['site-profile'],
     uploadsCollection: 'media',
     tabbedUI: true,
@@ -48,6 +50,16 @@ const plugins: Plugin[] = [
         return doc?.title
           ? `${doc.title} | Husni Zayyin Ansori`
           : 'Engineering Article | Husni Zayyin Ansori';
+      }
+      if (collectionConfig?.slug === 'tags') {
+        return doc?.name
+          ? `${doc.name} Articles & Engineering Notes | Husni Zayyin Ansori`
+          : 'Tag Archive | Husni Zayyin Ansori';
+      }
+      if (collectionConfig?.slug === 'categories') {
+        return doc?.name
+          ? `${doc.name} — Engineering Articles | Husni Zayyin Ansori`
+          : 'Category Archive | Husni Zayyin Ansori';
       }
       if (collectionConfig?.slug === 'case-studies') {
         return doc?.title
@@ -64,6 +76,18 @@ const plugins: Plugin[] = [
     generateDescription: ({ doc, collectionConfig, globalConfig }) => {
       if (collectionConfig?.slug === 'articles') {
         return truncateMeta(doc?.excerpt || doc?.subtitle);
+      }
+      if (collectionConfig?.slug === 'tags') {
+        return truncateMeta(
+          doc?.description ||
+            `Production engineering articles, architecture case studies, and technical notes tagged with ${doc?.name || 'this topic'} by Husni Zayyin Ansori.`
+        );
+      }
+      if (collectionConfig?.slug === 'categories') {
+        return truncateMeta(
+          doc?.description ||
+            `Explore ${doc?.name || 'software engineering'} articles and production system breakdowns written by Husni Zayyin Ansori.`
+        );
       }
       if (collectionConfig?.slug === 'case-studies') {
         return truncateMeta(doc?.summary || doc?.subtitle);
@@ -88,6 +112,12 @@ const plugins: Plugin[] = [
     generateURL: ({ doc, collectionConfig, globalConfig }) => {
       if (collectionConfig?.slug === 'articles' && doc?.slug) {
         return `${SITE_URL}/articles/${doc.slug}`;
+      }
+      if (collectionConfig?.slug === 'tags' && doc?.slug) {
+        return `${SITE_URL}/articles/tag/${doc.slug}`;
+      }
+      if (collectionConfig?.slug === 'categories' && doc?.slug) {
+        return `${SITE_URL}/articles/category/${doc.slug}`;
       }
       if (collectionConfig?.slug === 'case-studies') {
         return `${SITE_URL}/#work`;
@@ -139,6 +169,8 @@ export default buildConfig({
   },
   collections: [
     Articles,
+    Categories,
+    Tags,
     CaseStudies,
     Experiences,
     TechStack,
