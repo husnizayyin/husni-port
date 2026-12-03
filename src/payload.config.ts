@@ -195,6 +195,21 @@ export default buildConfig({
     meta: {
       titleSuffix: '— Husni Portfolio CMS',
     },
+    components: {
+      beforeNavLinks: ['./payload/components/analytics/AnalyticsNavLink#AnalyticsNavLink'],
+      beforeDashboard: [
+        './payload/components/analytics/AnalyticsDashboardBanner#AnalyticsDashboardBanner',
+      ],
+      views: {
+        analytics: {
+          Component: './payload/components/analytics/AnalyticsView#AnalyticsView',
+          path: '/analytics',
+          meta: {
+            title: 'Google Analytics',
+          },
+        },
+      },
+    },
   },
   collections: [
     Articles,

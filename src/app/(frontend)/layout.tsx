@@ -17,7 +17,7 @@ import {
   serializeJsonLd,
 } from '@/lib/seo';
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-KP6MWCVL';
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PR75M5X4';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -136,11 +136,9 @@ export default async function RootLayout({
   return (
     <html lang="en" className="relative" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
         />
         <script
           dangerouslySetInnerHTML={{
@@ -150,9 +148,11 @@ gtag('js', new Date());
 window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
           }}
         />
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
         />
         <script
           type="application/ld+json"

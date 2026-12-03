@@ -124,7 +124,10 @@ export function ShareArticleBar({ article, authorName, variant = 'compact' }: Sh
 
         <button
           type="button"
-          onClick={() => setStoryOpen(true)}
+          onClick={() => {
+            recordShare('instagram_story_open');
+            setStoryOpen(true);
+          }}
           aria-label="Create 9:16 Instagram Story image"
           title="Download 9:16 Instagram Story OG Frame"
           className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#111318] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
+import { trackEvent } from '@/lib/analytics';
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -17,7 +18,9 @@ export function ThemeToggle() {
 
   const handleToggle = () => {
     const nextIsDark = !isDark;
-    setTheme(nextIsDark ? 'dark' : 'light');
+    const nextTheme = nextIsDark ? 'dark' : 'light';
+    setTheme(nextTheme);
+    trackEvent('toggle_dark_mode', { theme: nextTheme });
   };
 
   return (

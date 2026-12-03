@@ -17,6 +17,9 @@ import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c08
 import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
+import { AnalyticsDashboardBanner as AnalyticsDashboardBanner_fbf976322c8d5909ecab026fec5b2ff6 } from '../../../payload/components/analytics/AnalyticsDashboardBanner'
+import { AnalyticsNavLink as AnalyticsNavLink_8f28396192537a81998f259a7dde02ce } from '../../../payload/components/analytics/AnalyticsNavLink'
+import { AnalyticsView as AnalyticsView_147dbdefe19c48544f03ac4fecd891cc } from '../../../payload/components/analytics/AnalyticsView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -41,6 +44,9 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
+  "./payload/components/analytics/AnalyticsDashboardBanner#AnalyticsDashboardBanner": AnalyticsDashboardBanner_fbf976322c8d5909ecab026fec5b2ff6,
+  "./payload/components/analytics/AnalyticsNavLink#AnalyticsNavLink": AnalyticsNavLink_8f28396192537a81998f259a7dde02ce,
+  "./payload/components/analytics/AnalyticsView#AnalyticsView": AnalyticsView_147dbdefe19c48544f03ac4fecd891cc,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

@@ -6,6 +6,7 @@ import { ArrowUp, ArrowUpRight, Check, Copy, FileText } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import type { CmsProfile } from '@/lib/cms-types';
+import { trackEvent } from '@/lib/analytics';
 
 const SOCIAL_ICONS: Record<
   CmsProfile['socials'][number]['id'],
@@ -94,6 +95,12 @@ export function Footer({ profile }: { profile: CmsProfile }) {
               href={profile.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('click_resume', {
+                  location: 'footer',
+                  cv_url: profile.cvUrl,
+                })
+              }
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-medium text-white transition-colors hover:bg-white/10"
             >
               <FileText className="h-3.5 w-3.5" />
