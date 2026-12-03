@@ -281,10 +281,27 @@ function findIconKey(iconComponent: unknown): TechIconKey {
   return 'TbApi';
 }
 
+function truncateSeo(value: string, maxLength = 158): string {
+  const cleaned = value.replace(/\s+/g, ' ').trim();
+  if (cleaned.length <= maxLength) return cleaned;
+  const sliced = cleaned.slice(0, maxLength - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+}
+
 async function seed() {
   console.log('Connecting to Neon PostgreSQL via Payload...');
   const { default: configPromise } = await import('../payload.config');
   const payload = await getPayload({ config: configPromise });
+
+  const mediaCache = new Map<string, number>();
+  const defaultOgMediaId = await ensureMediaUploaded(
+    payload,
+    '/og-image.jpg',
+    'Husni Zayyin Ansori — Software Engineer | Web, Mobile & Enterprise Systems',
+    'Open Graph banner for husnizayn.com',
+    mediaCache
+  );
 
   // 1. Seed Site Profile Global
   console.log('Seeding Site Profile global...');
@@ -323,11 +340,17 @@ async function seed() {
       fallbackContributionTotals: Object.entries(FALLBACK_CONTRIBUTION_TOTALS).map(
         ([year, total]) => ({ year, total })
       ),
+      meta: {
+        title: 'Husni Zayyin Ansori — Software Engineer | Web, Mobile & Enterprise Systems',
+        description: truncateSeo(
+          'Official portfolio & engineering articles of Husni Zayyin Ansori (Husni Zayn) — Software Engineer in Jakarta building Next.js web platforms, Flutter apps, Shopify stores & ERP systems.'
+        ),
+        ...(defaultOgMediaId ? { image: defaultOgMediaId } : {}),
+      },
     },
   });
 
   // 2. Seed Articles + Upload All Article Images to R2 (Media Collection)
-  const mediaCache = new Map<string, number>();
   console.log(`Seeding ${ARTICLES.length} articles & uploading images to Cloudflare R2...`);
   for (const article of ARTICLES) {
     const existing = await payload.find({
@@ -375,6 +398,11 @@ async function seed() {
       tags: article.tags.map((tag) => ({ tag })),
       keyTakeaways: article.keyTakeaways.map((point) => ({ point })),
       content: lexicalContent,
+      meta: {
+        title: `${article.title} | Husni Zayyin Ansori`,
+        description: truncateSeo(article.excerpt || article.subtitle),
+        ...(heroMediaId || defaultOgMediaId ? { image: heroMediaId || defaultOgMediaId } : {}),
+      },
       _status: 'published' as const,
     };
 
@@ -428,6 +456,11 @@ async function seed() {
         linkType: d.linkType,
       })),
       tags: cs.tags.map((tag) => ({ tag })),
+      meta: {
+        title: `${cs.title} — ${cs.client} Case Study | Husni Zayyin Ansori`,
+        description: truncateSeo(cs.summary || cs.subtitle),
+        ...(defaultOgMediaId ? { image: defaultOgMediaId } : {}),
+      },
     };
 
     if (existing.docs[0]) {

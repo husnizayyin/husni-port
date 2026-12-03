@@ -17,6 +17,7 @@ import type {
   CmsCaseStudy,
   CmsProfile,
   CmsRepositoryItem,
+  CmsSeoMeta,
   CmsTechItem,
   LexicalContent,
 } from './cms-types';
@@ -33,6 +34,35 @@ function resolveMediaUrl(
     return media.url;
   }
   return fallbackUrl || undefined;
+}
+
+function mapSeoMeta(
+  meta:
+    | {
+        title?: string | null;
+        description?: string | null;
+        image?: number | PayloadMedia | null;
+      }
+    | null
+    | undefined
+): CmsSeoMeta | undefined {
+  if (!meta) return undefined;
+  const img =
+    meta.image && typeof meta.image === 'object' && meta.image.url
+      ? {
+          url: meta.image.url,
+          alt: meta.image.alt || undefined,
+          width: meta.image.width ?? undefined,
+          height: meta.image.height ?? undefined,
+        }
+      : undefined;
+
+  if (!meta.title && !meta.description && !img) return undefined;
+  return {
+    title: meta.title || undefined,
+    description: meta.description || undefined,
+    image: img,
+  };
 }
 
 function mapArticle(doc: PayloadArticle): CmsArticle {
@@ -58,6 +88,7 @@ function mapArticle(doc: PayloadArticle): CmsArticle {
     category: doc.category,
     publishedAt: doc.publishedAt,
     publishedIso: doc.publishedIso,
+    updatedAt: doc.updatedAt || undefined,
     readTime: doc.readTime,
     featured: Boolean(doc.featured),
     accent: doc.accent,
@@ -70,6 +101,7 @@ function mapArticle(doc: PayloadArticle): CmsArticle {
     tags: (doc.tags ?? []).map((t) => t.tag),
     keyTakeaways: (doc.keyTakeaways ?? []).map((k) => k.point),
     content: doc.content as unknown as LexicalContent,
+    meta: mapSeoMeta(doc.meta),
   };
 }
 
@@ -99,6 +131,7 @@ function mapCaseStudy(doc: PayloadCaseStudy): CmsCaseStudy {
       linkType: d.linkType || undefined,
     })),
     tags: (doc.tags ?? []).map((t) => t.tag),
+    meta: mapSeoMeta(doc.meta),
   };
 }
 
@@ -180,6 +213,7 @@ function mapSiteProfile(doc: PayloadSiteProfile): CmsProfile {
       href: s.href,
     })),
     fallbackContributionTotals,
+    meta: mapSeoMeta(doc.meta),
   };
 }
 
@@ -231,7 +265,7 @@ export const getPortfolioCaseStudies = unstable_cache(
       collection: 'case-studies',
       sort: 'order',
       limit: 50,
-      depth: 1,
+      depth: 2,
     });
     return res.docs.map(mapCaseStudy);
   },
@@ -289,7 +323,7 @@ export const getSiteProfile = unstable_cache(
     const payload = await getPayloadClient();
     const doc = await payload.findGlobal({
       slug: 'site-profile',
-      depth: 1,
+      depth: 2,
     });
     return mapSiteProfile(doc);
   },

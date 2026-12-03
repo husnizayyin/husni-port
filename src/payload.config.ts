@@ -4,7 +4,9 @@ import sharp from 'sharp';
 import { buildConfig } from 'payload';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
+import { seoPlugin } from '@payloadcms/plugin-seo';
 import { s3Storage } from '@payloadcms/storage-s3';
+import type { Plugin } from 'payload';
 
 import { Users } from './payload/collections/Users';
 import { Media } from './payload/collections/Media';
@@ -18,39 +20,112 @@ import { SiteProfile } from './payload/globals/SiteProfile';
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://www.husnizayn.com';
+
+function truncateMeta(value: unknown, maxLength = 160): string {
+  if (typeof value !== 'string') return '';
+  const cleaned = value.replace(/\s+/g, ' ').trim();
+  if (cleaned.length <= maxLength) return cleaned;
+  const sliced = cleaned.slice(0, maxLength - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+}
+
 const hasS3Config = Boolean(
   process.env.S3_BUCKET &&
     process.env.S3_ACCESS_KEY_ID &&
     process.env.S3_SECRET_ACCESS_KEY
 );
 
-const plugins = hasS3Config
-  ? [
-      s3Storage({
-        collections: {
-          media: {
-            prefix: 'media',
-            ...(process.env.S3_PUBLIC_URL
-              ? {
-                  generateFileURL: ({ filename: file, prefix }) =>
-                    `${process.env.S3_PUBLIC_URL!.replace(/\/$/, '')}/${prefix ? `${prefix}/` : ''}${file}`,
-                }
-              : {}),
+const plugins: Plugin[] = [
+  seoPlugin({
+    collections: ['articles', 'case-studies'],
+    globals: ['site-profile'],
+    uploadsCollection: 'media',
+    tabbedUI: true,
+    generateTitle: ({ doc, collectionConfig, globalConfig }) => {
+      if (collectionConfig?.slug === 'articles') {
+        return doc?.title
+          ? `${doc.title} | Husni Zayyin Ansori`
+          : 'Engineering Article | Husni Zayyin Ansori';
+      }
+      if (collectionConfig?.slug === 'case-studies') {
+        return doc?.title
+          ? `${doc.title} — Case Study | Husni Zayyin Ansori`
+          : 'Case Study | Husni Zayyin Ansori';
+      }
+      if (globalConfig?.slug === 'site-profile') {
+        return doc?.name && doc?.role
+          ? `${doc.name} — ${doc.role}`
+          : 'Husni Zayyin Ansori — Software Engineer | Web, Mobile & Enterprise Systems';
+      }
+      return 'Husni Zayyin Ansori — Software Engineer';
+    },
+    generateDescription: ({ doc, collectionConfig, globalConfig }) => {
+      if (collectionConfig?.slug === 'articles') {
+        return truncateMeta(doc?.excerpt || doc?.subtitle);
+      }
+      if (collectionConfig?.slug === 'case-studies') {
+        return truncateMeta(doc?.summary || doc?.subtitle);
+      }
+      if (globalConfig?.slug === 'site-profile') {
+        return truncateMeta(doc?.heroSubheadline || doc?.tagline);
+      }
+      return '';
+    },
+    generateImage: ({ doc, collectionConfig }) => {
+      if (collectionConfig?.slug === 'articles') {
+        const media = doc?.heroImage?.media;
+        if (media && typeof media === 'object' && 'id' in media) {
+          return media.id;
+        }
+        if (typeof media === 'number' || typeof media === 'string') {
+          return media;
+        }
+      }
+      return '';
+    },
+    generateURL: ({ doc, collectionConfig, globalConfig }) => {
+      if (collectionConfig?.slug === 'articles' && doc?.slug) {
+        return `${SITE_URL}/articles/${doc.slug}`;
+      }
+      if (collectionConfig?.slug === 'case-studies') {
+        return `${SITE_URL}/#work`;
+      }
+      if (globalConfig?.slug === 'site-profile') {
+        return SITE_URL;
+      }
+      return SITE_URL;
+    },
+  }),
+  ...(hasS3Config
+    ? [
+        s3Storage({
+          collections: {
+            media: {
+              prefix: 'media',
+              ...(process.env.S3_PUBLIC_URL
+                ? {
+                    generateFileURL: ({ filename: file, prefix }) =>
+                      `${process.env.S3_PUBLIC_URL!.replace(/\/$/, '')}/${prefix ? `${prefix}/` : ''}${file}`,
+                  }
+                : {}),
+            },
           },
-        },
-        bucket: process.env.S3_BUCKET!,
-        config: {
-          credentials: {
-            accessKeyId: process.env.S3_ACCESS_KEY_ID!,
-            secretAccessKey: process.env.S3_SECRET_ACCESS_KEY!,
+          bucket: process.env.S3_BUCKET!,
+          config: {
+            credentials: {
+              accessKeyId: process.env.S3_ACCESS_KEY_ID!,
+              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY!,
+            },
+            region: process.env.S3_REGION || 'auto',
+            ...(process.env.S3_ENDPOINT ? { endpoint: process.env.S3_ENDPOINT } : {}),
+            forcePathStyle: true,
           },
-          region: process.env.S3_REGION || 'auto',
-          ...(process.env.S3_ENDPOINT ? { endpoint: process.env.S3_ENDPOINT } : {}),
-          forcePathStyle: true,
-        },
-      }),
-    ]
-  : [];
+        }),
+      ]
+    : []),
+];
 
 export default buildConfig({
   admin: {

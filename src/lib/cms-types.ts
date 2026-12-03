@@ -22,6 +22,17 @@ export interface LexicalContent {
   };
 }
 
+export interface CmsSeoMeta {
+  title?: string;
+  description?: string;
+  image?: {
+    url: string;
+    alt?: string;
+    width?: number;
+    height?: number;
+  };
+}
+
 export interface CmsArticleImage {
   src: string;
   alt: string;
@@ -42,6 +53,7 @@ export interface CmsArticle {
     | 'Mobile Architecture';
   publishedAt: string;
   publishedIso: string;
+  updatedAt?: string;
   readTime: string;
   featured: boolean;
   accent: string;
@@ -54,6 +66,7 @@ export interface CmsArticle {
   tags: string[];
   keyTakeaways: string[];
   content: LexicalContent;
+  meta?: CmsSeoMeta;
 }
 
 export const CMS_ARTICLE_CATEGORIES = [
@@ -91,6 +104,7 @@ export interface CmsCaseStudy {
     linkType?: 'web' | 'play';
   }[];
   tags: string[];
+  meta?: CmsSeoMeta;
 }
 
 export interface CmsCareerEntry {
@@ -178,4 +192,5 @@ export interface CmsProfile {
     href: string;
   }[];
   fallbackContributionTotals: Record<string, number>;
+  meta?: CmsSeoMeta;
 }

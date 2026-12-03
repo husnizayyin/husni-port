@@ -5,9 +5,18 @@ import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { RouteAnalyticsTracker } from '@/components/analytics/RouteAnalyticsTracker';
-import { getSiteProfile } from '@/lib/cms';
+import {
+  getPortfolioExperiences,
+  getPortfolioTechStack,
+  getSiteProfile,
+} from '@/lib/cms';
+import {
+  SITE_URL,
+  buildOgImageFromCms,
+  buildPersonAndWebsiteJsonLd,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-const SITE_URL = 'https://www.husnizayn.com';
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-KP6MWCVL';
 
 export const viewport: Viewport = {
@@ -19,145 +28,110 @@ export const viewport: Viewport = {
   ],
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: 'Husni Zayyin Ansori — Software Engineer | Web, Mobile & Enterprise Systems',
-    template: '%s | Husni Zayyin Ansori',
-  },
-  description:
-    'Official portfolio & engineering articles of Husni Zayyin Ansori (Husni Zayn) — Software Engineer in Jakarta with 5+ years building Next.js web platforms, Flutter mobile apps, Shopify Liquid stores, and enterprise ERP/HRIS systems.',
-  keywords: [
-    'Husni Zayyin Ansori',
-    'Husni Zayn',
-    'Husni Zayyin',
-    'Software Engineer Jakarta',
-    'Software Engineer Indonesia',
-    'Full Stack Developer Jakarta',
-    'Flutter Developer Indonesia',
-    'Next.js Developer Singapore',
-    'React Developer',
-    'Shopify Liquid Developer',
-    'Laravel Developer',
-    'husnizayn',
-  ],
-  authors: [{ name: 'Husni Zayyin Ansori', url: SITE_URL }],
-  creator: 'Husni Zayyin Ansori',
-  publisher: 'Husni Zayyin Ansori',
-  alternates: {
-    canonical: '/',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const [profile, techStack] = await Promise.all([
+    getSiteProfile(),
+    getPortfolioTechStack(),
+  ]);
+
+  const defaultTitle =
+    profile.meta?.title ||
+    `${profile.name} — Software Engineer | Web, Mobile & Enterprise Systems`;
+  const defaultDescription =
+    profile.meta?.description ||
+    `Official portfolio & engineering articles of ${profile.name} (${profile.shortName}) — ${profile.role} in ${profile.location} building Next.js web platforms, Flutter mobile apps, Shopify Liquid stores, and enterprise ERP/HRIS systems.`;
+  const ogImage = buildOgImageFromCms(
+    profile.meta?.image,
+    '/og-image.jpg',
+    `${profile.name} — ${profile.role}`
+  );
+
+  const dynamicKeywords = Array.from(
+    new Set([
+      profile.name,
+      profile.shortName,
+      'Husni Zayyin',
+      'Software Engineer Jakarta',
+      'Software Engineer Indonesia',
+      'Full Stack Developer Jakarta',
+      profile.githubHandle,
+      ...techStack.slice(0, 12).map((t) => `${t.name} Developer`),
+    ])
+  );
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: defaultTitle,
+      template: `%s | ${profile.name}`,
+    },
+    description: defaultDescription,
+    keywords: dynamicKeywords,
+    authors: [{ name: profile.name, url: SITE_URL }],
+    creator: profile.name,
+    publisher: profile.name,
+    alternates: {
+      canonical: '/',
+    },
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  verification: {
-    google: [
-      '7WCxRQWaoo0AJFZkHLpXeXgv6sUe-IgIDU3h',
-      'eTOVOz4ygN2R6mxmfWGxnUQZcXwYSZ9aeMupYFeeXxU',
-    ],
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    alternateLocale: ['id_ID'],
-    url: SITE_URL,
-    siteName: 'Husni Zayyin Ansori',
-    title: 'Husni Zayyin Ansori — Software Engineer | Web, Mobile & Enterprise',
-    description:
-      '5+ years of software engineering experience launching 15+ production web portals, Flutter & React Native mobile apps, and automated business systems across Singapore and Indonesia.',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1983,
-        height: 793,
-        alt: 'Husni Zayyin Ansori — Software Engineer',
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
       },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@husnizayn',
-    creator: '@husnizayn',
-    title: 'Husni Zayyin Ansori — Software Engineer',
-    description:
-      'Building scalable Next.js web platforms, Flutter mobile apps, and enterprise systems across Singapore & Indonesia.',
-    images: ['/og-image.jpg'],
-  },
-  manifest: '/site.webmanifest',
-  icons: {
-    icon: [
-      { url: '/favicon.ico' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.png', sizes: '48x48', type: 'image/png' },
-    ],
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
-  },
-};
+    },
+    verification: {
+      google: [
+        '7WCxRQWaoo0AJFZkHLpXeXgv6sUe-IgIDU3h',
+        'eTOVOz4ygN2R6mxmfWGxnUQZcXwYSZ9aeMupYFeeXxU',
+      ],
+    },
+    openGraph: {
+      type: 'website',
+      locale: 'en_US',
+      alternateLocale: ['id_ID'],
+      url: SITE_URL,
+      siteName: profile.name,
+      title: defaultTitle,
+      description: defaultDescription,
+      images: [ogImage],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      site: profile.handle,
+      creator: profile.handle,
+      title: defaultTitle,
+      description: defaultDescription,
+      images: [ogImage.url],
+    },
+    manifest: '/site.webmanifest',
+    icons: {
+      icon: [
+        { url: '/favicon.ico' },
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon.png', sizes: '48x48', type: 'image/png' },
+      ],
+      apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+    },
+  };
+}
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const profile = await getSiteProfile();
+  const [profile, techStack, experiences] = await Promise.all([
+    getSiteProfile(),
+    getPortfolioTechStack(),
+    getPortfolioExperiences(),
+  ]);
 
-  const personJsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: profile.name,
-        alternateName: [profile.shortName, 'Husni Zayyin', 'husnizayn.com'],
-        description:
-          'Official portfolio and engineering journal of Husni Zayyin Ansori, Software Engineer based in Jakarta, Indonesia.',
-        inLanguage: ['en', 'id'],
-      },
-      {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person`,
-        name: profile.name,
-        alternateName: [profile.shortName, 'Husni Zayyin', profile.githubHandle],
-        jobTitle: profile.role,
-        url: SITE_URL,
-        image: `${SITE_URL}/husni-portrait-hd.jpg`,
-        email: `mailto:${profile.email}`,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Jakarta',
-          addressRegion: 'DKI Jakarta',
-          addressCountry: 'ID',
-        },
-        alumniOf: {
-          '@type': 'CollegeOrUniversity',
-          name: profile.education.university,
-        },
-        knowsAbout: [
-          'Next.js',
-          'React',
-          'TypeScript',
-          'Flutter',
-          'React Native',
-          'Kotlin',
-          'Laravel',
-          'PostgreSQL',
-          'Shopify Liquid',
-          'Wix Studio Velo',
-          'System Architecture',
-        ],
-        sameAs: profile.socials.map((s) => s.href),
-      },
-    ],
-  };
+  const personJsonLd = buildPersonAndWebsiteJsonLd(profile, techStack, experiences);
 
   return (
     <html lang="en" className="relative" suppressHydrationWarning>
@@ -182,7 +156,7 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
         />
       </head>
       <body className="relative min-h-screen bg-white font-sans text-[#111318] antialiased selection:bg-[#111318] selection:text-white dark:bg-[#0B0C0F] dark:text-zinc-50 dark:selection:bg-white dark:selection:text-[#111318]">
