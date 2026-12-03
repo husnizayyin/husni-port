@@ -38,6 +38,7 @@ export interface TrackedEventItem {
   description: string;
   count: number;
   users: number;
+  realtimeCount?: number;
   isShare?: boolean;
 }
 
@@ -326,31 +327,64 @@ async function runSingleReport(
   return (await res.json()) as Ga4RunReportResponse;
 }
 
-async function runRealtimeActiveUsers(
+async function runRealtimeSnapshot(
   creds: Ga4Credentials,
   accessToken: string
-): Promise<number | null> {
+): Promise<{ activeUsers: number | null; eventCounts: Map<string, number> }> {
+  const eventCounts = new Map<string, number>();
   try {
-    const res = await fetch(
-      `https://analyticsdata.googleapis.com/v1beta/properties/${creds.propertyId}:runRealtimeReport`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          metrics: [{ name: 'activeUsers' }],
-        }),
-        cache: 'no-store',
-      }
-    );
+    const [usersRes, eventsRes] = await Promise.all([
+      fetch(
+        `https://analyticsdata.googleapis.com/v1beta/properties/${creds.propertyId}:runRealtimeReport`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            metrics: [{ name: 'activeUsers' }],
+          }),
+          cache: 'no-store',
+        }
+      ),
+      fetch(
+        `https://analyticsdata.googleapis.com/v1beta/properties/${creds.propertyId}:runRealtimeReport`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            dimensions: [{ name: 'eventName' }],
+            metrics: [{ name: 'eventCount' }],
+          }),
+          cache: 'no-store',
+        }
+      ),
+    ]);
 
-    if (!res.ok) return null;
-    const json = (await res.json()) as Ga4RunReportResponse;
-    return Number(json.rows?.[0]?.metricValues?.[0]?.value ?? 0);
+    let activeUsers: number | null = null;
+    if (usersRes.ok) {
+      const json = (await usersRes.json()) as Ga4RunReportResponse;
+      activeUsers = Number(json.rows?.[0]?.metricValues?.[0]?.value ?? 0);
+    }
+
+    if (eventsRes.ok) {
+      const json = (await eventsRes.json()) as Ga4RunReportResponse;
+      for (const row of json.rows ?? []) {
+        const name = row.dimensionValues?.[0]?.value || '';
+        const count = Number(row.metricValues?.[0]?.value ?? 0);
+        if (name && count > 0) {
+          eventCounts.set(name, count);
+        }
+      }
+    }
+
+    return { activeUsers, eventCounts };
   } catch {
-    return null;
+    return { activeUsers: null, eventCounts };
   }
 }
 
@@ -411,7 +445,7 @@ export async function fetchLiveGa4Analytics(
   const { current, previous } = getDateRanges(range);
   const warnings: string[] = [];
 
-  const [batch1, batch2, realtimeActiveUsers] = await Promise.all([
+  const [batch1, batch2, realtimeSnapshot] = await Promise.all([
     batchRunReports(creds, accessToken, [
       // 0: Summary KPIs (current + previous)
       {
@@ -511,8 +545,9 @@ export async function fetchLiveGa4Analytics(
         limit: 8,
       },
     ]),
-    runRealtimeActiveUsers(creds, accessToken),
+    runRealtimeSnapshot(creds, accessToken),
   ]);
+  const realtimeActiveUsers = realtimeSnapshot.activeUsers;
 
   // Optional: Breakdown of `article_share` by `share_method` (requires custom dimension in GA4)
   let shareMethods: ShareMethodItem[] = [];
@@ -670,10 +705,12 @@ export async function fetchLiveGa4Analytics(
 
   const customEvents: TrackedEventItem[] = REAL_TRACKED_EVENTS.map((def) => {
     const stats = eventCountsCurr.get(def.eventName) ?? { count: 0, users: 0 };
+    const realtimeCount = realtimeSnapshot.eventCounts.get(def.eventName) ?? 0;
     return {
       ...def,
       count: stats.count,
       users: stats.users,
+      realtimeCount,
     };
   });
 

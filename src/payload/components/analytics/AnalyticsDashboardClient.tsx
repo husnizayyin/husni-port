@@ -233,7 +233,12 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
             {data.kpis.shareClicks.value.toLocaleString()}
           </div>
           <div className="ga-kpi-footer">
-            <span>Event article_share</span>
+            <span>
+              Event article_share
+              {(data.customEvents.find((e) => e.eventName === 'article_share')?.realtimeCount ?? 0) > 0
+                ? ` · +${data.customEvents.find((e) => e.eventName === 'article_share')?.realtimeCount} live`
+                : ''}
+            </span>
             <DeltaPill delta={data.kpis.shareClicks} />
           </div>
         </div>

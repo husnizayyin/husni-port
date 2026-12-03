@@ -409,7 +409,11 @@ export function CustomEventsSection({
   topSharedPages: SharedArticleItem[];
 }) {
   const shareEvent = events.find((e) => e.eventName === 'article_share');
-  const maxEventCount = Math.max(1, ...events.map((e) => e.count));
+  const shareRealtime = shareEvent?.realtimeCount ?? 0;
+  const maxEventCount = Math.max(
+    1,
+    ...events.map((e) => Math.max(e.count, e.realtimeCount ?? 0))
+  );
 
   return (
     <div className="ga-card">
@@ -418,7 +422,7 @@ export function CustomEventsSection({
           <div className="ga-card-kicker">Custom Events &amp; Conversions</div>
           <h3 className="ga-card-title">Interaksi Nyata &amp; Klik Tombol Share</h3>
           <p className="ga-card-desc">
-            Hanya melacak event yang benar-benar aktif di portfolio &amp; artikel (tanpa event fiktif).
+            Hanya melacak event yang benar-benar aktif di portfolio &amp; artikel (tanpa event fiktif). Event baru tampil instan via badge Realtime 30 mnt, lalu masuk ke laporan historis GA4 dalam ~12–24 jam.
           </p>
         </div>
       </div>
@@ -426,14 +430,25 @@ export function CustomEventsSection({
       {/* Highlighted Share Button Clicks Panel */}
       <div className="ga-share-hero">
         <div>
-          <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#10b981' }}>
-            Event Utama · article_share
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#10b981' }}>
+              Event Utama · article_share
+            </span>
+            {shareRealtime > 0 && (
+              <span className="ga-badge ga-badge--live" style={{ padding: '2px 8px' }}>
+                <span className="ga-pulse-dot" />
+                +{shareRealtime} live (30 mnt)
+              </span>
+            )}
           </div>
           <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.02em', marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>
             {(shareEvent?.count ?? 0).toLocaleString()} klik tombol share
           </div>
           <div style={{ fontSize: 12.5, color: 'var(--ga-muted)', marginTop: 2 }}>
             Dilakukan oleh <strong style={{ color: 'var(--ga-text)' }}>{(shareEvent?.users ?? 0).toLocaleString()}</strong> pengunjung unik
+            {shareRealtime > 0 && (shareEvent?.count ?? 0) === 0
+              ? ' · Event realtime sudah masuk, menunggu agregasi historis GA4.'
+              : ''}
           </div>
         </div>
 
@@ -456,39 +471,58 @@ export function CustomEventsSection({
             Breakdown Event Aktif
           </div>
           <div className="ga-bar-list">
-            {events.map((ev) => (
-              <div key={ev.eventName} className="ga-bar-row">
-                <div className="ga-bar-meta">
-                  <span className="ga-bar-name" title={ev.description}>
-                    <span>{ev.label}</span>
-                    <code
+            {events.map((ev) => {
+              const rt = ev.realtimeCount ?? 0;
+              const displayVal = Math.max(ev.count, rt);
+              return (
+                <div key={ev.eventName} className="ga-bar-row">
+                  <div className="ga-bar-meta">
+                    <span className="ga-bar-name" title={ev.description}>
+                      <span>{ev.label}</span>
+                      <code
+                        style={{
+                          fontSize: 10.5,
+                          padding: '1px 6px',
+                          borderRadius: 5,
+                          background: 'var(--ga-surface-2)',
+                          color: 'var(--ga-muted)',
+                          fontWeight: 500,
+                        }}
+                      >
+                        {ev.eventName}
+                      </code>
+                      {rt > 0 && (
+                        <span
+                          style={{
+                            fontSize: 10.5,
+                            fontWeight: 700,
+                            color: '#10b981',
+                            background: 'rgba(16, 185, 129, 0.14)',
+                            padding: '1px 6px',
+                            borderRadius: 999,
+                          }}
+                        >
+                          +{rt} live
+                        </span>
+                      )}
+                    </span>
+                    <span className="ga-bar-nums">
+                      <strong>{ev.count.toLocaleString()}</strong> hits · {ev.users.toLocaleString()} users
+                    </span>
+                  </div>
+                  <div className="ga-bar-track">
+                    <div
+                      className="ga-bar-fill"
                       style={{
-                        fontSize: 10.5,
-                        padding: '1px 6px',
-                        borderRadius: 5,
-                        background: 'var(--ga-surface-2)',
-                        color: 'var(--ga-muted)',
-                        fontWeight: 500,
+                        width: `${displayVal > 0 ? Math.max(4, (displayVal / maxEventCount) * 100) : 0}%`,
+                        background: ev.isShare ? '#10b981' : '#3b82f6',
+                        opacity: ev.count === 0 && rt > 0 ? 0.6 : 1,
                       }}
-                    >
-                      {ev.eventName}
-                    </code>
-                  </span>
-                  <span className="ga-bar-nums">
-                    <strong>{ev.count.toLocaleString()}</strong> hits · {ev.users.toLocaleString()} users
-                  </span>
+                    />
+                  </div>
                 </div>
-                <div className="ga-bar-track">
-                  <div
-                    className="ga-bar-fill"
-                    style={{
-                      width: `${ev.count > 0 ? Math.max(4, (ev.count / maxEventCount) * 100) : 0}%`,
-                      background: ev.isShare ? '#10b981' : '#3b82f6',
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
