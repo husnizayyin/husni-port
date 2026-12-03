@@ -267,11 +267,11 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
               <div className="ga-card-kicker">Acquisition · Dari mana mereka datang?</div>
               <h3 className="ga-card-title">Session Default Channel Group</h3>
               <p className="ga-card-desc">
-                Distribusi sumber pengunjung (Organic Search, Social, Direct, Referral).
+                Distribusi sumber pengunjung &amp; detail platform (Instagram, Facebook, TikTok, LinkedIn, Google, GitHub, dll.).
               </p>
             </div>
           </div>
-          <ChannelBarChart channels={data.channels} />
+          <ChannelBarChart channels={data.channels} sources={data.sources} />
         </div>
 
         <div className="ga-card">

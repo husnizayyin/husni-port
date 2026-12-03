@@ -17,11 +17,21 @@ export interface DailyTrendPoint {
   avgEngagementSeconds: number;
 }
 
+export interface SourcePlatformItem {
+  source: string;
+  label: string;
+  channel: string;
+  sessions: number;
+  activeUsers: number;
+  sharePct: number;
+}
+
 export interface ChannelGroupItem {
   channel: string;
   sessions: number;
   activeUsers: number;
   sharePct: number;
+  sources: SourcePlatformItem[];
 }
 
 export interface NewVsReturningItem {
@@ -101,6 +111,7 @@ export interface AnalyticsDashboardData {
   };
   dailyTrend: DailyTrendPoint[];
   channels: ChannelGroupItem[];
+  sources: SourcePlatformItem[];
   newVsReturning: NewVsReturningItem[];
   customEvents: TrackedEventItem[];
   shareMethods: ShareMethodItem[];
@@ -182,6 +193,57 @@ const SHARE_METHOD_LABELS: Record<string, string> = {
   instagram_story_9x16_dark: 'IG Story (Dark)',
   instagram_story_open: 'IG Story Modal',
 };
+
+function normalizeSourceLabel(rawSource: string): { key: string; label: string } {
+  const s = rawSource.trim().toLowerCase();
+  if (!s || s === '(direct)' || s === 'direct') {
+    return { key: 'direct', label: 'Direct / URL Langsung' };
+  }
+  if (s === '(not set)') {
+    return { key: 'not_set', label: 'Tidak diketahui' };
+  }
+  if (s.includes('instagram') || s === 'ig') {
+    return { key: 'instagram', label: 'Instagram' };
+  }
+  if (s.includes('facebook') || s === 'fb' || s === 'fb.com') {
+    return { key: 'facebook', label: 'Facebook' };
+  }
+  if (s.includes('tiktok')) {
+    return { key: 'tiktok', label: 'TikTok' };
+  }
+  if (s.includes('linkedin') || s === 'lnkd.in') {
+    return { key: 'linkedin', label: 'LinkedIn' };
+  }
+  if (s === 't.co' || s.includes('twitter') || s === 'x.com') {
+    return { key: 'x', label: 'X (Twitter)' };
+  }
+  if (s.includes('threads')) {
+    return { key: 'threads', label: 'Threads' };
+  }
+  if (s.includes('youtube') || s === 'youtu.be') {
+    return { key: 'youtube', label: 'YouTube' };
+  }
+  if (s.includes('whatsapp') || s === 'wa.me') {
+    return { key: 'whatsapp', label: 'WhatsApp' };
+  }
+  if (s.includes('github')) {
+    return { key: 'github', label: 'GitHub' };
+  }
+  if (s.includes('google')) {
+    return { key: 'google', label: 'Google' };
+  }
+  if (s.includes('bing')) {
+    return { key: 'bing', label: 'Bing' };
+  }
+  if (s.includes('duckduckgo')) {
+    return { key: 'duckduckgo', label: 'DuckDuckGo' };
+  }
+  if (s.includes('chatgpt') || s.includes('openai')) {
+    return { key: 'chatgpt', label: 'ChatGPT' };
+  }
+  const cleaned = s.replace(/^www\./, '');
+  return { key: cleaned, label: cleaned };
+}
 
 let cachedToken: { accessToken: string; expiresAt: number } | null = null;
 const reportCache = new Map<string, { data: AnalyticsDashboardData; expiresAt: number }>();
@@ -544,6 +606,14 @@ export async function fetchLiveGa4Analytics(
         orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
         limit: 8,
       },
+      // 4: Detailed Traffic Sources (Instagram, Facebook, TikTok, LinkedIn, Google, etc.)
+      {
+        dateRanges: [current],
+        dimensions: [{ name: 'sessionDefaultChannelGroup' }, { name: 'sessionSource' }],
+        metrics: [{ name: 'sessions' }, { name: 'activeUsers' }],
+        orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+        limit: 30,
+      },
     ]),
     runRealtimeSnapshot(creds, accessToken),
   ]);
@@ -618,6 +688,66 @@ export async function fetchLiveGa4Analytics(
     };
   });
 
+  // Parse Detailed Sources (merged by normalized platform label per channel)
+  const sourceByChannelAndKey = new Map<
+    string,
+    { source: string; label: string; channel: string; sessions: number; activeUsers: number }
+  >();
+  const sourceTotalsByKey = new Map<
+    string,
+    { source: string; label: string; channel: string; sessions: number; activeUsers: number }
+  >();
+
+  let totalSourceSessions = 0;
+  for (const row of batch2[4]?.rows ?? []) {
+    const channel = row.dimensionValues?.[0]?.value || 'Unassigned';
+    const rawSource = row.dimensionValues?.[1]?.value || '(not set)';
+    const sessions = num(row.metricValues?.[0]?.value);
+    const activeUsers = num(row.metricValues?.[1]?.value);
+    if (sessions <= 0) continue;
+    totalSourceSessions += sessions;
+
+    const { key, label } = normalizeSourceLabel(rawSource);
+    const chKey = `${channel}::${key}`;
+    const existingCh = sourceByChannelAndKey.get(chKey);
+    if (existingCh) {
+      existingCh.sessions += sessions;
+      existingCh.activeUsers += activeUsers;
+    } else {
+      sourceByChannelAndKey.set(chKey, {
+        source: key,
+        label,
+        channel,
+        sessions,
+        activeUsers,
+      });
+    }
+
+    const existingTotal = sourceTotalsByKey.get(key);
+    if (existingTotal) {
+      existingTotal.sessions += sessions;
+      existingTotal.activeUsers += activeUsers;
+    } else {
+      sourceTotalsByKey.set(key, {
+        source: key,
+        label,
+        channel,
+        sessions,
+        activeUsers,
+      });
+    }
+  }
+
+  const sources: SourcePlatformItem[] = Array.from(sourceTotalsByKey.values())
+    .sort((a, b) => b.sessions - a.sessions)
+    .map((s) => ({
+      ...s,
+      sharePct:
+        totalSourceSessions > 0
+          ? Number(((s.sessions / totalSourceSessions) * 100).toFixed(1))
+          : 0,
+    }));
+
   // Parse Channels
   const channelRows = batch1[2]?.rows ?? [];
   const totalChannelSessions = channelRows.reduce(
@@ -625,16 +755,26 @@ export async function fetchLiveGa4Analytics(
     0
   );
   const channels: ChannelGroupItem[] = channelRows.map((row) => {
+    const channel = row.dimensionValues?.[0]?.value || 'Unassigned';
     const sessions = num(row.metricValues?.[0]?.value);
     const activeUsers = num(row.metricValues?.[1]?.value);
+    const channelSources = Array.from(sourceByChannelAndKey.values())
+      .filter((s) => s.channel === channel)
+      .sort((a, b) => b.sessions - a.sessions)
+      .map((s) => ({
+        ...s,
+        sharePct:
+          sessions > 0 ? Number(((s.sessions / sessions) * 100).toFixed(1)) : 0,
+      }));
     return {
-      channel: row.dimensionValues?.[0]?.value || 'Unassigned',
+      channel,
       sessions,
       activeUsers,
       sharePct:
         totalChannelSessions > 0
           ? Number(((sessions / totalChannelSessions) * 100).toFixed(1))
           : 0,
+      sources: channelSources,
     };
   });
 
@@ -799,6 +939,7 @@ export async function fetchLiveGa4Analytics(
     },
     dailyTrend,
     channels,
+    sources,
     newVsReturning,
     customEvents,
     shareMethods,
@@ -850,6 +991,17 @@ export function getDemoAnalyticsData(range: AnalyticsRange): AnalyticsDashboardD
   const sessions = Math.round(activeUsers * 1.38);
   const shareClicks = Math.round(142 * scale);
 
+  const demoSources: SourcePlatformItem[] = [
+    { source: 'google', label: 'Google', channel: 'Organic Search', sessions: Math.round(sessions * 0.41), activeUsers: Math.round(activeUsers * 0.4), sharePct: 41 },
+    { source: 'direct', label: 'Direct / URL Langsung', channel: 'Direct', sessions: Math.round(sessions * 0.18), activeUsers: Math.round(activeUsers * 0.18), sharePct: 18 },
+    { source: 'instagram', label: 'Instagram', channel: 'Organic Social', sessions: Math.round(sessions * 0.11), activeUsers: Math.round(activeUsers * 0.11), sharePct: 11 },
+    { source: 'linkedin', label: 'LinkedIn', channel: 'Organic Social', sessions: Math.round(sessions * 0.08), activeUsers: Math.round(activeUsers * 0.08), sharePct: 8 },
+    { source: 'github', label: 'GitHub', channel: 'Referral', sessions: Math.round(sessions * 0.08), activeUsers: Math.round(activeUsers * 0.08), sharePct: 8 },
+    { source: 'tiktok', label: 'TikTok', channel: 'Organic Social', sessions: Math.round(sessions * 0.03), activeUsers: Math.round(activeUsers * 0.03), sharePct: 3 },
+    { source: 'facebook', label: 'Facebook', channel: 'Organic Social', sessions: Math.round(sessions * 0.02), activeUsers: Math.round(activeUsers * 0.02), sharePct: 2 },
+    { source: 'bing', label: 'Bing', channel: 'Organic Search', sessions: Math.round(sessions * 0.03), activeUsers: Math.round(activeUsers * 0.03), sharePct: 3 },
+  ];
+
   const channelsRaw = [
     { channel: 'Organic Search', sessions: Math.round(sessions * 0.44), activeUsers: Math.round(activeUsers * 0.43) },
     { channel: 'Organic Social', sessions: Math.round(sessions * 0.24), activeUsers: Math.round(activeUsers * 0.25) },
@@ -862,6 +1014,7 @@ export function getDemoAnalyticsData(range: AnalyticsRange): AnalyticsDashboardD
   const channels: ChannelGroupItem[] = channelsRaw.map((c) => ({
     ...c,
     sharePct: Number(((c.sessions / totalChSessions) * 100).toFixed(1)),
+    sources: demoSources.filter((src) => src.channel === c.channel),
   }));
 
   const newUsers = Math.round(activeUsers * 0.71);
@@ -941,6 +1094,7 @@ export function getDemoAnalyticsData(range: AnalyticsRange): AnalyticsDashboardD
     },
     dailyTrend,
     channels,
+    sources: demoSources,
     newVsReturning: [
       {
         type: 'new',

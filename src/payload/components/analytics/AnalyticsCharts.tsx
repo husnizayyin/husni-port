@@ -7,6 +7,7 @@ import type {
   NewVsReturningItem,
   SharedArticleItem,
   ShareMethodItem,
+  SourcePlatformItem,
   TrackedEventItem,
 } from '@/lib/ga4';
 
@@ -224,7 +225,31 @@ export function TrafficTrendChart({ data }: { data: DailyTrendPoint[] }) {
   );
 }
 
-export function ChannelBarChart({ channels }: { channels: ChannelGroupItem[] }) {
+const PLATFORM_COLORS: Record<string, string> = {
+  instagram: '#E1306C',
+  facebook: '#1877F2',
+  tiktok: '#14b8a6',
+  linkedin: '#0A66C2',
+  x: '#64748b',
+  threads: '#8b5cf6',
+  youtube: '#EF4444',
+  whatsapp: '#22C55E',
+  github: '#6366f1',
+  google: '#4285F4',
+  bing: '#0ea5e9',
+  chatgpt: '#10b981',
+  direct: '#10b981',
+};
+
+export function ChannelBarChart({
+  channels,
+  sources = [],
+}: {
+  channels: ChannelGroupItem[];
+  sources?: SourcePlatformItem[];
+}) {
+  const [viewMode, setViewMode] = useState<'channel' | 'platform'>('channel');
+
   if (!channels.length) {
     return (
       <div style={{ padding: '24px 0', textAlign: 'center', color: 'var(--ga-muted)', fontSize: 13 }}>
@@ -234,40 +259,144 @@ export function ChannelBarChart({ channels }: { channels: ChannelGroupItem[] }) 
   }
 
   const maxSessions = Math.max(1, ...channels.map((c) => c.sessions));
+  const maxSourceSessions = Math.max(1, ...sources.map((s) => s.sessions));
 
   return (
-    <div className="ga-bar-list">
-      {channels.map((ch, idx) => (
-        <div key={ch.channel} className="ga-bar-row">
-          <div className="ga-bar-meta">
-            <span className="ga-bar-name">
-              <span
-                style={{
-                  width: 9,
-                  height: 9,
-                  borderRadius: 3,
-                  background: CHANNEL_COLORS[idx % CHANNEL_COLORS.length],
-                  flexShrink: 0,
-                }}
-              />
-              {ch.channel}
-            </span>
-            <span className="ga-bar-nums">
-              <strong>{ch.sessions.toLocaleString()}</strong> sessions ·{' '}
-              {ch.activeUsers.toLocaleString()} users ({ch.sharePct}%)
-            </span>
-          </div>
-          <div className="ga-bar-track">
-            <div
-              className="ga-bar-fill"
-              style={{
-                width: `${Math.max(3, (ch.sessions / maxSessions) * 100)}%`,
-                background: CHANNEL_COLORS[idx % CHANNEL_COLORS.length],
-              }}
-            />
+    <div>
+      {sources.length > 0 && (
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 14 }}>
+          <div className="ga-segmented" role="tablist" aria-label="Mode tampilan sumber traffic">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'channel'}
+              className={viewMode === 'channel' ? 'is-active' : ''}
+              onClick={() => setViewMode('channel')}
+            >
+              Per Channel
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'platform'}
+              className={viewMode === 'platform' ? 'is-active' : ''}
+              onClick={() => setViewMode('platform')}
+            >
+              Per Platform ({sources.length})
+            </button>
           </div>
         </div>
-      ))}
+      )}
+
+      {viewMode === 'channel' ? (
+        <div className="ga-bar-list">
+          {channels.map((ch, idx) => (
+            <div key={ch.channel} className="ga-bar-row">
+              <div className="ga-bar-meta">
+                <span className="ga-bar-name">
+                  <span
+                    style={{
+                      width: 9,
+                      height: 9,
+                      borderRadius: 3,
+                      background: CHANNEL_COLORS[idx % CHANNEL_COLORS.length],
+                      flexShrink: 0,
+                    }}
+                  />
+                  {ch.channel}
+                </span>
+                <span className="ga-bar-nums">
+                  <strong>{ch.sessions.toLocaleString()}</strong> sessions ·{' '}
+                  {ch.activeUsers.toLocaleString()} users ({ch.sharePct}%)
+                </span>
+              </div>
+              <div className="ga-bar-track">
+                <div
+                  className="ga-bar-fill"
+                  style={{
+                    width: `${Math.max(3, (ch.sessions / maxSessions) * 100)}%`,
+                    background: CHANNEL_COLORS[idx % CHANNEL_COLORS.length],
+                  }}
+                />
+              </div>
+
+              {ch.sources && ch.sources.length > 0 && !(ch.sources.length === 1 && ch.sources[0].source === 'direct') && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+                  {ch.sources.slice(0, 6).map((src) => (
+                    <span
+                      key={`${ch.channel}-${src.source}`}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 5,
+                        padding: '2px 8px',
+                        borderRadius: 999,
+                        fontSize: 11,
+                        background: 'var(--ga-surface-2)',
+                        border: '1px solid var(--ga-border)',
+                        color: 'var(--ga-text)',
+                      }}
+                    >
+                      <span
+                        style={{
+                          width: 6,
+                          height: 6,
+                          borderRadius: '50%',
+                          background: PLATFORM_COLORS[src.source] || CHANNEL_COLORS[idx % CHANNEL_COLORS.length],
+                        }}
+                      />
+                      <span>{src.label}</span>
+                      <strong style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--ga-muted)' }}>
+                        {src.sessions}
+                      </strong>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="ga-bar-list">
+          {sources.slice(0, 10).map((src, idx) => {
+            const color = PLATFORM_COLORS[src.source] || CHANNEL_COLORS[idx % CHANNEL_COLORS.length];
+            return (
+              <div key={src.source} className="ga-bar-row">
+                <div className="ga-bar-meta">
+                  <span className="ga-bar-name">
+                    <span
+                      style={{
+                        width: 9,
+                        height: 9,
+                        borderRadius: 3,
+                        background: color,
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span>{src.label}</span>
+                    <span style={{ fontSize: 11, color: 'var(--ga-muted)', fontWeight: 400 }}>
+                      {src.channel}
+                    </span>
+                  </span>
+                  <span className="ga-bar-nums">
+                    <strong>{src.sessions.toLocaleString()}</strong> sessions ·{' '}
+                    {src.activeUsers.toLocaleString()} users ({src.sharePct}%)
+                  </span>
+                </div>
+                <div className="ga-bar-track">
+                  <div
+                    className="ga-bar-fill"
+                    style={{
+                      width: `${Math.max(3, (src.sessions / maxSourceSessions) * 100)}%`,
+                      background: color,
+                    }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -556,6 +685,13 @@ export function CustomEventsSection({
                   ))}
                 </tbody>
               </table>
+            </div>
+          ) : shareRealtime > 0 ? (
+            <div style={{ padding: '16px 0', color: 'var(--ga-muted)', fontSize: 12.5, lineHeight: 1.6 }}>
+              <strong style={{ color: '#10b981' }}>
+                +{shareRealtime} klik share sudah masuk di GA4 Realtime!
+              </strong>{' '}
+              Daftar artikel per halaman diambil dari laporan historis GA4 (<code>runReport</code>) yang membutuhkan waktu pemrosesan standar <strong>~12–24 jam</strong> untuk event yang baru pertama kali dikirim.
             </div>
           ) : (
             <div style={{ padding: '24px 0', color: 'var(--ga-muted)', fontSize: 12.5 }}>
