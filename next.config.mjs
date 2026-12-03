@@ -4,6 +4,23 @@ import { withPayload } from '@payloadcms/next/withPayload';
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ['three'],
+  async redirects() {
+    return [
+      { source: '/blog', destination: '/articles', permanent: true },
+      { source: '/blog/:slug', destination: '/articles/:slug', permanent: true },
+      { source: '/posts', destination: '/articles', permanent: true },
+      { source: '/posts/:slug', destination: '/articles/:slug', permanent: true },
+      { source: '/tag/:slug', destination: '/articles/tag/:slug', permanent: true },
+      { source: '/tags/:slug', destination: '/articles/tag/:slug', permanent: true },
+      { source: '/category/:slug', destination: '/articles/category/:slug', permanent: true },
+      { source: '/categories/:slug', destination: '/articles/category/:slug', permanent: true },
+      { source: '/projects', destination: '/#work', permanent: true },
+      { source: '/portfolio', destination: '/#work', permanent: true },
+      { source: '/about', destination: '/#about', permanent: true },
+      { source: '/experience', destination: '/#experience', permanent: true },
+      { source: '/contact', destination: '/#contact', permanent: true },
+    ];
+  },
   experimental: {
     optimizePackageImports: [
       'lucide-react',

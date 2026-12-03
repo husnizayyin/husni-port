@@ -484,3 +484,56 @@ export const getPublishedArticlesByCategorySlug = unstable_cache(
   ['cms-published-articles-by-category'],
   { tags: ['categories', 'articles'], revalidate: 60 }
 );
+
+export interface CmsRedirectMatch {
+  destination: string;
+  permanent: boolean;
+}
+
+export const getPayloadRedirectForPath = unstable_cache(
+  async (rawPath: string): Promise<CmsRedirectMatch | null> => {
+    const normalized = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+    const trimmed = normalized.length > 1 ? normalized.replace(/\/+$/, '') : normalized;
+
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: 'redirects',
+      where: {
+        or: [
+          { from: { equals: trimmed } },
+          { from: { equals: `${trimmed}/` } },
+        ],
+      },
+      limit: 1,
+      depth: 1,
+    });
+
+    const doc = res.docs[0];
+    if (!doc?.to) return null;
+
+    let destination: string | undefined;
+    if (doc.to.type === 'custom' && doc.to.url) {
+      destination = doc.to.url;
+    } else if (doc.to.type === 'reference' && doc.to.reference) {
+      const ref = doc.to.reference;
+      const val = ref.value;
+      if (val && typeof val === 'object' && 'slug' in val && val.slug) {
+        if (ref.relationTo === 'articles') {
+          destination = `/articles/${val.slug}`;
+        } else if (ref.relationTo === 'categories') {
+          destination = `/articles/category/${val.slug}`;
+        } else if (ref.relationTo === 'tags') {
+          destination = `/articles/tag/${val.slug}`;
+        }
+      }
+    }
+
+    if (!destination) return null;
+    return {
+      destination,
+      permanent: doc.type !== '302',
+    };
+  },
+  ['cms-redirect-by-path'],
+  { tags: ['redirects'], revalidate: 60 }
+);

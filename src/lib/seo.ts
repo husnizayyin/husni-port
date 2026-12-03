@@ -323,7 +323,12 @@ export function buildArticleDetailJsonLd(
         })),
         proficiencyLevel: 'Expert',
         ...(timeRequired ? { timeRequired } : {}),
-        inLanguage: article.slug.startsWith('perjalanan-karir') ? 'id' : 'en',
+        inLanguage:
+          article.slug.startsWith('perjalanan-karir') ||
+          article.slug.startsWith('dari-kubikel-wfo-ke-wfa') ||
+          article.slug.startsWith('dari-wfo-ke-wfa')
+            ? 'id'
+            : 'en',
       },
       {
         '@type': 'BreadcrumbList',

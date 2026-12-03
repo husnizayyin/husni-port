@@ -4,6 +4,7 @@ import React from 'react';
 import { Check, Copy } from 'lucide-react';
 import type { LexicalContent, LexicalNode } from '@/lib/cms-types';
 import { extractNodeText, slugifyHeading } from '@/lib/lexical-utils';
+import { MermaidDiagram } from './MermaidDiagram';
 
 // Lexical text format bitmask constants
 const IS_BOLD = 1;
@@ -169,7 +170,21 @@ export function LexicalArticleRenderer({
 
       if (blockType === 'codeBlock') {
         const filename = String(node.fields.filename ?? 'snippet.ts');
+        const language = String(node.fields.language ?? '').toLowerCase();
         const snippet = String(node.fields.snippet ?? '');
+
+        if (language === 'mermaid' || filename.toLowerCase().endsWith('.mmd')) {
+          return (
+            <MermaidDiagram
+              key={idx}
+              chart={snippet}
+              filename={filename}
+              isCopied={copiedFile === filename}
+              onCopy={() => onCopySnippet(filename, snippet)}
+            />
+          );
+        }
+
         return (
           <div
             key={idx}

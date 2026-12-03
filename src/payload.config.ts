@@ -4,9 +4,11 @@ import sharp from 'sharp';
 import { buildConfig } from 'payload';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
+import { redirectsPlugin } from '@payloadcms/plugin-redirects';
 import { seoPlugin } from '@payloadcms/plugin-seo';
 import { s3Storage } from '@payloadcms/storage-s3';
 import type { Plugin } from 'payload';
+import { safeRevalidateTag } from './payload/revalidate';
 
 import { Users } from './payload/collections/Users';
 import { Media } from './payload/collections/Media';
@@ -40,6 +42,33 @@ const hasS3Config = Boolean(
 );
 
 const plugins: Plugin[] = [
+  redirectsPlugin({
+    collections: ['articles', 'categories', 'tags'],
+    redirectTypes: ['301', '302'],
+    redirectTypeFieldOverride: {
+      label: 'Redirect Type (HTTP Status)',
+    },
+    overrides: {
+      admin: {
+        description:
+          'Manage 301/302 URL redirects to prevent 404 dead links and preserve SEO equity.',
+      },
+      hooks: {
+        afterChange: [
+          ({ doc }) => {
+            safeRevalidateTag('redirects');
+            return doc;
+          },
+        ],
+        afterDelete: [
+          ({ doc }) => {
+            safeRevalidateTag('redirects');
+            return doc;
+          },
+        ],
+      },
+    },
+  }),
   seoPlugin({
     collections: ['articles', 'case-studies', 'tags', 'categories'],
     globals: ['site-profile'],
