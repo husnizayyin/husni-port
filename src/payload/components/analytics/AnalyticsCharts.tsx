@@ -35,7 +35,7 @@ export function TrafficTrendChart({ data }: { data: DailyTrendPoint[] }) {
   if (!data.length) {
     return (
       <div style={{ padding: '36px 0', textAlign: 'center', color: 'var(--ga-muted)', fontSize: 13 }}>
-        Belum ada data tren harian pada rentang waktu ini.
+        No daily traffic data available for this period.
       </div>
     );
   }
@@ -253,7 +253,7 @@ export function ChannelBarChart({
   if (!channels.length) {
     return (
       <div style={{ padding: '24px 0', textAlign: 'center', color: 'var(--ga-muted)', fontSize: 13 }}>
-        Belum ada data channel acquisition.
+        No traffic source data available for this period.
       </div>
     );
   }
@@ -265,7 +265,7 @@ export function ChannelBarChart({
     <div>
       {sources.length > 0 && (
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 14 }}>
-          <div className="ga-segmented" role="tablist" aria-label="Mode tampilan sumber traffic">
+          <div className="ga-segmented" role="tablist" aria-label="Traffic source view">
             <button
               type="button"
               role="tab"
@@ -273,7 +273,7 @@ export function ChannelBarChart({
               className={viewMode === 'channel' ? 'is-active' : ''}
               onClick={() => setViewMode('channel')}
             >
-              Per Channel
+              By Channel
             </button>
             <button
               type="button"
@@ -282,7 +282,7 @@ export function ChannelBarChart({
               className={viewMode === 'platform' ? 'is-active' : ''}
               onClick={() => setViewMode('platform')}
             >
-              Per Platform ({sources.length})
+              By Platform ({sources.length})
             </button>
           </div>
         </div>
@@ -548,10 +548,10 @@ export function CustomEventsSection({
     <div className="ga-card">
       <div className="ga-card-head">
         <div>
-          <div className="ga-card-kicker">Custom Events &amp; Conversions</div>
-          <h3 className="ga-card-title">Interaksi Nyata &amp; Klik Tombol Share</h3>
+          <div className="ga-card-kicker">Interactions &amp; Shares</div>
+          <h3 className="ga-card-title">User Actions &amp; Share Clicks</h3>
           <p className="ga-card-desc">
-            Hanya melacak event yang benar-benar aktif di portfolio &amp; artikel (tanpa event fiktif). Event baru tampil instan via badge Realtime 30 mnt, lalu masuk ke laporan historis GA4 dalam ~12–24 jam.
+            Key visitor actions tracked across your portfolio and articles.
           </p>
         </div>
       </div>
@@ -561,22 +561,22 @@ export function CustomEventsSection({
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <span style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#10b981' }}>
-              Event Utama · article_share
+              Article Shares
             </span>
             {shareRealtime > 0 && (
               <span className="ga-badge ga-badge--live" style={{ padding: '2px 8px' }}>
                 <span className="ga-pulse-dot" />
-                +{shareRealtime} live (30 mnt)
+                +{shareRealtime} live (30m)
               </span>
             )}
           </div>
           <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.02em', marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>
-            {(shareEvent?.count ?? 0).toLocaleString()} klik tombol share
+            {(shareEvent?.count ?? 0).toLocaleString()} share clicks
           </div>
           <div style={{ fontSize: 12.5, color: 'var(--ga-muted)', marginTop: 2 }}>
-            Dilakukan oleh <strong style={{ color: 'var(--ga-text)' }}>{(shareEvent?.users ?? 0).toLocaleString()}</strong> pengunjung unik
+            From <strong style={{ color: 'var(--ga-text)' }}>{(shareEvent?.users ?? 0).toLocaleString()}</strong> unique visitors
             {shareRealtime > 0 && (shareEvent?.count ?? 0) === 0
-              ? ' · Event realtime sudah masuk, menunggu agregasi historis GA4.'
+              ? ' · Recent clicks will appear in totals shortly.'
               : ''}
           </div>
         </div>
@@ -597,7 +597,7 @@ export function CustomEventsSection({
         {/* All Real Events Bar Chart */}
         <div>
           <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 12 }}>
-            Breakdown Event Aktif
+            Tracked Actions
           </div>
           <div className="ga-bar-list">
             {events.map((ev) => {
@@ -608,18 +608,6 @@ export function CustomEventsSection({
                   <div className="ga-bar-meta">
                     <span className="ga-bar-name" title={ev.description}>
                       <span>{ev.label}</span>
-                      <code
-                        style={{
-                          fontSize: 10.5,
-                          padding: '1px 6px',
-                          borderRadius: 5,
-                          background: 'var(--ga-surface-2)',
-                          color: 'var(--ga-muted)',
-                          fontWeight: 500,
-                        }}
-                      >
-                        {ev.eventName}
-                      </code>
                       {rt > 0 && (
                         <span
                           style={{
@@ -636,7 +624,7 @@ export function CustomEventsSection({
                       )}
                     </span>
                     <span className="ga-bar-nums">
-                      <strong>{ev.count.toLocaleString()}</strong> hits · {ev.users.toLocaleString()} users
+                      <strong>{ev.count.toLocaleString()}</strong> clicks · {ev.users.toLocaleString()} users
                     </span>
                   </div>
                   <div className="ga-bar-track">
@@ -658,15 +646,15 @@ export function CustomEventsSection({
         {/* Most Shared Articles */}
         <div>
           <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 12 }}>
-            Artikel Paling Sering Di-Share
+            Most Shared Articles
           </div>
           {topSharedPages.length > 0 ? (
             <div className="ga-table-wrap">
               <table className="ga-table">
                 <thead>
                   <tr>
-                    <th>Artikel / Halaman</th>
-                    <th className="ga-num">Share</th>
+                    <th>Article</th>
+                    <th className="ga-num">Shares</th>
                     <th className="ga-num">Users</th>
                   </tr>
                 </thead>
@@ -689,13 +677,13 @@ export function CustomEventsSection({
           ) : shareRealtime > 0 ? (
             <div style={{ padding: '16px 0', color: 'var(--ga-muted)', fontSize: 12.5, lineHeight: 1.6 }}>
               <strong style={{ color: '#10b981' }}>
-                +{shareRealtime} klik share sudah masuk di GA4 Realtime!
+                +{shareRealtime} recent share {shareRealtime === 1 ? 'click' : 'clicks'} recorded.
               </strong>{' '}
-              Daftar artikel per halaman diambil dari laporan historis GA4 (<code>runReport</code>) yang membutuhkan waktu pemrosesan standar <strong>~12–24 jam</strong> untuk event yang baru pertama kali dikirim.
+              Per-article share rankings update automatically once Google Analytics finishes processing daily data.
             </div>
           ) : (
             <div style={{ padding: '24px 0', color: 'var(--ga-muted)', fontSize: 12.5 }}>
-              Belum ada data klik tombol share pada rentang waktu ini. Pastikan GTM memiliki tag GA4 Event untuk trigger Custom Event <code>article_share</code>.
+              No article shares recorded in this date range yet.
             </div>
           )}
         </div>

@@ -30,9 +30,9 @@ interface AnalyticsDashboardClientProps {
 }
 
 const RANGE_OPTIONS: ReadonlyArray<{ value: AnalyticsRange; label: string }> = [
-  { value: '7d', label: '7 Hari' },
-  { value: '28d', label: '28 Hari' },
-  { value: '90d', label: '90 Hari' },
+  { value: '7d', label: '7 Days' },
+  { value: '28d', label: '28 Days' },
+  { value: '90d', label: '90 Days' },
 ];
 
 function DeltaPill({ delta }: { delta: MetricDelta }) {
@@ -70,11 +70,11 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
       });
       const json = await res.json();
       if (!res.ok) {
-        throw new Error(json?.error || 'Gagal mengambil data Google Analytics.');
+        throw new Error(json?.error || 'Failed to load Google Analytics data.');
       }
       setData(json as AnalyticsDashboardData);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Terjadi kesalahan saat memuat data GA4.');
+      setError(err instanceof Error ? err.message : 'Unable to load analytics data.');
     } finally {
       setLoading(false);
     }
@@ -102,27 +102,27 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
             {data.mode === 'live' ? (
               <span className="ga-badge ga-badge--live">
                 <span className="ga-pulse-dot" />
-                Live GA4 · Property {data.propertyId}
+                Live
               </span>
             ) : (
               <span className="ga-badge ga-badge--demo">
-                Demo Preview · GA4 Belum Terkoneksi
+                Demo Preview
               </span>
             )}
             {data.realtimeActiveUsers !== null && (
               <span className="ga-badge">
                 <Activity size={13} color="#10b981" />
-                {data.realtimeActiveUsers} aktif (30 mnt terakhir)
+                {data.realtimeActiveUsers} active now
               </span>
             )}
           </div>
           <p className="ga-subtitle">
-            Metrik kunci portfolio: Acquisition, Engagement, Custom Events (Share &amp; Interaksi), dan Peta Region User.
+            Portfolio traffic overview: acquisition, engagement, share clicks, and visitor locations.
           </p>
         </div>
 
         <div className="ga-controls">
-          <div className="ga-segmented" role="tablist" aria-label="Rentang waktu">
+          <div className="ga-segmented" role="tablist" aria-label="Date range">
             {RANGE_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
@@ -145,7 +145,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
             disabled={loading}
           >
             <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
-            <span>{loading ? 'Memuat...' : 'Refresh'}</span>
+            <span>{loading ? 'Loading...' : 'Refresh'}</span>
           </button>
         </div>
       </div>
@@ -153,27 +153,16 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
       {/* Setup Banner when GA4 env vars are missing */}
       {!data.configured && (
         <div className="ga-banner">
-          <h4>Hubungkan Google Analytics 4 (GA4 Data API)</h4>
+          <h4>Connect Google Analytics 4</h4>
           <p style={{ margin: 0 }}>
-            Saat ini dashboard menampilkan <strong>Demo Preview</strong>. Untuk menarik data live langsung dari GA4 property Anda, tambahkan 3 environment variable di <code>.env.local</code> (dan Vercel/hosting production):
+            Showing <strong>Demo Preview</strong>. To display live data, add <code>GA4_PROPERTY_ID</code>, <code>GA4_CLIENT_EMAIL</code>, and <code>GA4_PRIVATE_KEY</code> to your environment variables and grant Viewer access to your service account in Google Analytics.
           </p>
-          <ol>
-            <li>
-              Buka Google Cloud Console → aktifkan <strong>Google Analytics Data API</strong> → buat <strong>Service Account</strong> &amp; download JSON key.
-            </li>
-            <li>
-              Buka GA4 Admin → <strong>Property Access Management</strong> → tambahkan email Service Account sebagai role <strong>Viewer</strong>.
-            </li>
-            <li>
-              Isi <code>GA4_PROPERTY_ID</code> (angka Property ID), <code>GA4_CLIENT_EMAIL</code>, dan <code>GA4_PRIVATE_KEY</code> di <code>.env.local</code>, lalu restart server.
-            </li>
-          </ol>
         </div>
       )}
 
       {error && (
         <div className="ga-banner ga-banner--error">
-          <h4>Gagal Menghubungi GA4 Data API</h4>
+          <h4>Unable to Load Analytics</h4>
           <p style={{ margin: 0 }}>{error}</p>
         </div>
       )}
@@ -207,7 +196,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
             {formatDuration(data.kpis.avgEngagementSeconds.value)}
           </div>
           <div className="ga-kpi-footer">
-            <span>Rata-rata durasi aktif / user</span>
+            <span>Average active time per user</span>
             <DeltaPill delta={data.kpis.avgEngagementSeconds} />
           </div>
         </div>
@@ -226,7 +215,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
 
         <div className="ga-card">
           <div className="ga-kpi-label">
-            <span>Share Button Clicks</span>
+            <span>Share Clicks</span>
             <Share2 size={15} color="#10b981" />
           </div>
           <div className="ga-kpi-value" style={{ color: '#10b981' }}>
@@ -234,7 +223,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
           </div>
           <div className="ga-kpi-footer">
             <span>
-              Event article_share
+              Total article shares
               {(data.customEvents.find((e) => e.eventName === 'article_share')?.realtimeCount ?? 0) > 0
                 ? ` · +${data.customEvents.find((e) => e.eventName === 'article_share')?.realtimeCount} live`
                 : ''}
@@ -248,10 +237,10 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
       <div className="ga-card">
         <div className="ga-card-head">
           <div>
-            <div className="ga-card-kicker">Engagement &amp; Traffic Trend</div>
-            <h3 className="ga-card-title">Tren Active Users &amp; Page Views Harian</h3>
+            <div className="ga-card-kicker">Traffic Trend</div>
+            <h3 className="ga-card-title">Daily Active Users &amp; Page Views</h3>
             <p className="ga-card-desc">
-              Arahkan kursor ke grafik untuk melihat detail harian pengguna aktif, page views, dan rata-rata engagement time.
+              Hover over the chart to inspect daily active users, page views, and average engagement time.
             </p>
           </div>
           <BarChart3 size={18} color="var(--theme-elevation-500)" />
@@ -264,10 +253,10 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
         <div className="ga-card">
           <div className="ga-card-head">
             <div>
-              <div className="ga-card-kicker">Acquisition · Dari mana mereka datang?</div>
-              <h3 className="ga-card-title">Session Default Channel Group</h3>
+              <div className="ga-card-kicker">Acquisition</div>
+              <h3 className="ga-card-title">Traffic Sources</h3>
               <p className="ga-card-desc">
-                Distribusi sumber pengunjung &amp; detail platform (Instagram, Facebook, TikTok, LinkedIn, Google, GitHub, dll.).
+                Where visitors come from, broken down by channel and platform (Instagram, Facebook, Google, LinkedIn, etc.).
               </p>
             </div>
           </div>
@@ -277,10 +266,10 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
         <div className="ga-card">
           <div className="ga-card-head">
             <div>
-              <div className="ga-card-kicker">Acquisition · Retensi Pembaca</div>
+              <div className="ga-card-kicker">Audience</div>
               <h3 className="ga-card-title">New vs Returning Users</h3>
               <p className="ga-card-desc">
-                Perbandingan pengunjung baru vs pengunjung yang kembali membaca artikel/portfolio.
+                First-time visitors compared to returning readers.
               </p>
             </div>
           </div>
@@ -288,14 +277,14 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
         </div>
       </div>
 
-      {/* Region (Negara & Kota) + Peta Dunia Titik User */}
+      {/* Region (Countries & Cities) + World User Map */}
       <div className="ga-card">
         <div className="ga-card-head">
           <div>
-            <div className="ga-card-kicker">Region · Negara &amp; Kota</div>
-            <h3 className="ga-card-title">Peta Dunia Titik User &amp; Sebaran Geografis</h3>
+            <div className="ga-card-kicker">Geography</div>
+            <h3 className="ga-card-title">Visitor Locations</h3>
             <p className="ga-card-desc">
-              Visualisasi lokasi pengunjung berdasarkan negara dan kota dari Google Analytics 4.
+              Global distribution of active users by country and city.
             </p>
           </div>
           <Globe size={18} color="#10b981" />
@@ -331,7 +320,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
                   className={regionTab === 'countries' ? 'is-active' : ''}
                   onClick={() => setRegionTab('countries')}
                 >
-                  Negara ({data.countries.length})
+                  Countries ({data.countries.length})
                 </button>
                 <button
                   type="button"
@@ -340,7 +329,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
                   className={regionTab === 'cities' ? 'is-active' : ''}
                   onClick={() => setRegionTab('cities')}
                 >
-                  Kota ({data.cities.length})
+                  Cities ({data.cities.length})
                 </button>
               </div>
             </div>
@@ -372,7 +361,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
                   ))
                 ) : (
                   <div style={{ fontSize: 12.5, color: 'var(--ga-muted)', padding: '20px 0' }}>
-                    Belum ada data negara.
+                    No country data available yet.
                   </div>
                 )
               ) : data.cities.length > 0 ? (
@@ -403,7 +392,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
                 ))
               ) : (
                 <div style={{ fontSize: 12.5, color: 'var(--ga-muted)', padding: '20px 0' }}>
-                  Belum ada data kota.
+                  No city data available yet.
                 </div>
               )}
             </div>
@@ -422,10 +411,10 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
       <div className="ga-card" style={{ marginBottom: 0 }}>
         <div className="ga-card-head">
           <div>
-            <div className="ga-card-kicker">Engagement · Halaman Terpopuler</div>
-            <h3 className="ga-card-title">Top Pages &amp; Artikel</h3>
+            <div className="ga-card-kicker">Engagement</div>
+            <h3 className="ga-card-title">Top Pages &amp; Articles</h3>
             <p className="ga-card-desc">
-              Halaman portofolio dan artikel dengan jumlah views serta durasi baca tertinggi.
+              Most visited pages with active users and average reading time.
             </p>
           </div>
         </div>
@@ -434,7 +423,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
           <table className="ga-table">
             <thead>
               <tr>
-                <th>Halaman / Artikel</th>
+                <th>Page</th>
                 <th className="ga-num">Page Views</th>
                 <th className="ga-num">Active Users</th>
                 <th className="ga-num">Avg Engagement</th>

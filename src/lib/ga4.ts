@@ -148,38 +148,38 @@ export const REAL_TRACKED_EVENTS: ReadonlyArray<{
   {
     eventName: 'article_share',
     label: 'Share Button Clicks',
-    description: 'Klik tombol share artikel (LinkedIn, X, WhatsApp, Copy Link, IG Story, Native)',
+    description: 'Clicks on article share buttons (LinkedIn, X, WhatsApp, Copy Link, Instagram Story)',
     isShare: true,
   },
   {
     eventName: 'article_view',
     label: 'Article Views',
-    description: 'Artikel dibuka oleh pengunjung',
+    description: 'Article pages opened by visitors',
   },
   {
     eventName: 'article_read_75',
     label: 'Article Read ≥ 75%',
-    description: 'Pengunjung membaca artikel hingga minimal 75% scroll depth',
+    description: 'Visitors who scrolled through at least 75% of an article',
   },
   {
     eventName: 'article_code_copy',
-    label: 'Code Snippet Copy',
-    description: 'Klik tombol copy pada blok kode di artikel',
+    label: 'Code Snippet Copies',
+    description: 'Clicks on the copy button inside article code blocks',
   },
   {
     eventName: 'article_outbound_click',
     label: 'Outbound Link Clicks',
-    description: 'Klik tautan GitHub / live demo / referensi eksternal dari artikel',
+    description: 'Clicks on external GitHub, demo, or reference links',
   },
   {
     eventName: 'click_resume',
-    label: 'Download CV Clicks',
-    description: 'Klik tombol Download CV di halaman portofolio',
+    label: 'CV Downloads',
+    description: 'Clicks on the Download CV button',
   },
   {
     eventName: 'toggle_dark_mode',
-    label: 'Dark Mode Toggle',
-    description: 'Interaksi tombol switch Light / Dark theme',
+    label: 'Theme Toggles',
+    description: 'Switches between Light and Dark mode',
   },
 ];
 
@@ -197,10 +197,10 @@ const SHARE_METHOD_LABELS: Record<string, string> = {
 function normalizeSourceLabel(rawSource: string): { key: string; label: string } {
   const s = rawSource.trim().toLowerCase();
   if (!s || s === '(direct)' || s === 'direct') {
-    return { key: 'direct', label: 'Direct / URL Langsung' };
+    return { key: 'direct', label: 'Direct' };
   }
   if (s === '(not set)') {
-    return { key: 'not_set', label: 'Tidak diketahui' };
+    return { key: 'not_set', label: 'Unknown' };
   }
   if (s.includes('instagram') || s === 'ig') {
     return { key: 'instagram', label: 'Instagram' };
@@ -649,7 +649,7 @@ export async function fetchLiveGa4Analytics(
       .filter((item) => item.count > 0);
   } catch {
     warnings.push(
-      'Custom dimension `share_method` belum terdaftar di GA4 Admin → Custom Definitions. Total klik `article_share` tetap tercatat, daftarkan event parameter `share_method` di GA4 untuk melihat breakdown per platform (LinkedIn, WhatsApp, X, Copy Link, IG Story).'
+      'Share platform breakdown is not enabled yet. Register the "share_method" custom dimension in Google Analytics to see clicks by platform.'
     );
   }
 
@@ -993,7 +993,7 @@ export function getDemoAnalyticsData(range: AnalyticsRange): AnalyticsDashboardD
 
   const demoSources: SourcePlatformItem[] = [
     { source: 'google', label: 'Google', channel: 'Organic Search', sessions: Math.round(sessions * 0.41), activeUsers: Math.round(activeUsers * 0.4), sharePct: 41 },
-    { source: 'direct', label: 'Direct / URL Langsung', channel: 'Direct', sessions: Math.round(sessions * 0.18), activeUsers: Math.round(activeUsers * 0.18), sharePct: 18 },
+    { source: 'direct', label: 'Direct', channel: 'Direct', sessions: Math.round(sessions * 0.18), activeUsers: Math.round(activeUsers * 0.18), sharePct: 18 },
     { source: 'instagram', label: 'Instagram', channel: 'Organic Social', sessions: Math.round(sessions * 0.11), activeUsers: Math.round(activeUsers * 0.11), sharePct: 11 },
     { source: 'linkedin', label: 'LinkedIn', channel: 'Organic Social', sessions: Math.round(sessions * 0.08), activeUsers: Math.round(activeUsers * 0.08), sharePct: 8 },
     { source: 'github', label: 'GitHub', channel: 'Referral', sessions: Math.round(sessions * 0.08), activeUsers: Math.round(activeUsers * 0.08), sharePct: 8 },

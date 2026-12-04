@@ -138,7 +138,7 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
         </div>
 
         <span style={{ fontSize: 11.5, color: 'var(--ga-muted)' }}>
-          {cityMarkers.length} kota · {countries.length} negara terpetakan
+          {cityMarkers.length} cities · {countries.length} countries
         </span>
       </div>
 
@@ -274,7 +274,7 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
                   display: 'inline-block',
                 }}
               />
-              Titik User (ukuran = jumlah Active Users per kota)
+              User dots (sized by active users)
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               <span
@@ -286,10 +286,10 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
                   display: 'inline-block',
                 }}
               />
-              Intensitas traffic negara
+              Country traffic intensity
             </span>
           </div>
-          <span>Hover titik atau negara untuk detail</span>
+          <span>Hover a dot or country for details</span>
         </div>
       </div>
     </div>

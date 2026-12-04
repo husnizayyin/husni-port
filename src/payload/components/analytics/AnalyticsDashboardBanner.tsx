@@ -25,15 +25,15 @@ export function AnalyticsDashboardBanner() {
           <BarChart3 size={19} />
         </div>
         <div>
-          <div style={{ fontWeight: 700, fontSize: 14 }}>Google Analytics Dashboard</div>
+          <div style={{ fontWeight: 700, fontSize: 14 }}>Google Analytics</div>
           <div style={{ fontSize: 12.5, color: 'var(--theme-elevation-500)' }}>
-            Pantau Acquisition, Engagement, klik tombol Share, serta peta dunia sebaran negara &amp; kota user.
+            View traffic sources, engagement, share clicks, and global visitor locations.
           </div>
         </div>
       </div>
 
       <Link href="/admin/analytics" className="ga-dashboard-cta-btn">
-        <span>Buka Analytics</span>
+        <span>Open Analytics</span>
         <ArrowUpRight size={14} />
       </Link>
     </div>

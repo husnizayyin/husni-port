@@ -37,7 +37,7 @@ export async function AnalyticsView({
         ...getDemoAnalyticsData('28d'),
         configured: true,
         warnings: [
-          `Koneksi awal ke GA4 gagal: ${error instanceof Error ? error.message : 'Unknown error'}. Menampilkan preview sementara.`,
+          `Unable to reach Google Analytics: ${error instanceof Error ? error.message : 'Unknown error'}. Showing demo preview.`,
         ],
       };
     }
