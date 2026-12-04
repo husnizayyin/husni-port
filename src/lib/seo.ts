@@ -9,7 +9,7 @@ import type {
 } from './cms-types';
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.husnizayn.com'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://husnizayn.com'
 ).replace(/\/$/, '');
 
 export const DEFAULT_OG_IMAGE = {

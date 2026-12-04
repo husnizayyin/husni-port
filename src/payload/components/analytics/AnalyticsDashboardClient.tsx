@@ -58,6 +58,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [regionTab, setRegionTab] = useState<'countries' | 'cities'>('countries');
+  const [selectedCountryId, setSelectedCountryId] = useState<string | null>(null);
 
   const fetchAnalytics = useCallback(async (nextRange: AnalyticsRange, refresh = false) => {
     setLoading(true);
@@ -291,7 +292,12 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
         </div>
 
         <div className="ga-grid-map">
-          <WorldUserMap countries={data.countries} cities={data.cities} />
+          <WorldUserMap
+            countries={data.countries}
+            cities={data.cities}
+            selectedCountryId={selectedCountryId}
+            onSelectCountry={setSelectedCountryId}
+          />
 
           <div
             style={{
@@ -310,6 +316,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
                 justifyContent: 'space-between',
                 gap: 8,
                 marginBottom: 14,
+                flexWrap: 'wrap',
               }}
             >
               <div className="ga-segmented" role="tablist" aria-label="Region breakdown">
@@ -332,17 +339,110 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
                   Cities ({data.cities.length})
                 </button>
               </div>
+
+              {selectedCountryId && (
+                <button
+                  type="button"
+                  className="ga-btn"
+                  style={{ padding: '5px 10px', fontSize: 11.5 }}
+                  onClick={() => setSelectedCountryId(null)}
+                >
+                  Worldwide
+                </button>
+              )}
             </div>
 
             <div className="ga-bar-list" style={{ maxHeight: 370, overflowY: 'auto', paddingRight: 4 }}>
               {regionTab === 'countries' ? (
                 data.countries.length > 0 ? (
-                  data.countries.slice(0, 15).map((c) => (
-                    <div key={c.countryId + c.country} className="ga-bar-row">
+                  data.countries.slice(0, 15).map((c) => {
+                    const isSelected =
+                      selectedCountryId?.toUpperCase() === c.countryId.toUpperCase();
+                    return (
+                      <button
+                        key={c.countryId + c.country}
+                        type="button"
+                        onClick={() =>
+                          setSelectedCountryId(isSelected ? null : c.countryId)
+                        }
+                        className="ga-bar-row"
+                        style={{
+                          textAlign: 'left',
+                          width: '100%',
+                          padding: '7px 8px',
+                          borderRadius: 10,
+                          border: isSelected
+                            ? '1px solid rgba(16, 185, 129, 0.5)'
+                            : '1px solid transparent',
+                          background: isSelected
+                            ? 'rgba(16, 185, 129, 0.1)'
+                            : 'transparent',
+                          color: 'inherit',
+                          cursor: 'pointer',
+                          transition: 'background 0.15s ease, border-color 0.15s ease',
+                        }}
+                      >
+                        <div className="ga-bar-meta">
+                          <span className="ga-bar-name">
+                            <span>{countryCodeToFlag(c.countryId)}</span>
+                            <span>{c.country}</span>
+                          </span>
+                          <span className="ga-bar-nums">
+                            <strong>{c.activeUsers.toLocaleString()}</strong> ({c.sharePct}%)
+                          </span>
+                        </div>
+                        <div className="ga-bar-track">
+                          <div
+                            className="ga-bar-fill"
+                            style={{
+                              width: `${Math.max(4, (c.activeUsers / maxCountryUsers) * 100)}%`,
+                              background: '#10b981',
+                            }}
+                          />
+                        </div>
+                      </button>
+                    );
+                  })
+                ) : (
+                  <div style={{ fontSize: 12.5, color: 'var(--ga-muted)', padding: '20px 0' }}>
+                    No country data available yet.
+                  </div>
+                )
+              ) : data.cities.length > 0 ? (
+                data.cities.slice(0, 18).map((c) => {
+                  const isSelected =
+                    selectedCountryId?.toUpperCase() === c.countryId.toUpperCase();
+                  return (
+                    <button
+                      key={`${c.city}-${c.countryId}`}
+                      type="button"
+                      onClick={() =>
+                        setSelectedCountryId(isSelected ? null : c.countryId)
+                      }
+                      className="ga-bar-row"
+                      style={{
+                        textAlign: 'left',
+                        width: '100%',
+                        padding: '7px 8px',
+                        borderRadius: 10,
+                        border: isSelected
+                          ? '1px solid rgba(59, 130, 246, 0.45)'
+                          : '1px solid transparent',
+                        background: isSelected
+                          ? 'rgba(59, 130, 246, 0.08)'
+                          : 'transparent',
+                        color: 'inherit',
+                        cursor: 'pointer',
+                        transition: 'background 0.15s ease, border-color 0.15s ease',
+                      }}
+                    >
                       <div className="ga-bar-meta">
                         <span className="ga-bar-name">
                           <span>{countryCodeToFlag(c.countryId)}</span>
-                          <span>{c.country}</span>
+                          <span>{c.city}</span>
+                          <span style={{ fontSize: 11, color: 'var(--ga-muted)', fontWeight: 400 }}>
+                            {c.country}
+                          </span>
                         </span>
                         <span className="ga-bar-nums">
                           <strong>{c.activeUsers.toLocaleString()}</strong> ({c.sharePct}%)
@@ -352,44 +452,14 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
                         <div
                           className="ga-bar-fill"
                           style={{
-                            width: `${Math.max(4, (c.activeUsers / maxCountryUsers) * 100)}%`,
-                            background: '#10b981',
+                            width: `${Math.max(4, (c.activeUsers / maxCityUsers) * 100)}%`,
+                            background: '#3b82f6',
                           }}
                         />
                       </div>
-                    </div>
-                  ))
-                ) : (
-                  <div style={{ fontSize: 12.5, color: 'var(--ga-muted)', padding: '20px 0' }}>
-                    No country data available yet.
-                  </div>
-                )
-              ) : data.cities.length > 0 ? (
-                data.cities.slice(0, 18).map((c) => (
-                  <div key={`${c.city}-${c.countryId}`} className="ga-bar-row">
-                    <div className="ga-bar-meta">
-                      <span className="ga-bar-name">
-                        <span>{countryCodeToFlag(c.countryId)}</span>
-                        <span>{c.city}</span>
-                        <span style={{ fontSize: 11, color: 'var(--ga-muted)', fontWeight: 400 }}>
-                          {c.country}
-                        </span>
-                      </span>
-                      <span className="ga-bar-nums">
-                        <strong>{c.activeUsers.toLocaleString()}</strong> ({c.sharePct}%)
-                      </span>
-                    </div>
-                    <div className="ga-bar-track">
-                      <div
-                        className="ga-bar-fill"
-                        style={{
-                          width: `${Math.max(4, (c.activeUsers / maxCityUsers) * 100)}%`,
-                          background: '#3b82f6',
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))
+                    </button>
+                  );
+                })
               ) : (
                 <div style={{ fontSize: 12.5, color: 'var(--ga-muted)', padding: '20px 0' }}>
                   No city data available yet.

@@ -7,7 +7,7 @@ import type { CmsArticle } from '@/lib/cms-types';
 import { trackEvent } from '@/lib/analytics';
 import { StoryShareModal } from './StoryShareModal';
 
-const SITE_URL = 'https://www.husnizayn.com';
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://husnizayn.com').replace(/\/$/, '');
 
 interface ShareArticleBarProps {
   article: CmsArticle;

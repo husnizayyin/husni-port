@@ -48,7 +48,7 @@ export const CURATED_REPOSITORIES: RepositoryItem[] = [
     forks: 0,
     topics: ['nextjs', 'react-three-fiber', 'framer-motion', 'tailwindcss'],
     html_url: 'https://github.com/husnizayyin/husni-port',
-    homepage: 'https://www.husnizayn.com/',
+    homepage: 'https://husnizayn.com/',
     updated_at: '2026-11-24',
   },
   {

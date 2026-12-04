@@ -24,7 +24,7 @@ import { SiteProfile } from './payload/globals/SiteProfile';
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://www.husnizayn.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://husnizayn.com';
 
 function truncateMeta(value: unknown, maxLength = 160): string {
   if (typeof value !== 'string') return '';

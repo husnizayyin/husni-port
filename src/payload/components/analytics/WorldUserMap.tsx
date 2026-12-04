@@ -3,26 +3,21 @@
 import React, { useMemo, useState } from 'react';
 import { geoNaturalEarth1, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import { feature } from 'topojson-client';
+import { Globe, RotateCcw } from 'lucide-react';
 import worldAtlas from 'world-atlas/countries-110m.json';
 import type { CityMetricItem, CountryMetricItem } from '@/lib/ga4';
-import { countryCodeToFlag, ISO2_TO_NUMERIC } from '@/lib/geo-coords';
+import { COUNTRY_COORDS, countryCodeToFlag, ISO2_TO_NUMERIC } from '@/lib/geo-coords';
 
 interface WorldUserMapProps {
   countries: CountryMetricItem[];
   cities: CityMetricItem[];
+  selectedCountryId: string | null;
+  onSelectCountry: (countryId: string | null) => void;
 }
-
-type FocusPreset = 'world' | 'sea' | 'europe' | 'americas';
 
 const MAP_WIDTH = 920;
 const MAP_HEIGHT = 460;
-
-const FOCUS_VIEWBOXES: Record<FocusPreset, { label: string; viewBox: string }> = {
-  world: { label: 'World', viewBox: `0 0 ${MAP_WIDTH} ${MAP_HEIGHT}` },
-  sea: { label: 'Indonesia & SEA', viewBox: '590 190 230 145' },
-  europe: { label: 'Europe', viewBox: '380 55 190 120' },
-  americas: { label: 'Americas', viewBox: '90 60 280 280' },
-};
+const WORLD_VIEWBOX = `0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`;
 
 interface TooltipState {
   xPct: number;
@@ -34,16 +29,45 @@ interface TooltipState {
   sharePct: number;
 }
 
-export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
-  const [focus, setFocus] = useState<FocusPreset>('world');
+function buildAspectViewBox(cx: number, cy: number, rawW: number, rawH: number): string {
+  const aspect = MAP_WIDTH / MAP_HEIGHT;
+  const minW = 150;
+  let w = Math.max(minW, rawW);
+  let h = w / aspect;
+
+  if (h < rawH) {
+    h = rawH;
+    w = h * aspect;
+  }
+
+  w = Math.min(MAP_WIDTH, w);
+  h = Math.min(MAP_HEIGHT, h);
+
+  let x = cx - w / 2;
+  let y = cy - h / 2;
+
+  x = Math.max(0, Math.min(MAP_WIDTH - w, x));
+  y = Math.max(0, Math.min(MAP_HEIGHT - h, y));
+
+  return `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+}
+
+export function WorldUserMap({
+  countries,
+  cities,
+  selectedCountryId,
+  onSelectCountry,
+}: WorldUserMapProps) {
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
-  const { projection, countryPaths } = useMemo(() => {
+  const { projection, countryPaths, boundsByNumericId } = useMemo(() => {
     const topo = worldAtlas as unknown as Parameters<typeof feature>[0] & {
       objects: { countries: Parameters<typeof feature>[1] };
     };
     const geo = feature(topo, topo.objects.countries) as unknown as GeoPermissibleObjects & {
-      features: Array<GeoPermissibleObjects & { id?: string | number; properties?: { name?: string } }>;
+      features: Array<
+        GeoPermissibleObjects & { id?: string | number; properties?: { name?: string } }
+      >;
     };
     const proj = geoNaturalEarth1().fitExtent(
       [
@@ -53,12 +77,17 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
       geo
     );
     const pathGen = geoPath(proj);
-    const paths: Array<{ id: string; name: string; d: string }> = geo.features.map((f) => ({
-      id: String(f.id ?? '').padStart(3, '0'),
-      name: f.properties?.name || 'Unknown',
-      d: pathGen(f) || '',
-    }));
-    return { projection: proj, countryPaths: paths };
+    const boundsMap = new Map<string, [[number, number], [number, number]]>();
+    const paths: Array<{ id: string; name: string; d: string }> = geo.features.map((f) => {
+      const id = String(f.id ?? '').padStart(3, '0');
+      boundsMap.set(id, pathGen.bounds(f));
+      return {
+        id,
+        name: f.properties?.name || 'Unknown',
+        d: pathGen(f) || '',
+      };
+    });
+    return { projection: proj, countryPaths: paths, boundsByNumericId: boundsMap };
   }, []);
 
   const countryByNumericId = useMemo(() => {
@@ -71,6 +100,43 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
     }
     return map;
   }, [countries]);
+
+  const selectedCountry = useMemo(
+    () =>
+      selectedCountryId
+        ? countries.find((c) => c.countryId.toUpperCase() === selectedCountryId.toUpperCase()) ?? null
+        : null,
+    [countries, selectedCountryId]
+  );
+
+  const currentViewBox = useMemo(() => {
+    if (!selectedCountryId) return WORLD_VIEWBOX;
+    const code = selectedCountryId.toUpperCase();
+    const numeric = ISO2_TO_NUMERIC[code];
+    const bounds = numeric ? boundsByNumericId.get(numeric) : undefined;
+
+    if (bounds) {
+      const [[x0, y0], [x1, y1]] = bounds;
+      const bw = x1 - x0;
+      const bh = y1 - y0;
+      // Avoid antimeridian-wrapping giant boxes (e.g. US / Russia) by falling back to centroid zoom
+      if (Number.isFinite(bw) && Number.isFinite(bh) && bw > 0 && bw < MAP_WIDTH * 0.55) {
+        const padW = bw * 1.65;
+        const padH = bh * 1.65;
+        return buildAspectViewBox((x0 + x1) / 2, (y0 + y1) / 2, padW, padH);
+      }
+    }
+
+    const center = COUNTRY_COORDS[code];
+    if (center) {
+      const projected = projection(center);
+      if (projected) {
+        return buildAspectViewBox(projected[0], projected[1], 280, 140);
+      }
+    }
+
+    return WORLD_VIEWBOX;
+  }, [selectedCountryId, boundsByNumericId, projection]);
 
   const maxCountryUsers = useMemo(
     () => Math.max(1, ...countries.map((c) => c.activeUsers)),
@@ -98,7 +164,6 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
       .filter((m): m is NonNullable<typeof m> => m !== null);
   }, [cities, projection]);
 
-  const currentViewBox = FOCUS_VIEWBOXES[focus].viewBox;
   const [vbX, vbY, vbW, vbH] = currentViewBox.split(' ').map(Number);
 
   const toOverlayPercent = (svgX: number, svgY: number) => ({
@@ -107,9 +172,12 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
   });
 
   const markerScale = vbW / MAP_WIDTH;
+  const selectedNumericId = selectedCountryId
+    ? ISO2_TO_NUMERIC[selectedCountryId.toUpperCase()] ?? null
+    : null;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div
         style={{
           display: 'flex',
@@ -117,24 +185,42 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
           justifyContent: 'space-between',
           gap: 10,
           flexWrap: 'wrap',
+          minHeight: 32,
         }}
       >
-        <div className="ga-segmented" role="tablist" aria-label="Map region focus">
-          {(Object.keys(FOCUS_VIEWBOXES) as FocusPreset[]).map((key) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={focus === key}
-              className={focus === key ? 'is-active' : ''}
-              onClick={() => {
-                setFocus(key);
-                setTooltip(null);
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          {selectedCountry ? (
+            <>
+              <span className="ga-badge ga-badge--live">
+                {countryCodeToFlag(selectedCountry.countryId)} {selectedCountry.country}
+              </span>
+              <button
+                type="button"
+                className="ga-btn"
+                style={{ padding: '5px 11px' }}
+                onClick={() => {
+                  onSelectCountry(null);
+                  setTooltip(null);
+                }}
+              >
+                <RotateCcw size={12} />
+                <span>Worldwide</span>
+              </button>
+            </>
+          ) : (
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                fontSize: 12,
+                color: 'var(--ga-muted)',
               }}
             >
-              {FOCUS_VIEWBOXES[key].label}
-            </button>
-          ))}
+              <Globe size={13} color="#10b981" />
+              <span>Worldwide · Click any country to zoom in</span>
+            </span>
+          )}
         </div>
 
         <span style={{ fontSize: 11.5, color: 'var(--ga-muted)' }}>
@@ -149,7 +235,6 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
           role="img"
           aria-label="World map showing active user locations by country and city"
         >
-          {/* Subtle ocean gridlines */}
           <defs>
             <radialGradient id="ga-dot-glow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#10b981" stopOpacity="0.55" />
@@ -161,15 +246,28 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
           <g>
             {countryPaths.map((c) => {
               const stat = countryByNumericId.get(c.id);
+              const isSelected = selectedNumericId === c.id;
               const intensity = stat ? 0.16 + (stat.activeUsers / maxCountryUsers) * 0.45 : 0;
               return (
                 <path
                   key={c.id + c.name}
                   d={c.d}
-                  fill={stat ? `rgba(16, 185, 129, ${intensity.toFixed(2)})` : 'var(--theme-elevation-100)'}
-                  stroke="var(--theme-elevation-200)"
-                  strokeWidth={0.55 * markerScale}
+                  fill={
+                    isSelected
+                      ? 'rgba(16, 185, 129, 0.48)'
+                      : stat
+                        ? `rgba(16, 185, 129, ${intensity.toFixed(2)})`
+                        : 'var(--theme-elevation-100)'
+                  }
+                  stroke={isSelected ? '#10b981' : 'var(--theme-elevation-200)'}
+                  strokeWidth={(isSelected ? 1.25 : 0.55) * markerScale}
                   style={{ cursor: stat ? 'pointer' : 'default', transition: 'fill 0.2s ease' }}
+                  onClick={() => {
+                    if (!stat) return;
+                    const nextId = isSelected ? null : stat.countryId;
+                    onSelectCountry(nextId);
+                    setTooltip(null);
+                  }}
                   onMouseEnter={(e) => {
                     if (!stat) return;
                     const rect = e.currentTarget.ownerSVGElement?.getBoundingClientRect();
@@ -178,7 +276,7 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
                       xPct: ((e.clientX - rect.left) / rect.width) * 100,
                       yPct: ((e.clientY - rect.top) / rect.height) * 100,
                       title: `${countryCodeToFlag(stat.countryId)} ${stat.country}`,
-                      subtitle: 'Country traffic',
+                      subtitle: isSelected ? 'Click to return to Worldwide' : 'Click to zoom in',
                       users: stat.activeUsers,
                       sessions: stat.sessions,
                       sharePct: stat.sharePct,
@@ -193,11 +291,18 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
           <g>
             {cityMarkers.map((marker) => {
               const r = marker.radius * markerScale;
+              const dimmed =
+                selectedCountryId &&
+                marker.countryId.toUpperCase() !== selectedCountryId.toUpperCase();
               return (
                 <g
                   key={`${marker.city}-${marker.countryId}`}
                   transform={`translate(${marker.x}, ${marker.y})`}
-                  style={{ cursor: 'pointer' }}
+                  style={{ cursor: 'pointer', opacity: dimmed ? 0.28 : 1 }}
+                  onClick={() => {
+                    onSelectCountry(marker.countryId);
+                    setTooltip(null);
+                  }}
                   onMouseEnter={() => {
                     const pos = toOverlayPercent(marker.x, marker.y);
                     setTooltip({
@@ -210,9 +315,7 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
                     });
                   }}
                 >
-                  {/* Soft halo */}
                   <circle r={r * 2.4} fill="url(#ga-dot-glow)" />
-                  {/* Outer ring for top hubs */}
                   {marker.isTop && (
                     <circle
                       r={r * 1.45}
@@ -222,7 +325,6 @@ export function WorldUserMap({ countries, cities }: WorldUserMapProps) {
                       strokeWidth={1.1 * markerScale}
                     />
                   )}
-                  {/* Core user dot */}
                   <circle
                     r={r}
                     fill="#10b981"

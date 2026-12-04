@@ -42,7 +42,7 @@ export const WFA_ARTICLE_SEED = {
   readTime: '14 min read',
   featured: true,
   accent: '#111318',
-  liveUrl: 'https://www.husnizayn.com',
+  liveUrl: 'https://husnizayn.com',
   liveDomain: 'husnizayn.com',
   liveCtaLabel: 'Lihat Portofolio & Lab Produksi',
   heroImage: {
@@ -136,7 +136,7 @@ export const WFA_ARTICLE_SEED = {
         'Di kategori **edukasi dan asuransi/perencanaan pensiun**, saya ikut membangun **[RetireWell](https://retirewell.com.sg)**—sebuah platform direktori event, aktivitas *active ageing*, dan informasi layanan untuk kalangan senior dan keluarganya di Singapura. Di sini tantangan terbesarnya ada di struktur data acara yang dinamis dan optimasi SEO biar mudah ditemukan di Google Singapura. Masih di dunia edukasi, saya juga mengerjakan **EduVisor**, platform pencarian dan panduan pendidikan yang fokus pada pengalaman pencarian cepat dan antarmuka yang bersih.',
         'Untuk kebutuhan **booking dan sistem keanggotaan (member)**, saya mengerjakan portal **[SGAT](https://www.sgat.org.sg/)**. Proyek ini ngajarin saya banyak soal bagaimana menerjemahkan alur operasional komunitas dan institusi di dunia nyata—mulai dari pendaftaran anggota sampai alur pemesanan jadwal layanan—menjadi sistem web yang rapi dan gampang dipakai staf maupun pengunjung.',
         'Pindah ke sektor **e-commerce F&B di atas Shopify**, ada dua proyek produksi yang sangat mengasah logika bisnis saya: **[Delish](https://delish.sg)** yang dirancang buat pengalaman pesan katering berdasarkan jenis acara (*occasion*), serta **[Tora](https://delivery.toratoratora.sg)** yang fokus pada alur pemesanan *bento* dan *delivery* katering di Singapura. Di dua proyek ini, detail kecil kayak validasi jam kirim dan kecepatan keranjang belanja benar-benar menentukan apakah customer jadi checkout atau kabur.',
-        'Di ranah **mobile app dan direktori keluarga**, saya terlibat membangun **[Parent Guide](https://parentguide.sg)**, platform yang membantu orang tua di Singapura mencari program belajar dan aktivitas anak dengan cepat dari genggaman. Lalu semua pelajaran teknis, eksperimen arsitektur Payload CMS, setup SEO, sampai catatan lapangan dari proyek-proyek itu saya kumpulkan dan uji coba langsung di taman bermain pribadi saya, **[husnizayn.com](https://www.husnizayn.com)**.',
+        'Di ranah **mobile app dan direktori keluarga**, saya terlibat membangun **[Parent Guide](https://parentguide.sg)**, platform yang membantu orang tua di Singapura mencari program belajar dan aktivitas anak dengan cepat dari genggaman. Lalu semua pelajaran teknis, eksperimen arsitektur Payload CMS, setup SEO, sampai catatan lapangan dari proyek-proyek itu saya kumpulkan dan uji coba langsung di taman bermain pribadi saya, **[husnizayn.com](https://husnizayn.com)**.',
       ],
       images: [
         {

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllCategories, getAllTags, getPublishedArticles } from "@/lib/cms";
 
-const SITE_URL = "https://www.husnizayn.com";
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://husnizayn.com').replace(/\/$/, '');
 
 export const revalidate = 3600;
 
