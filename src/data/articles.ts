@@ -884,11 +884,11 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
   },
   {
     slug: 'custom-shopify-bento-catering-engine-tora-tora-tora-singapore',
-    title: 'Building Tora Tora Tora’s Bento & Corporate Catering Engine on Shopify Liquid',
+    title: 'Tora Tora Tora Japanese Restaurant: Building the Bento & Corporate Catering Engine on Shopify Liquid',
     subtitle:
-      'Transforming Shopify into a perishable kitchen dispatch engine with lunch & dinner delivery windows, $150 free-delivery incentives, and rapid corporate bento ordering.',
+      'Transforming Shopify into a perishable kitchen dispatch engine for Tora Tora Tora Japanese Restaurant in Singapore—with lunch & dinner delivery windows, $150 free-delivery incentives, and rapid corporate bento ordering.',
     excerpt:
-      'Standard retail e-commerce templates break down on perishable restaurant food. Here is how we engineered custom delivery timeslots, pickup/delivery logic, and high-AOV catering flows on Shopify Liquid.',
+      'How we engineered the online ordering and corporate bento catering platform for Tora Tora Tora Japanese Restaurant in Singapore using custom Shopify Liquid delivery timeslots, pickup/delivery routing, and high-AOV AJAX cart flows.',
     category: 'E-Commerce & F&B',
     publishedAt: '18 Nov 2026',
     publishedIso: '2026-11-18',
@@ -899,28 +899,36 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     liveDomain: 'delivery.toratoratora.sg',
     heroImage: {
       src: '/articles/tora-bento-shopify.png',
-      alt: 'Tora Tora Tora Singapore custom Shopify Liquid bento catering storefront',
+      alt: 'Tora Tora Tora Japanese Restaurant Singapore custom Shopify Liquid bento catering storefront',
       caption:
-        'Tora Tora Tora Delivery — custom Shopify Liquid bento catering and scheduled delivery storefront in Singapore.',
+        'Tora Tora Tora Japanese Restaurant Delivery — custom Shopify Liquid bento catering and scheduled delivery storefront in Singapore.',
     },
-    tags: ['Shopify Liquid', 'F&B E-Commerce', 'Time-Slot Checkout', 'AJAX Cart', 'JavaScript'],
+    tags: [
+      'Tora Tora Tora Japanese Restaurant',
+      'Japanese Restaurant Singapore',
+      'Shopify Liquid',
+      'F&B E-Commerce',
+      'Time-Slot Checkout',
+      'AJAX Cart',
+      'JavaScript',
+    ],
     keyTakeaways: [
-      'Customized Shopify Liquid for perishable kitchen operations with strict Lunch (11:45am–2:00pm) and Dinner (6:00pm–10:30pm) delivery timeslot selection.',
-      'Implemented seamless switching between Islandwide Local Delivery and In-Store Pickup alongside structured order-attribute tagging for kitchen prep tickets.',
+      'Customized Shopify Liquid for Tora Tora Tora Japanese Restaurant’s perishable kitchen operations with strict Lunch (11:45am–2:00pm) and Dinner (6:00pm–10:30pm) delivery timeslot selection.',
+      'Implemented seamless switching between Islandwide Local Delivery and In-Store Pickup at Oxley Bizhub 2 alongside structured order-attribute tagging for kitchen prep tickets.',
       'Drove higher corporate catering Average Order Value (AOV) with dynamic $150 free-delivery progress messaging and fast multi-collection AJAX cart drawers.',
     ],
     sections: [
       {
-        heading: 'Why Perishable Restaurant Delivery Demands Custom Shopify Engineering',
+        heading: 'Why Perishable Japanese Restaurant Delivery Demands Custom Shopify Engineering',
         paragraphs: [
-          'Out-of-the-box Shopify themes are designed for apparel and packaged goods that ship from warehouses within several business days. When Tora Tora Tora set out to scale its islandwide Japanese bento delivery and corporate lunch catering across Singapore via delivery.toratoratora.sg, standard retail assumptions had to be re-engineered from the ground up.',
-          'Freshly grilled Japanese bentos, air-flown sushi & maki platters, sharing platters, and party sets are prepared to order around strict commercial kitchen service windows. Corporate admins ordering 30 labelled bento boxes for a boardroom meeting—or families ordering sushi platters for a dinner gathering—need absolute certainty over delivery time windows, dietary box labelling, pickup versus delivery fulfillment, and transparent delivery fee thresholds.',
+          'Out-of-the-box Shopify themes are designed for apparel and packaged goods that ship from warehouses within several business days. When Tora Tora Tora Japanese Restaurant set out to scale its islandwide Japanese bento delivery and corporate lunch catering across Singapore via delivery.toratoratora.sg, standard retail assumptions had to be re-engineered from the ground up.',
+          'Freshly grilled Japanese bentos, air-flown sushi & maki platters, sharing platters, and party sets from Tora Tora Tora Japanese Restaurant are prepared to order around strict commercial kitchen service windows. Corporate admins ordering 30 labelled bento boxes for a boardroom meeting—or families ordering sushi platters for a dinner gathering—need absolute certainty over delivery time windows, dietary box labelling, pickup versus delivery fulfillment, and transparent delivery fee thresholds.',
         ],
       },
       {
-        heading: 'Lunch & Dinner Timeslot Enforcement and Fulfillment Routing',
+        heading: 'Lunch & Dinner Timeslot Enforcement for Tora Tora Tora Japanese Restaurant',
         paragraphs: [
-          'To synchronize online orders directly with kitchen line capacity, we engineered custom Shopify Liquid components and storefront JavaScript around Tora Tora Tora’s two daily dispatch windows: 11:45 AM – 2:00 PM for lunch catering and 6:00 PM / 6:30 PM – 10:30 PM for evening service, alongside an In-Store Pickup option at Oxley Bizhub 2.',
+          'To synchronize online orders directly with kitchen line capacity, we engineered custom Shopify Liquid components and storefront JavaScript around Tora Tora Tora Japanese Restaurant’s two daily dispatch windows: 11:45 AM – 2:00 PM for lunch catering and 6:00 PM / 6:30 PM – 10:30 PM for evening service, alongside an In-Store Pickup option at Oxley Bizhub 2.',
           'Rather than relying on fragile third-party popup widgets that slow down page load or fail on mobile Safari, timeslot and fulfillment preferences are captured natively as validated Shopify cart attributes and order notes. Before proceeding through checkout, customers select their exact window, ensuring every order ticket printed in the kitchen carries unambiguous preparation and courier dispatch timing.',
         ],
         code: {
@@ -961,9 +969,9 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
         ],
       },
       {
-        heading: 'Production Impact',
+        heading: 'Production Impact for Tora Tora Tora Japanese Restaurant',
         paragraphs: [
-          'Launching delivery.toratoratora.sg turned Tora Tora Tora’s culinary craft into a scalable daytime and evening e-commerce revenue stream. By tailoring Shopify Liquid specifically to F&B kitchen logistics and corporate catering psychology, the storefront delivers fast checkout for customers and clean, predictable order queues for the culinary team.',
+          'Launching delivery.toratoratora.sg turned Tora Tora Tora Japanese Restaurant’s culinary craft into a scalable daytime and evening e-commerce revenue stream. By tailoring Shopify Liquid specifically to F&B kitchen logistics and corporate catering psychology, the storefront delivers fast checkout for customers and clean, predictable order queues for the culinary team.',
           'From an operational engineering standpoint, keeping custom fulfillment logic inside lightweight native Liquid templates and vanilla browser events avoided heavy third-party script bloat. Pages load rapidly on mobile connections during lunch rushes, corporate assistants complete large multi-tray orders without confusion, and kitchen dispatchers receive structured timeslot data on every single receipt.',
         ],
       },
@@ -971,11 +979,11 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
   },
   {
     slug: 'hospitality-web-architecture-toratoratora-sg-rooftop-izakaya',
-    title: 'Crafting Tora Tora Tora’s Rooftop Izakaya Web Experience & Reservation Funnel',
+    title: 'Tora Tora Tora Japanese Restaurant: Rooftop Izakaya Web Experience & Reservation Funnel',
     subtitle:
-      'How we crafted the digital flagship for East Singapore’s rooftop Japanese Izakaya & Sake Bar on Wix Studio—uniting table bookings, private dining, and delivery handoffs.',
+      'How we crafted the digital flagship for Tora Tora Tora Japanese Restaurant—East Singapore’s rooftop Izakaya & Sake Bar on Wix Studio—uniting table bookings, private dining, and delivery handoffs.',
     excerpt:
-      'Hospitality websites must sell atmosphere in three seconds while converting hungry visitors into confirmed table reservations, private event leads, and online takeaway orders.',
+      'Inside the hospitality web architecture for Tora Tora Tora Japanese Restaurant in Singapore: selling rooftop izakaya atmosphere in three seconds while converting diners into confirmed table reservations, private event leads, and online bento orders.',
     category: 'Hospitality & Web',
     publishedAt: '16 Nov 2026',
     publishedIso: '2026-11-16',
@@ -986,23 +994,32 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     liveDomain: 'toratoratora.sg',
     heroImage: {
       src: '/articles/tora-izakaya-web.png',
-      alt: 'Tora Tora Tora Singapore rooftop Japanese izakaya hospitality website',
+      alt: 'Tora Tora Tora Japanese Restaurant Singapore rooftop izakaya hospitality website',
       caption:
-        'Tora Tora Tora Singapore — atmospheric rooftop izakaya brand experience and table reservation web platform.',
+        'Tora Tora Tora Japanese Restaurant Singapore — atmospheric rooftop izakaya brand experience and table reservation web platform.',
     },
-    tags: ['Wix Studio', 'Velo', 'Hospitality UX', 'Table Reservations', 'Local SEO', 'Cross-Domain Funnel'],
+    tags: [
+      'Tora Tora Tora Japanese Restaurant',
+      'Japanese Restaurant Singapore',
+      'Wix Studio',
+      'Velo',
+      'Hospitality UX',
+      'Table Reservations',
+      'Local SEO',
+      'Cross-Domain Funnel',
+    ],
     keyTakeaways: [
-      'Translated the playful, high-energy rooftop atmosphere of Oxley Bizhub 2’s Japanese Izakaya & Sake Bar into a fast, mobile-first hospitality showcase.',
+      'Translated the playful, high-energy rooftop atmosphere of Tora Tora Tora Japanese Restaurant & Sake Bar at Oxley Bizhub 2 into a fast, mobile-first hospitality showcase.',
       'Streamlined four high-value hospitality funnels: Table Reservations, Deliveries & Takeaway handoff, Private Dining, and Corporate Event bookings.',
-      'Optimized local F&B search visibility in Singapore across Japanese Restaurant, Seafood & Sake Bar, and East-side Izakaya search queries.',
+      'Optimized local F&B search visibility in Singapore across "Tora Tora Tora Japanese Restaurant", Seafood & Sake Bar, and East-side Izakaya search queries.',
     ],
     sections: [
       {
-        heading: 'Capturing Vibrant Izakaya Culture Without Sacrificing Utility',
+        heading: 'Capturing Tora Tora Tora Japanese Restaurant’s Rooftop Izakaya Culture Online',
         paragraphs: [
-          'Hidden on Level 11’s rooftop at Oxley Bizhub 2 in East Singapore, Tora Tora Tora is known for its energetic modern Japanese Izakaya vibe—seasonal air-flown sashimi, sushi, charcoal-grilled signatures, and a curated collection of Japanese sakes and whiskies. Yet restaurant guests visiting a website on their phones rarely have patience for slow video splash screens or buried PDFs; within seconds, they want to inspect the menu, check current promos, book a table for tonight, or order bento delivery.',
-          'When building and refining www.toratoratora.sg on Wix Studio and Velo, our core objective was to capture the playful personality of the physical rooftop venue while keeping high-intent conversion paths—Reserve a Table, Deliveries & Takeaway, Menu, Promos, Private Dining, and Corporate Events—immediately reachable above the fold.',
-          'Every visual section was structured to mirror how diners evaluate a destination restaurant: an immediate sense of rooftop ambiance, proof of culinary freshness through sashimi and robatayaki showcases, and zero-dead-end navigation whether a visitor is booking a table for two or planning a forty-person corporate celebration.',
+          'Hidden on Level 11’s rooftop at Oxley Bizhub 2 in East Singapore, Tora Tora Tora Japanese Restaurant is known for its energetic modern Japanese Izakaya vibe—seasonal air-flown sashimi, sushi, charcoal-grilled signatures, and a curated collection of Japanese sakes and whiskies. Yet restaurant guests visiting a website on their phones rarely have patience for slow video splash screens or buried PDFs; within seconds, they want to inspect the menu, check current promos, book a table for tonight, or order bento delivery.',
+          'When building and refining www.toratoratora.sg on Wix Studio and Velo, our core objective was to capture the playful personality of Tora Tora Tora Japanese Restaurant’s physical rooftop venue while keeping high-intent conversion paths—Reserve a Table, Deliveries & Takeaway, Menu, Promos, Private Dining, and Corporate Events—immediately reachable above the fold.',
+          'Every visual section was structured to mirror how diners evaluate a destination Japanese restaurant: an immediate sense of rooftop ambiance, proof of culinary freshness through sashimi and robatayaki showcases, and zero-dead-end navigation whether a visitor is booking a table for two or planning a forty-person corporate celebration.',
         ],
       },
       {
@@ -1029,9 +1046,9 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
         },
       },
       {
-        heading: 'Local Search Optimization & Mobile-First Diner Ergonomics',
+        heading: 'Local SEO for Tora Tora Tora Japanese Restaurant & Mobile-First Diner Ergonomics',
         paragraphs: [
-          'Over 75% of restaurant discovery traffic in Singapore originates from mobile searches ("Japanese restaurant East Singapore", "rooftop izakaya Singapore", "sake bar Ubi"). To maximize organic discovery and mobile conversion, we focused heavily on semantic heading structure, responsive viewport scaling, accessible keyboard/tab menu navigation, and fast image compression across culinary galleries.',
+          'Over 75% of restaurant discovery traffic in Singapore originates from mobile searches ("Tora Tora Tora Japanese Restaurant", "Japanese restaurant East Singapore", "rooftop izakaya Singapore", "sake bar Ubi"). To maximize organic discovery and mobile conversion, we focused heavily on semantic heading structure, responsive viewport scaling, accessible keyboard/tab menu navigation, and fast image compression across culinary galleries.',
           'Clear venue wayfinding—surfacing exact rooftop unit details (#11-19 Oxley Bizhub 2), lunch and dinner operating hours, direct WhatsApp/phone contact, and one-tap reservation triggers—eliminated friction for first-time guests.',
         ],
         bullets: [
@@ -1044,7 +1061,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       {
         heading: 'Outcome: A Unified Hospitality & Commerce Presence',
         paragraphs: [
-          'By giving Tora Tora Tora’s dine-in brand experience its own tailored Wix Studio flagship while linking seamlessly to its dedicated catering engine, the restaurant converts casual searchers into loyal rooftop diners, corporate event hosts, and repeat bento customers.',
+          'By giving Tora Tora Tora Japanese Restaurant’s dine-in brand experience its own tailored Wix Studio flagship while linking seamlessly to its dedicated catering engine, the restaurant converts casual searchers into loyal rooftop diners, corporate event hosts, and repeat bento customers.',
           'Separating editorial hospitality agility from complex kitchen cart rules proved to be a clean architectural win: restaurant managers can update seasonal menus and festive promotions independently in minutes, while diners enjoy fast mobile discovery, clear venue wayfinding, and frictionless reservation and delivery pathways.',
         ],
       },
