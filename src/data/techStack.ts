@@ -45,7 +45,7 @@ export interface TechItem {
 
 export const TECH_CATEGORIES: { id: TechCategory; label: string }[] = [
   { id: 'all', label: 'All Stack' },
-  { id: 'frontend', label: 'Frontend & 3D' },
+  { id: 'frontend', label: 'Frontend' },
   { id: 'mobile', label: 'Mobile Core' },
   { id: 'backend', label: 'Backend & APIs' },
   { id: 'database', label: 'Data & Storage' },
