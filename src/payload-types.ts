@@ -145,7 +145,7 @@ export interface Article {
   id: number;
   title: string;
   /**
-   * URL slug (e.g. building-veyronix-shopify-pickup-and-local-delivery-app)
+   * URL slug (e.g. building-cartivern-shopify-pickup-and-local-delivery-app)
    */
   slug: string;
   subtitle: string;
@@ -176,7 +176,7 @@ export interface Article {
      */
     media?: (number | null) | Media;
     /**
-     * Optional public path or external URL (e.g. /articles/veyronix/screen-dashboard.png).
+     * Optional public path or external URL (e.g. /articles/cartivern/screen-dashboard.png).
      */
     url?: string | null;
     alt?: string | null;
@@ -1113,7 +1113,7 @@ export interface ArticleImageBlockType {
    */
   media?: (number | null) | Media;
   /**
-   * Optional public path or external URL (e.g. /articles/veyronix/screen-dashboard.png).
+   * Optional public path or external URL (e.g. /articles/cartivern/screen-dashboard.png).
    */
   externalUrl?: string | null;
   alt: string;

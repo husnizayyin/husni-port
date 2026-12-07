@@ -69,7 +69,7 @@ export const Articles: CollectionConfig = {
       index: true,
       admin: {
         position: 'sidebar',
-        description: 'URL slug (e.g. building-veyronix-shopify-pickup-and-local-delivery-app)',
+        description: 'URL slug (e.g. building-cartivern-shopify-pickup-and-local-delivery-app)',
       },
     },
     {
@@ -179,7 +179,7 @@ export const Articles: CollectionConfig = {
           name: 'url',
           type: 'text',
           admin: {
-            description: 'Optional public path or external URL (e.g. /articles/veyronix/screen-dashboard.png).',
+            description: 'Optional public path or external URL (e.g. /articles/cartivern/screen-dashboard.png).',
           },
         },
         {

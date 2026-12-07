@@ -81,7 +81,7 @@ export const TECH_COMMANDS: Record<string, BenchSpec> = {
   MySQL: { badge: 'MYSQL 8 · INNODB', command: 'mysqldump --single-tx wms', target: 'server', portLabel: 'warehouse & courier db' },
   Firebase: { badge: 'FIREBASE · FCM & AUTH', command: 'firebase deploy --only rules', target: 'mobile', portLabel: 'push tokens synced' },
   MongoDB: { badge: 'MONGODB · AGGREGATION', command: 'mongosh --eval "db.stats()"', target: 'server', portLabel: 'replica set healthy' },
-  'Shopify Liquid': { badge: 'SHOPIFY OS 2.0 · LIQUID', command: 'shopify theme push --live', target: 'web', portLabel: 'veyronix & f&b stores' },
+  'Shopify Liquid': { badge: 'SHOPIFY OS 2.0 · LIQUID', command: 'shopify theme push --live', target: 'web', portLabel: 'cartivern & f&b stores' },
   'Wix Studio Velo': { badge: 'WIX STUDIO · VELO JS', command: 'wix publish --approve-all', target: 'web', portLabel: 'jiang edu booking live' },
   'Linux Headless CLI': { badge: 'LINUX KERNEL · CLI OPS', command: 'uname -r && uptime -p', target: 'server', portLabel: 'systemd · ssh hardened' },
   Docker: { badge: 'DOCKER · MULTI-STAGE', command: 'docker buildx build --push .', target: 'server', portLabel: 'alpine image · 42mb' },

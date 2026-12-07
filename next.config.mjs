@@ -6,6 +6,8 @@ const nextConfig = {
   transpilePackages: ['three'],
   async redirects() {
     return [
+      { source: '/articles/building-veyronix-shopify-pickup-and-local-delivery-app', destination: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app', permanent: true },
+      { source: '/articles/tag/veyronix', destination: '/articles/tag/cartivern', permanent: true },
       { source: '/blog', destination: '/articles', permanent: true },
       { source: '/blog/:slug', destination: '/articles/:slug', permanent: true },
       { source: '/posts', destination: '/articles', permanent: true },

@@ -20,7 +20,7 @@ export const ArticleImageBlock: Block = {
       name: 'externalUrl',
       type: 'text',
       admin: {
-        description: 'Optional public path or external URL (e.g. /articles/veyronix/screen-dashboard.png).',
+        description: 'Optional public path or external URL (e.g. /articles/cartivern/screen-dashboard.png).',
       },
     },
     {

@@ -25,7 +25,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
           </p>
         </div>
 
-        {/* Flagship Feature Card: Veyronix Shopify App */}
+        {/* Flagship Feature Card: Cartivern — Easy Delivery & Pickup */}
         <motion.article
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -37,12 +37,16 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[11px] font-medium text-[#111318] shadow-[0_1px_2px_rgba(17,19,24,0.04)] dark:bg-zinc-950 dark:text-zinc-200">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#111318] dark:bg-white" />
+                  <img
+                    src="/articles/cartivern/cartivern-app-icon.png"
+                    alt="Cartivern icon"
+                    className="h-4 w-4 rounded-[4px] object-contain"
+                  />
                   <span>Flagship Build · Shopify App Store</span>
                 </div>
 
                 <h3 className="mt-5 font-serif text-[32px] font-normal leading-[1.12] tracking-[-0.015em] text-[#111318] sm:text-[36px] dark:text-white">
-                  Veyronix — Local Delivery &amp; Store Pickup Engine
+                  Cartivern — Easy Delivery &amp; Pickup
                 </h3>
 
                 <p className="mt-4 text-[13.5px] leading-[1.7] text-[#525660] dark:text-zinc-400">
@@ -63,7 +67,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/articles/building-veyronix-shopify-pickup-and-local-delivery-app"
+                  href="/articles/building-cartivern-shopify-pickup-and-local-delivery-app"
                   className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
                 >
                   <span>Read Case Study</span>
@@ -75,12 +79,12 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
             <div className="lg:col-span-7">
               <div className="overflow-hidden rounded-[22px] border border-[#E5E7EB]/80 bg-white shadow-[0_12px_40px_-16px_rgba(17,19,24,0.1)] dark:border-zinc-800 dark:bg-zinc-950">
                 <div className="flex items-center justify-between border-b border-[#ECEEF2] bg-[#FAFAFB] px-4 py-2.5 font-mono text-[10px] text-[#646973] dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400">
-                  <span>admin.shopify.com / apps / veyronix</span>
+                  <span>admin.shopify.com / apps / cartivern</span>
                   <span>PRODUCTION UI</span>
                 </div>
                 <img
-                  src="/articles/veyronix/screen-dashboard.png"
-                  alt="Veyronix Shopify Admin Dashboard"
+                  src="/articles/cartivern/screen-dashboard.png"
+                  alt="Cartivern — Easy Delivery & Pickup Shopify Admin Dashboard"
                   loading="lazy"
                   className="h-auto w-full object-cover"
                 />
