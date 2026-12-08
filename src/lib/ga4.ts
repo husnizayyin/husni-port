@@ -24,6 +24,7 @@ export interface SourcePlatformItem {
   sessions: number;
   activeUsers: number;
   sharePct: number;
+  engagementRatePct: number;
 }
 
 export interface ChannelGroupItem {
@@ -31,6 +32,7 @@ export interface ChannelGroupItem {
   sessions: number;
   activeUsers: number;
   sharePct: number;
+  engagementRatePct: number;
   sources: SourcePlatformItem[];
 }
 
@@ -50,6 +52,7 @@ export interface TrackedEventItem {
   users: number;
   realtimeCount?: number;
   isShare?: boolean;
+  isKeyEvent?: boolean;
 }
 
 export interface ShareMethodItem {
@@ -72,6 +75,7 @@ export interface TopPageItem {
   views: number;
   users: number;
   avgEngagementSeconds: number;
+  engagementRatePct: number;
 }
 
 export interface CountryMetricItem {
@@ -106,8 +110,11 @@ export interface AnalyticsDashboardData {
     sessions: MetricDelta;
     pageViews: MetricDelta;
     avgEngagementSeconds: MetricDelta;
+    engagementRatePct: MetricDelta;
     viewsPerUser: MetricDelta;
     shareClicks: MetricDelta;
+    keyEvents: MetricDelta;
+    leadActions: MetricDelta;
   };
   dailyTrend: DailyTrendPoint[];
   channels: ChannelGroupItem[];
@@ -144,12 +151,32 @@ export const REAL_TRACKED_EVENTS: ReadonlyArray<{
   label: string;
   description: string;
   isShare?: boolean;
+  isKeyEvent?: boolean;
 }> = [
+  {
+    eventName: 'cv_download',
+    label: 'CV Downloads',
+    description: 'Key event: clicks on Download CV (About & Footer)',
+    isKeyEvent: true,
+  },
+  {
+    eventName: 'contact_click',
+    label: 'Contact & Social Clicks',
+    description: 'Key event: clicks on Email, Copy Email, LinkedIn, GitHub, or X',
+    isKeyEvent: true,
+  },
+  {
+    eventName: 'article_read_75',
+    label: 'Article Read ≥ 75%',
+    description: 'Key event: visitors who scrolled through at least 75% of an article',
+    isKeyEvent: true,
+  },
   {
     eventName: 'article_share',
     label: 'Share Button Clicks',
-    description: 'Clicks on article share buttons (LinkedIn, X, WhatsApp, Copy Link, Instagram Story)',
+    description: 'Key event: clicks on article share buttons (LinkedIn, X, WhatsApp, Copy Link, IG Story)',
     isShare: true,
+    isKeyEvent: true,
   },
   {
     eventName: 'article_view',
@@ -157,9 +184,9 @@ export const REAL_TRACKED_EVENTS: ReadonlyArray<{
     description: 'Article pages opened by visitors',
   },
   {
-    eventName: 'article_read_75',
-    label: 'Article Read ≥ 75%',
-    description: 'Visitors who scrolled through at least 75% of an article',
+    eventName: 'article_outbound_click',
+    label: 'Outbound Link Clicks',
+    description: 'Clicks on external GitHub, demo, or reference links',
   },
   {
     eventName: 'article_code_copy',
@@ -167,14 +194,9 @@ export const REAL_TRACKED_EVENTS: ReadonlyArray<{
     description: 'Clicks on the copy button inside article code blocks',
   },
   {
-    eventName: 'article_outbound_click',
-    label: 'Outbound Link Clicks',
-    description: 'Clicks on external GitHub, demo, or reference links',
-  },
-  {
     eventName: 'click_resume',
-    label: 'CV Downloads',
-    description: 'Clicks on the Download CV button',
+    label: 'CV Downloads (Legacy)',
+    description: 'Legacy footer resume click event for historical continuity',
   },
   {
     eventName: 'toggle_dark_mode',
@@ -517,6 +539,7 @@ export async function fetchLiveGa4Analytics(
           { name: 'sessions' },
           { name: 'screenPageViews' },
           { name: 'userEngagementDuration' },
+          { name: 'engagementRate' },
         ],
       },
       // 1: Daily Trend
@@ -534,7 +557,7 @@ export async function fetchLiveGa4Analytics(
       {
         dateRanges: [current],
         dimensions: [{ name: 'sessionDefaultChannelGroup' }],
-        metrics: [{ name: 'sessions' }, { name: 'activeUsers' }],
+        metrics: [{ name: 'sessions' }, { name: 'activeUsers' }, { name: 'engagementRate' }],
         orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
         limit: 8,
       },
@@ -552,6 +575,7 @@ export async function fetchLiveGa4Analytics(
           { name: 'screenPageViews' },
           { name: 'activeUsers' },
           { name: 'userEngagementDuration' },
+          { name: 'engagementRate' },
         ],
         orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
         limit: 10,
@@ -610,7 +634,7 @@ export async function fetchLiveGa4Analytics(
       {
         dateRanges: [current],
         dimensions: [{ name: 'sessionDefaultChannelGroup' }, { name: 'sessionSource' }],
-        metrics: [{ name: 'sessions' }, { name: 'activeUsers' }],
+        metrics: [{ name: 'sessions' }, { name: 'activeUsers' }, { name: 'engagementRate' }],
         orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
         limit: 30,
       },
@@ -662,11 +686,13 @@ export async function fetchLiveGa4Analytics(
   const currSessions = num(currRow?.metricValues?.[1]?.value);
   const currViews = num(currRow?.metricValues?.[2]?.value);
   const currEngDur = num(currRow?.metricValues?.[3]?.value);
+  const currEngRatePct = Number((num(currRow?.metricValues?.[4]?.value) * 100).toFixed(1));
 
   const prevUsers = num(prevRow?.metricValues?.[0]?.value);
   const prevSessions = num(prevRow?.metricValues?.[1]?.value);
   const prevViews = num(prevRow?.metricValues?.[2]?.value);
   const prevEngDur = num(prevRow?.metricValues?.[3]?.value);
+  const prevEngRatePct = Number((num(prevRow?.metricValues?.[4]?.value) * 100).toFixed(1));
 
   const currAvgEng = currUsers > 0 ? currEngDur / currUsers : 0;
   const prevAvgEng = prevUsers > 0 ? prevEngDur / prevUsers : 0;
@@ -691,11 +717,11 @@ export async function fetchLiveGa4Analytics(
   // Parse Detailed Sources (merged by normalized platform label per channel)
   const sourceByChannelAndKey = new Map<
     string,
-    { source: string; label: string; channel: string; sessions: number; activeUsers: number }
+    { source: string; label: string; channel: string; sessions: number; activeUsers: number; weightedEngRate: number }
   >();
   const sourceTotalsByKey = new Map<
     string,
-    { source: string; label: string; channel: string; sessions: number; activeUsers: number }
+    { source: string; label: string; channel: string; sessions: number; activeUsers: number; weightedEngRate: number }
   >();
 
   let totalSourceSessions = 0;
@@ -704,6 +730,7 @@ export async function fetchLiveGa4Analytics(
     const rawSource = row.dimensionValues?.[1]?.value || '(not set)';
     const sessions = num(row.metricValues?.[0]?.value);
     const activeUsers = num(row.metricValues?.[1]?.value);
+    const engRate = num(row.metricValues?.[2]?.value);
     if (sessions <= 0) continue;
     totalSourceSessions += sessions;
 
@@ -713,6 +740,7 @@ export async function fetchLiveGa4Analytics(
     if (existingCh) {
       existingCh.sessions += sessions;
       existingCh.activeUsers += activeUsers;
+      existingCh.weightedEngRate += engRate * sessions;
     } else {
       sourceByChannelAndKey.set(chKey, {
         source: key,
@@ -720,6 +748,7 @@ export async function fetchLiveGa4Analytics(
         channel,
         sessions,
         activeUsers,
+        weightedEngRate: engRate * sessions,
       });
     }
 
@@ -727,6 +756,7 @@ export async function fetchLiveGa4Analytics(
     if (existingTotal) {
       existingTotal.sessions += sessions;
       existingTotal.activeUsers += activeUsers;
+      existingTotal.weightedEngRate += engRate * sessions;
     } else {
       sourceTotalsByKey.set(key, {
         source: key,
@@ -734,6 +764,7 @@ export async function fetchLiveGa4Analytics(
         channel,
         sessions,
         activeUsers,
+        weightedEngRate: engRate * sessions,
       });
     }
   }
@@ -741,10 +772,18 @@ export async function fetchLiveGa4Analytics(
   const sources: SourcePlatformItem[] = Array.from(sourceTotalsByKey.values())
     .sort((a, b) => b.sessions - a.sessions)
     .map((s) => ({
-      ...s,
+      source: s.source,
+      label: s.label,
+      channel: s.channel,
+      sessions: s.sessions,
+      activeUsers: s.activeUsers,
       sharePct:
         totalSourceSessions > 0
           ? Number(((s.sessions / totalSourceSessions) * 100).toFixed(1))
+          : 0,
+      engagementRatePct:
+        s.sessions > 0
+          ? Number(((s.weightedEngRate / s.sessions) * 100).toFixed(1))
           : 0,
     }));
 
@@ -758,13 +797,22 @@ export async function fetchLiveGa4Analytics(
     const channel = row.dimensionValues?.[0]?.value || 'Unassigned';
     const sessions = num(row.metricValues?.[0]?.value);
     const activeUsers = num(row.metricValues?.[1]?.value);
+    const engagementRatePct = Number((num(row.metricValues?.[2]?.value) * 100).toFixed(1));
     const channelSources = Array.from(sourceByChannelAndKey.values())
       .filter((s) => s.channel === channel)
       .sort((a, b) => b.sessions - a.sessions)
       .map((s) => ({
-        ...s,
+        source: s.source,
+        label: s.label,
+        channel: s.channel,
+        sessions: s.sessions,
+        activeUsers: s.activeUsers,
         sharePct:
           sessions > 0 ? Number(((s.sessions / sessions) * 100).toFixed(1)) : 0,
+        engagementRatePct:
+          s.sessions > 0
+            ? Number(((s.weightedEngRate / s.sessions) * 100).toFixed(1))
+            : 0,
       }));
     return {
       channel,
@@ -774,6 +822,7 @@ export async function fetchLiveGa4Analytics(
         totalChannelSessions > 0
           ? Number(((sessions / totalChannelSessions) * 100).toFixed(1))
           : 0,
+      engagementRatePct,
       sources: channelSources,
     };
   });
@@ -818,12 +867,14 @@ export async function fetchLiveGa4Analytics(
     const views = num(row.metricValues?.[0]?.value);
     const users = num(row.metricValues?.[1]?.value);
     const engDur = num(row.metricValues?.[2]?.value);
+    const engagementRatePct = Number((num(row.metricValues?.[3]?.value) * 100).toFixed(1));
     return {
       path: row.dimensionValues?.[0]?.value || '/',
       title: row.dimensionValues?.[1]?.value || '(Untitled)',
       views,
       users,
       avgEngagementSeconds: users > 0 ? Math.round(engDur / users) : 0,
+      engagementRatePct,
     };
   });
 
@@ -856,6 +907,23 @@ export async function fetchLiveGa4Analytics(
 
   const currShareClicks = eventCountsCurr.get('article_share')?.count ?? 0;
   const prevShareClicks = eventCountsPrev.get('article_share') ?? 0;
+
+  const keyEventNames = REAL_TRACKED_EVENTS.filter((e) => e.isKeyEvent).map((e) => e.eventName);
+  const currKeyEvents = keyEventNames.reduce(
+    (sum, name) => sum + (eventCountsCurr.get(name)?.count ?? 0),
+    0
+  );
+  const prevKeyEvents = keyEventNames.reduce(
+    (sum, name) => sum + (eventCountsPrev.get(name) ?? 0),
+    0
+  );
+
+  const currLeadActions =
+    (eventCountsCurr.get('cv_download')?.count ?? 0) +
+    (eventCountsCurr.get('contact_click')?.count ?? 0);
+  const prevLeadActions =
+    (eventCountsPrev.get('cv_download') ?? 0) +
+    (eventCountsPrev.get('contact_click') ?? 0);
 
   // Parse Countries
   const countryRows = batch2[1]?.rows ?? [];
@@ -931,11 +999,14 @@ export async function fetchLiveGa4Analytics(
       sessions: buildDelta(currSessions, prevSessions),
       pageViews: buildDelta(currViews, prevViews),
       avgEngagementSeconds: buildDelta(Math.round(currAvgEng), Math.round(prevAvgEng)),
+      engagementRatePct: buildDelta(currEngRatePct, prevEngRatePct),
       viewsPerUser: buildDelta(
         Number(currViewsPerUser.toFixed(2)),
         Number(prevViewsPerUser.toFixed(2))
       ),
       shareClicks: buildDelta(currShareClicks, prevShareClicks),
+      keyEvents: buildDelta(currKeyEvents, prevKeyEvents),
+      leadActions: buildDelta(currLeadActions, prevLeadActions),
     },
     dailyTrend,
     channels,
@@ -992,22 +1063,22 @@ export function getDemoAnalyticsData(range: AnalyticsRange): AnalyticsDashboardD
   const shareClicks = Math.round(142 * scale);
 
   const demoSources: SourcePlatformItem[] = [
-    { source: 'google', label: 'Google', channel: 'Organic Search', sessions: Math.round(sessions * 0.41), activeUsers: Math.round(activeUsers * 0.4), sharePct: 41 },
-    { source: 'direct', label: 'Direct', channel: 'Direct', sessions: Math.round(sessions * 0.18), activeUsers: Math.round(activeUsers * 0.18), sharePct: 18 },
-    { source: 'instagram', label: 'Instagram', channel: 'Organic Social', sessions: Math.round(sessions * 0.11), activeUsers: Math.round(activeUsers * 0.11), sharePct: 11 },
-    { source: 'linkedin', label: 'LinkedIn', channel: 'Organic Social', sessions: Math.round(sessions * 0.08), activeUsers: Math.round(activeUsers * 0.08), sharePct: 8 },
-    { source: 'github', label: 'GitHub', channel: 'Referral', sessions: Math.round(sessions * 0.08), activeUsers: Math.round(activeUsers * 0.08), sharePct: 8 },
-    { source: 'tiktok', label: 'TikTok', channel: 'Organic Social', sessions: Math.round(sessions * 0.03), activeUsers: Math.round(activeUsers * 0.03), sharePct: 3 },
-    { source: 'facebook', label: 'Facebook', channel: 'Organic Social', sessions: Math.round(sessions * 0.02), activeUsers: Math.round(activeUsers * 0.02), sharePct: 2 },
-    { source: 'bing', label: 'Bing', channel: 'Organic Search', sessions: Math.round(sessions * 0.03), activeUsers: Math.round(activeUsers * 0.03), sharePct: 3 },
+    { source: 'google', label: 'Google', channel: 'Organic Search', sessions: Math.round(sessions * 0.41), activeUsers: Math.round(activeUsers * 0.4), sharePct: 41, engagementRatePct: 76.9 },
+    { source: 'direct', label: 'Direct', channel: 'Direct', sessions: Math.round(sessions * 0.18), activeUsers: Math.round(activeUsers * 0.18), sharePct: 18, engagementRatePct: 49.1 },
+    { source: 'instagram', label: 'Instagram', channel: 'Organic Social', sessions: Math.round(sessions * 0.11), activeUsers: Math.round(activeUsers * 0.11), sharePct: 11, engagementRatePct: 72.7 },
+    { source: 'linkedin', label: 'LinkedIn', channel: 'Organic Social', sessions: Math.round(sessions * 0.08), activeUsers: Math.round(activeUsers * 0.08), sharePct: 8, engagementRatePct: 68.5 },
+    { source: 'github', label: 'GitHub', channel: 'Referral', sessions: Math.round(sessions * 0.08), activeUsers: Math.round(activeUsers * 0.08), sharePct: 8, engagementRatePct: 71.2 },
+    { source: 'tiktok', label: 'TikTok', channel: 'Organic Social', sessions: Math.round(sessions * 0.03), activeUsers: Math.round(activeUsers * 0.03), sharePct: 3, engagementRatePct: 58.0 },
+    { source: 'facebook', label: 'Facebook', channel: 'Organic Social', sessions: Math.round(sessions * 0.02), activeUsers: Math.round(activeUsers * 0.02), sharePct: 2, engagementRatePct: 42.9 },
+    { source: 'bing', label: 'Bing', channel: 'Organic Search', sessions: Math.round(sessions * 0.03), activeUsers: Math.round(activeUsers * 0.03), sharePct: 3, engagementRatePct: 64.0 },
   ];
 
   const channelsRaw = [
-    { channel: 'Organic Search', sessions: Math.round(sessions * 0.44), activeUsers: Math.round(activeUsers * 0.43) },
-    { channel: 'Organic Social', sessions: Math.round(sessions * 0.24), activeUsers: Math.round(activeUsers * 0.25) },
-    { channel: 'Direct', sessions: Math.round(sessions * 0.18), activeUsers: Math.round(activeUsers * 0.18) },
-    { channel: 'Referral', sessions: Math.round(sessions * 0.11), activeUsers: Math.round(activeUsers * 0.11) },
-    { channel: 'Unassigned', sessions: Math.round(sessions * 0.03), activeUsers: Math.round(activeUsers * 0.03) },
+    { channel: 'Organic Search', sessions: Math.round(sessions * 0.44), activeUsers: Math.round(activeUsers * 0.43), engagementRatePct: 75.8 },
+    { channel: 'Organic Social', sessions: Math.round(sessions * 0.24), activeUsers: Math.round(activeUsers * 0.25), engagementRatePct: 66.4 },
+    { channel: 'Direct', sessions: Math.round(sessions * 0.18), activeUsers: Math.round(activeUsers * 0.18), engagementRatePct: 49.1 },
+    { channel: 'Referral', sessions: Math.round(sessions * 0.11), activeUsers: Math.round(activeUsers * 0.11), engagementRatePct: 71.2 },
+    { channel: 'Unassigned', sessions: Math.round(sessions * 0.03), activeUsers: Math.round(activeUsers * 0.03), engagementRatePct: 24.0 },
   ];
 
   const totalChSessions = channelsRaw.reduce((s, c) => s + c.sessions, 0);
@@ -1089,8 +1160,11 @@ export function getDemoAnalyticsData(range: AnalyticsRange): AnalyticsDashboardD
       sessions: buildDelta(sessions, Math.round(sessions * 0.89)),
       pageViews: buildDelta(totalViews, Math.round(totalViews * 0.84)),
       avgEngagementSeconds: buildDelta(154, 136),
+      engagementRatePct: buildDelta(64.2, 58.9),
       viewsPerUser: buildDelta(Number((totalViews / Math.max(1, activeUsers)).toFixed(2)), 2.41),
       shareClicks: buildDelta(shareClicks, Math.round(shareClicks * 0.78)),
+      keyEvents: buildDelta(Math.round(shareClicks + 89 * scale + 112 * scale + totalViews * 0.24), Math.round((shareClicks + 70 * scale + 90 * scale + totalViews * 0.2) * 0.85)),
+      leadActions: buildDelta(Math.round(89 * scale + 112 * scale), Math.round((70 + 90) * scale)),
     },
     dailyTrend,
     channels,
@@ -1114,13 +1188,13 @@ export function getDemoAnalyticsData(range: AnalyticsRange): AnalyticsDashboardD
     customEvents: [
       {
         ...REAL_TRACKED_EVENTS[0],
-        count: shareClicks,
-        users: Math.round(shareClicks * 0.82),
+        count: Math.round(89 * scale),
+        users: Math.round(78 * scale),
       },
       {
         ...REAL_TRACKED_EVENTS[1],
-        count: Math.round(totalViews * 0.48),
-        users: Math.round(activeUsers * 0.62),
+        count: Math.round(112 * scale),
+        users: Math.round(86 * scale),
       },
       {
         ...REAL_TRACKED_EVENTS[2],
@@ -1129,21 +1203,31 @@ export function getDemoAnalyticsData(range: AnalyticsRange): AnalyticsDashboardD
       },
       {
         ...REAL_TRACKED_EVENTS[3],
-        count: Math.round(186 * scale),
-        users: Math.round(124 * scale),
+        count: shareClicks,
+        users: Math.round(shareClicks * 0.82),
       },
       {
         ...REAL_TRACKED_EVENTS[4],
+        count: Math.round(totalViews * 0.48),
+        users: Math.round(activeUsers * 0.62),
+      },
+      {
+        ...REAL_TRACKED_EVENTS[5],
         count: Math.round(218 * scale),
         users: Math.round(156 * scale),
       },
       {
-        ...REAL_TRACKED_EVENTS[5],
-        count: Math.round(89 * scale),
-        users: Math.round(78 * scale),
+        ...REAL_TRACKED_EVENTS[6],
+        count: Math.round(186 * scale),
+        users: Math.round(124 * scale),
       },
       {
-        ...REAL_TRACKED_EVENTS[6],
+        ...REAL_TRACKED_EVENTS[7],
+        count: Math.round(42 * scale),
+        users: Math.round(36 * scale),
+      },
+      {
+        ...REAL_TRACKED_EVENTS[8],
         count: Math.round(134 * scale),
         users: Math.round(108 * scale),
       },
@@ -1177,11 +1261,11 @@ export function getDemoAnalyticsData(range: AnalyticsRange): AnalyticsDashboardD
       },
     ],
     topPages: [
-      { path: '/', title: 'Husni Zayyin Ansori — Software Engineer', views: Math.round(totalViews * 0.42), users: Math.round(activeUsers * 0.74), avgEngagementSeconds: 142 },
-      { path: '/articles', title: 'Engineering Journal & Articles', views: Math.round(totalViews * 0.19), users: Math.round(activeUsers * 0.36), avgEngagementSeconds: 98 },
-      { path: '/articles/wfa-geofencing-attendance-architecture', title: 'Designing WFA Geofencing Attendance Architecture', views: Math.round(totalViews * 0.16), users: Math.round(activeUsers * 0.29), avgEngagementSeconds: 248 },
-      { path: '/articles/nextjs-payload-cms-production-seo', title: 'Production SEO & Caching with Next.js 15 and Payload CMS', views: Math.round(totalViews * 0.13), users: Math.round(activeUsers * 0.23), avgEngagementSeconds: 215 },
-      { path: '/articles/flutter-offline-first-erp-sync', title: 'Offline-First Sync Patterns for Enterprise Flutter Apps', views: Math.round(totalViews * 0.1), users: Math.round(activeUsers * 0.18), avgEngagementSeconds: 194 },
+      { path: '/', title: 'Husni Zayyin Ansori (Husni Zayn) — Software Engineer | husnizayn', views: Math.round(totalViews * 0.42), users: Math.round(activeUsers * 0.74), avgEngagementSeconds: 142, engagementRatePct: 61.6 },
+      { path: '/articles', title: 'Engineering Journal & Articles', views: Math.round(totalViews * 0.19), users: Math.round(activeUsers * 0.36), avgEngagementSeconds: 98, engagementRatePct: 78.6 },
+      { path: '/articles/wfa-geofencing-attendance-architecture', title: 'Designing WFA Geofencing Attendance Architecture', views: Math.round(totalViews * 0.16), users: Math.round(activeUsers * 0.29), avgEngagementSeconds: 248, engagementRatePct: 82.4 },
+      { path: '/articles/nextjs-payload-cms-production-seo', title: 'Production SEO & Caching with Next.js 15 and Payload CMS', views: Math.round(totalViews * 0.13), users: Math.round(activeUsers * 0.23), avgEngagementSeconds: 215, engagementRatePct: 85.7 },
+      { path: '/articles/flutter-offline-first-erp-sync', title: 'Offline-First Sync Patterns for Enterprise Flutter Apps', views: Math.round(totalViews * 0.1), users: Math.round(activeUsers * 0.18), avgEngagementSeconds: 194, engagementRatePct: 77.4 },
     ],
     countries,
     cities,

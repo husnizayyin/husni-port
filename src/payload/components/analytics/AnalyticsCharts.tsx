@@ -307,7 +307,10 @@ export function ChannelBarChart({
                 </span>
                 <span className="ga-bar-nums">
                   <strong>{ch.sessions.toLocaleString()}</strong> sessions ·{' '}
-                  {ch.activeUsers.toLocaleString()} users ({ch.sharePct}%)
+                  {ch.activeUsers.toLocaleString()} users ({ch.sharePct}%) ·{' '}
+                  <span style={{ color: ch.engagementRatePct >= 60 ? '#10b981' : 'var(--ga-muted)', fontWeight: 600 }}>
+                    {ch.engagementRatePct}% eng
+                  </span>
                 </span>
               </div>
               <div className="ga-bar-track">
@@ -380,7 +383,10 @@ export function ChannelBarChart({
                   </span>
                   <span className="ga-bar-nums">
                     <strong>{src.sessions.toLocaleString()}</strong> sessions ·{' '}
-                    {src.activeUsers.toLocaleString()} users ({src.sharePct}%)
+                    {src.activeUsers.toLocaleString()} users ({src.sharePct}%) ·{' '}
+                    <span style={{ color: src.engagementRatePct >= 60 ? '#10b981' : 'var(--ga-muted)', fontWeight: 600 }}>
+                      {src.engagementRatePct}% eng
+                    </span>
                   </span>
                 </div>
                 <div className="ga-bar-track">
@@ -538,22 +544,105 @@ export function CustomEventsSection({
   topSharedPages: SharedArticleItem[];
 }) {
   const shareEvent = events.find((e) => e.eventName === 'article_share');
+  const cvEvent = events.find((e) => e.eventName === 'cv_download');
+  const legacyResumeEvent = events.find((e) => e.eventName === 'click_resume');
+  const contactEvent = events.find((e) => e.eventName === 'contact_click');
+  const read75Event = events.find((e) => e.eventName === 'article_read_75');
   const shareRealtime = shareEvent?.realtimeCount ?? 0;
   const maxEventCount = Math.max(
     1,
     ...events.map((e) => Math.max(e.count, e.realtimeCount ?? 0))
   );
 
+  const keyEventCards = [
+    {
+      label: 'CV Downloads',
+      value: (cvEvent?.count ?? 0) + (legacyResumeEvent?.count ?? 0),
+      realtime: (cvEvent?.realtimeCount ?? 0) + (legacyResumeEvent?.realtimeCount ?? 0),
+      color: '#10b981',
+    },
+    {
+      label: 'Contact & Social Clicks',
+      value: contactEvent?.count ?? 0,
+      realtime: contactEvent?.realtimeCount ?? 0,
+      color: '#3b82f6',
+    },
+    {
+      label: 'Article Read ≥ 75%',
+      value: read75Event?.count ?? 0,
+      realtime: read75Event?.realtimeCount ?? 0,
+      color: '#8b5cf6',
+    },
+    {
+      label: 'Article Shares',
+      value: shareEvent?.count ?? 0,
+      realtime: shareRealtime,
+      color: '#f59e0b',
+    },
+  ];
+
   return (
     <div className="ga-card">
       <div className="ga-card-head">
         <div>
-          <div className="ga-card-kicker">Interactions &amp; Shares</div>
-          <h3 className="ga-card-title">User Actions &amp; Share Clicks</h3>
+          <div className="ga-card-kicker">Business Key Events &amp; Interactions</div>
+          <h3 className="ga-card-title">Leads, Key Events &amp; Share Clicks</h3>
           <p className="ga-card-desc">
-            Key visitor actions tracked across your portfolio and articles.
+            GA4 Key Events (CV downloads, contact clicks, deep article reads, and shares) alongside all tracked actions.
           </p>
         </div>
+      </div>
+
+      {/* Business Key Events Strip */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+          gap: 12,
+          marginBottom: 16,
+        }}
+      >
+        {keyEventCards.map((card) => (
+          <div
+            key={card.label}
+            style={{
+              borderRadius: 12,
+              border: '1px solid var(--ga-border)',
+              background: 'var(--ga-surface-2)',
+              padding: '12px 14px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
+              <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--ga-muted)' }}>
+                {card.label}
+              </span>
+              <span
+                style={{
+                  fontSize: 10,
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                  color: card.color,
+                  background: `${card.color}1A`,
+                  padding: '2px 6px',
+                  borderRadius: 999,
+                }}
+              >
+                Key Event
+              </span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 6 }}>
+              <span style={{ fontSize: 22, fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--ga-text)' }}>
+                {card.value.toLocaleString()}
+              </span>
+              {card.realtime > 0 && (
+                <span style={{ fontSize: 11, fontWeight: 700, color: '#10b981' }}>
+                  +{card.realtime} live
+                </span>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Highlighted Share Button Clicks Panel */}
@@ -608,6 +697,20 @@ export function CustomEventsSection({
                   <div className="ga-bar-meta">
                     <span className="ga-bar-name" title={ev.description}>
                       <span>{ev.label}</span>
+                      {ev.isKeyEvent && (
+                        <span
+                          style={{
+                            fontSize: 10,
+                            fontWeight: 700,
+                            color: '#f59e0b',
+                            background: 'rgba(245, 158, 11, 0.14)',
+                            padding: '1px 6px',
+                            borderRadius: 999,
+                          }}
+                        >
+                          Key Event
+                        </span>
+                      )}
                       {rt > 0 && (
                         <span
                           style={{
@@ -632,7 +735,7 @@ export function CustomEventsSection({
                       className="ga-bar-fill"
                       style={{
                         width: `${displayVal > 0 ? Math.max(4, (displayVal / maxEventCount) * 100) : 0}%`,
-                        background: ev.isShare ? '#10b981' : '#3b82f6',
+                        background: ev.isKeyEvent ? '#10b981' : '#3b82f6',
                         opacity: ev.count === 0 && rt > 0 ? 0.6 : 1,
                       }}
                     />

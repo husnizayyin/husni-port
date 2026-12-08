@@ -5,10 +5,11 @@ import {
   Activity,
   BarChart3,
   Clock,
+  ExternalLink,
   Eye,
   Globe,
   RefreshCw,
-  Share2,
+  Target,
   TrendingDown,
   TrendingUp,
   Users,
@@ -118,11 +119,23 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
             )}
           </div>
           <p className="ga-subtitle">
-            Portfolio traffic overview: acquisition, engagement, share clicks, and visitor locations.
+            Business owner overview: acquisition quality, engagement rate, key events (CV &amp; contact leads), and visitor locations.
           </p>
         </div>
 
         <div className="ga-controls">
+          {data.propertyId && (
+            <a
+              href={`https://analytics.google.com/analytics/web/#/analysis/p${data.propertyId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ga-btn"
+              style={{ textDecoration: 'none' }}
+            >
+              <ExternalLink size={13} />
+              <span>GA4 Explore</span>
+            </a>
+          )}
           <div className="ga-segmented" role="tablist" aria-label="Date range">
             {RANGE_OPTIONS.map((opt) => (
               <button
@@ -190,15 +203,15 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
 
         <div className="ga-card">
           <div className="ga-kpi-label">
-            <span>Avg Engagement Time</span>
+            <span>Engagement Rate</span>
             <Clock size={15} />
           </div>
           <div className="ga-kpi-value">
-            {formatDuration(data.kpis.avgEngagementSeconds.value)}
+            {data.kpis.engagementRatePct.value.toFixed(1)}%
           </div>
           <div className="ga-kpi-footer">
-            <span>Average active time per user</span>
-            <DeltaPill delta={data.kpis.avgEngagementSeconds} />
+            <span>Avg time {formatDuration(data.kpis.avgEngagementSeconds.value)} / user</span>
+            <DeltaPill delta={data.kpis.engagementRatePct} />
           </div>
         </div>
 
@@ -216,20 +229,17 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
 
         <div className="ga-card">
           <div className="ga-kpi-label">
-            <span>Share Clicks</span>
-            <Share2 size={15} color="#10b981" />
+            <span>Key Events &amp; Leads</span>
+            <Target size={15} color="#10b981" />
           </div>
           <div className="ga-kpi-value" style={{ color: '#10b981' }}>
-            {data.kpis.shareClicks.value.toLocaleString()}
+            {data.kpis.keyEvents.value.toLocaleString()}
           </div>
           <div className="ga-kpi-footer">
             <span>
-              Total article shares
-              {(data.customEvents.find((e) => e.eventName === 'article_share')?.realtimeCount ?? 0) > 0
-                ? ` · +${data.customEvents.find((e) => e.eventName === 'article_share')?.realtimeCount} live`
-                : ''}
+              {data.kpis.leadActions.value.toLocaleString()} CV/contact · {data.kpis.shareClicks.value.toLocaleString()} shares
             </span>
-            <DeltaPill delta={data.kpis.shareClicks} />
+            <DeltaPill delta={data.kpis.keyEvents} />
           </div>
         </div>
       </div>
@@ -496,6 +506,7 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
                 <th>Page</th>
                 <th className="ga-num">Page Views</th>
                 <th className="ga-num">Active Users</th>
+                <th className="ga-num">Engagement Rate</th>
                 <th className="ga-num">Avg Engagement</th>
               </tr>
             </thead>
@@ -510,6 +521,15 @@ export function AnalyticsDashboardClient({ initialData }: AnalyticsDashboardClie
                     {page.views.toLocaleString()}
                   </td>
                   <td className="ga-num">{page.users.toLocaleString()}</td>
+                  <td
+                    className="ga-num"
+                    style={{
+                      fontWeight: 600,
+                      color: page.engagementRatePct >= 60 ? '#10b981' : 'var(--ga-muted)',
+                    }}
+                  >
+                    {page.engagementRatePct.toFixed(1)}%
+                  </td>
                   <td className="ga-num">{formatDuration(page.avgEngagementSeconds)}</td>
                 </tr>
               ))}
