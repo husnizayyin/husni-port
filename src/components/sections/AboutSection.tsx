@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Check, Globe } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
 import { CircularPortfolioBadge } from '@/components/ui/CircularPortfolioBadge';
+import { trackEvent } from '@/lib/analytics';
 
 const ABOUT_STATS = [
   { value: '15+', label: 'Production Launches' },
@@ -102,6 +103,12 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   label="DOWNLOAD CV • HIRE ME • "
+                  onClick={() =>
+                    trackEvent('cv_download', {
+                      location: 'about',
+                      cv_url: profile.cvUrl,
+                    })
+                  }
                 />
 
                 <div className="mt-8 flex items-start gap-3">

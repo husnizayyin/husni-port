@@ -34,6 +34,10 @@ export function Footer({ profile }: { profile: CmsProfile }) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
+    trackEvent('contact_click', {
+      channel: 'copy_email',
+      location: 'footer',
+    });
   };
 
   const handleBackToTop = () => {
@@ -67,6 +71,12 @@ export function Footer({ profile }: { profile: CmsProfile }) {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href={`mailto:${profile.email}`}
+              onClick={() =>
+                trackEvent('contact_click', {
+                  channel: 'email',
+                  location: 'footer',
+                })
+              }
               className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-zinc-200"
             >
               <span>{profile.email}</span>
@@ -95,12 +105,16 @@ export function Footer({ profile }: { profile: CmsProfile }) {
               href={profile.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() =>
+              onClick={() => {
+                trackEvent('cv_download', {
+                  location: 'footer',
+                  cv_url: profile.cvUrl,
+                });
                 trackEvent('click_resume', {
                   location: 'footer',
                   cv_url: profile.cvUrl,
-                })
-              }
+                });
+              }}
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-medium text-white transition-colors hover:bg-white/10"
             >
               <FileText className="h-3.5 w-3.5" />
@@ -119,6 +133,13 @@ export function Footer({ profile }: { profile: CmsProfile }) {
                   rel="noopener noreferrer"
                   aria-label={s.label}
                   title={s.label}
+                  onClick={() =>
+                    trackEvent('contact_click', {
+                      channel: s.id,
+                      location: 'footer',
+                      destination: s.href,
+                    })
+                  }
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-zinc-300 transition-all hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#111318]"
                 >
                   <Icon className="h-4 w-4" />

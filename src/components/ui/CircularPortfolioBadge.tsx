@@ -10,6 +10,7 @@ interface CircularPortfolioBadgeProps {
   target?: string;
   rel?: string;
   className?: string;
+  onClick?: () => void;
 }
 
 export function CircularPortfolioBadge({
@@ -18,6 +19,7 @@ export function CircularPortfolioBadge({
   target,
   rel,
   className,
+  onClick,
 }: CircularPortfolioBadgeProps) {
   const pathId = React.useId();
 
@@ -26,6 +28,7 @@ export function CircularPortfolioBadge({
       href={href}
       target={target}
       rel={rel}
+      onClick={onClick}
       aria-label={label.replace(/•/g, '').trim()}
       className={cn(
         'group relative inline-flex h-[88px] w-[88px] items-center justify-center rounded-full bg-[#111318] text-white shadow-sm transition-transform duration-300 hover:scale-105 sm:h-[94px] sm:w-[94px] dark:bg-white dark:text-[#111318]',
