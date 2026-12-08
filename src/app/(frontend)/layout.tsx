@@ -34,12 +34,13 @@ export async function generateMetadata(): Promise<Metadata> {
     getPortfolioTechStack(),
   ]);
 
+  const cleanHandle = profile.handle.replace(/^@/, '').trim();
   const defaultTitle =
     profile.meta?.title ||
-    `${profile.name} — Software Engineer | Web, Mobile & Enterprise Systems`;
+    `${profile.name} (${profile.shortName}) — Software Engineer | ${cleanHandle}`;
   const defaultDescription =
     profile.meta?.description ||
-    `Official portfolio & engineering articles of ${profile.name} (${profile.shortName}) — ${profile.role} in ${profile.location} building Next.js web platforms, Flutter mobile apps, Shopify Liquid stores, and enterprise ERP/HRIS systems.`;
+    `Official portfolio of ${profile.name} (${cleanHandle} / ${profile.shortName}) — ${profile.role} in ${profile.location} building Next.js web platforms, Flutter apps, Shopify stores & ERP systems.`;
   const ogImage = buildOgImageFromCms(
     profile.meta?.image,
     '/og-image.jpg',
@@ -50,13 +51,15 @@ export async function generateMetadata(): Promise<Metadata> {
     new Set([
       profile.name,
       profile.shortName,
+      cleanHandle,
+      profile.handle,
       'Husni Zayyin',
       'Software Engineer Jakarta',
       'Software Engineer Indonesia',
       'Full Stack Developer Jakarta',
       profile.githubHandle,
       ...techStack.slice(0, 12).map((t) => `${t.name} Developer`),
-    ])
+    ].filter(Boolean))
   );
 
   return {

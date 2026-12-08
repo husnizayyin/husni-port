@@ -84,6 +84,19 @@ export function buildPersonAndWebsiteJsonLd(
     ])
   );
 
+  const cleanHandle = profile.handle.replace(/^@/, '').trim();
+  const sameAsUrls = Array.from(
+    new Set([
+      ...profile.socials.map((s) => s.href),
+      ...(cleanHandle
+        ? [
+            `https://www.instagram.com/${cleanHandle}/`,
+            `https://www.tiktok.com/@${cleanHandle}`,
+          ]
+        : []),
+    ])
+  );
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -92,10 +105,17 @@ export function buildPersonAndWebsiteJsonLd(
         '@id': `${SITE_URL}/#website`,
         url: SITE_URL,
         name: profile.name,
-        alternateName: [profile.shortName, 'Husni Zayyin', 'husnizayn.com'],
+        alternateName: Array.from(
+          new Set([
+            profile.shortName,
+            'Husni Zayyin',
+            cleanHandle,
+            'husnizayn.com',
+          ].filter(Boolean))
+        ),
         description:
           profile.meta?.description ||
-          `Official portfolio and engineering journal of ${profile.name}, ${profile.role} based in ${profile.location}.`,
+          `Official portfolio and engineering journal of ${profile.name} (${cleanHandle}), ${profile.role} based in ${profile.location}.`,
         inLanguage: ['en', 'id'],
         publisher: {
           '@id': `${SITE_URL}/#person`,
@@ -105,7 +125,16 @@ export function buildPersonAndWebsiteJsonLd(
         '@type': 'Person',
         '@id': `${SITE_URL}/#person`,
         name: profile.name,
-        alternateName: [profile.shortName, 'Husni Zayyin', profile.githubHandle],
+        alternateName: Array.from(
+          new Set([
+            profile.shortName,
+            'Husni Zayyin',
+            cleanHandle,
+            profile.handle,
+            profile.githubHandle,
+          ].filter(Boolean))
+        ),
+        ...(cleanHandle ? { identifier: cleanHandle } : {}),
         jobTitle: profile.role,
         description: profile.heroSubheadline || profile.tagline,
         url: SITE_URL,
@@ -134,7 +163,7 @@ export function buildPersonAndWebsiteJsonLd(
           name: profile.education.university,
         },
         knowsAbout: dynamicSkills,
-        sameAs: profile.socials.map((s) => s.href),
+        sameAs: sameAsUrls,
       },
     ],
   };

@@ -72,14 +72,20 @@ async function seedSeo() {
     depth: 0,
   });
 
+  const cleanHandle = (siteProfile.handle || '@husnizayn').replace(/^@/, '').trim();
+  const existingSiteTitle = siteProfile.meta?.title?.trim() || '';
+  const existingSiteDesc = siteProfile.meta?.description?.trim() || '';
+
   const siteMetaTitle =
-    siteProfile.meta?.title ||
-    `${siteProfile.name} — Software Engineer | Web, Mobile & Enterprise Systems`;
+    existingSiteTitle && existingSiteTitle.toLowerCase().includes(cleanHandle.toLowerCase())
+      ? existingSiteTitle
+      : `${siteProfile.name} (${siteProfile.shortName}) — Software Engineer | ${cleanHandle}`;
   const siteMetaDescription =
-    siteProfile.meta?.description ||
-    truncateSeo(
-      `Official portfolio & engineering articles of ${siteProfile.name} (${siteProfile.shortName}) — ${siteProfile.role} in ${siteProfile.location} building Next.js web platforms, Flutter apps, Shopify stores & enterprise systems.`
-    );
+    existingSiteDesc && existingSiteDesc.toLowerCase().includes(cleanHandle.toLowerCase())
+      ? existingSiteDesc
+      : truncateSeo(
+          `Official portfolio of ${siteProfile.name} (${cleanHandle} / ${siteProfile.shortName}) — ${siteProfile.role} in ${siteProfile.location} building Next.js, Flutter, Shopify & ERP systems.`
+        );
   const siteMetaImage = getMediaId(siteProfile.meta?.image) ?? defaultOgId;
 
   await payload.updateGlobal({

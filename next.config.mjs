@@ -6,6 +6,12 @@ const nextConfig = {
   transpilePackages: ['three'],
   async redirects() {
     return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.husnizayn.com' }],
+        destination: 'https://husnizayn.com/:path*',
+        permanent: true,
+      },
       { source: '/articles/building-veyronix-shopify-pickup-and-local-delivery-app', destination: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app', permanent: true },
       { source: '/articles/tag/veyronix', destination: '/articles/tag/cartivern', permanent: true },
       { source: '/blog', destination: '/articles', permanent: true },
