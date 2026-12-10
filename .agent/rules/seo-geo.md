@@ -26,6 +26,7 @@ Apply these standards automatically whenever creating or editing pages, articles
 
 ## 4. GEO (Generative Engine Optimization) Content & Structure
 - Every commercial landing page and flagship article must have **strictly one `<h1>`** and an **Answer-First intro paragraph** stating concrete entities, tech stack, and measurable outcomes in the first 2–3 sentences.
+- Every technical article must include a **40–60 word direct summary block under question-style `H2` headings** with concrete production metrics (latency, throughput, efficiency gains, or delivery timelines).
 - Maintain consistent **Scenario B (Full-Time Remote Product & SaaS Engineering)** entity facts across copy, JSON-LD (`src/lib/seo.ts` + `src/components/seo/JsonLd.tsx`), and off-page profiles:
   - Name: `Husni Zayyin Ansori` (`alternateName: ["Husni", "Husnizayn"]`)
   - Role (`Person.jobTitle`): `Senior Full-Stack Software Engineer`
@@ -35,5 +36,5 @@ Apply these standards automatically whenever creating or editing pages, articles
   - Alumni Of: `Universitas 17 Agustus 1945 Surabaya`
   - Core `knowsAbout` order: `Next.js`, `TypeScript`, `React`, `Payload CMS`, `PostgreSQL`, `Flutter`, `System Architecture`, `Shopify App Development`, `Shopify Checkout UI Extensions`, `Enterprise ERP & HRIS Systems`
   - Proof Points: `5+ years`, `15+ production platforms`, `2x faster time-to-market`, `30% HRIS efficiency gain`, `3–6 weeks` custom Shopify app timeline.
-- Cross-link relevant Shopify, Next.js, Payload CMS v3, and Flutter case studies to `/services/shopify-nextjs-developer`.
+- Every new article must link contextually to `/` and `/services/shopify-nextjs-developer`, use explicit `alternates.canonical` tags, and keep `/articles/tag/*` excluded from `sitemap.xml` with `noindex, follow`.
 - Keep FAQ answers in `SITE_FAQS` (`src/lib/seo.ts`) synchronized with both visible FAQ blocks and the root `FAQPage` JSON-LD `@graph`.
