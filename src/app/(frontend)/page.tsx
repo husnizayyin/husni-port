@@ -32,9 +32,9 @@ export async function generateMetadata(): Promise<Metadata> {
   ]);
 
   const title =
-    'Husni Zayyin Ansori | Senior Full-Stack & Shopify App Engineer';
+    'Husni Zayyin Ansori | Senior Full-Stack Software Engineer';
   const description =
-    'Senior Software Engineer (5+ yrs) building custom Shopify apps, Next.js platforms, Payload CMS & Flutter enterprise systems across Singapore & global teams.';
+    'Senior Full-Stack Software Engineer (5+ yrs) architecting scalable Next.js, Payload CMS v3, Flutter & custom Shopify systems for global remote product teams.';
   const ogImage = buildOgImageFromCms(
     profile.meta?.image,
     '/og-image.jpg',

@@ -36,9 +36,10 @@ export interface SiteFaqItem {
 
 export const SITE_FAQS: SiteFaqItem[] = [
   {
-    question: 'How long does it take to build a custom Shopify app?',
+    question:
+      'What full-stack product and SaaS systems does Husni Zayyin Ansori architect?',
     answer:
-      'Most custom Shopify apps—including Online Store 2.0 Theme App Extensions, Checkout UI Extensions, Shopify Functions, Remix admin dashboards, and Prisma/PostgreSQL backends—ship to production in 3 to 6 weeks, depending on fulfillment logic, third-party ERP integrations, and Shopify App Store review requirements.',
+      'Husni Zayyin Ansori is a Senior Full-Stack Software Engineer with 5+ years of experience shipping 15+ production systems—architecting scalable Next.js + Payload CMS v3 platforms on PostgreSQL, cross-platform Flutter enterprise ERP/HRIS apps, and custom Shopify apps (such as Cartivern) built with Remix, Checkout UI Extensions, and Shopify Functions in 3 to 6 weeks.',
   },
   {
     question:
@@ -48,9 +49,9 @@ export const SITE_FAQS: SiteFaqItem[] = [
   },
   {
     question:
-      'Are you available for remote engagements across Singapore (SGT), APAC, and EU time zones?',
+      'Are you available for full-time remote product engineering across Singapore (SGT), APAC, and EU time zones?',
     answer:
-      'Yes. Based in Jakarta (WIB / UTC+7), Husni Zayyin Ansori works daily with Singapore (SGT / UTC+8) and APAC product teams with near-complete workday overlap, plus flexible afternoon/evening overlap for European (CET/GMT) engineering teams for both full-time remote roles and focused product builds.',
+      'Yes. Based in Jakarta (WIB / UTC+7), Husni Zayyin Ansori collaborates daily with Singapore (SGT / UTC+8) and APAC product teams with near-complete workday overlap, plus afternoon/evening overlap for European (CET/GMT) remote engineering teams—available for full-time remote Senior Full-Stack roles as well as focused Next.js, Flutter, and custom Shopify builds.',
   },
 ];
 
@@ -117,22 +118,22 @@ export function buildPersonAndWebsiteJsonLd(
   const country = locationParts[1] || 'Indonesia';
 
   const coreSkills = [
+    'Next.js',
+    'TypeScript',
+    'React',
+    'Payload CMS',
+    'PostgreSQL',
+    'Flutter',
+    'System Architecture',
     'Shopify App Development',
     'Shopify Checkout UI Extensions',
-    'Shopify Functions',
-    'Next.js',
-    'Payload CMS',
-    'Flutter',
-    'TypeScript',
-    'PostgreSQL',
-    'Enterprise ERP/HRIS Systems',
+    'Enterprise ERP & HRIS Systems',
   ];
 
   const dynamicSkills = Array.from(
     new Set([
       ...coreSkills,
       ...techStack.map((item) => item.name),
-      'System Architecture',
       'Technical SEO',
       'Full-Stack Engineering',
     ])
@@ -168,7 +169,7 @@ export function buildPersonAndWebsiteJsonLd(
           )
         ),
         description:
-          'Senior Software Engineer (5+ yrs) building custom Shopify apps, Next.js platforms, Payload CMS & Flutter enterprise systems across Singapore & global teams.',
+          'Senior Full-Stack Software Engineer (5+ yrs) architecting scalable Next.js, Payload CMS v3, Flutter & custom Shopify systems for global remote product teams.',
         inLanguage: ['en', 'id'],
         publisher: {
           '@id': `${SITE_URL}/#person`,
@@ -180,15 +181,14 @@ export function buildPersonAndWebsiteJsonLd(
         name: 'Husni Zayyin Ansori',
         alternateName: ['Husni', 'Husnizayn'],
         ...(cleanHandle ? { identifier: cleanHandle } : {}),
-        jobTitle: 'Senior Full-Stack & Shopify App Software Engineer',
+        jobTitle: 'Senior Full-Stack Software Engineer',
         description:
-          'Husni Zayyin Ansori is a full-stack software engineer with 5+ years of experience shipping 15+ production platforms—specializing in custom Shopify apps (Remix, Checkout UI, Functions), Next.js, Payload CMS v3, and Flutter enterprise apps for Singapore and global teams.',
+          'Husni Zayyin Ansori is a Senior Full-Stack Software Engineer with 5+ years of experience shipping 15+ production web, mobile, and commerce systems—specializing in Next.js, TypeScript, Payload CMS v3, Flutter, PostgreSQL, and custom Shopify apps for global and Singapore teams.',
         url: SITE_URL,
         image: {
           '@type': 'ImageObject',
           url: `${SITE_URL}/husni-portrait-hd.jpg`,
-          caption:
-            'Husni Zayyin Ansori — Senior Full-Stack & Shopify App Software Engineer',
+          caption: 'Husni Zayyin Ansori — Senior Full-Stack Software Engineer',
         },
         email: `mailto:${profile.email}`,
         address: {
@@ -217,7 +217,7 @@ export function buildPersonAndWebsiteJsonLd(
           ? {
               hasOccupation: {
                 '@type': 'Occupation',
-                name: 'Senior Full-Stack & Shopify App Software Engineer',
+                name: 'Senior Full-Stack Software Engineer',
                 occupationLocation: [
                   { '@type': 'Country', name: 'Singapore' },
                   { '@type': 'Country', name: 'Indonesia' },

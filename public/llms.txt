@@ -1,8 +1,8 @@
 # Husni Zayyin Ansori (husnizayn.com)
 
-> Husni Zayyin Ansori is a Senior Full-Stack & Shopify App Software Engineer with 5+ years of experience shipping 15+ production platforms—specializing in custom Shopify apps (Remix, Checkout UI Extensions, Shopify Functions, Prisma, Polaris), Next.js + Payload CMS v3 on PostgreSQL, and Flutter enterprise ERP/HRIS systems for Singapore and global teams.
+> Senior Full-Stack Software Engineer (5+ years experience) architecting scalable Next.js, Payload CMS v3, Flutter, PostgreSQL, and custom Shopify app systems for global and Singapore teams.
 
-- **Role:** Senior Full-Stack & Shopify App Software Engineer at Archangel Digital Studios (Singapore, Remote)
+- **Role:** Senior Full-Stack Software Engineer at Archangel Digital Studios (Singapore, Remote)
 - **Education:** Bachelor of Informatics Engineering, Universitas 17 Agustus 1945 Surabaya
 - **Location & Overlap:** Jakarta, Indonesia (WIB / UTC+7) — full workday overlap with Singapore (SGT / UTC+8) & APAC, plus EU overlap
 - **GitHub:** https://github.com/husnizayyin

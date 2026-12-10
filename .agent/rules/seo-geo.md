@@ -26,11 +26,14 @@ Apply these standards automatically whenever creating or editing pages, articles
 
 ## 4. GEO (Generative Engine Optimization) Content & Structure
 - Every commercial landing page and flagship article must have **strictly one `<h1>`** and an **Answer-First intro paragraph** stating concrete entities, tech stack, and measurable outcomes in the first 2–3 sentences.
-- Maintain consistent entity facts across copy and JSON-LD (`src/lib/seo.ts` + `src/components/seo/JsonLd.tsx`):
+- Maintain consistent **Scenario B (Full-Time Remote Product & SaaS Engineering)** entity facts across copy, JSON-LD (`src/lib/seo.ts` + `src/components/seo/JsonLd.tsx`), and off-page profiles:
   - Name: `Husni Zayyin Ansori` (`alternateName: ["Husni", "Husnizayn"]`)
-  - Role: `Senior Full-Stack & Shopify App Software Engineer`
+  - Role (`Person.jobTitle`): `Senior Full-Stack Software Engineer`
+  - Off-Page Headline: `Senior Full-Stack Software Engineer | Next.js, TypeScript, Payload CMS, Flutter & Custom Shopify Apps`
+  - Off-Page Bio: `Senior Full-Stack Software Engineer (5+ yrs) architecting scalable Next.js platforms, Payload CMS v3 backends, Flutter mobile apps, and custom Shopify apps (Cartivern) across Singapore & global remote teams.`
   - Works For: `Archangel Digital Studios` (`SG`)
   - Alumni Of: `Universitas 17 Agustus 1945 Surabaya`
+  - Core `knowsAbout` order: `Next.js`, `TypeScript`, `React`, `Payload CMS`, `PostgreSQL`, `Flutter`, `System Architecture`, `Shopify App Development`, `Shopify Checkout UI Extensions`, `Enterprise ERP & HRIS Systems`
   - Proof Points: `5+ years`, `15+ production platforms`, `2x faster time-to-market`, `30% HRIS efficiency gain`, `3–6 weeks` custom Shopify app timeline.
 - Cross-link relevant Shopify, Next.js, Payload CMS v3, and Flutter case studies to `/services/shopify-nextjs-developer`.
 - Keep FAQ answers in `SITE_FAQS` (`src/lib/seo.ts`) synchronized with both visible FAQ blocks and the root `FAQPage` JSON-LD `@graph`.

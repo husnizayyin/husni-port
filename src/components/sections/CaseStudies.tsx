@@ -191,6 +191,16 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
             </motion.article>
           ))}
         </div>
+
+        {/* Subtle Contextual Link to Specialized Architecture Pillar */}
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/services/shopify-nextjs-developer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525660] underline-offset-4 transition-colors hover:text-[#111318] hover:underline dark:text-zinc-400 dark:hover:text-white"
+          >
+            <span>Explore Custom Shopify &amp; Next.js Architecture →</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

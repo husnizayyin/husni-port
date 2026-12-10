@@ -248,26 +248,26 @@ export function HeroSection() {
           <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
               <h1 className="font-serif text-[34px] font-medium leading-[1.08] tracking-[-0.02em] text-[#111318] sm:text-[42px] lg:text-[46px] dark:text-white">
-                Senior Full-Stack &amp; Shopify App Engineer Building Revenue-Ready Systems
+                Senior Full-Stack Software Engineer — Next.js, Payload CMS &amp; Enterprise Systems
               </h1>
             </div>
             <div className="lg:col-span-5">
               <p className="text-[14.5px] leading-[1.7] text-[#454A54] sm:text-[15px] dark:text-zinc-300">
-                Husni Zayyin Ansori is a full-stack software engineer with 5+ years of experience shipping 15+ production platforms—specializing in custom Shopify apps (Remix, Checkout UI, Functions), Next.js, Payload CMS v3, and Flutter enterprise apps for Singapore and global teams.
+                Husni Zayyin Ansori is a Senior Full-Stack Software Engineer with 5+ years of experience shipping 15+ production web, mobile, and commerce systems—specializing in Next.js, TypeScript, Payload CMS v3, Flutter, PostgreSQL, and custom Shopify apps for global and Singapore teams.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/services/shopify-nextjs-developer"
+                  href="#work"
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
                 >
-                  <span>Shopify &amp; Next.js Services</span>
+                  <span>Selected Case Studies</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
-                  href="#work"
+                  href="/articles"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-5 py-2.5 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600"
                 >
-                  <span>Selected Case Studies</span>
+                  <span>Engineering Articles</span>
                 </Link>
               </div>
             </div>
