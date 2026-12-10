@@ -1,7 +1,9 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import type { IconType } from 'react-icons';
 import {
   SiFlutter,
@@ -145,16 +147,17 @@ export function HeroSection() {
             </div>
 
             {/* Bottom-Left Monumental Serif Display */}
-            <motion.h1
+            <motion.p
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18 }}
+              aria-hidden="true"
               className="mt-8 hidden whitespace-nowrap font-serif text-[76px] font-medium uppercase leading-[0.9] tracking-[-0.025em] text-[#111318] lg:block xl:text-[104px] dark:text-white"
             >
               I AM
               <br />
               HUSNI
-            </motion.h1>
+            </motion.p>
           </div>
 
           {/* CENTER COLUMN: Dead-Center Cropped Portrait Cutout with Smooth Bottom Fade */}
@@ -180,11 +183,14 @@ export function HeroSection() {
 
           {/* Mobile/Tablet Title & Badge Row (below portrait on < lg) */}
           <div className="relative z-20 -mt-14 flex items-end justify-between lg:hidden">
-            <h1 className="font-serif text-[58px] font-medium uppercase leading-[0.92] tracking-[-0.02em] text-[#111318] sm:text-[74px] dark:text-white">
+            <p
+              aria-hidden="true"
+              className="font-serif text-[58px] font-medium uppercase leading-[0.92] tracking-[-0.02em] text-[#111318] sm:text-[74px] dark:text-white"
+            >
               I AM
               <br />
               HUSNI
-            </h1>
+            </p>
             <CircularPortfolioBadge href="#work" className="mb-1" />
           </div>
 
@@ -231,6 +237,42 @@ export function HeroSection() {
             </motion.p>
           </div>
         </div>
+
+        {/* Authoritative SEO H1 & GEO Answer-First Positioning Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.22 }}
+          className="mt-8 border-t border-[#ECEEF2] pt-8 sm:mt-10 sm:pt-10 dark:border-zinc-800/80"
+        >
+          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <h1 className="font-serif text-[34px] font-medium leading-[1.08] tracking-[-0.02em] text-[#111318] sm:text-[42px] lg:text-[46px] dark:text-white">
+                Senior Full-Stack &amp; Shopify App Engineer Building Revenue-Ready Systems
+              </h1>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-[14.5px] leading-[1.7] text-[#454A54] sm:text-[15px] dark:text-zinc-300">
+                Husni Zayyin Ansori is a full-stack software engineer with 5+ years of experience shipping 15+ production platforms—specializing in custom Shopify apps (Remix, Checkout UI, Functions), Next.js, Payload CMS v3, and Flutter enterprise apps for Singapore and global teams.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/services/shopify-nextjs-developer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+                >
+                  <span>Shopify &amp; Next.js Services</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="#work"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-5 py-2.5 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600"
+                >
+                  <span>Selected Case Studies</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

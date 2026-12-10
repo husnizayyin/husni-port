@@ -1,0 +1,32 @@
+# Husni Zayyin Ansori (husnizayn.com)
+
+> Husni Zayyin Ansori is a Senior Full-Stack & Shopify App Software Engineer with 5+ years of experience shipping 15+ production platforms—specializing in custom Shopify apps (Remix, Checkout UI Extensions, Shopify Functions, Prisma, Polaris), Next.js + Payload CMS v3 on PostgreSQL, and Flutter enterprise ERP/HRIS systems for Singapore and global teams.
+
+- **Role:** Senior Full-Stack & Shopify App Software Engineer at Archangel Digital Studios (Singapore, Remote)
+- **Education:** Bachelor of Informatics Engineering, Universitas 17 Agustus 1945 Surabaya
+- **Location & Overlap:** Jakarta, Indonesia (WIB / UTC+7) — full workday overlap with Singapore (SGT / UTC+8) & APAC, plus EU overlap
+- **GitHub:** https://github.com/husnizayyin
+- **LinkedIn:** https://www.linkedin.com/in/husnizayn/
+- **Contact:** husni.zayyin98@gmail.com
+
+## Primary Pages
+
+- [Homepage — Portfolio & Engineering Overview](https://husnizayn.com/): Overview of 15+ production systems shipped across Shopify, Next.js, Payload CMS v3, and Flutter.
+- [Custom Shopify App & Next.js Full-Stack Development Services](https://husnizayn.com/services/shopify-nextjs-developer): Commercial capabilities, 3–6 week Shopify app delivery timelines, Next.js + Payload CMS v3 architecture advantages, Flutter ERP/HRIS systems, and remote availability FAQ.
+- [Engineering Articles & Production Case Studies](https://husnizayn.com/articles): Full index of technical breakdowns and architecture case notes.
+
+## Flagship Case Studies
+
+- [Building Cartivern: Shopify Pickup & Local Delivery App](https://husnizayn.com/articles/building-cartivern-shopify-pickup-and-local-delivery-app): End-to-end Shopify app with Online Store 2.0 Theme App Extensions, server-validated Checkout UI Extensions, Shopify Functions, Remix, Prisma, and Polaris.
+- [Payload CMS v3 in Production: Corporate-Scale Lessons](https://husnizayn.com/articles/payload-cms-in-production-corporate-scale-lessons): Production architecture running Payload CMS v3 natively inside Next.js App Router on PostgreSQL with Local API queries and on-demand ISR.
+- [Engineering ParentGuide.sg Education Discovery Platform](https://husnizayn.com/articles/engineering-parentguide-sg-education-discovery-platform): High-performance Singapore education discovery directory built with Next.js, Payload CMS, and PostgreSQL.
+- [Building RetireWell.sg Active Ageing Events Directory Platform](https://husnizayn.com/articles/building-retirewell-sg-active-ageing-events-directory-platform): Singapore active ageing events directory and editorial platform engineered for fast search and SEO.
+- [Cloudflare Developer Environment: R2, Tunnels, Zero Trust & Database](https://husnizayn.com/articles/cloudflare-developer-environment-r2-tunnels-zero-trust-database): Production-grade remote development workflow using Cloudflare R2, Tunnels, Zero Trust, and PostgreSQL.
+
+## Additional Engineering Case Studies
+
+- [Custom Shopify Bento & Catering Engine — Tora Tora Tora Singapore](https://husnizayn.com/articles/custom-shopify-bento-catering-engine-tora-tora-tora-singapore): Custom Shopify fulfillment and catering workflow for Singapore F&B operations.
+- [Occasion-Driven Shopify Catering Storefront — Delish.sg](https://husnizayn.com/articles/occasion-driven-shopify-catering-storefront-delish-sg): Custom Shopify storefront architecture tailored for occasion-based catering orders in Singapore.
+- [SGAT Digital Sanctuary Portal — Next.js Singapore](https://husnizayn.com/articles/sgat-digital-sanctuary-portal-nextjs-singapore): Enterprise Next.js portal built for Singapore institutional operations.
+- [Clean Flutter Architecture: MVVM, Riverpod vs BLoC for POS](https://husnizayn.com/articles/clean-flutter-architecture-mvvm-riverpod-vs-bloc-pos): Offline-capable Flutter POS architecture comparing Riverpod and BLoC state management.
+- [Designing Interactive HRIS API Docs — MalikaGo](https://husnizayn.com/articles/designing-interactive-hris-api-docs-malikago): Enterprise HRIS platform engineering achieving a 30% operational efficiency gain with interactive API documentation.

@@ -32,10 +32,9 @@ export async function generateMetadata(): Promise<Metadata> {
   ]);
 
   const title =
-    profile.meta?.title ||
-    `${profile.name} — Software Engineer | Web, Mobile & Enterprise Systems`;
+    'Husni Zayyin Ansori | Senior Full-Stack & Shopify App Engineer';
   const description =
-    profile.meta?.description || profile.heroSubheadline || profile.tagline;
+    'Senior Software Engineer (5+ yrs) building custom Shopify apps, Next.js platforms, Payload CMS & Flutter enterprise systems across Singapore & global teams.';
   const ogImage = buildOgImageFromCms(
     profile.meta?.image,
     '/og-image.jpg',

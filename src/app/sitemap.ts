@@ -1,11 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getAllCategories, getAllTags, getPublishedArticles } from "@/lib/cms";
+import { getAllCategories, getPublishedArticles } from "@/lib/cms";
 import { slugify } from "@/lib/slugify";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://husnizayn.com').replace(/\/$/, '');
-
-/** Minimum published articles required before a tag archive is submitted to the sitemap. */
-const MIN_ARTICLES_FOR_TAG_SITEMAP = 2;
 
 export const revalidate = 3600;
 
@@ -16,15 +13,13 @@ function toValidDate(value?: string | null): Date {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [articles, categories, tags] = await Promise.all([
+  const [articles, categories] = await Promise.all([
     getPublishedArticles(),
     getAllCategories(),
-    getAllTags(),
   ]);
 
-  // Track real article counts & latest modification timestamps per category and tag
+  // Track real article counts & latest modification timestamps per category
   const categoryStats = new Map<string, { count: number; latest: Date }>();
-  const tagStats = new Map<string, { count: number; latest: Date }>();
   let latestSiteDate = new Date('2026-01-01T00:00:00.000Z');
 
   for (const article of articles) {
@@ -42,20 +37,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         count: prevCat.count + 1,
         latest: modDate > prevCat.latest ? modDate : prevCat.latest,
       });
-    }
-
-    const articleTagSlugs = article.tags.map((t) => slugify(t));
-
-    for (const tagSlug of articleTagSlugs) {
-      const prevTag = tagStats.get(tagSlug);
-      if (!prevTag) {
-        tagStats.set(tagSlug, { count: 1, latest: modDate });
-      } else {
-        tagStats.set(tagSlug, {
-          count: prevTag.count + 1,
-          latest: modDate > prevTag.latest ? modDate : prevTag.latest,
-        });
-      }
     }
   }
 
@@ -76,22 +57,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.75,
     }));
 
-  // Only include rich tag hubs (>= 2 articles) to prevent thin-content crawl bloat in GSC
-  const tagEntries: MetadataRoute.Sitemap = tags
-    .filter((tag) => (tagStats.get(tag.slug)?.count ?? 0) >= MIN_ARTICLES_FOR_TAG_SITEMAP)
-    .map((tag) => ({
-      url: `${SITE_URL}/articles/tag/${tag.slug}`,
-      lastModified: tagStats.get(tag.slug)!.latest,
-      changeFrequency: "weekly",
-      priority: 0.65,
-    }));
-
+  // Note: /articles/tag/* URLs are intentionally excluded from sitemap and marked noindex
   return [
     {
       url: SITE_URL,
       lastModified: latestSiteDate,
       changeFrequency: "weekly",
       priority: 1.0,
+    },
+    {
+      url: `${SITE_URL}/services/shopify-nextjs-developer`,
+      lastModified: latestSiteDate,
+      changeFrequency: "monthly",
+      priority: 0.95,
     },
     {
       url: `${SITE_URL}/articles`,
@@ -101,6 +79,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...articleEntries,
     ...categoryEntries,
-    ...tagEntries,
   ];
 }

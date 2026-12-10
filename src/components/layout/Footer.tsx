@@ -19,6 +19,7 @@ const SOCIAL_ICONS: Record<
 
 const FOOTER_LINKS = [
   { label: 'About Me', href: '/#about' },
+  { label: 'Services', href: '/services/shopify-nextjs-developer' },
   { label: 'Projects', href: '/#work' },
   { label: 'Experience', href: '/#experience' },
   { label: 'Articles', href: '/articles' },

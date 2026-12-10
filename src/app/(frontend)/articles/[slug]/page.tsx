@@ -13,6 +13,7 @@ import {
   SITE_URL,
   buildArticleDetailJsonLd,
   buildOgImageFromCms,
+  getArticleLanguage,
   serializeJsonLd,
   toAbsoluteUrl,
 } from '@/lib/seo';
@@ -57,6 +58,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     article.heroImage?.alt || article.title
   );
 
+  const articleLang = getArticleLanguage(article.slug);
+
   return {
     title: resolvedTitle,
     description: metaDescription,
@@ -64,9 +67,17 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     authors: [{ name: profile.name, url: SITE_URL }],
     alternates: {
       canonical: `/articles/${article.slug}`,
+      languages: {
+        [articleLang]: canonicalUrl,
+        'x-default': canonicalUrl,
+      },
+    },
+    other: {
+      'content-language': articleLang,
     },
     openGraph: {
       type: 'article',
+      locale: articleLang === 'id' ? 'id_ID' : 'en_US',
       url: canonicalUrl,
       siteName: profile.name,
       title: ogTitle,
@@ -107,9 +118,10 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
   const bodyImageUrls = extractLexicalImageUrls(article.content).map(toAbsoluteUrl);
   const articleJsonLd = buildArticleDetailJsonLd(article, profile, bodyImageUrls);
+  const articleLang = getArticleLanguage(article.slug);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip">
+    <div lang={articleLang} className="relative min-h-screen overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}

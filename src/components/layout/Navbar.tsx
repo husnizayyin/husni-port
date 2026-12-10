@@ -13,6 +13,7 @@ export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === '/';
   const isArticlesRoute = pathname?.startsWith('/articles');
+  const isServicesRoute = pathname?.startsWith('/services');
 
   const [activeSection, setActiveSection] = useState<string>('');
   const [scrolled, setScrolled] = useState(false);
@@ -29,7 +30,9 @@ export function Navbar() {
 
   useEffect(() => {
     if (!isHome) return;
-    const ids = NAV_ITEMS.filter((i) => i.id !== 'articles').map((item) => item.id);
+    const ids = NAV_ITEMS.filter(
+      (i) => i.id !== 'articles' && i.id !== 'services'
+    ).map((item) => item.id);
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -74,21 +77,27 @@ export function Navbar() {
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {NAV_ITEMS.map((item) => {
             const isArticlesItem = item.id === 'articles';
+            const isServicesItem = item.id === 'services';
+            const isExternalRoute = isArticlesItem || isServicesItem;
             const isActive = isArticlesRoute
               ? isArticlesItem
-              : activeSection === item.id;
+              : isServicesRoute
+                ? isServicesItem
+                : activeSection === item.id;
             const href = isArticlesItem
               ? '/articles'
-              : isHome
-                ? `#${item.id}`
-                : `/#${item.id}`;
+              : isServicesItem
+                ? '/services/shopify-nextjs-developer'
+                : isHome
+                  ? `#${item.id}`
+                  : `/#${item.id}`;
 
             return (
               <Link
                 key={item.id}
                 href={href}
                 onClick={() => {
-                  if (!isArticlesItem && isHome) setActiveSection(item.id);
+                  if (!isExternalRoute && isHome) setActiveSection(item.id);
                 }}
                 className={cn(
                   'relative text-[13px] font-medium transition-colors',
@@ -146,11 +155,14 @@ export function Navbar() {
             <nav aria-label="Mobile" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
                 const isArticlesItem = item.id === 'articles';
+                const isServicesItem = item.id === 'services';
                 const href = isArticlesItem
                   ? '/articles'
-                  : isHome
-                    ? `#${item.id}`
-                    : `/#${item.id}`;
+                  : isServicesItem
+                    ? '/services/shopify-nextjs-developer'
+                    : isHome
+                      ? `#${item.id}`
+                      : `/#${item.id}`;
                 return (
                   <Link
                     key={item.id}

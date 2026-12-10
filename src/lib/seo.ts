@@ -12,6 +12,48 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://husnizayn.com'
 ).replace(/\/$/, '');
 
+export const INDONESIAN_ARTICLE_SLUGS = new Set<string>([
+  'dari-wfo-ke-wfa-software-engineer-remote-singapore',
+  'perjalanan-karir-software-engineer-dari-bandung-jakarta-hingga-singapura',
+]);
+
+export function getArticleLanguage(slug: string): 'id' | 'en' {
+  if (
+    INDONESIAN_ARTICLE_SLUGS.has(slug) ||
+    slug.startsWith('perjalanan-karir') ||
+    slug.startsWith('dari-kubikel-wfo-ke-wfa') ||
+    slug.startsWith('dari-wfo-ke-wfa')
+  ) {
+    return 'id';
+  }
+  return 'en';
+}
+
+export interface SiteFaqItem {
+  question: string;
+  answer: string;
+}
+
+export const SITE_FAQS: SiteFaqItem[] = [
+  {
+    question: 'How long does it take to build a custom Shopify app?',
+    answer:
+      'Most custom Shopify apps—including Online Store 2.0 Theme App Extensions, Checkout UI Extensions, Shopify Functions, Remix admin dashboards, and Prisma/PostgreSQL backends—ship to production in 3 to 6 weeks, depending on fulfillment logic, third-party ERP integrations, and Shopify App Store review requirements.',
+  },
+  {
+    question:
+      'Why does Next.js + Payload CMS v3 on PostgreSQL outperform separate headless backends?',
+    answer:
+      'Payload CMS v3 runs natively inside the Next.js App Router, giving Server Components direct Local API access to PostgreSQL with zero external HTTP round-trips, unified TypeScript types, and instant on-demand ISR revalidation—cutting latency, infrastructure overhead, and maintenance compared to decoupled SaaS CMS platforms.',
+  },
+  {
+    question:
+      'Are you available for remote engagements across Singapore (SGT), APAC, and EU time zones?',
+    answer:
+      'Yes. Based in Jakarta (WIB / UTC+7), Husni Zayyin Ansori works daily with Singapore (SGT / UTC+8) and APAC product teams with near-complete workday overlap, plus flexible afternoon/evening overlap for European (CET/GMT) engineering teams for both full-time remote roles and focused product builds.',
+  },
+];
+
 export const DEFAULT_OG_IMAGE = {
   url: `${SITE_URL}/og-image.jpg`,
   width: 1983,
@@ -74,9 +116,21 @@ export function buildPersonAndWebsiteJsonLd(
   const city = locationParts[0] || 'Jakarta';
   const country = locationParts[1] || 'Indonesia';
 
-  const currentRole = experiences[0];
+  const coreSkills = [
+    'Shopify App Development',
+    'Shopify Checkout UI Extensions',
+    'Shopify Functions',
+    'Next.js',
+    'Payload CMS',
+    'Flutter',
+    'TypeScript',
+    'PostgreSQL',
+    'Enterprise ERP/HRIS Systems',
+  ];
+
   const dynamicSkills = Array.from(
     new Set([
+      ...coreSkills,
       ...techStack.map((item) => item.name),
       'System Architecture',
       'Technical SEO',
@@ -87,13 +141,9 @@ export function buildPersonAndWebsiteJsonLd(
   const cleanHandle = profile.handle.replace(/^@/, '').trim();
   const sameAsUrls = Array.from(
     new Set([
+      'https://github.com/husnizayyin',
+      'https://www.linkedin.com/in/husnizayn/',
       ...profile.socials.map((s) => s.href),
-      ...(cleanHandle
-        ? [
-            `https://www.instagram.com/${cleanHandle}/`,
-            `https://www.tiktok.com/@${cleanHandle}`,
-          ]
-        : []),
     ])
   );
 
@@ -106,16 +156,19 @@ export function buildPersonAndWebsiteJsonLd(
         url: SITE_URL,
         name: profile.name,
         alternateName: Array.from(
-          new Set([
-            profile.shortName,
-            'Husni Zayyin',
-            cleanHandle,
-            'husnizayn.com',
-          ].filter(Boolean))
+          new Set(
+            [
+              'Husni',
+              'Husnizayn',
+              profile.shortName,
+              'Husni Zayyin',
+              cleanHandle,
+              'husnizayn.com',
+            ].filter(Boolean)
+          )
         ),
         description:
-          profile.meta?.description ||
-          `Official portfolio and engineering journal of ${profile.name} (${cleanHandle}), ${profile.role} based in ${profile.location}.`,
+          'Senior Software Engineer (5+ yrs) building custom Shopify apps, Next.js platforms, Payload CMS & Flutter enterprise systems across Singapore & global teams.',
         inLanguage: ['en', 'id'],
         publisher: {
           '@id': `${SITE_URL}/#person`,
@@ -124,46 +177,84 @@ export function buildPersonAndWebsiteJsonLd(
       {
         '@type': 'Person',
         '@id': `${SITE_URL}/#person`,
-        name: profile.name,
-        alternateName: Array.from(
-          new Set([
-            profile.shortName,
-            'Husni Zayyin',
-            cleanHandle,
-            profile.handle,
-            profile.githubHandle,
-          ].filter(Boolean))
-        ),
+        name: 'Husni Zayyin Ansori',
+        alternateName: ['Husni', 'Husnizayn'],
         ...(cleanHandle ? { identifier: cleanHandle } : {}),
-        jobTitle: profile.role,
-        description: profile.heroSubheadline || profile.tagline,
+        jobTitle: 'Senior Full-Stack & Shopify App Software Engineer',
+        description:
+          'Husni Zayyin Ansori is a full-stack software engineer with 5+ years of experience shipping 15+ production platforms—specializing in custom Shopify apps (Remix, Checkout UI, Functions), Next.js, Payload CMS v3, and Flutter enterprise apps for Singapore and global teams.',
         url: SITE_URL,
         image: {
           '@type': 'ImageObject',
           url: `${SITE_URL}/husni-portrait-hd.jpg`,
-          caption: `${profile.name} — ${profile.role}`,
+          caption:
+            'Husni Zayyin Ansori — Senior Full-Stack & Shopify App Software Engineer',
         },
         email: `mailto:${profile.email}`,
         address: {
           '@type': 'PostalAddress',
           addressLocality: city,
           addressRegion: city === 'Jakarta' ? 'DKI Jakarta' : city,
-          addressCountry: country.toLowerCase().includes('indonesia') ? 'ID' : country,
+          addressCountry: country.toLowerCase().includes('indonesia')
+            ? 'ID'
+            : country,
         },
-        ...(currentRole
-          ? {
-              worksFor: {
-                '@type': 'Organization',
-                name: currentRole.company,
-              },
-            }
-          : {}),
+        worksFor: {
+          '@type': 'Organization',
+          name: 'Archangel Digital Studios',
+          address: {
+            '@type': 'PostalAddress',
+            addressCountry: 'SG',
+          },
+        },
         alumniOf: {
           '@type': 'CollegeOrUniversity',
-          name: profile.education.university,
+          name: 'Universitas 17 Agustus 1945 Surabaya',
         },
         knowsAbout: dynamicSkills,
         sameAs: sameAsUrls,
+        ...(experiences.length > 0
+          ? {
+              hasOccupation: {
+                '@type': 'Occupation',
+                name: 'Senior Full-Stack & Shopify App Software Engineer',
+                occupationLocation: [
+                  { '@type': 'Country', name: 'Singapore' },
+                  { '@type': 'Country', name: 'Indonesia' },
+                ],
+              },
+            }
+          : {}),
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${SITE_URL}/#service`,
+        name: 'Husni Zayyin Ansori — Custom Shopify App & Next.js Full-Stack Development',
+        url: `${SITE_URL}/services/shopify-nextjs-developer`,
+        description:
+          'Custom Shopify app development (Remix, Checkout UI Extensions, Shopify Functions), enterprise Next.js + Payload CMS v3 platforms on PostgreSQL, and cross-platform Flutter ERP/HRIS systems.',
+        provider: {
+          '@id': `${SITE_URL}/#person`,
+        },
+        areaServed: ['Worldwide', 'Singapore', 'Indonesia', 'Malaysia'],
+        serviceType: [
+          'Custom Shopify App Development',
+          'Shopify Checkout UI & Functions',
+          'Next.js & Payload CMS v3 Development',
+          'Flutter & Enterprise ERP/HRIS Engineering',
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}/#faq`,
+        mainEntity: SITE_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
       },
     ],
   };
@@ -352,12 +443,7 @@ export function buildArticleDetailJsonLd(
         })),
         proficiencyLevel: 'Expert',
         ...(timeRequired ? { timeRequired } : {}),
-        inLanguage:
-          article.slug.startsWith('perjalanan-karir') ||
-          article.slug.startsWith('dari-kubikel-wfo-ke-wfa') ||
-          article.slug.startsWith('dari-wfo-ke-wfa')
-            ? 'id'
-            : 'en',
+        inLanguage: getArticleLanguage(article.slug),
       },
       {
         '@type': 'BreadcrumbList',

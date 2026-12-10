@@ -57,8 +57,6 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
     `${tag.name} Articles — ${profile.name}`
   );
 
-  const isThinArchive = articles.length < 2;
-
   return {
     title: resolvedTitle,
     description,
@@ -66,18 +64,14 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
     alternates: {
       canonical: `/articles/tag/${tag.slug}`,
     },
-    ...(isThinArchive
-      ? {
-          robots: {
-            index: false,
-            follow: true,
-            googleBot: {
-              index: false,
-              follow: true,
-            },
-          },
-        }
-      : {}),
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: {
+        index: false,
+        follow: true,
+      },
+    },
     openGraph: {
       type: 'website',
       url: canonicalUrl,

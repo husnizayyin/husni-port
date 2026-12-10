@@ -5,6 +5,7 @@ import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { RouteAnalyticsTracker } from '@/components/analytics/RouteAnalyticsTracker';
+import { JsonLd } from '@/components/seo/JsonLd';
 import {
   getPortfolioExperiences,
   getPortfolioTechStack,
@@ -14,7 +15,6 @@ import {
   SITE_URL,
   buildOgImageFromCms,
   buildPersonAndWebsiteJsonLd,
-  serializeJsonLd,
 } from '@/lib/seo';
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PR75M5X4';
@@ -36,11 +36,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const cleanHandle = profile.handle.replace(/^@/, '').trim();
   const defaultTitle =
-    profile.meta?.title ||
-    `${profile.name} (${profile.shortName}) — Software Engineer | ${cleanHandle}`;
+    'Husni Zayyin Ansori | Senior Full-Stack & Shopify App Engineer';
   const defaultDescription =
-    profile.meta?.description ||
-    `Official portfolio of ${profile.name} (${cleanHandle} / ${profile.shortName}) — ${profile.role} in ${profile.location} building Next.js web platforms, Flutter apps, Shopify stores & ERP systems.`;
+    'Senior Software Engineer (5+ yrs) building custom Shopify apps, Next.js platforms, Payload CMS & Flutter enterprise systems across Singapore & global teams.';
   const ogImage = buildOgImageFromCms(
     profile.meta?.image,
     '/og-image.jpg',
@@ -63,7 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 
   return {
-    metadataBase: new URL(SITE_URL),
+    metadataBase: new URL('https://husnizayn.com'),
     title: {
       default: defaultTitle,
       template: `%s | ${profile.name}`,
@@ -157,10 +155,7 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
-        />
+        <JsonLd data={personJsonLd} />
       </head>
       <body className="relative min-h-screen bg-white font-sans text-[#111318] antialiased selection:bg-[#111318] selection:text-white dark:bg-[#0B0C0F] dark:text-zinc-50 dark:selection:bg-white dark:selection:text-[#111318]">
         <noscript>

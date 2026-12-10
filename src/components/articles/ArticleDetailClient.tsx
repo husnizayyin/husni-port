@@ -336,6 +336,31 @@ export function ArticleDetailClient({
               <ShareArticleBar article={article} authorName={authorName} variant="footer" />
             </div>
 
+            {/* Services Pillar Internal Link Callout */}
+            <section
+              aria-label="Engineering Services"
+              className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[24px] border border-[#ECEEF2] bg-[#F8F9FA] p-6 sm:flex-row sm:items-center sm:p-7 dark:border-zinc-800/80 dark:bg-zinc-900/50"
+            >
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#646973] dark:text-zinc-400">
+                  Shopify Apps · Next.js &amp; Payload CMS · Flutter
+                </div>
+                <h2 className="mt-1 font-serif text-[22px] font-medium leading-snug text-[#111318] dark:text-white">
+                  Building a custom Shopify app or Next.js platform?
+                </h2>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-[#525660] dark:text-zinc-400">
+                  Explore scope, timelines (3–6 weeks), and production architecture services.
+                </p>
+              </div>
+              <Link
+                href="/services/shopify-nextjs-developer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+              >
+                <span>View Services</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </section>
+
             {/* Continue Reading — Clean Hairline Editorial Links */}
             <section
               aria-label="More Articles"

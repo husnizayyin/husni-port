@@ -4,6 +4,28 @@ import { withPayload } from '@payloadcms/next/withPayload';
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ['three'],
+  async headers() {
+    return [
+      {
+        source: '/:path*.pdf',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/cv/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
