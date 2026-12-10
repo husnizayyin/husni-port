@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Check, Globe } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
@@ -85,10 +86,13 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
                 </div>
 
                 <div className="mt-6 flex items-end justify-center overflow-hidden rounded-[18px] bg-[#ECEEF2] pt-4 dark:bg-zinc-900">
-                  <img
+                  <Image
                     src="/husni-hero-cutout.png"
                     alt="Husni Zayyin Ansori Portrait"
+                    width={1200}
+                    height={1484}
                     loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 380px"
                     className="h-[275px] w-full object-cover object-top sm:h-[295px]"
                   />
                 </div>

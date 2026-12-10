@@ -12,8 +12,8 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['"Schibsted Grotesk Variable"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['"Cormorant Garamond"', '"Fraunces Variable"', 'Georgia', 'Cambria', 'serif'],
-        display: ['"Cormorant Garamond"', '"Fraunces Variable"', 'Georgia', 'Cambria', 'serif'],
+        serif: ['var(--font-cormorant)', '"Fraunces Variable"', 'Georgia', 'Cambria', 'serif'],
+        display: ['var(--font-cormorant)', '"Fraunces Variable"', 'Georgia', 'Cambria', 'serif'],
         mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {

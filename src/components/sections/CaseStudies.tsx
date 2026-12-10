@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -37,9 +38,12 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[11px] font-medium text-[#111318] shadow-[0_1px_2px_rgba(17,19,24,0.04)] dark:bg-zinc-950 dark:text-zinc-200">
-                  <img
+                  <Image
                     src="/articles/cartivern/cartivern-app-icon.png"
                     alt="Cartivern icon"
+                    width={32}
+                    height={32}
+                    sizes="32px"
                     className="h-4 w-4 rounded-[4px] object-contain"
                   />
                   <span>Flagship Build · Shopify App Store</span>

@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next';
+import { Cormorant_Garamond } from 'next/font/google';
+import Script from 'next/script';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/jetbrains-mono';
@@ -18,6 +20,13 @@ import {
 } from '@/lib/seo';
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PR75M5X4';
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-cormorant',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -135,13 +144,18 @@ export default async function RootLayout({
   const personJsonLd = buildPersonAndWebsiteJsonLd(profile, techStack, experiences);
 
   return (
-    <html lang="en" className="relative" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`relative ${cormorantGaramond.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-        />
-        <script
+        <JsonLd data={personJsonLd} />
+      </head>
+      <body className="relative min-h-screen bg-white font-sans text-[#111318] antialiased selection:bg-[#111318] selection:text-white dark:bg-[#0B0C0F] dark:text-zinc-50 dark:selection:bg-white dark:selection:text-[#111318]">
+        <Script
+          id="gtm-init"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -149,15 +163,10 @@ gtag('js', new Date());
 window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
           }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
+        <Script
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+          strategy="afterInteractive"
         />
-        <JsonLd data={personJsonLd} />
-      </head>
-      <body className="relative min-h-screen bg-white font-sans text-[#111318] antialiased selection:bg-[#111318] selection:text-white dark:bg-[#0B0C0F] dark:text-zinc-50 dark:selection:bg-white dark:selection:text-[#111318]">
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}

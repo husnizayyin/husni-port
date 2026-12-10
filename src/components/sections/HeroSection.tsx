@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -162,15 +163,15 @@ export function HeroSection() {
 
           {/* CENTER COLUMN: Dead-Center Cropped Portrait Cutout with Smooth Bottom Fade */}
           <div className="relative z-10 flex items-end justify-center overflow-hidden">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.06 }}
-              className="relative flex w-full items-end justify-center"
-            >
-              <img
+            <div className="relative flex w-full items-end justify-center">
+              <Image
                 src="/husni-hero-cutout.png"
-                alt="Husni Zayyin Ansori — Software Engineer"
+                alt="Husni Zayyin Ansori — Senior Full-Stack Software Engineer"
+                width={1200}
+                height={1484}
+                priority
+                fetchPriority="high"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 440px, 460px"
                 className="h-[460px] w-full max-w-[440px] object-cover object-top sm:h-[560px] lg:h-[650px] lg:max-w-none xl:h-[700px]"
               />
               {/* Soft bottom fade melting portrait cleanly into canvas */}
@@ -178,7 +179,7 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/90 to-transparent sm:h-40 dark:from-[#0B0C0F] dark:via-[#0B0C0F]/90"
               />
-            </motion.div>
+            </div>
           </div>
 
           {/* Mobile/Tablet Title & Badge Row (below portrait on < lg) */}
