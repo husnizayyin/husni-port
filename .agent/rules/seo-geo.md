@@ -38,3 +38,14 @@ Apply these standards automatically whenever creating or editing pages, articles
   - Proof Points: `5+ years`, `15+ production platforms`, `2x faster time-to-market`, `30% HRIS efficiency gain`, `3–6 weeks` custom Shopify app timeline.
 - Every new article must link contextually to `/` and `/services/shopify-nextjs-developer`, use explicit `alternates.canonical` tags, and keep `/articles/tag/*` excluded from `sitemap.xml` with `noindex, follow`.
 - Keep FAQ answers in `SITE_FAQS` (`src/lib/seo.ts`) synchronized with both visible FAQ blocks and the root `FAQPage` JSON-LD `@graph`.
+
+## 5. Off-Page Entity Consistency & Content Distribution
+- Keep external profiles synchronized with the Scenario B identity (`Senior Full-Stack Software Engineer`):
+  - **GitHub:** `https://github.com/husnizayyin` (157-char bio, Company: `Archangel Digital Studios`, URL: `https://husnizayn.com`)
+  - **LinkedIn:** `https://www.linkedin.com/in/husnizayn/` (Scenario B Headline, About, and Featured link to `/services/shopify-nextjs-developer`)
+  - **Google Business Profile:** `husnizayn` (Website: `https://husnizayn.com`)
+  - **Reddit:** `https://www.reddit.com/user/Husnizayn/` (Display name: `Husni Zayyin Ansori`, About: 157-char Scenario B bio, Social links: `https://husnizayn.com` & `https://github.com/husnizayyin`)
+- **Canonical Syndication (Dev.to & Hashnode):** After Google Search Console confirms a new flagship article on `husnizayn.com` is indexed, syndicate to Dev.to and Hashnode (`husnizayn.hashnode.dev`) as Drafts first with `canonical_url` strictly set to `https://husnizayn.com/articles/<slug>`.
+- **Reddit GEO Distribution (`r/PayloadCMS`, `r/nextjs`, `r/shopifyDev`, `r/FlutterDev`):**
+  - Never post promotional "hire me" or direct services links to subreddits.
+  - Share standalone, value-first **technical lessons-learned** posts summarizing real production metrics and architecture trade-offs directly in the Reddit post body, linking to `https://husnizayn.com/articles/<slug>` naturally at the end as supporting architecture diagrams/code snippets (only after the original URL is indexed on Google).
