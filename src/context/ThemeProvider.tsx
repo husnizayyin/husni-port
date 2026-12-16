@@ -8,17 +8,17 @@ interface ThemeContextValue {
   theme: ThemeMode;
   resolvedTheme: ThemeMode;
   setTheme: (theme: ThemeMode) => void;
-  toggleTheme: () => void;
+  toggleTheme: (origin?: { x: number; y: number }) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'light',
-  resolvedTheme: 'light',
+  theme: 'dark',
+  resolvedTheme: 'dark',
   setTheme: () => {},
   toggleTheme: () => {},
 });
 
-const THEME_STORAGE_KEY = 'husni-port-theme';
+const THEME_STORAGE_KEY = 'husni-poulo-theme';
 
 function applyDomTheme(mode: ThemeMode) {
   if (typeof document === 'undefined') return;
@@ -28,16 +28,16 @@ function applyDomTheme(mode: ThemeMode) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>('light');
+  const [theme, setThemeState] = useState<ThemeMode>('dark');
 
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-      const initial: ThemeMode = stored === 'dark' ? 'dark' : 'light';
+      const initial: ThemeMode = stored === 'light' ? 'light' : 'dark';
       setThemeState(initial);
       applyDomTheme(initial);
     } catch {
-      applyDomTheme('light');
+      applyDomTheme('dark');
     }
   }, []);
 
@@ -47,22 +47,38 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
-      // Ignore storage errors
+      // ignore
     }
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setThemeState((prev) => {
-      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
+  const toggleTheme = useCallback((origin?: { x: number; y: number }) => {
+    const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
+
+    const update = () => {
+      setThemeState(next);
       applyDomTheme(next);
       try {
         window.localStorage.setItem(THEME_STORAGE_KEY, next);
       } catch {
-        // Ignore storage errors
+        // ignore
       }
-      return next;
-    });
-  }, []);
+    };
+
+    if (typeof document !== 'undefined' && origin) {
+      document.documentElement.style.setProperty('--theme-x', `${origin.x}px`);
+      document.documentElement.style.setProperty('--theme-y', `${origin.y}px`);
+    }
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+
+    if (typeof doc.startViewTransition === 'function') {
+      doc.startViewTransition(update);
+    } else {
+      update();
+    }
+  }, [theme]);
 
   return (
     <ThemeContext.Provider

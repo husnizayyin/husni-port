@@ -15,4 +15,5 @@ next-env.d.ts
 screenshots
 gen-lang-client-*.json
 *-service-account*.json
+/patch 1
 

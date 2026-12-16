@@ -1,0 +1,270 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUp, Moon, Sparkles, Sun, X } from 'lucide-react';
+import { useTheme } from '@/context/ThemeProvider';
+import { PROFILE } from '@/data/profile';
+import { cn } from '@/lib/utils';
+
+const SPY_SECTIONS = [
+  { id: 'home', label: 'Home' },
+  { id: 'work', label: 'Works' },
+  { id: 'experiments', label: 'Experiments' },
+  { id: 'about', label: 'Ask & About' },
+  { id: 'stack', label: 'My Stack' },
+  { id: 'articles', label: 'Articles' },
+] as const;
+
+const SUGGESTED_PROMPTS = [
+  'Tell me about Cartivern',
+  'What is Husni’s main tech stack?',
+  'Summarize his 5+ years of experience',
+  'Is Husni open to remote roles?',
+] as const;
+
+export function generateHusniAiAnswer(question: string): string {
+  const q = question.toLowerCase();
+  if (q.includes('cartivern') || q.includes('shopify')) {
+    return 'Cartivern is Husni’s flagship Shopify App Store product built with Remix, TypeScript, Online Store 2.0 Theme App Extensions, Shopify Functions, and Prisma. It handles local delivery & store pickup date/time slots, lead-time cutoffs, postal-code rate zones, slot-capacity throttling, and printable kitchen prep sheets.';
+  }
+  if (q.includes('stack') || q.includes('tech') || q.includes('tool')) {
+    return 'Husni ships daily with Next.js 15, React, TypeScript, Payload CMS v3, Flutter, React Native, Laravel, PostgreSQL, MS SQL Server, Shopify Liquid/Remix, Docker, and Cloudflare (R2, Tunnels, Zero Trust).';
+  }
+  if (q.includes('experience') || q.includes('career') || q.includes('year') || q.includes('work')) {
+    return 'Husni has 5+ years of production experience across Singapore & Indonesia: currently Remote Software Engineer at Archangel Digital Studios (SG, 6 live products), previously Full Stack Developer at PT Stars Global Resources / Sinar Terang Mandiri Tbk (Mining HRIS & Payroll, +30% efficiency), and 3+ years as Mobile Developer at PT Anyar Retail Indonesia (Anyar Group, 4 retail ERP & loyalty apps).';
+  }
+  if (q.includes('remote') || q.includes('hire') || q.includes('open') || q.includes('contact')) {
+    return `Yes! Husni is ${PROFILE.availability}, based in ${PROFILE.location} (${PROFILE.timezone}) with seamless APAC & EU overlap. Reach him directly at ${PROFILE.email} or download his CV from the navbar/footer.`;
+  }
+  return `Husni Zayyin Ansori is a Senior Full-Stack Software Engineer (5+ yrs) who has shipped 15+ production systems across web (Next.js, Payload CMS v3, Shopify), mobile (Flutter, React Native), and enterprise ERP/HRIS (Laravel, PostgreSQL). Ask about Cartivern, his experience in Singapore/Indonesia, or his tech stack!`;
+}
+
+export function SectionDividerTicks() {
+  return (
+    <div className="relative h-px w-full bg-[var(--p-border)]" aria-hidden="true">
+      <span className="absolute -left-[1.5px] -top-[1.5px] h-[4px] w-[4px] rounded-full bg-black/40 dark:bg-white/60" />
+      <span className="absolute -right-[1.5px] -top-[1.5px] h-[4px] w-[4px] rounded-full bg-black/40 dark:bg-white/60" />
+    </div>
+  );
+}
+
+export function PouloShell({ children }: { children: React.ReactNode }) {
+  const { theme, toggleTheme } = useTheme();
+  const [activeSpy, setActiveSpy] = useState<string>('home');
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatInput, setChatInput] = useState('');
+  const [messages, setMessages] = useState<{ role: 'ai' | 'user'; text: string }[]>([
+    {
+      role: 'ai',
+      text: 'Hi! I’m Husni’s site assistant. Ask me anything about his projects, Cartivern, engineering stack, or availability.',
+    },
+  ]);
+
+  useEffect(() => {
+    const els = SPY_SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (els.length === 0) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSpy(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+    );
+
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+
+  const handleSend = (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    const answer = generateHusniAiAnswer(trimmed);
+    setMessages((prev) => [
+      ...prev,
+      { role: 'user', text: trimmed },
+      { role: 'ai', text: answer },
+    ]);
+    setChatInput('');
+  };
+
+  const handleThemeClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    toggleTheme({
+      x: Math.round(rect.left + rect.width / 2),
+      y: Math.round(rect.top + rect.height / 2),
+    });
+  };
+
+  return (
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--p-bg)] text-[var(--p-fg)]">
+      {/* Top & Bottom Fixed Viewport Edge Fades (exact Poulo dissolve mask) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-30 h-24 bg-gradient-to-b from-[var(--p-bg)] via-[var(--p-bg)]/60 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-16 bg-gradient-to-t from-[var(--p-bg)] via-[var(--p-bg)]/50 to-transparent"
+      />
+
+      {/* Top-Right Circular Radial Theme Toggle (52x52px) */}
+      <button
+        type="button"
+        onClick={handleThemeClick}
+        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        className="poulo-glass fixed right-5 top-6 z-50 flex h-[52px] w-[52px] items-center justify-center rounded-full text-[var(--p-fg)] transition-transform duration-300 hover:scale-105 active:scale-95 sm:right-6"
+      >
+        {theme === 'dark' ? (
+          <Sun className="h-[18px] w-[18px]" />
+        ) : (
+          <Moon className="h-[18px] w-[18px]" />
+        )}
+      </button>
+
+      {/* Left Scroll Spy Rail (visible >= 1360px, 5 elongating horizontal ticks) */}
+      <nav
+        aria-label="Section scroll spy"
+        className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 min-[1360px]:flex"
+      >
+        {SPY_SECTIONS.map((sec) => {
+          const active = activeSpy === sec.id;
+          return (
+            <a
+              key={sec.id}
+              href={`#${sec.id}`}
+              aria-label={sec.label}
+              title={sec.label}
+              className="group flex items-center gap-2 py-1"
+            >
+              <span
+                className={cn(
+                  'block h-[2px] rounded-full transition-all duration-300',
+                  active
+                    ? 'w-7 bg-[var(--p-fg)]'
+                    : 'w-3 bg-[var(--p-muted)]/40 group-hover:w-5 group-hover:bg-[var(--p-fg)]/70'
+                )}
+              />
+            </a>
+          );
+        })}
+      </nav>
+
+      {/* Main Content */}
+      {children}
+
+      {/* Bottom-Right Floating AI Chat Button (52x52px glass circle) */}
+      <div className="fixed bottom-6 right-5 z-50 sm:right-6">
+        <AnimatePresence>
+          {chatOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-3 w-[340px] max-w-[calc(100vw-40px)] overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] shadow-2xl"
+              role="dialog"
+              aria-label="Ask about Husni"
+            >
+              <div className="flex items-center justify-between border-b border-[var(--p-border)] px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#adfa1d]/15 text-[#adfa1d]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="text-[14px] font-medium text-[var(--p-fg)]">
+                    Ask about Husni
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setChatOpen(false)}
+                  aria-label="Close assistant"
+                  className="rounded-full p-1 text-[var(--p-muted)] transition-colors hover:bg-[var(--p-surface)] hover:text-[var(--p-fg)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="poulo-scroll max-h-[260px] space-y-3 overflow-y-auto p-4 text-[13.5px] leading-[1.55]">
+                {messages.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className={cn(
+                      'rounded-xl px-3.5 py-2.5',
+                      m.role === 'user'
+                        ? 'ml-6 bg-[var(--p-fg)] text-[var(--p-bg)]'
+                        : 'mr-4 bg-[var(--p-surface)] text-[var(--p-fg)]'
+                    )}
+                  >
+                    {m.text}
+                  </div>
+                ))}
+              </div>
+
+              {/* 4 Suggested Prompt Pills */}
+              <div className="flex flex-wrap gap-1.5 border-t border-[var(--p-border)] px-3.5 py-2.5">
+                {SUGGESTED_PROMPTS.map((prompt) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    onClick={() => handleSend(prompt)}
+                    className="rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-2.5 py-1 text-[11.5px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+
+              {/* Orbit-Glow Input */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSend(chatInput);
+                }}
+                className="p-3 pt-1"
+              >
+                <div className="poulo-orbit-glow">
+                  <div className="relative z-10 flex items-center gap-2 rounded-[18.5px] bg-[var(--p-card)] px-3 py-1.5">
+                    <input
+                      type="text"
+                      value={chatInput}
+                      onChange={(e) => setChatInput(e.target.value)}
+                      placeholder="Ask about projects or stack..."
+                      className="w-full bg-transparent text-[13px] text-[var(--p-fg)] placeholder:text-[var(--p-muted)] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      aria-label="Send message"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--p-fg)] text-[var(--p-bg)]"
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <button
+          type="button"
+          onClick={() => setChatOpen((prev) => !prev)}
+          aria-label="Toggle AI assistant"
+          className="poulo-glass ml-auto flex h-[52px] w-[52px] items-center justify-center rounded-full text-[var(--p-fg)] transition-transform duration-300 hover:scale-105 active:scale-95"
+        >
+          {chatOpen ? (
+            <X className="h-[18px] w-[18px]" />
+          ) : (
+            <Sparkles className="h-[18px] w-[18px]" />
+          )}
+        </button>
+      </div>
+    </div>
+  );
+}

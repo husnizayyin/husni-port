@@ -4,188 +4,489 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { NAV_ITEMS } from '@/data/profile';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import {
+  ArrowRight,
+  BookOpen,
+  Briefcase,
+  ChevronDown,
+  FlaskConical,
+  Home,
+  Layers,
+  Menu,
+  User,
+  X,
+} from 'lucide-react';
+import { PROFILE } from '@/data/profile';
 import { cn } from '@/lib/utils';
+
+type NavSectionId = 'home' | 'work' | 'experiments' | 'about' | 'stack' | 'articles';
+
+const NAV_SECTION_IDS: NavSectionId[] = [
+  'home',
+  'work',
+  'experiments',
+  'about',
+  'stack',
+  'articles',
+];
+
+const WORK_MENU_ITEMS = [
+  {
+    title: 'Cartivern — Delivery & Pickup',
+    subtitle: 'Shopify App Store · OS 2.0 & Functions',
+    href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
+    preview: '/articles/cartivern/screen-dashboard.png',
+  },
+  {
+    title: 'ParentGuide SG Platform',
+    subtitle: 'Next.js 15 · Payload CMS v3 · ISR',
+    href: '/#work',
+    preview: '/articles/parentguide-sg.png',
+  },
+  {
+    title: 'Anyar Group Retail ERP & Apps',
+    subtitle: 'Flutter · React Native · Laravel',
+    href: '/#work',
+    preview: '/articles/flutter-pos-architecture.jpg',
+  },
+] as const;
+
+const EXPERIMENT_MENU_ITEMS = [
+  {
+    title: 'Cartivern Slot Engine',
+    subtitle: 'Interactive Shopify date & capacity picker',
+    href: '/#experiments',
+    preview: '/poulo/exp-cartivern.jpg',
+  },
+  {
+    title: 'ArtCraft Crafting Engine',
+    subtitle: 'TypeScript web canvas & design tools',
+    href: '/#experiments',
+    preview: '/poulo/exp-artcraft.jpg',
+  },
+  {
+    title: 'MyMirror Smart IoT',
+    subtitle: 'Flutter smart-home telemetry mirror',
+    href: '/#experiments',
+    preview: '/poulo/exp-iot-mirror.jpg',
+  },
+] as const;
+
+/** Exact Poulo circular dot-arrow badge (6-dot right chevron) */
+export function DotGridBadge({
+  inverted = false,
+  size = 'md',
+}: {
+  inverted?: boolean;
+  size?: 'sm' | 'md';
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'flex shrink-0 items-center justify-center rounded-full',
+        size === 'md' ? 'h-9 w-9' : 'h-7 w-7',
+        inverted
+          ? 'bg-[var(--p-bg)] text-[var(--p-fg)]'
+          : 'bg-[#171717] text-[#fafafa]'
+      )}
+    >
+      <svg
+        viewBox="0 0 18 18"
+        fill="currentColor"
+        className={size === 'md' ? 'h-4 w-4' : 'h-3.5 w-3.5'}
+      >
+        <circle cx="5.5" cy="4.5" r="1.3" />
+        <circle cx="9" cy="6.75" r="1.3" />
+        <circle cx="12.5" cy="9" r="1.3" />
+        <circle cx="9" cy="11.25" r="1.3" />
+        <circle cx="5.5" cy="13.5" r="1.3" />
+        <circle cx="5.5" cy="9" r="1.3" opacity="0.45" />
+      </svg>
+    </span>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === '/';
   const isArticlesRoute = pathname?.startsWith('/articles');
-  const isServicesRoute = pathname?.startsWith('/services');
-
-  const [activeSection, setActiveSection] = useState<string>('');
-  const [scrolled, setScrolled] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [activeNav, setActiveNav] = useState<NavSectionId>('home');
+  const [openMenu, setOpenMenu] = useState<'work' | 'experiments' | null>(null);
+  const [hoverIdx, setHoverIdx] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Scroll-reactive morphing + active section pill tracking
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 16);
+    const updateOnScroll = () => {
+      setExpanded(window.scrollY > 40);
+
+      if (!isHome) return;
+      const viewportTrigger = window.innerHeight * 0.38;
+      let current: NavSectionId = 'home';
+
+      for (const id of NAV_SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= viewportTrigger) {
+          current = id;
+        }
+      }
+      setActiveNav(current);
     };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
-  useEffect(() => {
-    if (!isHome) return;
-    const ids = NAV_ITEMS.filter(
-      (i) => i.id !== 'articles' && i.id !== 'services'
-    ).map((item) => item.id);
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-32% 0px -55% 0px', threshold: 0 }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    updateOnScroll();
+    window.addEventListener('scroll', updateOnScroll, { passive: true });
+    return () => window.removeEventListener('scroll', updateOnScroll);
   }, [isHome]);
 
+  const activeItems =
+    openMenu === 'experiments' ? EXPERIMENT_MENU_ITEMS : WORK_MENU_ITEMS;
+  const activePreview = activeItems[hoverIdx]?.preview ?? activeItems[0].preview;
+
+  const renderActivePill = (id: NavSectionId) =>
+    (isHome && activeNav === id) || (isArticlesRoute && id === 'articles') ? (
+      <motion.span
+        layoutId="poulo-nav-active-pill"
+        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+        className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:bg-white/15 dark:shadow-none"
+      />
+    ) : null;
+
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-40 w-full transition-colors duration-300',
-        scrolled
-          ? 'border-b border-[#ECEEF2] bg-white/90 backdrop-blur-xl dark:border-zinc-800/80 dark:bg-[#0B0C0F]/90'
-          : 'border-b border-[#ECEEF2]/80 bg-white/95 backdrop-blur-md dark:border-zinc-900 dark:bg-[#0B0C0F]/95'
-      )}
-    >
-      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-5 sm:px-8">
-        {/* Editorial Serif Wordmark */}
-        <Link
-          href={isHome ? '#top' : '/'}
-          onClick={() => setActiveSection('')}
-          className="font-serif text-[26px] font-medium tracking-[-0.01em] text-[#111318] transition-opacity hover:opacity-75 dark:text-white"
+    <>
+      <header
+        onMouseLeave={() => setOpenMenu(null)}
+        className="fixed left-1/2 top-6 z-50 flex -translate-x-1/2 items-center gap-2"
+      >
+        {/* Main Floating Glass Pill (exact Poulo h-[48px] proportions) */}
+        <nav
+          aria-label="Primary"
+          className="flex h-[48px] items-center gap-0.5 rounded-full border border-black/[0.08] bg-neutral-200/70 px-1.5 text-[14px] font-normal text-[var(--p-fg)] shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-all duration-500 dark:border-white/15 dark:bg-white/10 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
         >
-          Husni
-        </Link>
-
-        {/* Centered Minimal Navigation Links */}
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-          {NAV_ITEMS.map((item) => {
-            const isArticlesItem = item.id === 'articles';
-            const isServicesItem = item.id === 'services';
-            const isExternalRoute = isArticlesItem || isServicesItem;
-            const isActive = isArticlesRoute
-              ? isArticlesItem
-              : isServicesRoute
-                ? isServicesItem
-                : activeSection === item.id;
-            const href = isArticlesItem
-              ? '/articles'
-              : isServicesItem
-                ? '/services/shopify-nextjs-developer'
-                : isHome
-                  ? `#${item.id}`
-                  : `/#${item.id}`;
-
-            return (
-              <Link
-                key={item.id}
-                href={href}
-                onClick={() => {
-                  if (!isExternalRoute && isHome) setActiveSection(item.id);
-                }}
-                className={cn(
-                  'relative text-[13px] font-medium transition-colors',
-                  isActive
-                    ? 'text-[#111318] dark:text-white'
-                    : 'text-[#646973] hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white'
-                )}
-              >
-                {item.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="editorial-nav-dot"
-                    transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                    className="absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#111318] dark:bg-white"
-                  />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Right Controls: Theme Toggle + Obsidian Pill CTA */}
-        <div className="flex items-center gap-2.5">
-          <ThemeToggle />
-
+          {/* Home */}
           <Link
-            href={isHome ? '#contact' : '/#contact'}
-            className="hidden items-center gap-1.5 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-all hover:bg-[#232730] sm:inline-flex dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+            href={isHome ? '#home' : '/'}
+            onClick={() => {
+              setOpenMenu(null);
+              if (isHome) setActiveNav('home');
+            }}
+            className={cn(
+              'relative z-10 flex h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors',
+              activeNav === 'home' && isHome
+                ? 'text-[var(--p-fg)] font-medium'
+                : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+            )}
+            aria-label="Home"
           >
-            <span>Book A Call</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            {renderActivePill('home')}
+            <Home className="h-[15px] w-[15px] shrink-0" />
+            <span
+              className={cn(
+                'overflow-hidden whitespace-nowrap transition-all duration-300',
+                expanded ? 'max-w-[54px] opacity-100' : 'max-w-0 opacity-0'
+              )}
+            >
+              Home
+            </span>
           </Link>
 
+          {/* Work Dropdown Trigger */}
           <button
             type="button"
+            onClick={() => {
+              setOpenMenu((prev) => (prev === 'work' ? null : 'work'));
+              setHoverIdx(0);
+              if (isHome) {
+                setActiveNav('work');
+                document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+            onMouseEnter={() => {
+              setOpenMenu('work');
+              setHoverIdx(0);
+            }}
+            className={cn(
+              'relative z-10 hidden h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors md:flex',
+              activeNav === 'work' && isHome
+                ? 'text-[var(--p-fg)] font-medium'
+                : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+            )}
+          >
+            {renderActivePill('work')}
+            <Briefcase className="h-[15px] w-[15px] shrink-0" />
+            <span
+              className={cn(
+                'overflow-hidden whitespace-nowrap transition-all duration-300',
+                expanded || openMenu === 'work'
+                  ? 'max-w-[54px] opacity-100'
+                  : 'max-w-0 opacity-0'
+              )}
+            >
+              Work
+            </span>
+            {(expanded || openMenu === 'work') && (
+              <ChevronDown
+                className={cn(
+                  'h-3 w-3 opacity-70 transition-transform duration-200',
+                  openMenu === 'work' && 'rotate-180'
+                )}
+              />
+            )}
+          </button>
+
+          {/* Experiments Dropdown Trigger */}
+          <button
+            type="button"
+            onClick={() => {
+              setOpenMenu((prev) => (prev === 'experiments' ? null : 'experiments'));
+              setHoverIdx(0);
+              if (isHome) {
+                setActiveNav('experiments');
+                document.getElementById('experiments')?.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+            onMouseEnter={() => {
+              setOpenMenu('experiments');
+              setHoverIdx(0);
+            }}
+            className={cn(
+              'relative z-10 hidden h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors md:flex',
+              activeNav === 'experiments' && isHome
+                ? 'text-[var(--p-fg)] font-medium'
+                : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+            )}
+          >
+            {renderActivePill('experiments')}
+            <FlaskConical className="h-[15px] w-[15px] shrink-0" />
+            <span
+              className={cn(
+                'overflow-hidden whitespace-nowrap transition-all duration-300',
+                expanded || openMenu === 'experiments'
+                  ? 'max-w-[92px] opacity-100'
+                  : 'max-w-0 opacity-0'
+              )}
+            >
+              Experiments
+            </span>
+            {(expanded || openMenu === 'experiments') && (
+              <ChevronDown
+                className={cn(
+                  'h-3 w-3 opacity-70 transition-transform duration-200',
+                  openMenu === 'experiments' && 'rotate-180'
+                )}
+              />
+            )}
+          </button>
+
+          {/* About */}
+          <Link
+            href={isHome ? '#about' : '/#about'}
+            onClick={() => {
+              setOpenMenu(null);
+              if (isHome) setActiveNav('about');
+            }}
+            className={cn(
+              'relative z-10 hidden h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors md:flex',
+              activeNav === 'about' && isHome
+                ? 'text-[var(--p-fg)] font-medium'
+                : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+            )}
+            aria-label="About"
+          >
+            {renderActivePill('about')}
+            <User className="h-[15px] w-[15px] shrink-0" />
+            <span
+              className={cn(
+                'overflow-hidden whitespace-nowrap transition-all duration-300',
+                expanded ? 'max-w-[54px] opacity-100' : 'max-w-0 opacity-0'
+              )}
+            >
+              About
+            </span>
+          </Link>
+
+          {/* Stack */}
+          <Link
+            href={isHome ? '#stack' : '/#stack'}
+            onClick={() => {
+              setOpenMenu(null);
+              if (isHome) setActiveNav('stack');
+            }}
+            className={cn(
+              'relative z-10 hidden h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors md:flex',
+              activeNav === 'stack' && isHome
+                ? 'text-[var(--p-fg)] font-medium'
+                : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+            )}
+            aria-label="Stack"
+          >
+            {renderActivePill('stack')}
+            <Layers className="h-[15px] w-[15px] shrink-0" />
+            <span
+              className={cn(
+                'overflow-hidden whitespace-nowrap transition-all duration-300',
+                expanded ? 'max-w-[54px] opacity-100' : 'max-w-0 opacity-0'
+              )}
+            >
+              Stack
+            </span>
+          </Link>
+
+          {/* Articles (direct to /articles, also tracks #articles sliding pill on Home) */}
+          <Link
+            href="/articles"
+            onClick={() => setOpenMenu(null)}
+            className={cn(
+              'relative z-10 hidden h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors md:flex',
+              (activeNav === 'articles' && isHome) || isArticlesRoute
+                ? 'text-[var(--p-fg)] font-medium'
+                : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+            )}
+            aria-label="Articles"
+          >
+            {renderActivePill('articles')}
+            <BookOpen className="h-[15px] w-[15px] shrink-0" />
+            <span
+              className={cn(
+                'overflow-hidden whitespace-nowrap transition-all duration-300',
+                expanded || isArticlesRoute
+                  ? 'max-w-[66px] opacity-100'
+                  : 'max-w-0 opacity-0'
+              )}
+            >
+              Articles
+            </span>
+          </Link>
+
+          {/* Mobile Menu Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((p) => !p)}
             aria-label="Toggle mobile menu"
-            onClick={() => setMobileOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#111318] md:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
+            className="flex h-[38px] items-center gap-1.5 rounded-full px-3 md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            <span className="text-[13.5px]">Menu</span>
           </button>
-        </div>
-      </div>
+        </nav>
 
-      {/* Mobile Menu Dropdown */}
+        {/* Primary Inverted CTA Pill ("Book a Call") — exact Poulo h-[48px] + h-9 w-9 dot-arrow circle */}
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="hidden h-[48px] items-center gap-3 rounded-full bg-[var(--p-fg)] pl-1.5 pr-5 text-[14px] font-medium text-[var(--p-bg)] shadow-[0_8px_30px_rgba(0,0,0,0.16)] transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:inline-flex"
+        >
+          <DotGridBadge inverted size="md" />
+          <span className="whitespace-nowrap">Book a Call</span>
+        </a>
+
+        {/* Mega-Menu Popover (2-column card with live hover-reactive preview) */}
+        <AnimatePresence>
+          {openMenu && (
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.98 }}
+              transition={{ duration: 0.2 }}
+              className="absolute left-1/2 top-[58px] w-[560px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] shadow-2xl"
+            >
+              <div className="grid grid-cols-12 gap-4 p-4">
+                {/* Left Live Hover Preview Thumbnail */}
+                <div className="col-span-5 overflow-hidden rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={activePreview}
+                    alt="Preview"
+                    className="h-full min-h-[168px] w-full object-cover transition-all duration-300"
+                  />
+                </div>
+
+                {/* Right Item List */}
+                <div className="col-span-7 flex flex-col justify-between gap-1">
+                  {activeItems.map((item, idx) => (
+                    <Link
+                      key={item.title}
+                      href={item.href}
+                      onMouseEnter={() => setHoverIdx(idx)}
+                      onClick={() => setOpenMenu(null)}
+                      className={cn(
+                        'rounded-xl px-3 py-2.5 transition-colors',
+                        idx === hoverIdx
+                          ? 'bg-[var(--p-surface)] text-[var(--p-fg)]'
+                          : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+                      )}
+                    >
+                      <div className="text-[14px] font-medium text-[var(--p-fg)]">
+                        {item.title}
+                      </div>
+                      <div className="mt-0.5 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
+                        {item.subtitle}
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom Monospace Bar */}
+              <Link
+                href={openMenu === 'experiments' ? '/#experiments' : '/#work'}
+                onClick={() => setOpenMenu(null)}
+                className="flex items-center justify-between border-t border-[var(--p-border)] bg-[var(--p-card-deep)] px-4 py-2.5 font-mono text-[12px] tracking-normal text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+              >
+                <span>
+                  {openMenu === 'experiments'
+                    ? 'Explore all live experiments'
+                    : 'View all production case studies'}
+                </span>
+                <span className="inline-flex items-center gap-1 text-[var(--p-fg)]">
+                  See them here <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="border-t border-[#ECEEF2] bg-white px-5 py-4 shadow-lg md:hidden dark:border-zinc-800 dark:bg-[#0B0C0F]"
+            exit={{ opacity: 0, y: -12 }}
+            className="fixed inset-x-4 top-[84px] z-50 rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 shadow-2xl md:hidden"
           >
-            <nav aria-label="Mobile" className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => {
-                const isArticlesItem = item.id === 'articles';
-                const isServicesItem = item.id === 'services';
-                const href = isArticlesItem
-                  ? '/articles'
-                  : isServicesItem
-                    ? '/services/shopify-nextjs-developer'
-                    : isHome
-                      ? `#${item.id}`
-                      : `/#${item.id}`;
-                return (
-                  <Link
-                    key={item.id}
-                    href={href}
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#525660] transition-colors hover:bg-[#F4F5F7] hover:text-[#111318] dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white"
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <Link
-                href={isHome ? '#contact' : '/#contact'}
-                onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white dark:bg-white dark:text-[#111318]"
+            <div className="flex flex-col gap-2">
+              {[
+                { label: 'Home', href: '/#home' },
+                { label: 'Works', href: '/#work' },
+                { label: 'Experiments (Cartivern)', href: '/#experiments' },
+                { label: 'About & Journey', href: '/#about' },
+                { label: 'My Stack', href: '/#stack' },
+                { label: 'Articles', href: '/articles' },
+              ].map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-xl px-3.5 py-2.5 text-[16px] font-medium text-[var(--p-fg)] transition-colors hover:bg-[var(--p-surface)]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="mt-2 flex items-center justify-center gap-2.5 rounded-full bg-[var(--p-fg)] py-2 pl-2 pr-5 text-[14px] font-medium text-[var(--p-bg)]"
               >
-                <span>Book A Call</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </nav>
+                <DotGridBadge inverted size="sm" />
+                <span>Book a Call</span>
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

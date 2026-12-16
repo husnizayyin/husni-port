@@ -11,24 +11,27 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Schibsted Grotesk Variable"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['var(--font-cormorant)', '"Fraunces Variable"', 'Georgia', 'Cambria', 'serif'],
-        display: ['var(--font-cormorant)', '"Fraunces Variable"', 'Georgia', 'Cambria', 'serif'],
-        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['"TikTok Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"TikTok Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"TikTok Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-ibm-mono)', '"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        hand: ['var(--font-reenie)', '"Reenie Beanie"', 'cursive'],
       },
       colors: {
+        brand: '#adfa1d',
+        liquid: '#18405f',
         ink: {
-          DEFAULT: '#111318',
-          muted: '#646973',
+          DEFAULT: '#0a0a0a',
+          muted: '#737373',
         },
         surface: {
-          DEFAULT: '#F4F5F7',
-          subtle: '#F8F9FA',
+          DEFAULT: '#171717',
+          subtle: '#262626',
         },
         accent: {
-          DEFAULT: '#111318',
-          soft: '#F4F5F7',
-          emerald: '#3FA98A',
+          DEFAULT: '#adfa1d',
+          soft: '#262626',
+          emerald: '#adfa1d',
           violet: '#7B6CF6',
         },
       },
