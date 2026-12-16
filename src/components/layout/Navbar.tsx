@@ -174,7 +174,8 @@ export function Navbar() {
               if (isHome) setActiveNav('home');
             }}
             className={cn(
-              'relative z-10 flex h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors',
+              'relative z-10 flex h-[38px] items-center justify-center rounded-full transition-all duration-300',
+              expanded ? 'px-3' : 'w-[38px] px-0',
               activeNav === 'home' && isHome
                 ? 'text-[var(--p-fg)] font-medium'
                 : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -186,7 +187,7 @@ export function Navbar() {
             <span
               className={cn(
                 'overflow-hidden whitespace-nowrap transition-all duration-300',
-                expanded ? 'max-w-[54px] opacity-100' : 'max-w-0 opacity-0'
+                expanded ? 'ml-1.5 max-w-[54px] opacity-100' : 'ml-0 max-w-0 opacity-0'
               )}
             >
               Home
@@ -209,7 +210,8 @@ export function Navbar() {
               setHoverIdx(0);
             }}
             className={cn(
-              'relative z-10 hidden h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors md:flex',
+              'relative z-10 hidden h-[38px] items-center justify-center rounded-full transition-all duration-300 md:flex',
+              expanded || openMenu === 'work' ? 'px-3' : 'w-[38px] px-0',
               activeNav === 'work' && isHome
                 ? 'text-[var(--p-fg)] font-medium'
                 : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -221,8 +223,8 @@ export function Navbar() {
               className={cn(
                 'overflow-hidden whitespace-nowrap transition-all duration-300',
                 expanded || openMenu === 'work'
-                  ? 'max-w-[54px] opacity-100'
-                  : 'max-w-0 opacity-0'
+                  ? 'ml-1.5 max-w-[54px] opacity-100'
+                  : 'ml-0 max-w-0 opacity-0'
               )}
             >
               Work
@@ -230,7 +232,7 @@ export function Navbar() {
             {(expanded || openMenu === 'work') && (
               <ChevronDown
                 className={cn(
-                  'h-3 w-3 opacity-70 transition-transform duration-200',
+                  'ml-1 h-3 w-3 opacity-70 transition-transform duration-200',
                   openMenu === 'work' && 'rotate-180'
                 )}
               />
@@ -253,7 +255,8 @@ export function Navbar() {
               setHoverIdx(0);
             }}
             className={cn(
-              'relative z-10 hidden h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors md:flex',
+              'relative z-10 hidden h-[38px] items-center justify-center rounded-full transition-all duration-300 md:flex',
+              expanded || openMenu === 'experiments' ? 'px-3' : 'w-[38px] px-0',
               activeNav === 'experiments' && isHome
                 ? 'text-[var(--p-fg)] font-medium'
                 : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -265,8 +268,8 @@ export function Navbar() {
               className={cn(
                 'overflow-hidden whitespace-nowrap transition-all duration-300',
                 expanded || openMenu === 'experiments'
-                  ? 'max-w-[92px] opacity-100'
-                  : 'max-w-0 opacity-0'
+                  ? 'ml-1.5 max-w-[92px] opacity-100'
+                  : 'ml-0 max-w-0 opacity-0'
               )}
             >
               Experiments
@@ -274,7 +277,7 @@ export function Navbar() {
             {(expanded || openMenu === 'experiments') && (
               <ChevronDown
                 className={cn(
-                  'h-3 w-3 opacity-70 transition-transform duration-200',
+                  'ml-1 h-3 w-3 opacity-70 transition-transform duration-200',
                   openMenu === 'experiments' && 'rotate-180'
                 )}
               />
@@ -289,7 +292,8 @@ export function Navbar() {
               if (isHome) setActiveNav('about');
             }}
             className={cn(
-              'relative z-10 hidden h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors md:flex',
+              'relative z-10 hidden h-[38px] items-center justify-center rounded-full transition-all duration-300 md:flex',
+              expanded ? 'px-3' : 'w-[38px] px-0',
               activeNav === 'about' && isHome
                 ? 'text-[var(--p-fg)] font-medium'
                 : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -301,7 +305,7 @@ export function Navbar() {
             <span
               className={cn(
                 'overflow-hidden whitespace-nowrap transition-all duration-300',
-                expanded ? 'max-w-[54px] opacity-100' : 'max-w-0 opacity-0'
+                expanded ? 'ml-1.5 max-w-[54px] opacity-100' : 'ml-0 max-w-0 opacity-0'
               )}
             >
               About
@@ -316,7 +320,8 @@ export function Navbar() {
               if (isHome) setActiveNav('stack');
             }}
             className={cn(
-              'relative z-10 hidden h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors md:flex',
+              'relative z-10 hidden h-[38px] items-center justify-center rounded-full transition-all duration-300 md:flex',
+              expanded ? 'px-3' : 'w-[38px] px-0',
               activeNav === 'stack' && isHome
                 ? 'text-[var(--p-fg)] font-medium'
                 : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -328,7 +333,7 @@ export function Navbar() {
             <span
               className={cn(
                 'overflow-hidden whitespace-nowrap transition-all duration-300',
-                expanded ? 'max-w-[54px] opacity-100' : 'max-w-0 opacity-0'
+                expanded ? 'ml-1.5 max-w-[54px] opacity-100' : 'ml-0 max-w-0 opacity-0'
               )}
             >
               Stack
@@ -340,7 +345,8 @@ export function Navbar() {
             href="/articles"
             onClick={() => setOpenMenu(null)}
             className={cn(
-              'relative z-10 hidden h-[38px] items-center gap-1.5 rounded-full px-3 transition-colors md:flex',
+              'relative z-10 hidden h-[38px] items-center justify-center rounded-full transition-all duration-300 md:flex',
+              expanded || isArticlesRoute ? 'px-3' : 'w-[38px] px-0',
               (activeNav === 'articles' && isHome) || isArticlesRoute
                 ? 'text-[var(--p-fg)] font-medium'
                 : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -353,8 +359,8 @@ export function Navbar() {
               className={cn(
                 'overflow-hidden whitespace-nowrap transition-all duration-300',
                 expanded || isArticlesRoute
-                  ? 'max-w-[66px] opacity-100'
-                  : 'max-w-0 opacity-0'
+                  ? 'ml-1.5 max-w-[66px] opacity-100'
+                  : 'ml-0 max-w-0 opacity-0'
               )}
             >
               Articles
