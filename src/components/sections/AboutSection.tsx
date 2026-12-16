@@ -3,10 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowUp, ArrowUpRight, Loader2, Plus, Sparkles } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Loader2, Plus } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
 import { ThreeLiquidMetalRim } from '@/components/three/ThreeLiquidMetalRim';
+import { ChatMessageContent } from '@/components/shell/ChatMessageContent';
 
 const QUICK_QUESTIONS = [
   'Tell me about Cartivern',
@@ -93,32 +94,33 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             Ask me anything...
           </h2>
 
-          {/* Multi-turn Chat Thread */}
+          {/* Multi-turn Chat Thread with Proper Bubbles & Clickable Links */}
           {messages.length > 0 && (
-            <div className="mt-8 space-y-5">
+            <div className="mt-8 space-y-4">
               {messages.map((msg, idx) =>
                 msg.role === 'user' ? (
                   <div key={idx} className="flex justify-end">
-                    <div className="max-w-[80%] rounded-full bg-[var(--p-fg)] px-4 py-2 text-[14.5px] font-medium text-[var(--p-bg)] shadow-sm">
+                    <div className="max-w-[82%] rounded-2xl rounded-br-sm bg-[var(--p-fg)] px-4 py-2.5 text-[14.5px] font-medium text-[var(--p-bg)] shadow-sm">
                       {msg.text}
                     </div>
                   </div>
                 ) : (
                   <div key={idx} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-dashed border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)]">
-                      <Sparkles className="h-3.5 w-3.5" />
+                    <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[11px] font-semibold text-[var(--p-fg)]">
+                      H
                     </span>
-                    <div className="space-y-2.5 text-[15px] leading-[1.65] text-[var(--p-fg)]">
-                      <p className="whitespace-pre-line">{msg.text}</p>
+                    <div className="max-w-[88%] rounded-2xl rounded-tl-sm border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-3.5 text-[14.5px] text-[var(--p-fg)] shadow-sm">
+                      <ChatMessageContent text={msg.text} />
+
                       {msg.sources && msg.sources.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 pt-1">
+                        <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--p-border)] pt-3">
                           {msg.sources.map((src) => (
                             <Link
                               key={`${src.url}-${src.title}`}
                               href={src.url}
-                              className="inline-flex items-center gap-1 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2.5 py-1 font-mono text-[11px] tracking-normal text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
+                              className="inline-flex items-center gap-1 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-2.5 py-1 font-mono text-[11px] tracking-normal text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
                             >
-                              <span className="max-w-[200px] truncate">{src.title}</span>
+                              <span className="max-w-[210px] truncate">{src.title}</span>
                               <ArrowUpRight className="h-3 w-3 shrink-0" />
                             </Link>
                           ))}
@@ -130,11 +132,14 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               )}
 
               {loading && (
-                <div className="flex items-center gap-3 text-[14px] text-[var(--p-muted)]">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-[var(--p-border)]">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#adfa1d]" />
+                <div className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[11px] font-semibold text-[var(--p-fg)]">
+                    H
                   </span>
-                  <span>Searching Husni&apos;s portfolio &amp; articles...</span>
+                  <div className="inline-flex items-center gap-2 rounded-2xl rounded-tl-sm border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2.5 text-[13.5px] text-[var(--p-muted)]">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <span>Looking through the site...</span>
+                  </div>
                 </div>
               )}
             </div>
@@ -203,7 +208,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
           )}
 
           <p className="mt-3 text-center font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
-            Answers are written by AI from what is on this site.
+            Replies are based on the work and writing published on this site.
           </p>
         </div>
 

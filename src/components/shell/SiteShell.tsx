@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUp, Loader2, Moon, Sparkles, Sun, X } from 'lucide-react';
+import { ArrowUp, Loader2, MessageCircle, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
 import { PROFILE } from '@/data/profile';
+import { ChatMessageContent } from '@/components/shell/ChatMessageContent';
 import { cn } from '@/lib/utils';
 
 const SPY_SECTIONS = [
@@ -59,7 +60,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [messages, setMessages] = useState<{ role: 'ai' | 'user'; text: string }[]>([
     {
       role: 'ai',
-      text: 'Hi! I’m Husni’s site assistant. Ask me anything about his projects, Cartivern, articles, or how to contact him.',
+      text: 'Hey! Ask me anything about Husni’s work, Cartivern, articles, or how to get in touch.',
     },
   ]);
 
@@ -262,8 +263,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             >
               <div className="flex items-center justify-between border-b border-[var(--p-border)] px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#adfa1d]/15 text-[#adfa1d]">
-                    <Sparkles className="h-3.5 w-3.5" />
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-surface)] text-[11px] font-semibold text-[var(--p-fg)]">
+                    H
                   </span>
                   <span className="text-[14px] font-medium text-[var(--p-fg)]">
                     Ask about Husni
@@ -284,13 +285,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   <div
                     key={idx}
                     className={cn(
-                      'rounded-xl px-3.5 py-2.5',
+                      'rounded-2xl px-3.5 py-2.5',
                       m.role === 'user'
-                        ? 'ml-6 bg-[var(--p-fg)] text-[var(--p-bg)]'
-                        : 'mr-4 bg-[var(--p-surface)] text-[var(--p-fg)]'
+                        ? 'ml-8 rounded-br-sm bg-[var(--p-fg)] text-[var(--p-bg)]'
+                        : 'mr-4 rounded-tl-sm border border-[var(--p-border)] bg-[var(--p-surface)] text-[var(--p-fg)]'
                     )}
                   >
-                    {m.text}
+                    {m.role === 'user' ? m.text : <ChatMessageContent text={m.text} />}
                   </div>
                 ))}
               </div>
@@ -356,7 +357,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           {chatOpen ? (
             <X className="h-[18px] w-[18px]" />
           ) : (
-            <Sparkles className="h-[18px] w-[18px]" />
+            <MessageCircle className="h-[18px] w-[18px]" />
           )}
         </button>
       </div>
