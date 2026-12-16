@@ -242,6 +242,7 @@ ${retrievedContext}`;
     const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
     let answerText: string | null = null;
     let lastError = '';
+    let isBusyOrExhausted = false;
 
     for (const model of models) {
       const res = await fetch(
@@ -278,25 +279,44 @@ ${retrievedContext}`;
         }
       } else {
         lastError = await res.text().catch(() => `HTTP ${res.status}`);
+        if (
+          res.status === 429 ||
+          res.status === 403 ||
+          /quota|resource_exhausted|rate.?limit|billing/i.test(lastError)
+        ) {
+          isBusyOrExhausted = true;
+        }
       }
-    }
-
-    if (!answerText) {
-      console.error('Gemini RAG error:', lastError);
-      return NextResponse.json(
-        {
-          answer:
-            'Maaf, asisten AI sedang sibuk sebentar. Kamu bisa langsung cek proyek Husni di /#work, artikel di /articles, atau hubungi via email husni.zayyin98@gmail.com.',
-          sources: [],
-        },
-        { status: 200 }
-      );
     }
 
     const sources = topChunks
       .filter((c) => c.url && scoreChunk(c, queryTokens) > 0)
       .slice(0, 3)
       .map((c) => ({ title: c.title, url: c.url! }));
+
+    if (!answerText) {
+      console.error('Gemini RAG unavailable:', lastError);
+      const looksIndonesian =
+        /\b(apa|siapa|bagaimana|gimana|dimana|kapan|tentang|saya|kamu|artikel|proyek|kontak|hubungi|pengalaman|kerja|bisa|buat|ceritakan|ringkas)\b/i.test(
+          question
+        );
+
+      const politeFallback = isBusyOrExhausted
+        ? looksIndonesian
+          ? 'Asisten saat ini sedang beristirahat sejenak karena tingginya kunjungan. Sambil menunggu, kamu tetap bisa menjelajahi proyek unggulan di /#work, membaca catatan teknis di /articles, atau menghubungi Husni secara langsung melalui husni.zayyin98@gmail.com.'
+          : 'The assistant is taking a short breather right now due to high visitor activity. In the meantime, feel free to explore featured projects at /#work, read engineering notes at /articles, or reach out to Husni directly at husni.zayyin98@gmail.com.'
+        : looksIndonesian
+          ? 'Maaf, asisten sedang belum dapat merespons saat ini. Kamu tetap bisa melihat karya Husni di /#work, membaca artikel di /articles, atau menghubungi langsung melalui husni.zayyin98@gmail.com.'
+          : 'Sorry, the assistant is temporarily unavailable right now. You can still browse Husni’s work at /#work, read articles at /articles, or reach out directly at husni.zayyin98@gmail.com.';
+
+      return NextResponse.json(
+        {
+          answer: politeFallback,
+          sources,
+        },
+        { status: 200 }
+      );
+    }
 
     return NextResponse.json({
       answer: answerText,
