@@ -5,7 +5,7 @@ import { motion, useInView } from 'framer-motion';
 import { ArrowUpRight, Flame, GitCommitHorizontal, GitFork, Star, Zap } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import type { CmsRepositoryItem } from '@/lib/cms-types';
-import { SectionDividerTicks } from '@/components/poulo/PouloShell';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
 import { cn } from '@/lib/utils';
 
 interface ContributionDay {
@@ -335,7 +335,7 @@ export function OpenSourceTelemetry({
                     >
                       {active && (
                         <motion.span
-                          layoutId="poulo-gh-year-pill"
+                          layoutId="gh-year-pill"
                           transition={{ type: 'spring', stiffness: 460, damping: 32 }}
                           className="absolute inset-0 rounded-full bg-[var(--p-fg)]"
                         />

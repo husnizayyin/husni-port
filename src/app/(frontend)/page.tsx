@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/layout/Navbar';
-import { PouloShell } from '@/components/poulo/PouloShell';
+import { SiteShell } from '@/components/shell/SiteShell';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { EditorialStatement } from '@/components/sections/EditorialStatement';
 import { AboutSection } from '@/components/sections/AboutSection';
@@ -92,7 +92,7 @@ export default async function HomePage() {
   const homeJsonLd = buildHomePageJsonLd(profile, caseStudies, articles);
 
   return (
-    <PouloShell>
+    <SiteShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }}
@@ -113,6 +113,6 @@ export default async function HomePage() {
         />
       </main>
       <Footer profile={profile} />
-    </PouloShell>
+    </SiteShell>
   );
 }

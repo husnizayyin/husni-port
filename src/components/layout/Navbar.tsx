@@ -56,23 +56,23 @@ const EXPERIMENT_MENU_ITEMS = [
     title: 'Cartivern Slot Engine',
     subtitle: 'Interactive Shopify date & capacity picker',
     href: '/#experiments',
-    preview: '/poulo/exp-cartivern.jpg',
+    preview: '/studio/exp-cartivern.jpg',
   },
   {
     title: 'ArtCraft Crafting Engine',
     subtitle: 'TypeScript web canvas & design tools',
     href: '/#experiments',
-    preview: '/poulo/exp-artcraft.jpg',
+    preview: '/studio/exp-artcraft.jpg',
   },
   {
     title: 'MyMirror Smart IoT',
     subtitle: 'Flutter smart-home telemetry mirror',
     href: '/#experiments',
-    preview: '/poulo/exp-iot-mirror.jpg',
+    preview: '/studio/exp-iot-mirror.jpg',
   },
 ] as const;
 
-/** Exact Poulo circular dot-arrow badge (6-dot right chevron) */
+/** Circular dot-arrow badge (6-dot right chevron) */
 export function DotGridBadge({
   inverted = false,
   size = 'md',
@@ -149,7 +149,7 @@ export function Navbar() {
   const renderActivePill = (id: NavSectionId) =>
     (isHome && activeNav === id) || (isArticlesRoute && id === 'articles') ? (
       <motion.span
-        layoutId="poulo-nav-active-pill"
+        layoutId="nav-active-pill"
         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
         className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:bg-white/15 dark:shadow-none"
       />
@@ -161,7 +161,7 @@ export function Navbar() {
         onMouseLeave={() => setOpenMenu(null)}
         className="fixed left-1/2 top-6 z-50 flex -translate-x-1/2 items-center gap-2"
       >
-        {/* Main Floating Glass Pill (exact Poulo h-[48px] proportions) */}
+        {/* Main Floating Glass Pill (h-[48px]) */}
         <nav
           aria-label="Primary"
           className="flex h-[48px] items-center gap-0.5 rounded-full border border-black/[0.08] bg-neutral-200/70 px-1.5 text-[14px] font-normal text-[var(--p-fg)] shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-all duration-500 dark:border-white/15 dark:bg-white/10 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
@@ -373,7 +373,7 @@ export function Navbar() {
           </button>
         </nav>
 
-        {/* Primary Inverted CTA Pill ("Book a Call") — exact Poulo h-[48px] + h-9 w-9 dot-arrow circle */}
+        {/* Primary Inverted CTA Pill ("Book a Call") */}
         <a
           href={`mailto:${PROFILE.email}`}
           className="hidden h-[48px] items-center gap-3 rounded-full bg-[var(--p-fg)] pl-1.5 pr-5 text-[14px] font-medium text-[var(--p-bg)] shadow-[0_8px_30px_rgba(0,0,0,0.16)] transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:inline-flex"

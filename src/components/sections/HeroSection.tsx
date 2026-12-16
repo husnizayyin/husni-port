@@ -194,7 +194,7 @@ export function HeroSection() {
         </div>
       )}
 
-      {/* 3-Column Poulo Hero Grid */}
+      {/* 3-Column Hero Grid */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10">
         {/* LEFT COLUMN: Rotating Vapor H1 + Press-and-Hold Liquid Button + Shimmer Outline CTA */}
         <div className="flex flex-col items-start">
@@ -236,7 +236,7 @@ export function HeroSection() {
             {/* Shimmer Outline CTA */}
             <a
               href="#work"
-              className="poulo-shimmer inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-transparent px-5 py-2.5 text-[14px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40"
+              className="ui-shimmer inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-transparent px-5 py-2.5 text-[14px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40"
             >
               <span>See my work</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -258,14 +258,14 @@ export function HeroSection() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/poulo/avatar_husni_blink.svg"
+              src="/studio/avatar_husni_blink.svg"
               alt="Husni Zayyin Ansori animated avatar"
               className="h-full w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.35)]"
             />
           </div>
         </div>
 
-        {/* RIGHT COLUMN: 3-Item Expandable Poulo Accordion */}
+        {/* RIGHT COLUMN: 3-Item Expandable Accordion */}
         <div className="flex flex-col divide-y divide-[var(--p-border)] border-y border-[var(--p-border)]">
           {HERO_ACCORDION.map((item, idx) => {
             const isOpen = openAcc === idx;

@@ -49,7 +49,7 @@ export function SectionDividerTicks() {
   );
 }
 
-export function PouloShell({ children }: { children: React.ReactNode }) {
+export function SiteShell({ children }: { children: React.ReactNode }) {
   const { theme, toggleTheme } = useTheme();
   const [activeSpy, setActiveSpy] = useState<string>('home');
   const [chatOpen, setChatOpen] = useState(false);
@@ -130,7 +130,7 @@ export function PouloShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[var(--p-bg)] text-[var(--p-fg)]">
-      {/* Top & Bottom Fixed Viewport Edge Fades (exact Poulo dissolve mask) */}
+      {/* Top & Bottom Fixed Viewport Edge Fades */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 z-30 h-24 bg-gradient-to-b from-[var(--p-bg)] via-[var(--p-bg)]/60 to-transparent"
@@ -145,7 +145,7 @@ export function PouloShell({ children }: { children: React.ReactNode }) {
         type="button"
         onClick={handleThemeClick}
         aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        className="poulo-glass fixed right-5 top-6 z-50 flex h-[52px] w-[52px] items-center justify-center rounded-full text-[var(--p-fg)] transition-transform duration-300 hover:scale-105 active:scale-95 sm:right-6"
+        className="ui-glass fixed right-5 top-6 z-50 flex h-[52px] w-[52px] items-center justify-center rounded-full text-[var(--p-fg)] transition-transform duration-300 hover:scale-105 active:scale-95 sm:right-6"
       >
         {theme === 'dark' ? (
           <Sun className="h-[18px] w-[18px]" />
@@ -217,7 +217,7 @@ export function PouloShell({ children }: { children: React.ReactNode }) {
                 </button>
               </div>
 
-              <div className="poulo-scroll max-h-[260px] space-y-3 overflow-y-auto p-4 text-[13.5px] leading-[1.55]">
+              <div className="ui-scroll max-h-[260px] space-y-3 overflow-y-auto p-4 text-[13.5px] leading-[1.55]">
                 {messages.map((m, idx) => (
                   <div
                     key={idx}
@@ -255,7 +255,7 @@ export function PouloShell({ children }: { children: React.ReactNode }) {
                 }}
                 className="p-3 pt-1"
               >
-                <div className="poulo-orbit-glow">
+                <div className="ui-orbit-glow">
                   <div className="relative z-10 flex items-center gap-2 rounded-[18.5px] bg-[var(--p-card)] px-3 py-1.5">
                     <input
                       id="floating-ai-chat-input"
@@ -289,7 +289,7 @@ export function PouloShell({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={() => setChatOpen((prev) => !prev)}
           aria-label="Toggle AI assistant"
-          className="poulo-glass ml-auto flex h-[52px] w-[52px] items-center justify-center rounded-full text-[var(--p-fg)] transition-transform duration-300 hover:scale-105 active:scale-95"
+          className="ui-glass ml-auto flex h-[52px] w-[52px] items-center justify-center rounded-full text-[var(--p-fg)] transition-transform duration-300 hover:scale-105 active:scale-95"
         >
           {chatOpen ? (
             <X className="h-[18px] w-[18px]" />

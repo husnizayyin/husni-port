@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUp, ArrowUpRight, Loader2, Plus, Sparkles } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
-import { SectionDividerTicks } from '@/components/poulo/PouloShell';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
 
 const QUICK_QUESTIONS = [
   'Ceritakan tentang Cartivern',
@@ -79,7 +79,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
       <SectionDividerTicks />
 
-      {/* SECTION 6A: ASK ME ANYTHING (Exact Poulo Multi-Turn Thread + Orbit Border-Glow Input) */}
+      {/* SECTION 6A: ASK ME ANYTHING (Multi-Turn Thread + Orbit Border-Glow Input) */}
       <section
         id="about"
         aria-label="Ask me anything and About Husni"
@@ -90,7 +90,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             Ask me anything...
           </h2>
 
-          {/* Multi-turn Chat Thread (matches Poulo screenshot) */}
+          {/* Multi-turn Chat Thread */}
           {messages.length > 0 && (
             <div className="mt-8 space-y-5">
               {messages.map((msg, idx) =>
@@ -145,7 +145,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             }}
             className="mt-8"
           >
-            <div className="poulo-orbit-glow shadow-xl">
+            <div className="ui-orbit-glow shadow-xl">
               <div className="relative z-10 flex flex-col gap-3 rounded-[18.5px] bg-[var(--p-card)] px-4 py-3.5">
                 <input
                   id="ask-husni-input"

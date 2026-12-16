@@ -20,13 +20,13 @@ import {
   Store,
 } from 'lucide-react';
 import type { CmsCaseStudy } from '@/lib/cms-types';
-import { SectionDividerTicks } from '@/components/poulo/PouloShell';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
 import { DotGridBadge } from '@/components/layout/Navbar';
 import { cn } from '@/lib/utils';
 
 type ViewMode = 'showcase' | 'grid' | 'deck';
 
-interface PouloProject {
+interface ShowcaseProject {
   id: string;
   index: string;
   title: string;
@@ -48,7 +48,7 @@ const EXPERIMENTS = [
   {
     title: 'Cartivern — Delivery & Pickup',
     desc: 'Shopify OS 2.0 date & time-slot scheduling engine with per-product lead times, slot capacity throttling, postal zones, and printable kitchen prep sheets.',
-    image: '/poulo/exp-cartivern.jpg',
+    image: '/studio/exp-cartivern.jpg',
     href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
     isExternal: false,
     badge: 'Flagship · Shopify App',
@@ -56,7 +56,7 @@ const EXPERIMENTS = [
   {
     title: 'ArtCraft — Crafting Engine',
     desc: 'Intentional web-based creative crafting engine built with TypeScript for digital artists, UI designers, and interactive media workflows.',
-    image: '/poulo/exp-artcraft.jpg',
+    image: '/studio/exp-artcraft.jpg',
     href: 'https://github.com/husnizayyin/artcraft',
     isExternal: true,
     badge: 'TypeScript · Canvas',
@@ -64,7 +64,7 @@ const EXPERIMENTS = [
   {
     title: 'MyMirror — Smart IoT Client',
     desc: 'Flutter smart-home mirror interface delivering real-time environmental telemetry, modular widgets, and automated morning routines.',
-    image: '/poulo/exp-iot-mirror.jpg',
+    image: '/studio/exp-iot-mirror.jpg',
     href: 'https://github.com/husnizayyin/mymirror',
     isExternal: true,
     badge: 'Flutter · IoT',
@@ -95,8 +95,8 @@ const EXPERIMENTS = [
   },
 ] as const;
 
-function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): PouloProject[] {
-  const flagship: PouloProject = {
+function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
+  const flagship: ShowcaseProject = {
     id: 'cartivern-flagship',
     index: '01',
     title: 'Cartivern — Easy Delivery & Pickup',
@@ -119,12 +119,12 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): PouloProject[] {
     ],
   };
 
-  const mapped: PouloProject[] = caseStudies.map((cs, idx) => {
+  const mapped: ShowcaseProject[] = caseStudies.map((cs, idx) => {
     const isSg = cs.id.includes('archangel');
     const isAnyar = cs.id.includes('anyar');
     const isMining = cs.id.includes('stars') || cs.id.includes('mining');
 
-    const category: PouloProject['category'] = isSg
+    const category: ShowcaseProject['category'] = isSg
       ? 'Next.js & CMS'
       : isAnyar
         ? 'Mobile Apps'
@@ -305,7 +305,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                     {/* Atmospheric Blurred Backdrop */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/poulo/backdrop-slate.jpg"
+                      src="/studio/backdrop-slate.jpg"
                       alt=""
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"

@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import type { CmsTechItem } from '@/lib/cms-types';
 import { resolveTechIcon } from '@/lib/tech-icons';
 import { useTheme } from '@/context/ThemeProvider';
-import { SectionDividerTicks } from '@/components/poulo/PouloShell';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
 
 const CONSTELLATION_HUBS = [
   { label: 'Next.js & Payload CMS', lat: 0.45, lon: 0.2, primary: true },

@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* =================== Poulo Design System Tokens (Dark Default + Light Mode) =================== */
+/* =================== Site Design System Tokens (Dark Default + Light Mode) =================== */
 :root {
   --p-bg: #ffffff;
   --p-fg: #0a0a0a;
@@ -56,7 +56,7 @@
   }
 }
 
-/* =================== Poulo Signature Keyframes =================== */
+/* =================== Signature Keyframes =================== */
 
 /* 1. Radial Clip-Path Theme Reveal (View Transitions API) */
 @keyframes theme-reveal {
@@ -161,7 +161,7 @@
   }
 }
 
-.poulo-shimmer {
+.ui-shimmer {
   background-image: linear-gradient(
     110deg,
     transparent 25%,
@@ -182,14 +182,14 @@
   }
 }
 
-.poulo-orbit-glow {
+.ui-orbit-glow {
   position: relative;
   overflow: hidden;
   padding: 1.5px;
   border-radius: 20px;
 }
 
-.poulo-orbit-glow::before {
+.ui-orbit-glow::before {
   content: '';
   position: absolute;
   inset: -120%;
@@ -205,8 +205,8 @@
   animation: orbit-spin 5.5s linear infinite;
 }
 
-/* 7. Glassmorphic Poulo Pill Surface */
-.poulo-glass {
+/* 7. Glassmorphic Pill Surface */
+.ui-glass {
   background: var(--p-glass);
   border: 1px solid var(--p-glass-border);
   backdrop-filter: blur(40px) saturate(2);
@@ -228,14 +228,14 @@
 }
 
 /* 9. Subtle scrollbar for Interactive Bento Gallery */
-.poulo-scroll::-webkit-scrollbar {
+.ui-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-.poulo-scroll::-webkit-scrollbar-track {
+.ui-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
-.poulo-scroll::-webkit-scrollbar-thumb {
+.ui-scroll::-webkit-scrollbar-thumb {
   background: rgba(161, 161, 161, 0.25);
   border-radius: 999px;
 }

@@ -18,7 +18,7 @@ const ThemeContext = createContext<ThemeContextValue>({
   toggleTheme: () => {},
 });
 
-const THEME_STORAGE_KEY = 'husni-poulo-theme';
+const THEME_STORAGE_KEY = 'site-theme-mode';
 
 function applyDomTheme(mode: ThemeMode) {
   if (typeof document === 'undefined') return;

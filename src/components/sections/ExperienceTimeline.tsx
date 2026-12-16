@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { CmsCareerEntry, CmsProfile } from '@/lib/cms-types';
-import { SectionDividerTicks } from '@/components/poulo/PouloShell';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
 
 interface ExperienceTimelineProps {
   experiences: CmsCareerEntry[];
@@ -14,7 +14,7 @@ export function ExperienceTimeline({ experiences, profile }: ExperienceTimelineP
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
       <SectionDividerTicks />
 
-      {/* SECTION 6C: JOURNEY (Poulo Minimalist 4-Column Career Table) */}
+      {/* SECTION 6C: JOURNEY (Minimalist 4-Column Career Table) */}
       <section
         id="experience"
         aria-label="Career Journey and Education"

@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Clock } from 'lucide-react';
 import type { CmsArticle } from '@/lib/cms-types';
-import { SectionDividerTicks } from '@/components/poulo/PouloShell';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
 
 export function FeaturedArticles({ articles }: { articles: CmsArticle[] }) {
   const latestFour = articles.slice(0, 4);

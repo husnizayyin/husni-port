@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Bot, Check, Copy } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
-import { SectionDividerTicks } from '@/components/poulo/PouloShell';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
 
 const ASCII_ART = `
                       ....::::::::::::....

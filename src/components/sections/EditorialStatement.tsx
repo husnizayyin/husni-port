@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
-import { SectionDividerTicks } from '@/components/poulo/PouloShell';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
 
 const FISHEYE_LOGOS = [
   {
@@ -137,7 +137,7 @@ export function EditorialStatement() {
         </h2>
 
         {/* Internally Scrollable Bento Showcase Box */}
-        <div className="poulo-scroll mt-10 max-h-[780px] overflow-y-auto rounded-2xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4 pb-6 sm:p-6 sm:pb-8">
+        <div className="ui-scroll mt-10 max-h-[780px] overflow-y-auto rounded-2xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4 pb-6 sm:p-6 sm:pb-8">
           {/* ROW 1: 3 Columns (Receipt Printer, Liquid Gauge, OTP Vault) */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {/* 1. Cartivern Thermal Receipt Printer */}
