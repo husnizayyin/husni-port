@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
+import { useTheme } from '@/context/ThemeProvider';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
+import { ThreeDigitSphere } from '@/components/three/ThreeDigitSphere';
 
 const FISHEYE_LOGOS = [
   {
@@ -75,6 +77,9 @@ function ReplayHeader({
 }
 
 export function EditorialStatement() {
+  const { theme } = useTheme();
+  const [centerIdx, setCenterIdx] = useState(3);
+  const dragStartX = useRef<number | null>(null);
   const [receiptKey, setReceiptKey] = useState(0);
   const [gaugeKey, setGaugeKey] = useState(0);
   const [vaultKey, setVaultKey] = useState(0);
@@ -84,43 +89,95 @@ export function EditorialStatement() {
   const [slotMode, setSlotMode] = useState<'pickup' | 'delivery'>('pickup');
   const [slotTime, setSlotTime] = useState('14:00 – 14:30');
 
+  const handleDragStart = (e: React.PointerEvent) => {
+    dragStartX.current = e.clientX;
+  };
+
+  const handleDragEnd = (e: React.PointerEvent) => {
+    if (dragStartX.current === null) return;
+    const dx = e.clientX - dragStartX.current;
+    dragStartX.current = null;
+    if (dx > 35) {
+      setCenterIdx((i) => (i - 1 + FISHEYE_LOGOS.length) % FISHEYE_LOGOS.length);
+    } else if (dx < -35) {
+      setCenterIdx((i) => (i + 1) % FISHEYE_LOGOS.length);
+    }
+  };
+
   return (
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
       <SectionDividerTicks />
 
-      {/* SECTION 2: LOGO CAROUSEL ("Led impactful initiatives at") */}
+      {/* SECTION 2: 3D DRAGGABLE CYLINDER LOGO CAROUSEL ("Led impactful initiatives at") */}
       <section
         aria-label="Companies and initiatives"
         className="px-6 py-16 sm:px-10 sm:py-20"
       >
-        <h2 className="text-center text-[16px] font-medium text-[var(--p-muted)]">
-          Led impactful initiatives at
-        </h2>
+        <div className="flex flex-col items-center">
+          <h2 className="text-center text-[16px] font-medium text-[var(--p-muted)]">
+            Led impactful initiatives at
+          </h2>
+          <span className="mt-1 font-mono text-[10.5px] tracking-normal text-[var(--p-muted)]/60">
+            DRAG OR CLICK TO ROTATE
+          </span>
+        </div>
 
-        <div className="mt-7 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card-deep)] px-4 py-10">
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            {FISHEYE_LOGOS.map((item) => (
-              <div
-                key={item.name}
-                title={item.name}
-                className="group flex flex-col items-center gap-2.5"
-              >
-                <div
-                  className={`flex items-center justify-center overflow-hidden rounded-full border border-[var(--p-border)] shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:opacity-100 ${item.bg} ${item.size}`}
+        <div
+          onPointerDown={handleDragStart}
+          onPointerUp={handleDragEnd}
+          className="mt-6 cursor-grab select-none overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card-deep)] px-4 py-12 active:cursor-grabbing [perspective:1000px]"
+        >
+          <div className="relative mx-auto flex h-[132px] max-w-[820px] items-center justify-center">
+            {FISHEYE_LOGOS.map((item, idx) => {
+              const total = FISHEYE_LOGOS.length;
+              let rel = idx - centerIdx;
+              if (rel > total / 2) rel -= total;
+              if (rel < -total / 2) rel += total;
+
+              const abs = Math.abs(rel);
+              const x = rel * 114;
+              const scale = Math.max(0.62, 1.12 - abs * 0.16);
+              const rotateY = rel * -18;
+              const opacity = Math.max(0.32, 1 - abs * 0.2);
+
+              return (
+                <motion.button
+                  key={item.name}
+                  type="button"
+                  onClick={() => setCenterIdx(idx)}
+                  animate={{
+                    x,
+                    scale,
+                    rotateY,
+                    opacity,
+                    zIndex: 20 - abs,
+                  }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 26 }}
+                  title={item.name}
+                  className="group absolute flex flex-col items-center gap-2.5 focus:outline-none"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.logo}
-                    alt={`${item.name} logo`}
-                    loading="lazy"
-                    className="h-full w-full object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
-                  />
-                </div>
-                <span className="font-mono text-[10.5px] tracking-normal text-[var(--p-muted)] transition-colors group-hover:text-[var(--p-fg)]">
-                  {item.name}
-                </span>
-              </div>
-            ))}
+                  <div
+                    className={`flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-[var(--p-border)] p-3 shadow-md transition-all duration-300 ${item.bg} ${
+                      abs === 0 ? 'ring-2 ring-[#adfa1d]/60' : ''
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.logo}
+                      alt={`${item.name} logo`}
+                      loading="lazy"
+                      draggable={false}
+                      className={`h-full w-full object-contain transition-all duration-300 ${
+                        abs === 0 ? 'grayscale-0' : 'grayscale group-hover:grayscale-0'
+                      }`}
+                    />
+                  </div>
+                  <span className="whitespace-nowrap font-mono text-[10.5px] tracking-normal text-[var(--p-muted)] group-hover:text-[var(--p-fg)]">
+                    {item.name}
+                  </span>
+                </motion.button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -196,28 +253,16 @@ export function EditorialStatement() {
               </div>
             </div>
 
-            {/* 3. Cloudflare Zero-Trust OTP Vault */}
+            {/* 3. Three.js 3D Digit Sphere Vault */}
             <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4">
               <ReplayHeader
-                title="Zero-Trust OTP Vault"
+                title="3D Zero-Trust Vault"
                 onReplay={() => setVaultKey((k) => k + 1)}
               />
-              <div className="flex h-[170px] flex-col items-center justify-center gap-3 rounded-xl bg-[var(--p-card-deep)] p-4">
-                <div className="flex gap-1.5">
-                  {['4', '8', '2', '9', '1', '0'].map((digit, i) => (
-                    <motion.span
-                      key={`${vaultKey}-${i}`}
-                      initial={{ rotateX: 90, opacity: 0 }}
-                      animate={{ rotateX: 0, opacity: 1 }}
-                      transition={{ duration: 0.45, delay: i * 0.08 }}
-                      className="flex h-10 w-8 items-center justify-center rounded-lg border border-[var(--p-border)] bg-[var(--p-card)] font-mono text-[15px] font-medium text-[var(--p-fg)]"
-                    >
-                      {digit}
-                    </motion.span>
-                  ))}
-                </div>
-                <span className="font-mono text-[10px] tracking-normal text-[#adfa1d]">
-                  TUNNEL VERIFIED · EDGE SG
+              <div className="relative overflow-hidden rounded-xl bg-[var(--p-card-deep)]">
+                <ThreeDigitSphere spinBoost={vaultKey} theme={theme} />
+                <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9.5px] tracking-normal text-[#adfa1d]">
+                  THREE.JS · EDGE VAULT
                 </span>
               </div>
             </div>

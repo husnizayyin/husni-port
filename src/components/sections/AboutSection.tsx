@@ -2,9 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { ArrowUp, ArrowUpRight, Loader2, Plus, Sparkles } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
+import { ThreeLiquidMetalRim } from '@/components/three/ThreeLiquidMetalRim';
 
 const QUICK_QUESTIONS = [
   'Ceritakan tentang Cartivern',
@@ -24,6 +26,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
   const [messages, setMessages] = useState<ChatItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [showPresets, setShowPresets] = useState(false);
+  const [hoveredPhoto, setHoveredPhoto] = useState<number | null>(null);
 
   const handleAsk = async (q: string) => {
     const trimmed = q.trim();
@@ -137,7 +140,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             </div>
           )}
 
-          {/* Orbit-Glow Input Box */}
+          {/* Three.js Liquid Metal Shader Rim Input Box */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -145,8 +148,8 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             }}
             className="mt-8"
           >
-            <div className="ui-orbit-glow shadow-xl">
-              <div className="relative z-10 flex flex-col gap-3 rounded-[18.5px] bg-[var(--p-card)] px-4 py-3.5">
+            <ThreeLiquidMetalRim>
+              <div className="flex flex-col gap-3 rounded-[18.2px] bg-[var(--p-card)] px-4 py-3.5">
                 <input
                   id="ask-husni-input"
                   name="question"
@@ -181,7 +184,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
                   </button>
                 </div>
               </div>
-            </div>
+            </ThreeLiquidMetalRim>
           </form>
 
           {showPresets && (
@@ -222,9 +225,19 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             </p>
           </div>
 
-          {/* Asymmetric 3-Photo Bento Collage + 2 Architectural Spacer Tiles */}
+          {/* Asymmetric 3-Photo Bento Collage with Blur-to-Sharp Reveal & Sibling Dim */}
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-12">
-            <div className="col-span-2 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] md:col-span-5">
+            <motion.div
+              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={() => setHoveredPhoto(0)}
+              onMouseLeave={() => setHoveredPhoto(null)}
+              className={`col-span-2 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-5 ${
+                hoveredPhoto !== null && hoveredPhoto !== 0 ? 'opacity-50' : 'opacity-100'
+              }`}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/husni-portrait-hd.jpg"
@@ -232,14 +245,24 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
                 loading="lazy"
                 className="h-[280px] w-full object-cover object-top sm:h-[340px]"
               />
-            </div>
+            </motion.div>
 
             <div
               aria-hidden="true"
               className="hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-surface)] md:col-span-2 md:block"
             />
 
-            <div className="col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] md:col-span-5">
+            <motion.div
+              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={() => setHoveredPhoto(1)}
+              onMouseLeave={() => setHoveredPhoto(null)}
+              className={`col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-5 ${
+                hoveredPhoto !== null && hoveredPhoto !== 1 ? 'opacity-50' : 'opacity-100'
+              }`}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/articles/career-journey/anyar-retail-photo.jpg"
@@ -247,9 +270,19 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
                 loading="lazy"
                 className="h-[240px] w-full object-cover sm:h-[340px]"
               />
-            </div>
+            </motion.div>
 
-            <div className="col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] md:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={() => setHoveredPhoto(2)}
+              onMouseLeave={() => setHoveredPhoto(null)}
+              className={`col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-7 ${
+                hoveredPhoto !== null && hoveredPhoto !== 2 ? 'opacity-50' : 'opacity-100'
+              }`}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/articles/career-journey/stars-global-photo.jpg"
@@ -257,7 +290,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
                 loading="lazy"
                 className="h-[240px] w-full object-cover sm:h-[280px]"
               />
-            </div>
+            </motion.div>
 
             <div className="col-span-2 flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-surface)] p-6 md:col-span-5">
               <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">

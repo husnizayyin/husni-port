@@ -4,7 +4,9 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Bot, Check, Copy } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
+import { useTheme } from '@/context/ThemeProvider';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
+import { ThreeFooterGlyphs } from '@/components/three/ThreeFooterGlyphs';
 
 const ASCII_ART = `
                       ....::::::::::::....
@@ -22,6 +24,7 @@ const ASCII_ART = `
 `;
 
 export function Footer({ profile }: { profile: CmsProfile }) {
+  const { theme } = useTheme();
   const [agentMode, setAgentMode] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -69,11 +72,12 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
           </p>
         </div>
 
-        {/* Full-Width Monochrome ASCII Art in IBM Plex Mono */}
-        <div className="overflow-x-auto px-4 pb-16">
+        {/* Interactive Three.js WebGL Glyph Field + ASCII Art Overlay */}
+        <div className="relative overflow-hidden px-4 pb-12">
+          <ThreeFooterGlyphs theme={theme} />
           <pre
             aria-hidden="true"
-            className="mx-auto w-fit select-none font-mono text-[8px] leading-[1.25] tracking-normal text-[var(--p-muted)]/60 sm:text-[11px]"
+            className="pointer-events-none absolute inset-0 m-auto flex w-fit select-none items-center justify-center font-mono text-[7.5px] leading-[1.25] tracking-normal text-[var(--p-muted)]/55 sm:text-[10.5px]"
           >
             {ASCII_ART}
           </pre>

@@ -400,9 +400,9 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                     return (
                       <div
                         key={hl.title}
-                        className="rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4"
+                        className="group/hl rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4 transition-transform duration-300 hover:-translate-y-1"
                       >
-                        <Icon className="h-5 w-5 text-[var(--p-fg)]" />
+                        <Icon className="h-5 w-5 text-[var(--p-fg)] transition-transform duration-300 group-hover/hl:-rotate-6 group-hover/hl:scale-110" />
                         <h4 className="mt-3 text-[16px] font-medium leading-[1.4] text-[var(--p-fg)]">
                           {hl.title}
                         </h4>
@@ -503,12 +503,26 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                 className="pointer-events-none absolute inset-0 translate-y-1.5 rotate-[2.5deg] rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] opacity-70"
               />
 
-              {/* Active 3D Flippable Card */}
+              {/* Active 3D Flippable + Drag-to-Throw Swipeable Card */}
               <motion.div
+                key={deckCard.id}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.45}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -90 || info.velocity.x < -350) {
+                    setFlipped(false);
+                    setDeckIdx((i) => (i + 1) % filtered.length);
+                  } else if (info.offset.x > 90 || info.velocity.x > 350) {
+                    setFlipped(false);
+                    setDeckIdx((i) => (i - 1 + filtered.length) % filtered.length);
+                  }
+                }}
+                whileDrag={{ scale: 0.98, rotateZ: -3 }}
                 onClick={() => setFlipped((f) => !f)}
                 animate={{ rotateY: flipped ? 180 : 0 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="preserve-3d relative h-full w-full cursor-pointer"
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="preserve-3d relative h-full w-full cursor-grab active:cursor-grabbing"
               >
                 {/* FRONT FACE */}
                 <div className="backface-hidden absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 shadow-2xl">

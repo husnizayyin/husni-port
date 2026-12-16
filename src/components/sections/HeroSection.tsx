@@ -1,10 +1,26 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, CloudRain, Snowflake, Sparkles, Sun } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeProvider';
+import {
+  HeroWeatherThree,
+  type WeatherScene,
+} from '@/components/three/HeroWeatherThree';
 import { cn } from '@/lib/utils';
+
+const WEATHER_ORDER: WeatherScene[] = ['aurora', 'rain', 'snow', 'godrays'];
+
+const WEATHER_META: Record<
+  WeatherScene,
+  { label: string; Icon: React.ComponentType<{ className?: string }> }
+> = {
+  aurora: { label: 'Aurora', Icon: Sparkles },
+  rain: { label: 'Rain', Icon: CloudRain },
+  snow: { label: 'Snow', Icon: Snowflake },
+  godrays: { label: 'God Rays', Icon: Sun },
+};
 
 const ROTATING_ROLES = [
   'Senior Full-Stack Engineer',
@@ -30,9 +46,9 @@ const HERO_ACCORDION = [
 
 export function HeroSection() {
   const { theme } = useTheme();
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
 
+  const [weatherIdx, setWeatherIdx] = useState(0);
   const [roleIdx, setRoleIdx] = useState(0);
   const [openAcc, setOpenAcc] = useState<number>(0);
   const [eyeOffset, setEyeOffset] = useState({ x: 0, y: 0 });
@@ -43,6 +59,13 @@ export function HeroSection() {
   const holdRafRef = useRef<number | null>(null);
   const holdStartRef = useRef<number>(0);
 
+  const currentWeather = WEATHER_ORDER[weatherIdx];
+  const WeatherIcon = WEATHER_META[currentWeather].Icon;
+
+  const cycleWeather = () => {
+    setWeatherIdx((prev) => (prev + 1) % WEATHER_ORDER.length);
+  };
+
   // Rotating vapor-in role title
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -51,7 +74,7 @@ export function HeroSection() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Cursor-tracking eyes for center vector portrait
+  // Cursor-tracking parallax for center avatar
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
       if (!portraitRef.current) return;
@@ -71,71 +94,6 @@ export function HeroSection() {
     return () => window.removeEventListener('mousemove', onMove);
   }, []);
 
-  // Multi-layered Weather Canvas (Rain in Dark Mode, Gentle Snow/Particles in Light Mode)
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let raf = 0;
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener('resize', resize);
-
-    const count = theme === 'dark' ? 85 : 42;
-    const drops = Array.from({ length: count }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      len: theme === 'dark' ? 12 + Math.random() * 18 : 2 + Math.random() * 2.5,
-      speed: theme === 'dark' ? 9 + Math.random() * 7 : 0.6 + Math.random() * 1.1,
-      drift: theme === 'dark' ? -1.4 : (Math.random() - 0.5) * 0.6,
-      alpha: theme === 'dark' ? 0.08 + Math.random() * 0.16 : 0.18 + Math.random() * 0.25,
-    }));
-
-    const render = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      for (const d of drops) {
-        if (theme === 'dark') {
-          // Falling rain streaks
-          ctx.strokeStyle = `rgba(250, 250, 250, ${d.alpha})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(d.x, d.y);
-          ctx.lineTo(d.x + d.drift * 2, d.y + d.len);
-          ctx.stroke();
-        } else {
-          // Gentle snow / ambient sky particles in light mode
-          ctx.fillStyle = `rgba(115, 115, 115, ${d.alpha})`;
-          ctx.beginPath();
-          ctx.arc(d.x, d.y, d.len, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        d.x += d.drift;
-        d.y += d.speed;
-        if (d.y > canvas.height + 20) {
-          d.y = -20;
-          d.x = Math.random() * canvas.width;
-        }
-        if (d.x < -20) d.x = canvas.width + 20;
-        if (d.x > canvas.width + 20) d.x = -20;
-      }
-
-      raf = requestAnimationFrame(render);
-    };
-
-    raf = requestAnimationFrame(render);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
-    };
-  }, [theme]);
-
   // Press-and-hold liquid fill handler
   const startHold = () => {
     setHolding(true);
@@ -148,8 +106,7 @@ export function HeroSection() {
       if (pct >= 100) {
         setHolding(false);
         setFillPct(0);
-        const aboutEl = document.getElementById('about');
-        aboutEl?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
         return;
       }
       holdRafRef.current = requestAnimationFrame(tick);
@@ -171,28 +128,13 @@ export function HeroSection() {
     <section
       id="home"
       aria-label="Hero Introduction"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) cycleWeather();
+      }}
       className="relative flex min-h-svh w-full items-center overflow-hidden bg-[var(--p-bg)] pt-28 pb-16"
     >
-      {/* Background Weather Canvas */}
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full"
-      />
-
-      {/* Light Mode Breathing Sun & Drifting Cloud Atmosphere */}
-      {theme === 'light' && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div
-            className="animate-sun-breathe absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full blur-3xl"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(253, 224, 71, 0.35) 0%, rgba(255,255,255,0) 70%)',
-            }}
-          />
-          <div className="animate-cloud-drift absolute top-[18%] h-24 w-72 rounded-full bg-black/[0.03] blur-2xl" />
-        </div>
-      )}
+      {/* 4-Mode Three.js + Interactive Physics Weather Background */}
+      <HeroWeatherThree scene={currentWeather} theme={theme} />
 
       {/* 3-Column Hero Grid */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10">
@@ -305,6 +247,19 @@ export function HeroSection() {
           })}
         </div>
       </div>
+
+      {/* Subtle Bottom-Center Weather Mode Switcher Pill */}
+      <button
+        type="button"
+        onClick={cycleWeather}
+        className="ui-glass absolute bottom-6 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] tracking-normal text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+        title="Click to switch Hero atmosphere"
+      >
+        <WeatherIcon className="h-3.5 w-3.5 text-[#adfa1d]" />
+        <span>{WEATHER_META[currentWeather].label}</span>
+        <span className="opacity-40">·</span>
+        <span className="opacity-70">Switch sky</span>
+      </button>
     </section>
   );
 }
