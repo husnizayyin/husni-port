@@ -218,10 +218,10 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
 
           <div className="mt-6 grid max-w-3xl grid-cols-1 gap-4 text-[15px] leading-[1.65] text-[var(--p-muted)] sm:grid-cols-2">
             <p>
-              Over the past 5+ years, I&apos;ve bridged product design sensibilities with full-stack engineering rigor—shipping 15+ live systems from custom Shopify apps (Cartivern) and Payload CMS v3 portals to retail POS and mining HRIS.
+              Full-stack engineer with a product designer&apos;s eye. Over 5+ years, I&apos;ve shipped 15+ production systems, from custom Shopify apps and Payload CMS portals to retail POS and HRIS.
             </p>
             <p>
-              Currently building remote platforms at Archangel Digital Studios (Singapore) while writing deep-dive engineering notes on Next.js scalability, Cloudflare Zero Trust, and mobile architecture.
+              Currently building digital platforms remotely at Archangel Digital Studios in Singapore. Outside of client work, I write engineering notes on what I build and learn in production.
             </p>
           </div>
 

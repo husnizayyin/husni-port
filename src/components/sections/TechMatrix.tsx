@@ -26,7 +26,7 @@ export function TechMatrix({ techStack }: { techStack: CmsTechItem[] }) {
               My Stack
             </p>
             <h2 className="mt-2 text-[32px] font-medium leading-[42px] tracking-[-0.04em] text-[var(--p-fg)]">
-              Tools &amp; 3D engineering constellation
+              Tools &amp; 
             </h2>
           </div>
           <span className="font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
