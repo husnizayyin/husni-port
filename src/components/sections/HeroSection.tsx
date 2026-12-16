@@ -244,137 +244,24 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* CENTER COLUMN: Cursor-Tracking Monochrome Vector Portrait */}
+        {/* CENTER COLUMN: Custom Animated Blinking Avatar with Subtle Cursor Parallax */}
         <div
           ref={portraitRef}
           className="mx-auto flex items-center justify-center"
         >
-          <div className="relative flex h-[280px] w-[240px] items-center justify-center sm:h-[320px] sm:w-[270px]">
-            <svg
-              viewBox="0 0 260 310"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-full w-full text-[var(--p-fg)]"
-              role="img"
-              aria-label="Stylized cursor-tracking portrait of Husni"
-            >
-              {/* Soft ambient backdrop aura */}
-              <circle
-                cx="130"
-                cy="155"
-                r="116"
-                stroke="currentColor"
-                strokeOpacity="0.08"
-                strokeWidth="1"
-                strokeDasharray="4 4"
-              />
-              {/* Shoulders / Hoodie */}
-              <path
-                d="M44 290 C50 236, 84 214, 130 214 C176 214, 210 236, 216 290"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-              <path
-                d="M96 220 C108 242, 152 242, 164 220"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              {/* Neck */}
-              <path
-                d="M112 192 L112 216 M148 192 L148 216"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              {/* Head contour */}
-              <path
-                d="M78 122 C78 72, 182 72, 182 122 C182 168, 160 200, 130 200 C100 200, 78 168, 78 122 Z"
-                fill="var(--p-bg)"
-                stroke="currentColor"
-                strokeWidth="2.4"
-              />
-              {/* Hairline & stylized hair */}
-              <path
-                d="M76 118 C72 80, 98 54, 132 54 C166 54, 190 78, 184 118 C174 96, 154 88, 130 88 C104 88, 86 98, 76 118 Z"
-                fill="currentColor"
-              />
-              {/* Ears */}
-              <path
-                d="M77 128 C68 128, 68 150, 79 152"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M183 128 C192 128, 192 150, 181 152"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              {/* Eyebrows */}
-              <path
-                d="M96 122 Q108 117 119 121"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M141 121 Q152 117 164 122"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              {/* Minimalist Frames / Eye Sockets */}
-              <rect
-                x="93"
-                y="128"
-                width="30"
-                height="22"
-                rx="11"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeOpacity="0.85"
-              />
-              <rect
-                x="137"
-                y="128"
-                width="30"
-                height="22"
-                rx="11"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeOpacity="0.85"
-              />
-              <path d="M123 138 L137 138" stroke="currentColor" strokeWidth="1.8" />
-              {/* Cursor-Tracking Pupils */}
-              <g
-                style={{
-                  transform: `translate(${eyeOffset.x}px, ${eyeOffset.y}px)`,
-                  transition: 'transform 80ms linear',
-                }}
-              >
-                <circle cx="108" cy="139" r="4.2" fill="currentColor" />
-                <circle cx="152" cy="139" r="4.2" fill="currentColor" />
-                <circle cx="109.5" cy="137.5" r="1.2" fill="var(--p-bg)" />
-                <circle cx="153.5" cy="137.5" r="1.2" fill="var(--p-bg)" />
-              </g>
-              {/* Nose & Calm Smile */}
-              <path
-                d="M130 144 L127 160 L134 162"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M116 174 Q130 183 144 174"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-            </svg>
+          <div
+            className="relative flex h-[280px] w-[280px] items-center justify-center sm:h-[340px] sm:w-[340px]"
+            style={{
+              transform: `translate3d(${eyeOffset.x * 1.1}px, ${eyeOffset.y * 1.1}px, 0)`,
+              transition: 'transform 120ms ease-out',
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/poulo/avatar_husni_blink.svg"
+              alt="Husni Zayyin Ansori animated avatar"
+              className="h-full w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.35)]"
+            />
           </div>
         </div>
 
