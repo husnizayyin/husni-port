@@ -2,92 +2,102 @@
 
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { RotateCcw } from 'lucide-react';
-import { useTheme } from '@/context/ThemeProvider';
+import { CheckCircle2, RefreshCw, RotateCcw } from 'lucide-react';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
-import { ThreeDigitSphere } from '@/components/three/ThreeDigitSphere';
 
 const FISHEYE_LOGOS = [
   {
     name: 'HS Budiman',
     logo: '/logos/budiman.png',
-    size: 'h-16 w-16 p-2.5 opacity-60',
     bg: 'bg-white',
   },
   {
     name: 'Delish SG',
     logo: '/logos/delish.png',
-    size: 'h-[72px] w-[72px] p-3 opacity-75',
     bg: 'bg-white',
   },
   {
     name: 'Sinar Terang Mandiri',
     logo: '/logos/stm.jpg',
-    size: 'h-[82px] w-[82px] p-2 opacity-90',
     bg: 'bg-white',
   },
   {
     name: 'Archangel Digital SG',
     logo: '/logos/archangel.png',
-    size: 'h-24 w-24 p-3 opacity-100 ring-2 ring-[var(--p-fg)]/20',
     bg: 'bg-white',
   },
   {
     name: 'Anyar Group',
     logo: '/logos/anyar.svg',
-    size: 'h-[82px] w-[82px] p-3 opacity-90',
     bg: 'bg-white',
   },
   {
     name: 'Cartivern',
     logo: '/logos/cartivern.png',
-    size: 'h-[72px] w-[72px] p-2.5 opacity-75',
     bg: 'bg-white',
   },
   {
     name: 'ParentGuide SG',
     logo: '/logos/parentguide.png',
-    size: 'h-16 w-16 p-2.5 opacity-60',
     bg: 'bg-white',
   },
 ] as const;
 
-function ReplayHeader({
-  title,
-  onReplay,
-}: {
-  title: string;
-  onReplay: () => void;
-}) {
-  return (
-    <div className="mb-3 flex items-center justify-between">
-      <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
-        {title}
-      </span>
-      <button
-        type="button"
-        onClick={onReplay}
-        aria-label={`Replay ${title}`}
-        className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--p-border)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
-      >
-        <RotateCcw className="h-3 w-3" />
-      </button>
-    </div>
-  );
-}
+const CARTIVERN_SLOTS = [
+  { time: '11:00 – 12:00', booked: 4, limit: 10 },
+  { time: '14:00 – 14:30', booked: 7, limit: 10 },
+  { time: '17:00 – 18:00', booked: 10, limit: 10 },
+] as const;
+
+const BRANCH_SYNC_DATA = [
+  {
+    id: 'hq',
+    label: 'Retail HQ',
+    system: 'Daily Enterprise ERP',
+    records: '428 staff shifts',
+    db: 'MS SQL Server',
+    latency: '24ms',
+  },
+  {
+    id: 'bandung',
+    label: 'Store Bandung',
+    system: 'Triwarna & RKM Apps',
+    records: '1,240 loyalty syncs',
+    db: 'Laravel API · MySQL',
+    latency: '31ms',
+  },
+  {
+    id: 'mining',
+    label: 'Mining Site A',
+    system: 'Biometric HRIS & Payroll',
+    records: '312 face check-ins',
+    db: 'PostgreSQL',
+    latency: '19ms',
+  },
+] as const;
+
+const ISR_STEPS = [
+  { step: 'Payload CMS hook fires on publish', metric: '12ms' },
+  { step: 'Next.js on-demand ISR revalidates route', metric: '38ms' },
+  { step: 'Cloudflare edge serves fresh HTML', metric: '19ms TTFB' },
+] as const;
 
 export function EditorialStatement() {
-  const { theme } = useTheme();
   const [centerIdx, setCenterIdx] = useState(3);
   const dragStartX = useRef<number | null>(null);
-  const [receiptKey, setReceiptKey] = useState(0);
-  const [gaugeKey, setGaugeKey] = useState(0);
-  const [vaultKey, setVaultKey] = useState(0);
-  const [lineKey, setLineKey] = useState(0);
-  const [candleKey, setCandleKey] = useState(0);
-  const [laneKey, setLaneKey] = useState(0);
+
+  // Card 1: Cartivern interactive cart picker
   const [slotMode, setSlotMode] = useState<'pickup' | 'delivery'>('pickup');
-  const [slotTime, setSlotTime] = useState('14:00 – 14:30');
+  const [slotTime, setSlotTime] = useState<string>('14:00 – 14:30');
+
+  // Card 2: Cartivern order fulfillment record
+  const [slipKey, setSlipKey] = useState(0);
+
+  // Card 3: Next.js + Payload ISR revalidation flow
+  const [isrRunKey, setIsrRunKey] = useState(0);
+
+  // Card 4: Multi-branch ERP & HRIS sync
+  const [branchIdx, setBranchIdx] = useState(0);
 
   const handleDragStart = (e: React.PointerEvent) => {
     dragStartX.current = e.clientX;
@@ -104,18 +114,23 @@ export function EditorialStatement() {
     }
   };
 
+  const selectedSlot =
+    CARTIVERN_SLOTS.find((s) => s.time === slotTime) ?? CARTIVERN_SLOTS[1];
+  const generatedTag = `${slotMode}-2026-12-19-${slotTime.slice(0, 5).replace(':', '')}`;
+  const activeBranch = BRANCH_SYNC_DATA[branchIdx] ?? BRANCH_SYNC_DATA[0];
+
   return (
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
       <SectionDividerTicks />
 
-      {/* SECTION 2: 3D DRAGGABLE CYLINDER LOGO CAROUSEL ("Led impactful initiatives at") */}
+      {/* SECTION 2: 3D DRAGGABLE LOGO CAROUSEL */}
       <section
-        aria-label="Companies and initiatives"
+        aria-label="Companies and products"
         className="px-6 py-16 sm:px-10 sm:py-20"
       >
         <div className="flex flex-col items-center">
           <h2 className="text-center text-[16px] font-medium text-[var(--p-muted)]">
-            Led impactful initiatives at
+            Companies and products I&apos;ve built for
           </h2>
           <span className="mt-1 font-mono text-[10.5px] tracking-normal text-[var(--p-muted)]/60">
             DRAG OR CLICK TO ROTATE
@@ -158,7 +173,7 @@ export function EditorialStatement() {
                 >
                   <div
                     className={`flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-[var(--p-border)] p-3 shadow-md transition-all duration-300 ${item.bg} ${
-                      abs === 0 ? 'ring-2 ring-[#adfa1d]/60' : ''
+                      abs === 0 ? 'ring-2 ring-[var(--p-fg)]/25 dark:ring-[#adfa1d]/60' : ''
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -184,219 +199,253 @@ export function EditorialStatement() {
 
       <SectionDividerTicks />
 
-      {/* SECTION 3: EDITORIAL STATEMENT + INTERACTIVE 7-COMPONENT BENTO GALLERY */}
+      {/* SECTION 3: PRODUCTION SYSTEM SNAPSHOTS (4 FOCUSED, REAL INTERACTIVE DEMOS) */}
       <section
-        aria-label="Interactive Component Gallery"
+        aria-label="Production system snapshots"
         className="px-6 py-20 sm:px-10 sm:py-24"
       >
-        <h2 className="max-w-4xl text-[clamp(30px,4vw,48px)] font-medium leading-[1.18] tracking-[-0.04em] text-[var(--p-fg)]">
-          Engineered systems and components directly rooted in real operations—from consumer storefronts to internal ERP.
-        </h2>
+        <div className="max-w-3xl">
+          <h2 className="text-[clamp(28px,3.6vw,44px)] font-medium leading-[1.18] tracking-[-0.04em] text-[var(--p-fg)]">
+            Production systems I build, from storefront widgets to internal operations.
+          </h2>
+          <p className="mt-3 text-[15.5px] leading-[1.6] text-[var(--p-muted)]">
+            Interactive snapshots of real modules I&apos;ve shipped across Shopify apps, web platforms, mobile retail apps, and enterprise HRIS.
+          </p>
+        </div>
 
-        {/* Internally Scrollable Bento Showcase Box */}
-        <div className="ui-scroll mt-10 max-h-[780px] overflow-y-auto rounded-2xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4 pb-6 sm:p-6 sm:pb-8">
-          {/* ROW 1: 3 Columns (Receipt Printer, Liquid Gauge, OTP Vault) */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {/* 1. Cartivern Thermal Receipt Printer */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4">
-              <ReplayHeader
-                title="Prep Receipt Printer"
-                onReplay={() => setReceiptKey((k) => k + 1)}
-              />
-              <div className="flex h-[170px] items-start justify-center overflow-hidden rounded-xl bg-[var(--p-card-deep)] p-3">
-                <motion.div
-                  key={receiptKey}
-                  initial={{ y: -90, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full max-w-[190px] rounded-md border border-dashed border-[var(--p-border)] bg-[var(--p-card)] p-3 font-mono text-[10px] leading-[1.5] tracking-normal text-[var(--p-fg)] shadow-md"
-                >
-                  <div className="flex justify-between font-medium">
-                    <span>CARTIVERN #1042</span>
-                    <span className="text-[#adfa1d]">PAID</span>
-                  </div>
-                  <div className="my-1.5 border-t border-dashed border-[var(--p-border)]" />
-                  <div className="text-[var(--p-muted)]">Method: Store Pickup</div>
-                  <div className="text-[var(--p-muted)]">Slot: Sat 14:00–14:30</div>
-                  <div className="text-[var(--p-muted)]">Zone: SG-238801</div>
-                  <div className="mt-1.5 border-t border-dashed border-[var(--p-border)] pt-1 text-right font-medium">
-                    STATUS: READY
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-
-            {/* 2. Liquid Capacity Gauge */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4">
-              <ReplayHeader
-                title="Slot Capacity Gauge"
-                onReplay={() => setGaugeKey((k) => k + 1)}
-              />
-              <div className="flex h-[170px] items-center justify-center rounded-xl bg-[var(--p-card-deep)]">
-                <div className="relative flex h-[126px] w-[126px] items-center justify-center overflow-hidden rounded-full border border-[var(--p-border)] bg-[var(--p-card)]">
-                  <motion.div
-                    key={gaugeKey}
-                    initial={{ height: '24%' }}
-                    animate={{ height: '78%' }}
-                    transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-x-0 bottom-0 bg-[#18405f]/85"
-                  />
-                  <div className="relative z-10 text-center">
-                    <div className="text-[24px] font-semibold leading-none text-white">
-                      78%
-                    </div>
-                    <div className="mt-1 font-mono text-[9.5px] tracking-normal text-white/75">
-                      SLOTS FILLED
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 3. Three.js 3D Digit Sphere Vault */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4">
-              <ReplayHeader
-                title="3D Zero-Trust Vault"
-                onReplay={() => setVaultKey((k) => k + 1)}
-              />
-              <div className="relative overflow-hidden rounded-xl bg-[var(--p-card-deep)]">
-                <ThreeDigitSphere spinBoost={vaultKey} theme={theme} />
-                <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9.5px] tracking-normal text-[#adfa1d]">
-                  THREE.JS · EDGE VAULT
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* ROW 2: 2 Columns (ISR Latency Line Chart & Throughput Candlestick Chart) */}
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {/* 4. Line Forecast Chart */}
-            <div className="rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4">
-              <ReplayHeader
-                title="Next.js + Payload ISR Latency"
-                onReplay={() => setLineKey((k) => k + 1)}
-              />
-              <div className="flex h-[150px] items-end rounded-xl bg-[var(--p-card-deep)] p-4">
-                <svg viewBox="0 0 320 100" className="h-full w-full overflow-visible">
-                  <motion.path
-                    key={lineKey}
-                    d="M 0 82 Q 45 72, 80 58 T 160 44 T 240 28 T 320 14"
-                    fill="none"
-                    stroke="#adfa1d"
-                    strokeWidth="2.2"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                  <circle cx="320" cy="14" r="4" fill="#adfa1d" />
-                </svg>
-              </div>
-            </div>
-
-            {/* 5. Candlestick / Throughput Chart */}
-            <div className="rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4">
-              <ReplayHeader
-                title="Daily Deployment Throughput"
-                onReplay={() => setCandleKey((k) => k + 1)}
-              />
-              <div className="flex h-[150px] items-end justify-between gap-2 rounded-xl bg-[var(--p-card-deep)] px-5 py-4">
-                {[38, 62, 48, 84, 70, 92, 65, 88, 76, 96].map((h, i) => (
-                  <motion.div
-                    key={`${candleKey}-${i}`}
-                    initial={{ scaleY: 0 }}
-                    animate={{ scaleY: 1 }}
-                    transition={{ duration: 0.55, delay: i * 0.05 }}
-                    style={{ height: `${h}%`, transformOrigin: 'bottom' }}
-                    className={`w-full rounded-sm ${
-                      i % 3 === 0 ? 'bg-[#adfa1d]' : 'bg-[var(--p-fg)]/25'
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* ROW 3: 2 Columns (Deploy Agent Lanes + Live Cartivern Slot Picker Mini) */}
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {/* 6. Deploy Agent Lanes */}
-            <div className="rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4">
-              <ReplayHeader
-                title="Production Deploy Lanes"
-                onReplay={() => setLaneKey((k) => k + 1)}
-              />
-              <div className="space-y-2.5 rounded-xl bg-[var(--p-card-deep)] p-4">
-                {[
-                  { label: 'Next.js Edge Build', pct: '100%' },
-                  { label: 'PostgreSQL Pool Sync', pct: '92%' },
-                  { label: 'Cloudflare R2 Media', pct: '86%' },
-                ].map((lane, i) => (
-                  <div key={`${laneKey}-${lane.label}`}>
-                    <div className="mb-1 flex justify-between font-mono text-[10.5px] tracking-normal text-[var(--p-muted)]">
-                      <span>{lane.label}</span>
-                      <span className="text-[var(--p-fg)]">{lane.pct}</span>
-                    </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--p-surface)]">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: lane.pct }}
-                        transition={{ duration: 0.9, delay: i * 0.12 }}
-                        className="h-full rounded-full bg-[var(--p-fg)]"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* 7. Live Interactive Cartivern Slot Picker Mini */}
-            <div className="rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4">
-              <div className="mb-3 flex items-center justify-between">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {/* 1. Cartivern Interactive Cart Date & Time Picker */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5">
+            <div>
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
-                  Cartivern Cart Widget (Live)
+                  Cartivern · Cart Widget
                 </span>
-                <span className="rounded-full bg-[#adfa1d]/15 px-2 py-0.5 font-mono text-[10px] tracking-normal text-[#adfa1d]">
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-normal text-emerald-700 dark:border-[#adfa1d]/30 dark:bg-[#adfa1d]/10 dark:text-[#adfa1d]">
                   SHOPIFY OS 2.0
                 </span>
               </div>
-              <div className="rounded-xl bg-[var(--p-card-deep)] p-4">
-                <div className="grid grid-cols-2 gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] p-1 text-[12px]">
+
+              <div className="mt-4 rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4">
+                <div className="grid grid-cols-2 gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] p-1 text-[12.5px]">
                   {(['pickup', 'delivery'] as const).map((mode) => (
                     <button
                       key={mode}
                       type="button"
                       onClick={() => setSlotMode(mode)}
-                      className={`rounded-full py-1.5 font-medium capitalize transition-colors ${
+                      className={`rounded-full py-1.5 font-medium transition-colors ${
                         slotMode === mode
                           ? 'bg-[var(--p-fg)] text-[var(--p-bg)]'
-                          : 'text-[var(--p-muted)]'
+                          : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
                       }`}
                     >
                       {mode === 'pickup' ? 'Store Pickup' : 'Local Delivery'}
                     </button>
                   ))}
                 </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {['11:00 – 12:00', '14:00 – 14:30', '17:00 – 18:00'].map((t) => (
+
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {CARTIVERN_SLOTS.map((slot) => {
+                    const isFull = slot.booked >= slot.limit;
+                    const isSelected = slotTime === slot.time;
+                    return (
+                      <button
+                        key={slot.time}
+                        type="button"
+                        disabled={isFull}
+                        onClick={() => setSlotTime(slot.time)}
+                        className={`rounded-full border px-3 py-1 font-mono text-[11px] tracking-normal transition-colors ${
+                          isFull
+                            ? 'cursor-not-allowed border-[var(--p-border)] bg-[var(--p-surface)] text-[var(--p-muted)]/50 line-through'
+                            : isSelected
+                              ? 'border-emerald-600 bg-emerald-50 font-medium text-emerald-800 dark:border-[#adfa1d] dark:bg-[#adfa1d]/15 dark:text-[#adfa1d]'
+                              : 'border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+                        }`}
+                      >
+                        {slot.time} {isFull ? '· Full' : ''}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--p-border)] pt-3 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
+                  <span>
+                    Capacity:{' '}
+                    <strong className="font-medium text-[var(--p-fg)]">
+                      {selectedSlot.booked}/{selectedSlot.limit} orders
+                    </strong>
+                  </span>
+                  <span className="rounded bg-[var(--p-card)] px-2 py-0.5 text-[10.5px] text-[var(--p-fg)]">
+                    tag: {generatedTag}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-4 text-[13.5px] leading-[1.55] text-[var(--p-muted)]">
+              Shoppers select a valid pickup or delivery window in the cart while slot limits block overbooking automatically.
+            </p>
+          </div>
+
+          {/* 2. Cartivern Scheduled Order Fulfillment Slip */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
+                  Cartivern · Fulfillment Record
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSlipKey((k) => k + 1)}
+                  aria-label="Replay order slip preview"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--p-border)] px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Replay</span>
+                </button>
+              </div>
+
+              <div className="mt-4 flex min-h-[158px] items-center justify-center overflow-hidden rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4">
+                <motion.div
+                  key={`${slipKey}-${slotMode}-${slotTime}`}
+                  initial={{ y: -20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full max-w-[300px] rounded-lg border border-dashed border-[var(--p-border)] bg-[var(--p-card)] p-3.5 font-mono text-[11px] leading-[1.6] tracking-normal text-[var(--p-fg)] shadow-sm"
+                >
+                  <div className="flex items-center justify-between font-medium">
+                    <span>ORDER #1042</span>
+                    <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-[#adfa1d]/15 dark:text-[#adfa1d]">
+                      SCHEDULED
+                    </span>
+                  </div>
+                  <div className="my-2 border-t border-dashed border-[var(--p-border)]" />
+                  <div className="flex justify-between text-[var(--p-muted)]">
+                    <span>Method</span>
+                    <span className="text-[var(--p-fg)]">
+                      {slotMode === 'pickup' ? 'Store Pickup' : 'Local Delivery'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-[var(--p-muted)]">
+                    <span>Window</span>
+                    <span className="text-[var(--p-fg)]">Sat 19 Dec · {slotTime}</span>
+                  </div>
+                  <div className="flex justify-between text-[var(--p-muted)]">
+                    <span>Postal Zone</span>
+                    <span className="text-[var(--p-fg)]">238801 (Valid)</span>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+
+            <p className="mt-4 text-[13.5px] leading-[1.55] text-[var(--p-muted)]">
+              Selected dates, time slots, and zones attach directly to Shopify orders for packing lists and CSV exports.
+            </p>
+          </div>
+
+          {/* 3. Next.js + Payload CMS v3 On-Demand ISR Flow */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
+                  Next.js + Payload CMS · ISR Pipeline
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsrRunKey((k) => k + 1)}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--p-border)] px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  <span>Simulate publish</span>
+                </button>
+              </div>
+
+              <div className="mt-4 space-y-2.5 rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4">
+                {ISR_STEPS.map((item, idx) => (
+                  <motion.div
+                    key={`${isrRunKey}-${item.step}`}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35, delay: idx * 0.14 }}
+                    className="flex items-center justify-between gap-3 rounded-lg border border-[var(--p-border)] bg-[var(--p-card)] px-3 py-2 text-[12px]"
+                  >
+                    <div className="flex items-center gap-2 text-[var(--p-fg)]">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-[#adfa1d]" />
+                      <span>{item.step}</span>
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] text-[var(--p-muted)]">
+                      {item.metric}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-4 text-[13.5px] leading-[1.55] text-[var(--p-muted)]">
+              Powers production media and community portals in Singapore with instant editor updates and low edge latency.
+            </p>
+          </div>
+
+          {/* 4. Multi-Branch Retail ERP & HRIS Sync */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
+                  Mobile ERP &amp; HRIS · Live Sync
+                </span>
+                <span className="rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-2.5 py-0.5 font-mono text-[10px] tracking-normal text-[var(--p-muted)]">
+                  FLUTTER · LARAVEL
+                </span>
+              </div>
+
+              <div className="mt-4 rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {BRANCH_SYNC_DATA.map((branch, idx) => (
                     <button
-                      key={t}
+                      key={branch.id}
                       type="button"
-                      onClick={() => setSlotTime(t)}
-                      className={`rounded-full border px-3 py-1 font-mono text-[11px] tracking-normal transition-colors ${
-                        slotTime === t
-                          ? 'border-[#adfa1d] bg-[#adfa1d]/15 text-[#adfa1d]'
-                          : 'border-[var(--p-border)] text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+                      onClick={() => setBranchIdx(idx)}
+                      className={`rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
+                        branchIdx === idx
+                          ? 'border-[var(--p-fg)] bg-[var(--p-fg)] text-[var(--p-bg)]'
+                          : 'border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] hover:text-[var(--p-fg)]'
                       }`}
                     >
-                      {t}
+                      {branch.label}
                     </button>
                   ))}
                 </div>
-                <p className="mt-3 font-mono text-[10.5px] tracking-normal text-[var(--p-muted)]">
-                  Selected: <span className="text-[var(--p-fg)]">{slotMode}</span> ·{' '}
-                  <span className="text-[#adfa1d]">{slotTime}</span>
-                </p>
+
+                <div className="mt-3.5 grid grid-cols-2 gap-2.5 rounded-lg border border-[var(--p-border)] bg-[var(--p-card)] p-3 font-mono text-[11px]">
+                  <div>
+                    <div className="text-[10px] uppercase text-[var(--p-muted)]">System</div>
+                    <div className="mt-0.5 font-sans text-[12.5px] font-medium text-[var(--p-fg)]">
+                      {activeBranch.system}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase text-[var(--p-muted)]">Synced Batch</div>
+                    <div className="mt-0.5 font-sans text-[12.5px] font-medium text-[var(--p-fg)]">
+                      {activeBranch.records}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase text-[var(--p-muted)]">Backend</div>
+                    <div className="mt-0.5 text-[var(--p-fg)]">{activeBranch.db}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase text-[var(--p-muted)]">API Status</div>
+                    <div className="mt-0.5 font-medium text-emerald-700 dark:text-[#adfa1d]">
+                      200 OK · {activeBranch.latency}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
+
+            <p className="mt-4 text-[13.5px] leading-[1.55] text-[var(--p-muted)]">
+              Connects Flutter and React Native field apps to centralized retail POS, biometric attendance, and payroll systems.
+            </p>
           </div>
         </div>
       </section>

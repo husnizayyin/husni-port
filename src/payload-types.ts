@@ -351,6 +351,21 @@ export interface CaseStudy {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Primary cover banner shown in the Works showcase and preview cards.
+   */
+  coverImage?: (number | null) | Media;
+  /**
+   * Additional product screens or design frames displayed in the showcase switcher.
+   */
+  gallery?:
+    | {
+        media: number | Media;
+        label: string;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   tags?:
     | {
         tag: string;
@@ -768,6 +783,15 @@ export interface CaseStudiesSelect<T extends boolean = true> {
         detail?: T;
         url?: T;
         linkType?: T;
+        id?: T;
+      };
+  coverImage?: T;
+  gallery?:
+    | T
+    | {
+        media?: T;
+        label?: T;
+        caption?: T;
         id?: T;
       };
   tags?:

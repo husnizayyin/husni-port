@@ -12,7 +12,6 @@ import {
   Globe,
   Layers,
   LayoutGrid,
-  Loader2,
   Repeat2,
   ShieldCheck,
   Smartphone,
@@ -33,12 +32,12 @@ interface ShowcaseProject {
   client: string;
   year: string;
   role: string;
-  category: 'Next.js & CMS' | 'Shopify & F&B' | 'Mobile Apps' | 'Enterprise ERP';
+  category: 'Next.js & CMS' | 'Shopify App' | 'Mobile Apps' | 'Enterprise ERP';
   tags: string[];
   summary: string;
   impact: string;
-  promptText: string;
   previewImage: string;
+  gallery?: { url: string; label: string; caption?: string; alt?: string }[];
   href: string;
   isExternal?: boolean;
   highlights: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string }[];
@@ -46,8 +45,8 @@ interface ShowcaseProject {
 
 const EXPERIMENTS = [
   {
-    title: 'Cartivern — Delivery & Pickup',
-    desc: 'Shopify OS 2.0 date & time-slot scheduling engine with per-product lead times, slot capacity throttling, postal zones, and printable kitchen prep sheets.',
+    title: 'Cartivern: Pickup & Delivery',
+    desc: 'Shopify pickup and local delivery scheduling app with configurable time slots, lead times, capacity limits, postal zones, and order exports.',
     image: '/studio/exp-cartivern.jpg',
     href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
     isExternal: false,
@@ -99,23 +98,22 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
   const flagship: ShowcaseProject = {
     id: 'cartivern-flagship',
     index: '01',
-    title: 'Cartivern — Easy Delivery & Pickup',
+    title: 'Cartivern: Pickup & Delivery',
     client: 'Shopify App Store',
     year: '2026',
-    role: 'Creator & Lead Full-Stack Engineer',
-    category: 'Shopify & F&B',
+    role: 'Creator & Full-Stack Engineer',
+    category: 'Shopify App',
     tags: ['#ShopifyOS2', '#Remix', '#TypeScript', '#Prisma'],
     summary:
-      'End-to-end Shopify app combining Online Store 2.0 Theme App Extensions, Checkout UI validation, real-time slot capacity throttling, and kitchen prep sheets.',
-    impact: 'Zero overbooked delivery windows & automated fulfillment tagging.',
-    promptText: 'Validate Sat 19 Dec · 14:00–14:30 pickup slot capacity & postal zone...',
+      'A Shopify app for managing local delivery and store pickup across any retail business. Customers choose a date and time slot in the cart, backed by per-location schedules, lead times, and order limits.',
+    impact: 'Enforced slot limits & automated order tagging',
     previewImage: '/articles/cartivern/screen-dashboard.png',
     href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
     highlights: [
-      { icon: Store, title: 'OS 2.0 Cart Extension', desc: 'Native theme block & slide-out cart drawer date/time picker with zero theme hacks.' },
-      { icon: ShieldCheck, title: 'Capacity Throttling', desc: 'Server-side slot counters prevent double-booking during peak weekend F&B rushes.' },
-      { icon: Database, title: 'Postal Rate Zones', desc: 'Dynamic local delivery validation by postal code, cutoff hours, and prep lead times.' },
-      { icon: Cpu, title: 'Kitchen Prep Sheets', desc: 'Instant order tagging, CSV exports, and printable packing lists inside Shopify Admin.' },
+      { icon: Store, title: 'Cart & Drawer Picker', desc: 'Native Online Store 2.0 block for cart pages and slide-out drawers. Installs without editing theme code.' },
+      { icon: ShieldCheck, title: 'Slot Capacity Limits', desc: 'Set order caps per time slot or day to prevent overbooking across any store or fulfillment schedule.' },
+      { icon: Database, title: 'Zones & Lead Times', desc: 'Restrict local delivery by postal code and enforce order cutoffs, preparation times, and blackout dates.' },
+      { icon: Cpu, title: 'Order Fulfillment', desc: 'Automatic Shopify order tags, printable packing lists, and CSV exports built directly into Shopify Admin.' },
     ],
   };
 
@@ -132,21 +130,15 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
           ? 'Enterprise ERP'
           : 'Enterprise ERP';
 
-    const previewImage = isSg
-      ? '/articles/parentguide-sg.png'
-      : isAnyar
-        ? '/articles/flutter-pos-architecture.jpg'
-        : isMining
-          ? '/articles/career-journey/stars-global-photo.jpg'
-          : '/articles/malikago-api-docs.jpg';
-
-    const promptText = isSg
-      ? 'Revalidate ParentGuide SG ISR cache & sync 6 Singapore production portals...'
-      : isAnyar
-        ? 'Sync Flutter Daily A Team attendance & React Native loyalty points to ERP...'
-        : isMining
-          ? 'Process biometric facial attendance & compute automated mining payroll...'
-          : 'Dispatch WMS warehouse manifest & sync Kotlin Android E-Ticketing API...';
+    const previewImage =
+      cs.coverImage?.url ||
+      (isSg
+        ? '/articles/parentguide-sg.png'
+        : isAnyar
+          ? '/articles/daily-a-team/cover.png'
+          : isMining
+            ? '/articles/career-journey/stars-global-photo.jpg'
+            : '/articles/malikago-api-docs.jpg');
 
     const extractedYear = cs.period.toLowerCase().includes('present')
       ? '2026'
@@ -163,8 +155,8 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
       tags: cs.tags.slice(0, 4).map((t) => `#${t.replace(/\s+/g, '')}`),
       summary: cs.summary,
       impact: `${cs.heroMetric} shipped · ${cs.location}`,
-      promptText,
       previewImage,
+      gallery: cs.gallery && cs.gallery.length > 0 ? cs.gallery : undefined,
       href: cs.deliverables.find((d) => d.url)?.url || '#experience',
       isExternal: Boolean(cs.deliverables.find((d) => d.url)?.url),
       highlights: cs.deliverables.slice(0, 4).map((d, hIdx) => ({
@@ -184,6 +176,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
   const [viewMode, setViewMode] = useState<ViewMode>('showcase');
   const [deckIdx, setDeckIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [activeSlideByProject, setActiveSlideByProject] = useState<Record<string, number>>({});
 
   const categories = useMemo(() => {
     const counts: Record<string, number> = { All: projects.length };
@@ -316,24 +309,62 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                     />
 
                     {/* Centered 16:10 Rounded UI Preview */}
-                    <div className="relative z-10 my-auto overflow-hidden rounded-xl border border-white/15 bg-[#0d0d0d] shadow-2xl">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={project.previewImage}
-                        alt={project.title}
-                        loading="lazy"
-                        className="aspect-[16/10] w-full object-cover"
-                      />
-                    </div>
+                    {(() => {
+                      const slides = project.gallery?.length
+                        ? [
+                            { url: project.previewImage, label: 'Cover', alt: project.title },
+                            ...project.gallery,
+                          ]
+                        : [{ url: project.previewImage, label: 'Cover', alt: project.title }];
+                      const activeIdx = activeSlideByProject[project.id] ?? 0;
+                      const currentSlide = slides[activeIdx] ?? slides[0];
+                      const isGalleryScreen = activeIdx > 0;
 
-                    {/* Floating Dark Prompt Bar with Spinning Loader */}
-                    <div className="relative z-10 mt-4 flex items-center gap-2.5 rounded-full border border-white/15 bg-black/75 px-4 py-2 font-mono text-[11.5px] tracking-normal text-white/90 backdrop-blur-md">
-                      <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#adfa1d]" />
-                      <span className="truncate">{project.promptText}</span>
-                    </div>
+                      return (
+                        <div className="relative z-10 my-auto">
+                          <div className="overflow-hidden rounded-xl border border-white/15 bg-[#0d0d0d] shadow-2xl">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={currentSlide.url}
+                              alt={currentSlide.alt || project.title}
+                              loading="lazy"
+                              className={cn(
+                                'aspect-[16/10] w-full transition-all duration-300',
+                                isGalleryScreen ? 'bg-[#0b121b] object-contain p-2' : 'object-cover'
+                              )}
+                            />
+                          </div>
+
+                          {slides.length > 1 && (
+                            <div className="mt-3 flex flex-wrap gap-1.5">
+                              {slides.map((slide, sIdx) => (
+                                <button
+                                  key={`${project.id}-${slide.label}`}
+                                  type="button"
+                                  onClick={() =>
+                                    setActiveSlideByProject((prev) => ({
+                                      ...prev,
+                                      [project.id]: sIdx,
+                                    }))
+                                  }
+                                  className={cn(
+                                    'rounded-full border px-2.5 py-1 font-mono text-[10.5px] tracking-normal backdrop-blur-md transition-colors',
+                                    activeIdx === sIdx
+                                      ? 'border-[#adfa1d] bg-black/80 text-[#adfa1d]'
+                                      : 'border-white/15 bg-black/50 text-white/75 hover:border-white/35 hover:text-white'
+                                  )}
+                                >
+                                  {slide.label}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
 
                     {/* Bottom Metadata Bar */}
-                    <div className="relative z-10 mt-3 flex items-center justify-between font-mono text-[11px] tracking-normal text-white/75">
+                    <div className="relative z-10 mt-4 flex items-center justify-between font-mono text-[11px] tracking-normal text-white/75">
                       <span>{project.client}</span>
                       <span>
                         {project.category} · {project.year}
@@ -354,14 +385,14 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                       </div>
 
                       <div className="mt-5 space-y-3 text-[14px]">
-                        <div className="flex items-center justify-between border-b border-[var(--p-border)] pb-3">
-                          <span className="text-[var(--p-muted)]">Role</span>
-                          <span className="font-medium text-[var(--p-fg)]">
+                        <div className="flex items-center justify-between gap-4 border-b border-[var(--p-border)] pb-3">
+                          <span className="shrink-0 text-[var(--p-muted)]">Role</span>
+                          <span className="text-right font-medium text-[var(--p-fg)]">
                             {project.role}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between border-b border-[var(--p-border)] pb-3">
-                          <span className="text-[var(--p-muted)]">Impact</span>
+                        <div className="flex items-center justify-between gap-4 border-b border-[var(--p-border)] pb-3">
+                          <span className="shrink-0 text-[var(--p-muted)]">Impact</span>
                           <span className="text-right font-medium text-[var(--p-fg)]">
                             {project.impact}
                           </span>
@@ -646,7 +677,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
               Experiments
             </h2>
             <p className="mt-1 text-[15px] text-[var(--p-muted)]">
-              Interactive products, Shopify apps, and technical R&amp;D—led by Cartivern.
+              Products, Shopify apps, and technical experiments, including Cartivern.
             </p>
           </div>
           <span className="font-mono text-[12px] tracking-normal text-[var(--p-muted)]">

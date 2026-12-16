@@ -125,6 +125,39 @@ export const CaseStudies: CollectionConfig = {
       ],
     },
     {
+      name: 'coverImage',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description: 'Primary cover banner shown in the Works showcase and preview cards.',
+      },
+    },
+    {
+      name: 'gallery',
+      type: 'array',
+      label: 'Project UI Gallery',
+      admin: {
+        description: 'Additional product screens or design frames displayed in the showcase switcher.',
+      },
+      fields: [
+        {
+          name: 'media',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+        },
+        {
+          name: 'label',
+          type: 'text',
+          required: true,
+        },
+        {
+          name: 'caption',
+          type: 'text',
+        },
+      ],
+    },
+    {
       name: 'tags',
       type: 'array',
       fields: [{ name: 'tag', type: 'text', required: true }],

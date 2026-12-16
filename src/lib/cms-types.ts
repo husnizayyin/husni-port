@@ -106,6 +106,16 @@ export interface CmsCaseStudy {
     url?: string;
     linkType?: 'web' | 'play';
   }[];
+  coverImage?: {
+    url: string;
+    alt?: string;
+  };
+  gallery?: {
+    url: string;
+    label: string;
+    caption?: string;
+    alt?: string;
+  }[];
   tags: string[];
   meta?: CmsSeoMeta;
 }

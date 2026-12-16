@@ -69,7 +69,7 @@ async function buildKnowledgeBase(): Promise<{
     `Summary: ${profile.heroSubheadline}`,
     `Education: ${profile.education.degree}, ${profile.education.university} (GPA ${profile.education.gpa}). ${profile.education.thesis}`,
     `Socials: ${profile.socials.map((s) => `${s.label}: ${s.href}`).join(' | ')}`,
-    `Flagship Product (Experiment): Cartivern — Easy Delivery & Pickup (Shopify App Store, OS 2.0 Theme App Extensions, Remix, TypeScript, Shopify Functions, Prisma, slot capacity throttling, postal zones, printable kitchen prep sheets). Case Study URL: /articles/building-cartivern-shopify-pickup-and-local-delivery-app`,
+    `Flagship Product (Experiment): Cartivern: Pickup & Delivery (Shopify App, OS 2.0 Theme App Extensions, Remix, TypeScript, Shopify Functions, Prisma, slot capacity limits, postal zones, order tagging, printable packing lists & CSV exports for any Shopify store). Case Study URL: /articles/building-cartivern-shopify-pickup-and-local-delivery-app`,
   ].join('\n');
 
   const chunks: RagChunk[] = [];
@@ -78,10 +78,10 @@ async function buildKnowledgeBase(): Promise<{
   chunks.push({
     id: 'flagship-cartivern',
     source: 'Experiment / Flagship Product',
-    title: 'Cartivern — Easy Delivery & Pickup (Shopify App)',
+    title: 'Cartivern: Pickup & Delivery (Shopify App)',
     url: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
     content:
-      'Cartivern is Husni Zayyin Ansori flagship Shopify App Store product built with Remix, TypeScript, Online Store 2.0 Theme App Extensions, Checkout UI validation, Shopify Functions, Prisma, and Polaris. It lets Shopify merchants offer local delivery and store pickup date/time slots, lead times, cutoff hours, postal-code rate zones, slot capacity limits, and printable kitchen prep sheets. Read more at /articles/building-cartivern-shopify-pickup-and-local-delivery-app.',
+      'Cartivern is Husni Zayyin Ansori Shopify pickup and local delivery management app built with Remix, TypeScript, Online Store 2.0 Theme App Extensions, Checkout UI validation, Shopify Functions, Prisma, and Polaris. Designed for any business on Shopify, it lets customers choose local delivery or store pickup date and time slots, while merchants control lead times, cutoff hours, postal-code delivery zones, slot capacity limits, order tags, printable packing lists, and CSV exports. Read more at /articles/building-cartivern-shopify-pickup-and-local-delivery-app.',
   });
 
   // Case Studies chunks

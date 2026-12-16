@@ -32,7 +32,7 @@ const NAV_SECTION_IDS: NavSectionId[] = [
 
 const WORK_MENU_ITEMS = [
   {
-    title: 'Cartivern — Delivery & Pickup',
+    title: 'Cartivern: Pickup & Delivery',
     subtitle: 'Shopify App Store · OS 2.0 & Functions',
     href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
     preview: '/articles/cartivern/screen-dashboard.png',
@@ -47,7 +47,7 @@ const WORK_MENU_ITEMS = [
     title: 'Anyar Group Retail ERP & Apps',
     subtitle: 'Flutter · React Native · Laravel',
     href: '/#work',
-    preview: '/articles/flutter-pos-architecture.jpg',
+    preview: '/articles/daily-a-team/cover.png',
   },
 ] as const;
 

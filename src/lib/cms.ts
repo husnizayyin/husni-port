@@ -166,6 +166,24 @@ function mapCaseStudy(doc: PayloadCaseStudy): CmsCaseStudy {
       url: d.url || undefined,
       linkType: d.linkType || undefined,
     })),
+    coverImage:
+      doc.coverImage && typeof doc.coverImage === 'object' && doc.coverImage.url
+        ? {
+            url: doc.coverImage.url,
+            alt: doc.coverImage.alt || undefined,
+          }
+        : undefined,
+    gallery: (doc.gallery ?? [])
+      .map((item) => {
+        if (!item.media || typeof item.media !== 'object' || !item.media.url) return null;
+        return {
+          url: item.media.url,
+          label: item.label,
+          caption: item.caption || undefined,
+          alt: item.media.alt || item.label,
+        };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null),
     tags: (doc.tags ?? []).map((t) => t.tag),
     meta: mapSeoMeta(doc.meta),
   };
@@ -305,8 +323,8 @@ export const getPortfolioCaseStudies = unstable_cache(
     });
     return res.docs.map(mapCaseStudy);
   },
-  ['cms-case-studies'],
-  { tags: ['portfolio-home'] }
+  ['cms-case-studies-v2'],
+  { tags: ['portfolio-home'], revalidate: 60 }
 );
 
 export const getPortfolioExperiences = unstable_cache(

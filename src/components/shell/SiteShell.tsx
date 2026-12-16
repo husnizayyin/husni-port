@@ -27,7 +27,7 @@ const SUGGESTED_PROMPTS = [
 export function generateHusniAiAnswer(question: string): string {
   const q = question.toLowerCase();
   if (q.includes('cartivern') || q.includes('shopify')) {
-    return 'Cartivern is Husni’s flagship Shopify App Store product built with Remix, TypeScript, Online Store 2.0 Theme App Extensions, Shopify Functions, and Prisma. It handles local delivery & store pickup date/time slots, lead-time cutoffs, postal-code rate zones, slot-capacity throttling, and printable kitchen prep sheets.';
+    return 'Cartivern is Husni’s Shopify app for local delivery and store pickup management, built with Remix, TypeScript, Online Store 2.0 Theme App Extensions, Shopify Functions, and Prisma. Built for any business on Shopify, it handles date and time slots, lead times, cutoff hours, postal-code delivery zones, slot capacity limits, order tagging, and printable packing lists.';
   }
   if (q.includes('stack') || q.includes('tech') || q.includes('tool')) {
     return 'Husni ships daily with Next.js 15, React, TypeScript, Payload CMS v3, Flutter, React Native, Laravel, PostgreSQL, MS SQL Server, Shopify Liquid/Remix, Docker, and Cloudflare (R2, Tunnels, Zero Trust).';

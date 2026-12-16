@@ -43,7 +43,7 @@ Availability: ${profile.availability}
 Email: ${profile.email}
 
 ## Flagship Experiment
-- Cartivern — Easy Delivery & Pickup (Shopify App Store, OS 2.0, Remix, TypeScript, Prisma)
+- Cartivern: Pickup & Delivery (Shopify App, OS 2.0, Remix, TypeScript, Prisma)
 
 ## Production Track
 - Archangel Digital Studios (Singapore, Remote): 6 live platforms (ParentGuide SG, SGAT Temple & Mobile, Tora Tora Tora, Delish SG, Jiang Education)
