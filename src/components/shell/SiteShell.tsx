@@ -52,6 +52,7 @@ export function SectionDividerTicks() {
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const { theme, toggleTheme } = useTheme();
   const [activeSpy, setActiveSpy] = useState<string>('home');
+  const [hoveredSpyIdx, setHoveredSpyIdx] = useState<number | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
@@ -154,29 +155,50 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         )}
       </button>
 
-      {/* Left Scroll Spy Rail (visible >= 1360px, 5 elongating horizontal ticks) */}
+      {/* Left Scroll Spy Rail — Tight Tapered Fisheye Wave Ticks */}
       <nav
         aria-label="Section scroll spy"
-        className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 min-[1360px]:flex"
+        onMouseLeave={() => setHoveredSpyIdx(null)}
+        className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col py-2 lg:flex"
       >
-        {SPY_SECTIONS.map((sec) => {
-          const active = activeSpy === sec.id;
+        {SPY_SECTIONS.map((sec, idx) => {
+          const activeIndex = Math.max(
+            0,
+            SPY_SECTIONS.findIndex((s) => s.id === activeSpy)
+          );
+          const focalIndex = hoveredSpyIdx !== null ? hoveredSpyIdx : activeIndex;
+          const dist = Math.abs(idx - focalIndex);
+
+          const isHovered = hoveredSpyIdx === idx;
+          const widthPx =
+            dist === 0 ? (isHovered ? 44 : 36) : dist === 1 ? 24 : dist === 2 ? 15 : 9;
+          const opacity =
+            dist === 0 ? 1 : dist === 1 ? 0.65 : dist === 2 ? 0.45 : 0.28;
+
           return (
             <a
               key={sec.id}
               href={`#${sec.id}`}
               aria-label={sec.label}
-              title={sec.label}
-              className="group flex items-center gap-2 py-1"
+              onMouseEnter={() => setHoveredSpyIdx(idx)}
+              onClick={() => setActiveSpy(sec.id)}
+              className="group relative flex h-[13px] w-16 items-center"
             >
+              <motion.span
+                animate={{ width: widthPx, opacity }}
+                transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+                className="block h-[1.5px] rounded-full bg-[var(--p-fg)]"
+              />
               <span
                 className={cn(
-                  'block h-[2px] rounded-full transition-all duration-300',
-                  active
-                    ? 'w-7 bg-[var(--p-fg)]'
-                    : 'w-3 bg-[var(--p-muted)]/40 group-hover:w-5 group-hover:bg-[var(--p-fg)]/70'
+                  'pointer-events-none absolute left-14 whitespace-nowrap rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2 py-0.5 font-mono text-[10px] tracking-normal text-[var(--p-fg)] shadow-sm transition-all duration-200',
+                  isHovered
+                    ? 'translate-x-0 opacity-100'
+                    : '-translate-x-1 opacity-0'
                 )}
-              />
+              >
+                {sec.label}
+              </span>
             </a>
           );
         })}
