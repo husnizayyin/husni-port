@@ -4,6 +4,7 @@ import Script from 'next/script';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { RouteAnalyticsTracker } from '@/components/analytics/RouteAnalyticsTracker';
+import { RouteLoadingIndicator } from '@/components/shell/RouteLoadingIndicator';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   getPortfolioExperiences,
@@ -193,6 +194,7 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
           Skip to main content
         </a>
         <ThemeProvider>
+          <RouteLoadingIndicator />
           <RouteAnalyticsTracker />
           {children}
         </ThemeProvider>
