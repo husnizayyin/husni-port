@@ -1,87 +1,191 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ArrowUp, Plus, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUp, ArrowUpRight, Loader2, Plus, Sparkles } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
-import {
-  SectionDividerTicks,
-  generateHusniAiAnswer,
-} from '@/components/poulo/PouloShell';
+import { SectionDividerTicks } from '@/components/poulo/PouloShell';
 
 const QUICK_QUESTIONS = [
-  'Tell me about Cartivern',
-  'What is Husni’s main tech stack?',
-  'Summarize his 5+ years of experience',
-  'Is Husni open to remote roles?',
+  'Ceritakan tentang Cartivern',
+  'Apa saja artikel yang ditulis Husni?',
+  'Bagaimana cara menghubungi atau hire Husni?',
+  'Ringkas pengalaman kerja Husni di Singapura & Indonesia',
 ] as const;
+
+interface ChatItem {
+  role: 'user' | 'assistant';
+  text: string;
+  sources?: { title: string; url: string }[];
+}
 
 export function AboutSection({ profile }: { profile: CmsProfile }) {
   const [question, setQuestion] = useState('');
-  const [answer, setAnswer] = useState<string | null>(null);
+  const [messages, setMessages] = useState<ChatItem[]>([]);
+  const [loading, setLoading] = useState(false);
   const [showPresets, setShowPresets] = useState(false);
 
-  const handleAsk = (q: string) => {
+  const handleAsk = async (q: string) => {
     const trimmed = q.trim();
-    if (!trimmed) return;
-    setQuestion(trimmed);
-    setAnswer(generateHusniAiAnswer(trimmed));
+    if (!trimmed || loading) return;
+
+    const nextHistory = messages.slice(-6).map((m) => ({
+      role: m.role,
+      text: m.text,
+    }));
+
+    setMessages((prev) => [...prev, { role: 'user', text: trimmed }]);
+    setQuestion('');
     setShowPresets(false);
+    setLoading(true);
+
+    try {
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: trimmed, history: nextHistory }),
+      });
+      const data = (await res.json()) as {
+        answer?: string;
+        sources?: { title: string; url: string }[];
+        error?: string;
+      };
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text:
+            data.answer ||
+            data.error ||
+            `Maaf, terjadi kendala sementara. Kamu bisa langsung hubungi Husni di ${profile.email}.`,
+          sources: data.sources || [],
+        },
+      ]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: `Maaf, koneksi ke asisten AI terputus. Kamu bisa cek proyek di /#work atau hubungi ${profile.email}.`,
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
       <SectionDividerTicks />
 
-      {/* SECTION 6A: ASK ME ANYTHING (Iridescent Orbit Border-Glow AI Input) */}
+      {/* SECTION 6A: ASK ME ANYTHING (Exact Poulo Multi-Turn Thread + Orbit Border-Glow Input) */}
       <section
         id="about"
         aria-label="Ask me anything and About Husni"
         className="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24"
       >
-        <div className="mx-auto max-w-[680px] text-center">
+        <div className="mx-auto max-w-[720px]">
           <h2 className="text-[32px] font-medium leading-[42px] tracking-[-0.04em] text-[var(--p-fg)]">
-            Ask me anything about my work
+            Ask me anything...
           </h2>
 
+          {/* Multi-turn Chat Thread (matches Poulo screenshot) */}
+          {messages.length > 0 && (
+            <div className="mt-8 space-y-5">
+              {messages.map((msg, idx) =>
+                msg.role === 'user' ? (
+                  <div key={idx} className="flex justify-end">
+                    <div className="max-w-[80%] rounded-full bg-[var(--p-fg)] px-4 py-2 text-[14.5px] font-medium text-[var(--p-bg)] shadow-sm">
+                      {msg.text}
+                    </div>
+                  </div>
+                ) : (
+                  <div key={idx} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-dashed border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)]">
+                      <Sparkles className="h-3.5 w-3.5" />
+                    </span>
+                    <div className="space-y-2.5 text-[15px] leading-[1.65] text-[var(--p-fg)]">
+                      <p className="whitespace-pre-line">{msg.text}</p>
+                      {msg.sources && msg.sources.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {msg.sources.map((src) => (
+                            <Link
+                              key={`${src.url}-${src.title}`}
+                              href={src.url}
+                              className="inline-flex items-center gap-1 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2.5 py-1 font-mono text-[11px] tracking-normal text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
+                            >
+                              <span className="max-w-[200px] truncate">{src.title}</span>
+                              <ArrowUpRight className="h-3 w-3 shrink-0" />
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )
+              )}
+
+              {loading && (
+                <div className="flex items-center gap-3 text-[14px] text-[var(--p-muted)]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-[var(--p-border)]">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#adfa1d]" />
+                  </span>
+                  <span>Searching Husni&apos;s portfolio &amp; articles...</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Orbit-Glow Input Box */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleAsk(question);
             }}
-            className="mt-7"
+            className="mt-8"
           >
             <div className="poulo-orbit-glow shadow-xl">
-              <div className="relative z-10 flex items-center gap-2 rounded-[18.5px] bg-[var(--p-card)] px-3 py-2.5">
-                <button
-                  type="button"
-                  onClick={() => setShowPresets((p) => !p)}
-                  aria-label="Toggle suggested prompts"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
-                >
-                  <Plus className="h-4 w-4" />
-                </button>
-
+              <div className="relative z-10 flex flex-col gap-3 rounded-[18.5px] bg-[var(--p-card)] px-4 py-3.5">
                 <input
+                  id="ask-husni-input"
+                  name="question"
                   type="text"
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
-                  placeholder="Ask about Cartivern, experience, or tech stack..."
-                  className="w-full bg-transparent px-2 text-[15px] text-[var(--p-fg)] placeholder:text-[var(--p-muted)] focus:outline-none"
+                  placeholder="Ask about my work, articles, Cartivern, or contact..."
+                  className="w-full bg-transparent text-[15px] text-[var(--p-fg)] placeholder:text-[var(--p-muted)] focus:outline-none"
                 />
 
-                <button
-                  type="submit"
-                  aria-label="Submit question"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--p-fg)] text-[var(--p-bg)] transition-transform hover:scale-105"
-                >
-                  <ArrowUp className="h-4 w-4" />
-                </button>
+                <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setShowPresets((p) => !p)}
+                    aria-label="Toggle suggested prompts"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </button>
+
+                  <button
+                    type="submit"
+                    disabled={loading || !question.trim()}
+                    aria-label="Submit question"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-fg)] text-[var(--p-bg)] transition-transform hover:scale-105 disabled:opacity-40"
+                  >
+                    {loading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <ArrowUp className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
           </form>
 
           {showPresets && (
-            <div className="mt-3 flex flex-wrap justify-center gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {QUICK_QUESTIONS.map((q) => (
                 <button
                   key={q}
@@ -95,18 +199,8 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             </div>
           )}
 
-          {answer && (
-            <div className="mt-5 rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 text-left text-[14.5px] leading-[1.65] text-[var(--p-fg)]">
-              <div className="mb-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-normal text-[#adfa1d]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Site Assistant</span>
-              </div>
-              {answer}
-            </div>
-          )}
-
-          <p className="mt-3 font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
-            Answers are generated from Husni&apos;s verified projects, articles, and experience on this site.
+          <p className="mt-3 text-center font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
+            Answers are written by AI (RAG) strictly from what is on this site.
           </p>
         </div>
 
@@ -130,7 +224,6 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
 
           {/* Asymmetric 3-Photo Bento Collage + 2 Architectural Spacer Tiles */}
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-12">
-            {/* Photo 1: Husni Portrait */}
             <div className="col-span-2 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] md:col-span-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -141,13 +234,11 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               />
             </div>
 
-            {/* Decorative Dark Grey Architectural Spacer Tile 1 */}
             <div
               aria-hidden="true"
               className="hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-surface)] md:col-span-2 md:block"
             />
 
-            {/* Photo 2: Anyar Group Retail Engineering */}
             <div className="col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] md:col-span-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -158,7 +249,6 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               />
             </div>
 
-            {/* Photo 3: Stars Global Mining HRIS */}
             <div className="col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] md:col-span-7">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -169,7 +259,6 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               />
             </div>
 
-            {/* Decorative Dark Grey Architectural Spacer Tile 2 */}
             <div className="col-span-2 flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-surface)] p-6 md:col-span-5">
               <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
                 CURRENTLY

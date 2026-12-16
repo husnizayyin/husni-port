@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUp, Moon, Sparkles, Sun, X } from 'lucide-react';
+import { ArrowUp, Loader2, Moon, Sparkles, Sun, X } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
 import { PROFILE } from '@/data/profile';
 import { cn } from '@/lib/utils';
@@ -54,10 +54,11 @@ export function PouloShell({ children }: { children: React.ReactNode }) {
   const [activeSpy, setActiveSpy] = useState<string>('home');
   const [chatOpen, setChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState('');
+  const [chatLoading, setChatLoading] = useState(false);
   const [messages, setMessages] = useState<{ role: 'ai' | 'user'; text: string }[]>([
     {
       role: 'ai',
-      text: 'Hi! I’m Husni’s site assistant. Ask me anything about his projects, Cartivern, engineering stack, or availability.',
+      text: 'Hi! I’m Husni’s RAG assistant. Ask me anything about his projects, Cartivern, articles, or how to contact him.',
     },
   ]);
 
@@ -82,16 +83,41 @@ export function PouloShell({ children }: { children: React.ReactNode }) {
     return () => obs.disconnect();
   }, []);
 
-  const handleSend = (text: string) => {
+  const handleSend = async (text: string) => {
     const trimmed = text.trim();
-    if (!trimmed) return;
-    const answer = generateHusniAiAnswer(trimmed);
-    setMessages((prev) => [
-      ...prev,
-      { role: 'user', text: trimmed },
-      { role: 'ai', text: answer },
-    ]);
+    if (!trimmed || chatLoading) return;
+
+    const history = messages.slice(-6).map((m) => ({
+      role: m.role === 'user' ? 'user' : 'assistant',
+      text: m.text,
+    }));
+
+    setMessages((prev) => [...prev, { role: 'user', text: trimmed }]);
     setChatInput('');
+    setChatLoading(true);
+
+    try {
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: trimmed, history }),
+      });
+      const data = (await res.json()) as { answer?: string; error?: string };
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'ai',
+          text: data.answer || data.error || generateHusniAiAnswer(trimmed),
+        },
+      ]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        { role: 'ai', text: generateHusniAiAnswer(trimmed) },
+      ]);
+    } finally {
+      setChatLoading(false);
+    }
   };
 
   const handleThemeClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -232,18 +258,25 @@ export function PouloShell({ children }: { children: React.ReactNode }) {
                 <div className="poulo-orbit-glow">
                   <div className="relative z-10 flex items-center gap-2 rounded-[18.5px] bg-[var(--p-card)] px-3 py-1.5">
                     <input
+                      id="floating-ai-chat-input"
+                      name="chatQuestion"
                       type="text"
                       value={chatInput}
                       onChange={(e) => setChatInput(e.target.value)}
-                      placeholder="Ask about projects or stack..."
+                      placeholder="Ask about projects or articles..."
                       className="w-full bg-transparent text-[13px] text-[var(--p-fg)] placeholder:text-[var(--p-muted)] focus:outline-none"
                     />
                     <button
                       type="submit"
+                      disabled={chatLoading || !chatInput.trim()}
                       aria-label="Send message"
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--p-fg)] text-[var(--p-bg)]"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--p-fg)] text-[var(--p-bg)] disabled:opacity-40"
                     >
-                      <ArrowUp className="h-3.5 w-3.5" />
+                      {chatLoading ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      )}
                     </button>
                   </div>
                 </div>
