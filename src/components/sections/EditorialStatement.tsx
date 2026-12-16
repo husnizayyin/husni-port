@@ -6,13 +6,48 @@ import { RotateCcw } from 'lucide-react';
 import { SectionDividerTicks } from '@/components/poulo/PouloShell';
 
 const FISHEYE_LOGOS = [
-  { abbr: 'HSB', name: 'HS Budiman', size: 'h-14 w-14 text-[11px] opacity-50' },
-  { abbr: 'DLH', name: 'Delish SG', size: 'h-16 w-16 text-[12px] opacity-70' },
-  { abbr: 'STM', name: 'Sinar Terang', size: 'h-[76px] w-[76px] text-[13px] opacity-85' },
-  { abbr: 'ADS', name: 'Archangel SG', size: 'h-24 w-24 text-[15px] opacity-100 ring-1 ring-white/20' },
-  { abbr: 'ANY', name: 'Anyar Group', size: 'h-[76px] w-[76px] text-[13px] opacity-85' },
-  { abbr: 'CTV', name: 'Cartivern', size: 'h-16 w-16 text-[12px] opacity-70' },
-  { abbr: 'PGS', name: 'ParentGuide', size: 'h-14 w-14 text-[11px] opacity-50' },
+  {
+    name: 'HS Budiman',
+    logo: '/logos/budiman.png',
+    size: 'h-16 w-16 p-2.5 opacity-60',
+    bg: 'bg-white',
+  },
+  {
+    name: 'Delish SG',
+    logo: '/logos/delish.png',
+    size: 'h-[72px] w-[72px] p-3 opacity-75',
+    bg: 'bg-white',
+  },
+  {
+    name: 'Sinar Terang Mandiri',
+    logo: '/logos/stm.jpg',
+    size: 'h-[82px] w-[82px] p-2 opacity-90',
+    bg: 'bg-white',
+  },
+  {
+    name: 'Archangel Digital SG',
+    logo: '/logos/archangel.png',
+    size: 'h-24 w-24 p-3 opacity-100 ring-2 ring-[var(--p-fg)]/20',
+    bg: 'bg-white',
+  },
+  {
+    name: 'Anyar Group',
+    logo: '/logos/anyar.svg',
+    size: 'h-[82px] w-[82px] p-3 opacity-90',
+    bg: 'bg-white',
+  },
+  {
+    name: 'Cartivern',
+    logo: '/logos/cartivern.png',
+    size: 'h-[72px] w-[72px] p-2.5 opacity-75',
+    bg: 'bg-white',
+  },
+  {
+    name: 'ParentGuide SG',
+    logo: '/logos/parentguide.png',
+    size: 'h-16 w-16 p-2.5 opacity-60',
+    bg: 'bg-white',
+  },
 ] as const;
 
 function ReplayHeader({
@@ -64,17 +99,25 @@ export function EditorialStatement() {
 
         <div className="mt-7 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card-deep)] px-4 py-10">
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            {FISHEYE_LOGOS.map((logo) => (
+            {FISHEYE_LOGOS.map((item) => (
               <div
-                key={logo.name}
-                title={logo.name}
-                className={`flex flex-col items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-center transition-transform duration-300 hover:scale-110 ${logo.size}`}
+                key={item.name}
+                title={item.name}
+                className="group flex flex-col items-center gap-2.5"
               >
-                <span className="font-mono font-medium tracking-normal text-[var(--p-fg)]">
-                  {logo.abbr}
-                </span>
-                <span className="mt-0.5 max-w-[85%] truncate text-[9px] text-[var(--p-muted)]">
-                  {logo.name}
+                <div
+                  className={`flex items-center justify-center overflow-hidden rounded-full border border-[var(--p-border)] shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:opacity-100 ${item.bg} ${item.size}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.logo}
+                    alt={`${item.name} logo`}
+                    loading="lazy"
+                    className="h-full w-full object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
+                  />
+                </div>
+                <span className="font-mono text-[10.5px] tracking-normal text-[var(--p-muted)] transition-colors group-hover:text-[var(--p-fg)]">
+                  {item.name}
                 </span>
               </div>
             ))}
