@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond } from 'next/font/google';
+import { IBM_Plex_Mono, Reenie_Beanie } from 'next/font/google';
 import Script from 'next/script';
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/schibsted-grotesk';
-import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { RouteAnalyticsTracker } from '@/components/analytics/RouteAnalyticsTracker';
+import { RouteLoadingIndicator } from '@/components/shell/RouteLoadingIndicator';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   getPortfolioExperiences,
@@ -21,11 +19,18 @@ import {
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PR75M5X4';
 
-const cormorantGaramond = Cormorant_Garamond({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500'],
   display: 'swap',
-  variable: '--font-cormorant',
+  variable: '--font-ibm-mono',
+});
+
+const reenieBeanie = Reenie_Beanie({
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+  variable: '--font-reenie',
 });
 
 export const viewport: Viewport = {
@@ -146,13 +151,19 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`relative ${cormorantGaramond.variable}`}
+      className={`relative dark ${ibmPlexMono.variable} ${reenieBeanie.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap"
+          rel="stylesheet"
+        />
         <JsonLd data={personJsonLd} />
       </head>
-      <body className="relative min-h-screen bg-white font-sans text-[#111318] antialiased selection:bg-[#111318] selection:text-white dark:bg-[#0B0C0F] dark:text-zinc-50 dark:selection:bg-white dark:selection:text-[#111318]">
+      <body className="relative min-h-screen bg-[#ffffff] font-sans text-[#0a0a0a] antialiased selection:bg-[#adfa1d] selection:text-[#0a0a0a] dark:bg-[#0a0a0a] dark:text-[#fafafa]">
         <Script
           id="gtm-init"
           strategy="afterInteractive"
@@ -183,6 +194,7 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
           Skip to main content
         </a>
         <ThemeProvider>
+          <RouteLoadingIndicator />
           <RouteAnalyticsTracker />
           {children}
         </ThemeProvider>

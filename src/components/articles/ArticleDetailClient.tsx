@@ -75,14 +75,14 @@ export function ArticleDetailClient({
   };
 
   return (
-    <main id="main-content" className="relative bg-white pb-20 pt-10 sm:pb-28 sm:pt-14 dark:bg-[#0B0C0F]">
-      {/* Subtle 2px Reading Progress Line pinned beneath sticky Navbar */}
+    <main id="main-content" className="relative bg-white pb-20 pt-28 sm:pb-28 sm:pt-32 dark:bg-[#0A0A0A]">
+      {/* Subtle 2px Reading Progress Line pinned at top edge */}
       <div
         aria-hidden="true"
-        className="fixed inset-x-0 top-[72px] z-30 h-[2px] bg-transparent"
+        className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-transparent"
       >
         <div
-          className="h-full bg-[#111318] transition-[width] duration-75 dark:bg-white"
+          className="h-full bg-[#adfa1d] transition-[width] duration-75"
           style={{ width: `${(readProgress * 100).toFixed(1)}%` }}
         />
       </div>

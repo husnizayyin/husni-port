@@ -52,7 +52,7 @@ export function ArticlesIndexClient({
   return (
     <main
       id="main-content"
-      className="bg-white pb-20 pt-10 sm:pb-28 sm:pt-14 dark:bg-[#0B0C0F]"
+      className="bg-white pb-20 pt-28 sm:pb-28 sm:pt-32 dark:bg-[#0A0A0A]"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         {/* Minimal Editorial Back Link */}

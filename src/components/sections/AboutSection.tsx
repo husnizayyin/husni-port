@@ -1,157 +1,313 @@
 'use client';
 
-import React from 'react';
-import Image from 'next/image';
+import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Check, Globe } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Loader2, Plus, Sparkles } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
-import { CircularPortfolioBadge } from '@/components/ui/CircularPortfolioBadge';
-import { trackEvent } from '@/lib/analytics';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
+import { ThreeLiquidMetalRim } from '@/components/three/ThreeLiquidMetalRim';
 
-const ABOUT_STATS = [
-  { value: '15+', label: 'Production Launches' },
-  { value: '5+ Yrs', label: 'Shipping Live Apps' },
-  { value: '4+', label: 'Industries Served' },
-  { value: 'SG & ID', label: 'Cross-Border Teams' },
+const QUICK_QUESTIONS = [
+  'Tell me about Cartivern',
+  'What articles has Husni written?',
+  'How can I contact or hire Husni?',
+  'Summarize his experience in Singapore & Indonesia',
 ] as const;
 
-const ABOUT_USPS = [
-  'End-to-End Ownership — Web, Mobile & Backend',
-  'Fast Time-to-Market Without Agency Bloat',
-  'Proven Across Retail, F&B, Mining & Logistics',
-  'Seamless Remote Delivery (APAC & EU Overlap)',
-] as const;
+interface ChatItem {
+  role: 'user' | 'assistant';
+  text: string;
+  sources?: { title: string; url: string }[];
+}
 
 export function AboutSection({ profile }: { profile: CmsProfile }) {
+  const [question, setQuestion] = useState('');
+  const [messages, setMessages] = useState<ChatItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [showPresets, setShowPresets] = useState(false);
+  const [hoveredPhoto, setHoveredPhoto] = useState<number | null>(null);
+
+  const handleAsk = async (q: string) => {
+    const trimmed = q.trim();
+    if (!trimmed || loading) return;
+
+    const nextHistory = messages.slice(-6).map((m) => ({
+      role: m.role,
+      text: m.text,
+    }));
+
+    setMessages((prev) => [...prev, { role: 'user', text: trimmed }]);
+    setQuestion('');
+    setShowPresets(false);
+    setLoading(true);
+
+    try {
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: trimmed, history: nextHistory }),
+      });
+      const data = (await res.json()) as {
+        answer?: string;
+        sources?: { title: string; url: string }[];
+        error?: string;
+      };
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text:
+            data.answer ||
+            data.error ||
+            `Sorry, the assistant is taking a quick breather. You can reach Husni directly at ${profile.email}.`,
+          sources: data.sources || [],
+        },
+      ]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: `Sorry, the assistant is temporarily unavailable. You can explore projects at /#work or reach out at ${profile.email}.`,
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <section
-      id="about"
-      aria-label="About Me"
-      className="bg-white py-8 sm:py-12 lg:py-14 dark:bg-[#0B0C0F]"
-    >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.55 }}
-          className="rounded-[32px] bg-[#F4F5F7] p-6 sm:p-10 lg:p-12 dark:bg-zinc-900/65"
-        >
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* LEFT COLUMN: Outcome-Driven Positioning + Buyer-Focused 2x2 Stats */}
-            <div className="flex flex-col justify-between lg:col-span-4">
-              <div>
-                <h2 className="font-serif text-[38px] font-medium leading-none tracking-[-0.015em] text-[#111318] sm:text-[44px] dark:text-white">
-                  About Me
-                </h2>
-                <p className="mt-5 text-[14px] leading-[1.7] text-[#454A54] dark:text-zinc-300">
-                  Most teams lose months to slow handoffs between web, mobile, and backend developers. Over the past 5+ years, I&apos;ve helped founders and enterprises across Singapore and Indonesia ship 15+ production platforms—turning complex operations into fast, revenue-ready software.
-                </p>
-              </div>
+    <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
+      <SectionDividerTicks />
 
-              {/* 2x2 White Stat Grid */}
-              <div className="mt-8 grid grid-cols-2 gap-3.5">
-                {ABOUT_STATS.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-[20px] bg-white p-5 shadow-[0_1px_3px_rgba(17,19,24,0.03)] dark:bg-zinc-950/90"
-                  >
-                    <div className="text-[26px] font-bold leading-none tracking-[-0.03em] text-[#111318] sm:text-[30px] dark:text-white">
-                      {stat.value}
-                    </div>
-                    <div className="mt-2 text-[12px] font-medium text-[#646973] dark:text-zinc-400">
-                      {stat.label}
+      {/* SECTION 6A: ASK ME ANYTHING (Multi-Turn Thread + Orbit Border-Glow Input) */}
+      <section
+        id="about"
+        aria-label="Ask me anything and About Husni"
+        className="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24"
+      >
+        <div className="mx-auto max-w-[720px]">
+          <h2 className="text-[32px] font-medium leading-[42px] tracking-[-0.04em] text-[var(--p-fg)]">
+            Ask me anything...
+          </h2>
+
+          {/* Multi-turn Chat Thread */}
+          {messages.length > 0 && (
+            <div className="mt-8 space-y-5">
+              {messages.map((msg, idx) =>
+                msg.role === 'user' ? (
+                  <div key={idx} className="flex justify-end">
+                    <div className="max-w-[80%] rounded-full bg-[var(--p-fg)] px-4 py-2 text-[14.5px] font-medium text-[var(--p-bg)] shadow-sm">
+                      {msg.text}
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* MIDDLE COLUMN: White Business Impact Card + Closer Portrait Framing */}
-            <div className="lg:col-span-4">
-              <div className="flex h-full flex-col justify-between rounded-[24px] bg-white p-5 shadow-[0_2px_10px_rgba(17,19,24,0.03)] dark:bg-zinc-950/90">
-                <div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#111318] text-white dark:bg-white dark:text-[#111318]">
-                    <Globe className="h-5 w-5" />
-                  </div>
-
-                  <div className="mt-4 flex items-center gap-3.5">
-                    <div className="shrink-0 text-[38px] font-bold leading-none tracking-[-0.03em] text-[#111318] dark:text-white">
-                      2x
+                ) : (
+                  <div key={idx} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-dashed border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)]">
+                      <Sparkles className="h-3.5 w-3.5" />
+                    </span>
+                    <div className="space-y-2.5 text-[15px] leading-[1.65] text-[var(--p-fg)]">
+                      <p className="whitespace-pre-line">{msg.text}</p>
+                      {msg.sources && msg.sources.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {msg.sources.map((src) => (
+                            <Link
+                              key={`${src.url}-${src.title}`}
+                              href={src.url}
+                              className="inline-flex items-center gap-1 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2.5 py-1 font-mono text-[11px] tracking-normal text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
+                            >
+                              <span className="max-w-[200px] truncate">{src.title}</span>
+                              <ArrowUpRight className="h-3 w-3 shrink-0" />
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                    <p className="text-[12px] font-medium leading-[1.45] text-[#525660] dark:text-zinc-400">
-                      Faster time-to-market by owning Web, Mobile &amp; Backend under one roof
-                    </p>
                   </div>
+                )
+              )}
+
+              {loading && (
+                <div className="flex items-center gap-3 text-[14px] text-[var(--p-muted)]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-[var(--p-border)]">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#adfa1d]" />
+                  </span>
+                  <span>Searching Husni&apos;s portfolio &amp; articles...</span>
                 </div>
-
-                <div className="mt-6 flex items-end justify-center overflow-hidden rounded-[18px] bg-[#ECEEF2] pt-4 dark:bg-zinc-900">
-                  <Image
-                    src="/husni-hero-cutout.png"
-                    alt="Husni Zayyin Ansori Portrait"
-                    width={1200}
-                    height={1484}
-                    loading="lazy"
-                    sizes="(max-width: 1024px) 100vw, 380px"
-                    className="h-[275px] w-full object-cover object-top sm:h-[295px]"
-                  />
-                </div>
-              </div>
+              )}
             </div>
+          )}
 
-            {/* RIGHT COLUMN: Spinning CTA Badge + Strong Hire-Me USP + Buyer Checklist */}
-            <div className="flex flex-col justify-between lg:col-span-4 lg:py-2">
-              <div>
-                <CircularPortfolioBadge
-                  href={profile.cvUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  label="DOWNLOAD CV • HIRE ME • "
-                  onClick={() =>
-                    trackEvent('cv_download', {
-                      location: 'about',
-                      cv_url: profile.cvUrl,
-                    })
-                  }
+          {/* Three.js Liquid Metal Shader Rim Input Box */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleAsk(question);
+            }}
+            className="mt-8"
+          >
+            <ThreeLiquidMetalRim>
+              <div className="flex flex-col gap-3 rounded-[18.2px] bg-[var(--p-card)] px-4 py-3.5">
+                <input
+                  id="ask-husni-input"
+                  name="question"
+                  type="text"
+                  value={question}
+                  onChange={(e) => setQuestion(e.target.value)}
+                  placeholder="Ask about my work, articles, Cartivern, or contact..."
+                  className="w-full bg-transparent text-[15px] text-[var(--p-fg)] placeholder:text-[var(--p-muted)] focus:outline-none"
                 />
 
-                <div className="mt-8 flex items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111318] text-white dark:bg-white dark:text-[#111318]"
+                <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setShowPresets((p) => !p)}
+                    aria-label="Toggle suggested prompts"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
                   >
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
-                      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-                    </svg>
-                  </span>
-                  <p className="text-[13.5px] leading-[1.68] text-[#454A54] dark:text-zinc-300">
-                    <strong className="font-semibold text-[#111318] dark:text-white">
-                      Hire one senior engineer instead of a fragmented team.
-                    </strong>{' '}
-                    I take products from architecture to live launch across Next.js, Flutter, Laravel, and Shopify—built to scale from day one.
-                  </p>
+                    <Plus className="h-4 w-4" />
+                  </button>
+
+                  <button
+                    type="submit"
+                    disabled={loading || !question.trim()}
+                    aria-label="Submit question"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-fg)] text-[var(--p-bg)] transition-transform hover:scale-105 disabled:opacity-40"
+                  >
+                    {loading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <ArrowUp className="h-4 w-4" />
+                    )}
+                  </button>
                 </div>
               </div>
+            </ThreeLiquidMetalRim>
+          </form>
 
-              <div className="mt-8 border-t border-[#E2E5EB] pt-6 dark:border-zinc-800">
-                <ul className="space-y-3">
-                  {ABOUT_USPS.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2.5 text-[13px] font-medium text-[#111318] dark:text-zinc-200"
-                    >
-                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#111318] text-white dark:bg-white dark:text-[#111318]">
-                        <Check className="h-2.5 w-2.5 stroke-[3]" />
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+          {showPresets && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {QUICK_QUESTIONS.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  onClick={() => handleAsk(q)}
+                  className="rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-3 py-1.5 text-[12.5px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <p className="mt-3 text-center font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
+            Answers are written by AI from what is on this site.
+          </p>
+        </div>
+
+        {/* SECTION 6B: ABOUT ME + ASYMMETRIC 3-PHOTO BENTO COLLAGE */}
+        <div className="mt-24">
+          <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
+            About me
+          </p>
+          <h3 className="mt-4 max-w-3xl text-[26px] font-medium leading-[1.35] tracking-[-0.04em] text-[var(--p-fg)] sm:text-[32px]">
+            I’m {profile.name}—a {profile.role} crafting production web, mobile, and enterprise systems across Singapore and Indonesia.
+          </h3>
+
+          <div className="mt-6 grid max-w-3xl grid-cols-1 gap-4 text-[15px] leading-[1.65] text-[var(--p-muted)] sm:grid-cols-2">
+            <p>
+              Over the past 5+ years, I&apos;ve bridged product design sensibilities with full-stack engineering rigor—shipping 15+ live systems from custom Shopify apps (Cartivern) and Payload CMS v3 portals to retail POS and mining HRIS.
+            </p>
+            <p>
+              Currently building remote platforms at Archangel Digital Studios (Singapore) while writing deep-dive engineering notes on Next.js scalability, Cloudflare Zero Trust, and mobile architecture.
+            </p>
+          </div>
+
+          {/* Asymmetric 3-Photo Bento Collage with Blur-to-Sharp Reveal & Sibling Dim */}
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-12">
+            <motion.div
+              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={() => setHoveredPhoto(0)}
+              onMouseLeave={() => setHoveredPhoto(null)}
+              className={`col-span-2 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-5 ${
+                hoveredPhoto !== null && hoveredPhoto !== 0 ? 'opacity-50' : 'opacity-100'
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/husni-portrait-hd.jpg"
+                alt="Husni Zayyin Ansori"
+                loading="lazy"
+                className="h-[280px] w-full object-cover object-top sm:h-[340px]"
+              />
+            </motion.div>
+
+            <div
+              aria-hidden="true"
+              className="hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-surface)] md:col-span-2 md:block"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={() => setHoveredPhoto(1)}
+              onMouseLeave={() => setHoveredPhoto(null)}
+              className={`col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-5 ${
+                hoveredPhoto !== null && hoveredPhoto !== 1 ? 'opacity-50' : 'opacity-100'
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/articles/career-journey/anyar-retail-photo.jpg"
+                alt="Anyar Retail Indonesia engineering journey"
+                loading="lazy"
+                className="h-[240px] w-full object-cover sm:h-[340px]"
+              />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={() => setHoveredPhoto(2)}
+              onMouseLeave={() => setHoveredPhoto(null)}
+              className={`col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-7 ${
+                hoveredPhoto !== null && hoveredPhoto !== 2 ? 'opacity-50' : 'opacity-100'
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/articles/career-journey/stars-global-photo.jpg"
+                alt="Mining HRIS & Enterprise Engineering"
+                loading="lazy"
+                className="h-[240px] w-full object-cover sm:h-[280px]"
+              />
+            </motion.div>
+
+            <div className="col-span-2 flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-surface)] p-6 md:col-span-5">
+              <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
+                CURRENTLY
+              </span>
+              <div>
+                <p className="text-[22px] font-medium text-[var(--p-fg)]">
+                  Archangel Digital (SG)
+                </p>
+                <p className="mt-1 text-[14px] text-[var(--p-muted)]">
+                  Remote Software Engineer · Web, Mobile &amp; Shopify · {profile.location}
+                </p>
               </div>
             </div>
           </div>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }

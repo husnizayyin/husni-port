@@ -2,186 +2,218 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUp, ArrowUpRight, Check, Copy, FileText } from 'lucide-react';
-import { SiGithub } from 'react-icons/si';
-import { FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
+import { Bot, Check, Copy } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
-import { trackEvent } from '@/lib/analytics';
+import { useTheme } from '@/context/ThemeProvider';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
+import { ThreeFooterGlyphs } from '@/components/three/ThreeFooterGlyphs';
 
-const SOCIAL_ICONS: Record<
-  CmsProfile['socials'][number]['id'],
-  React.ComponentType<{ className?: string }>
-> = {
-  linkedin: FaLinkedinIn,
-  github: SiGithub,
-  x: FaXTwitter,
-};
-
-const FOOTER_LINKS = [
-  { label: 'About Me', href: '/#about' },
-  { label: 'Services', href: '/services/shopify-nextjs-developer' },
-  { label: 'Projects', href: '/#work' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Articles', href: '/articles' },
-  { label: 'Stack', href: '/#stack' },
-] as const;
+const ASCII_ART = `
+                      ....::::::::::::....
+               ..::'''                    '''::..
+            .::'      ___  _   _  ____  _   _  ___ '::.
+          .::'       / / || | | |/ ___|| \\ | ||_ _|  '::.
+         ::'        / /  || |_| |\\___ \\|  \\| | | |     '::
+        ::         / /   ||  _  | ___) | |\\  | | |       ::
+        ::        /_/    ||_| |_||____/|_| \\_||___|      ::
+         ::.          ENGINEERED FOR REAL OPERATIONS   .::
+          '::.      NEXT.JS · FLUTTER · SHOPIFY      .::'
+            '::..                                ..::'
+               ''::....                    ....::''
+                      ''''::::::::::::''''
+`;
 
 export function Footer({ profile }: { profile: CmsProfile }) {
+  const { theme } = useTheme();
+  const [agentMode, setAgentMode] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const handleCopyEmail = () => {
+  const handleCopy = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(profile.email).catch(() => {});
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
-    trackEvent('contact_click', {
-      channel: 'copy_email',
-      location: 'footer',
-    });
   };
 
-  const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const agentMarkdown = `# ${profile.name} (${profile.handle})
+Role: Senior Full-Stack Software Engineer (5+ years)
+Location: ${profile.location} (${profile.timezone})
+Availability: ${profile.availability}
+Email: ${profile.email}
+
+## Flagship Experiment
+- Cartivern — Easy Delivery & Pickup (Shopify App Store, OS 2.0, Remix, TypeScript, Prisma)
+
+## Production Track
+- Archangel Digital Studios (Singapore, Remote): 6 live platforms (ParentGuide SG, SGAT Temple & Mobile, Tora Tora Tora, Delish SG, Jiang Education)
+- PT Stars Global Resources / Sinar Terang Mandiri Tbk: Mining HRIS Facial Attendance & Automated Payroll (+30% efficiency)
+- PT Anyar Retail Indonesia (Anyar Group): 4 production apps (Daily A Team Flutter, Triwarna & RKM React Native, Daily Enterprise ERP)
+
+## Core Stack
+Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native · Laravel · PostgreSQL · Shopify Liquid/Remix · Cloudflare R2 & Zero Trust`;
 
   return (
     <footer
       id="contact"
-      aria-label="Contact and Footer"
-      className="bg-white pt-10 pb-12 sm:pt-16 sm:pb-16 dark:bg-[#0B0C0F]"
+      aria-label="Footer and Contact"
+      className="relative overflow-hidden bg-[var(--p-bg)] text-[var(--p-fg)]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        {/* Signature Dark Obsidian Editorial CTA Card */}
-        <div className="relative overflow-hidden rounded-[32px] bg-[#111318] px-6 py-12 text-center text-white sm:px-12 sm:py-16 lg:px-20 lg:py-20 dark:bg-zinc-900">
-          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-medium text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span>{profile.availability} · {profile.location} ({profile.timezone})</span>
-          </div>
+      <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
+        <SectionDividerTicks />
 
-          <h2 className="mx-auto mt-6 max-w-2xl font-serif text-[38px] font-normal leading-[1.08] tracking-[-0.02em] text-white sm:text-[50px] lg:text-[58px]">
-            Let&apos;s Build Something
-            <br />
-            Remarkable Together.
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
-            Open to full-time software engineering roles and select technical engagements across web platforms, iOS/Android apps, and enterprise systems.
+        {/* Handwritten Quote in Reenie Beanie with Pen-Stroke Wipe Reveal */}
+        <div className="px-6 pt-20 pb-10 text-center sm:px-10 sm:pt-28">
+          <p
+            style={{ fontFamily: 'var(--font-reenie), "Reenie Beanie", cursive' }}
+            className="animate-hw-wipe font-hand mx-auto max-w-2xl text-[32px] leading-[1.15] tracking-[-0.02em] text-[var(--p-fg)] sm:text-[40px]"
+          >
+            &ldquo;The best code quietly makes everyday operations effortless for the people who rely on it.&rdquo;
           </p>
+        </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={`mailto:${profile.email}`}
-              onClick={() =>
-                trackEvent('contact_click', {
-                  channel: 'email',
-                  location: 'footer',
-                })
-              }
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-zinc-200"
+        {/* Interactive Three.js WebGL Glyph Field + ASCII Art Overlay */}
+        <div className="relative overflow-hidden px-4 pb-12">
+          <ThreeFooterGlyphs theme={theme} />
+          <pre
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 m-auto flex w-fit select-none items-center justify-center font-mono text-[7.5px] leading-[1.25] tracking-normal text-[var(--p-muted)]/55 sm:text-[10.5px]"
+          >
+            {ASCII_ART}
+          </pre>
+        </div>
+
+        <SectionDividerTicks />
+
+        {/* Optional Raw Markdown View for AI Agents */}
+        {agentMode && (
+          <div className="border-b border-[var(--p-border)] bg-[var(--p-card-deep)] p-6 sm:p-10">
+            <div className="mb-3 flex items-center justify-between font-mono text-[12px] tracking-normal text-[#adfa1d]">
+              <span>AGENT-READABLE MARKDOWN (/llms.txt)</span>
+              <button
+                type="button"
+                onClick={() => setAgentMode(false)}
+                className="text-[var(--p-muted)] hover:text-[var(--p-fg)]"
+              >
+                Close ×
+              </button>
+            </div>
+            <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-[12.5px] leading-[1.6] tracking-normal text-[var(--p-fg)]">
+              {agentMarkdown}
+            </pre>
+          </div>
+        )}
+
+        {/* Footer Nav Bar: Brand Mark Left + Menu & Contact Columns Right */}
+        <div className="grid grid-cols-1 gap-10 px-6 py-16 sm:px-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Link
+              href="#home"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--p-border)] bg-[var(--p-card)] text-[18px] font-semibold text-[var(--p-fg)]"
             >
-              <span>{profile.email}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-
+              H.
+            </Link>
+            <p className="mt-4 max-w-xs text-[14px] leading-[1.6] text-[var(--p-muted)]">
+              {profile.name} — {profile.role}. {profile.availability}.
+            </p>
             <button
               type="button"
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-medium text-white transition-colors hover:bg-white/10"
+              onClick={handleCopy}
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 font-mono text-[12px] tracking-normal text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>Email Copied</span>
+                  <Check className="h-3.5 w-3.5 text-[#adfa1d]" />
+                  <span>Copied {profile.email}</span>
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  <span>Copy Email</span>
+                  <span>{profile.email}</span>
                 </>
               )}
             </button>
-
-            <a
-              href={profile.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackEvent('cv_download', {
-                  location: 'footer',
-                  cv_url: profile.cvUrl,
-                });
-                trackEvent('click_resume', {
-                  location: 'footer',
-                  cv_url: profile.cvUrl,
-                });
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-medium text-white transition-colors hover:bg-white/10"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              <span>Download CV</span>
-            </a>
           </div>
 
-          <div className="mt-9 flex items-center justify-center gap-3">
-            {profile.socials.map((s) => {
-              const Icon = SOCIAL_ICONS[s.id];
-              return (
+          <div className="md:col-span-3 md:col-start-7">
+            <p className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--p-muted)]">
+              Menu
+            </p>
+            <ul className="mt-4 flex flex-col divide-y divide-[var(--p-border)]">
+              {[
+                { label: 'Home', href: '/#home' },
+                { label: 'Works', href: '/#work' },
+                { label: 'Experiments', href: '/#experiments' },
+                { label: 'Articles', href: '/articles' },
+                { label: 'Services', href: '/services/shopify-nextjs-developer' },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="block py-2.5 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <p className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--p-muted)]">
+              Contact
+            </p>
+            <ul className="mt-4 flex flex-col divide-y divide-[var(--p-border)]">
+              {profile.socials.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block py-2.5 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+              <li>
                 <a
-                  key={s.id}
-                  href={s.href}
+                  href={profile.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={s.label}
-                  title={s.label}
-                  onClick={() =>
-                    trackEvent('contact_click', {
-                      channel: s.id,
-                      location: 'footer',
-                      destination: s.href,
-                    })
-                  }
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-zinc-300 transition-all hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#111318]"
+                  className="block py-2.5 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
                 >
-                  <Icon className="h-4 w-4" />
+                  Download CV
                 </a>
-              );
-            })}
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Minimal Editorial Colophon */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-5 border-t border-[#ECEEF2] pt-8 sm:flex-row dark:border-zinc-900">
-          <div className="flex items-center gap-3">
-            <span className="font-serif text-[22px] font-medium text-[#111318] dark:text-white">
-              Husni
-            </span>
-            <span className="text-xs text-[#8B919E]">·</span>
-            <span className="text-xs text-[#646973] dark:text-zinc-400">
-              © {new Date().getFullYear()} {profile.name}
-            </span>
-          </div>
+        {/* Center Micro-Bar + [View as AI agent] Toggle */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--p-border)] px-6 py-5 font-mono text-[12px] tracking-normal text-[var(--p-muted)] sm:px-10">
+          <span>Designed &amp; built by {profile.shortName}</span>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[#646973] dark:text-zinc-400">
-            {FOOTER_LINKS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="transition-colors hover:text-[#111318] dark:hover:text-white"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <button
+            type="button"
+            onClick={() => setAgentMode((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-3.5 py-1.5 text-[11.5px] text-[var(--p-fg)] transition-colors hover:border-[#adfa1d]"
+          >
+            <Bot className="h-3.5 w-3.5 text-[#adfa1d]" />
+            <span>{agentMode ? 'Hide AI agent view' : 'View as AI agent'}</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={handleBackToTop}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#111318] transition-opacity hover:opacity-70 dark:text-white"
-            >
-              <span>Top</span>
-              <ArrowUp className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          <span>© {new Date().getFullYear()} {profile.location}</span>
+        </div>
+      </div>
+
+      {/* Giant Edge-to-Edge Cropped Watermark ("husni") */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none overflow-hidden pt-4 text-center"
+      >
+        <div className="-mb-[0.16em] text-[28vw] font-bold leading-[0.78] tracking-[-0.06em] text-[var(--p-fg)]/[0.04]">
+          husni
         </div>
       </div>
     </footer>

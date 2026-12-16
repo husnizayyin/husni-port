@@ -1,211 +1,709 @@
 'use client';
 
-import React from 'react';
-import Image from 'next/image';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
-import { FaGooglePlay } from 'react-icons/fa6';
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Cpu,
+  Database,
+  Globe,
+  Layers,
+  LayoutGrid,
+  Loader2,
+  Repeat2,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Store,
+} from 'lucide-react';
 import type { CmsCaseStudy } from '@/lib/cms-types';
+import { SectionDividerTicks } from '@/components/shell/SiteShell';
+import { DotGridBadge } from '@/components/layout/Navbar';
+import { cn } from '@/lib/utils';
+
+type ViewMode = 'showcase' | 'grid' | 'deck';
+
+interface ShowcaseProject {
+  id: string;
+  index: string;
+  title: string;
+  client: string;
+  year: string;
+  role: string;
+  category: 'Next.js & CMS' | 'Shopify & F&B' | 'Mobile Apps' | 'Enterprise ERP';
+  tags: string[];
+  summary: string;
+  impact: string;
+  promptText: string;
+  previewImage: string;
+  href: string;
+  isExternal?: boolean;
+  highlights: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string }[];
+}
+
+const EXPERIMENTS = [
+  {
+    title: 'Cartivern — Delivery & Pickup',
+    desc: 'Shopify OS 2.0 date & time-slot scheduling engine with per-product lead times, slot capacity throttling, postal zones, and printable kitchen prep sheets.',
+    image: '/studio/exp-cartivern.jpg',
+    href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
+    isExternal: false,
+    badge: 'Flagship · Shopify App',
+  },
+  {
+    title: 'ArtCraft — Crafting Engine',
+    desc: 'Intentional web-based creative crafting engine built with TypeScript for digital artists, UI designers, and interactive media workflows.',
+    image: '/studio/exp-artcraft.jpg',
+    href: 'https://github.com/husnizayyin/artcraft',
+    isExternal: true,
+    badge: 'TypeScript · Canvas',
+  },
+  {
+    title: 'MyMirror — Smart IoT Client',
+    desc: 'Flutter smart-home mirror interface delivering real-time environmental telemetry, modular widgets, and automated morning routines.',
+    image: '/studio/exp-iot-mirror.jpg',
+    href: 'https://github.com/husnizayyin/mymirror',
+    isExternal: true,
+    badge: 'Flutter · IoT',
+  },
+  {
+    title: 'ViralReels Studio',
+    desc: 'Short-form video & reels web platform engineered in TypeScript for streamlined vertical playback and creator publishing workflows.',
+    image: '/articles/viralreels-studio.jpg',
+    href: 'https://github.com/husnizayyin/virals_reels',
+    isExternal: true,
+    badge: 'Media · Web App',
+  },
+  {
+    title: 'Cloudflare Zero-Trust Dev',
+    desc: 'Remote full-stack engineering stack combining Cloudflare Tunnels, Zero Trust access policies, and R2 media pipelines.',
+    image: '/articles/cloudflare-dev-environment/03-cloudflare-tunnel-architecture.jpg',
+    href: '/articles',
+    isExternal: false,
+    badge: 'DevOps · Edge',
+  },
+  {
+    title: 'Payload CMS v3 Scalability',
+    desc: 'Production architecture blueprint for Next.js Local API, PostgreSQL connection pooling, on-demand ISR, and Cloudflare R2.',
+    image: '/articles/payload-cms-scalability-production/hero-payload-scalability.png',
+    href: '/articles',
+    isExternal: false,
+    badge: 'Next.js · Payload v3',
+  },
+] as const;
+
+function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
+  const flagship: ShowcaseProject = {
+    id: 'cartivern-flagship',
+    index: '01',
+    title: 'Cartivern — Easy Delivery & Pickup',
+    client: 'Shopify App Store',
+    year: '2026',
+    role: 'Creator & Lead Full-Stack Engineer',
+    category: 'Shopify & F&B',
+    tags: ['#ShopifyOS2', '#Remix', '#TypeScript', '#Prisma'],
+    summary:
+      'End-to-end Shopify app combining Online Store 2.0 Theme App Extensions, Checkout UI validation, real-time slot capacity throttling, and kitchen prep sheets.',
+    impact: 'Zero overbooked delivery windows & automated fulfillment tagging.',
+    promptText: 'Validate Sat 19 Dec · 14:00–14:30 pickup slot capacity & postal zone...',
+    previewImage: '/articles/cartivern/screen-dashboard.png',
+    href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
+    highlights: [
+      { icon: Store, title: 'OS 2.0 Cart Extension', desc: 'Native theme block & slide-out cart drawer date/time picker with zero theme hacks.' },
+      { icon: ShieldCheck, title: 'Capacity Throttling', desc: 'Server-side slot counters prevent double-booking during peak weekend F&B rushes.' },
+      { icon: Database, title: 'Postal Rate Zones', desc: 'Dynamic local delivery validation by postal code, cutoff hours, and prep lead times.' },
+      { icon: Cpu, title: 'Kitchen Prep Sheets', desc: 'Instant order tagging, CSV exports, and printable packing lists inside Shopify Admin.' },
+    ],
+  };
+
+  const mapped: ShowcaseProject[] = caseStudies.map((cs, idx) => {
+    const isSg = cs.id.includes('archangel');
+    const isAnyar = cs.id.includes('anyar');
+    const isMining = cs.id.includes('stars') || cs.id.includes('mining');
+
+    const category: ShowcaseProject['category'] = isSg
+      ? 'Next.js & CMS'
+      : isAnyar
+        ? 'Mobile Apps'
+        : isMining
+          ? 'Enterprise ERP'
+          : 'Enterprise ERP';
+
+    const previewImage = isSg
+      ? '/articles/parentguide-sg.png'
+      : isAnyar
+        ? '/articles/flutter-pos-architecture.jpg'
+        : isMining
+          ? '/articles/career-journey/stars-global-photo.jpg'
+          : '/articles/malikago-api-docs.jpg';
+
+    const promptText = isSg
+      ? 'Revalidate ParentGuide SG ISR cache & sync 6 Singapore production portals...'
+      : isAnyar
+        ? 'Sync Flutter Daily A Team attendance & React Native loyalty points to ERP...'
+        : isMining
+          ? 'Process biometric facial attendance & compute automated mining payroll...'
+          : 'Dispatch WMS warehouse manifest & sync Kotlin Android E-Ticketing API...';
+
+    const extractedYear = cs.period.toLowerCase().includes('present')
+      ? '2026'
+      : (cs.period.match(/\d{4}(?!.*\d{4})/)?.[0] ?? '2025');
+
+    return {
+      id: cs.id,
+      index: String(idx + 2).padStart(2, '0'),
+      title: cs.title,
+      client: cs.client,
+      year: extractedYear,
+      role: cs.role,
+      category,
+      tags: cs.tags.slice(0, 4).map((t) => `#${t.replace(/\s+/g, '')}`),
+      summary: cs.summary,
+      impact: `${cs.heroMetric} shipped · ${cs.location}`,
+      promptText,
+      previewImage,
+      href: cs.deliverables.find((d) => d.url)?.url || '#experience',
+      isExternal: Boolean(cs.deliverables.find((d) => d.url)?.url),
+      highlights: cs.deliverables.slice(0, 4).map((d, hIdx) => ({
+        icon: [Globe, Smartphone, Layers, Database][hIdx % 4],
+        title: d.name,
+        desc: `${d.stack} — ${d.detail}`,
+      })),
+    };
+  });
+
+  return [flagship, ...mapped];
+}
 
 export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
+  const projects = useMemo(() => buildProjectsFromCms(caseStudies), [caseStudies]);
+  const [selectedCat, setSelectedCat] = useState<string>('All');
+  const [viewMode, setViewMode] = useState<ViewMode>('showcase');
+  const [deckIdx, setDeckIdx] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+
+  const categories = useMemo(() => {
+    const counts: Record<string, number> = { All: projects.length };
+    projects.forEach((p) => {
+      counts[p.category] = (counts[p.category] || 0) + 1;
+    });
+    return Object.entries(counts);
+  }, [projects]);
+
+  const filtered = useMemo(
+    () =>
+      selectedCat === 'All'
+        ? projects
+        : projects.filter((p) => p.category === selectedCat),
+    [projects, selectedCat]
+  );
+
+  const safeDeckIdx = deckIdx % Math.max(1, filtered.length);
+  const deckCard = filtered[safeDeckIdx] ?? projects[0];
+
   return (
-    <section
-      id="work"
-      aria-label="Selected Projects and Production Systems"
-      className="bg-white py-16 sm:py-24 dark:bg-[#0B0C0F]"
-    >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        {/* Centered Editorial Serif Header (Matches "Selected Projects" in reference) */}
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-[44px] font-normal leading-[1.05] tracking-[-0.02em] text-[#111318] sm:text-[54px] lg:text-[62px] dark:text-white">
-            Selected Projects
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#646973] sm:text-[15px] dark:text-zinc-400">
-            15+ live web platforms, mobile apps, Shopify systems, and internal ERP/HRIS tools shipped for teams across Singapore and Indonesia.
-          </p>
+    <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
+      <SectionDividerTicks />
+
+      {/* SECTION 4: WORKS (Showcase | Grid | 3D Deck) */}
+      <section
+        id="work"
+        aria-label="Selected Works"
+        className="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24"
+      >
+        <h2 className="text-[32px] font-medium leading-[42px] tracking-[-0.04em] text-[var(--p-fg)]">
+          Works.
+        </h2>
+
+        {/* Toolbar Row: Category Filter Pills (Left) + 3-Mode View Switcher (Right) */}
+        <div className="mt-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div className="flex flex-wrap items-center gap-2">
+            {categories.map(([cat, count]) => {
+              const active = selectedCat === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCat(cat);
+                    setDeckIdx(0);
+                    setFlipped(false);
+                  }}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13.5px] font-medium transition-colors',
+                    active
+                      ? 'border-[var(--p-fg)] bg-[var(--p-fg)] text-[var(--p-bg)]'
+                      : 'border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+                  )}
+                >
+                  <span>{cat}</span>
+                  <sup className="font-mono text-[10px] opacity-70">{count}</sup>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* 3-Mode View Switcher */}
+          <div className="inline-flex self-start rounded-full border border-[var(--p-border)] bg-[var(--p-card)] p-1 text-[13px] lg:self-auto">
+            {(
+              [
+                { id: 'showcase', label: 'Showcase', Icon: Sparkles },
+                { id: 'grid', label: 'Grid', Icon: LayoutGrid },
+                { id: 'deck', label: 'Deck', Icon: Layers },
+              ] as const
+            ).map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  setViewMode(id);
+                  setFlipped(false);
+                }}
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors',
+                  viewMode === id
+                    ? 'bg-[var(--p-surface)] text-[var(--p-fg)]'
+                    : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+                )}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Flagship Feature Card: Cartivern — Easy Delivery & Pickup */}
-        <motion.article
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="mt-12 overflow-hidden rounded-[32px] bg-[#F4F5F7] p-5 sm:p-8 lg:p-10 dark:bg-zinc-900/65"
-        >
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="flex flex-col justify-between lg:col-span-5">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[11px] font-medium text-[#111318] shadow-[0_1px_2px_rgba(17,19,24,0.04)] dark:bg-zinc-950 dark:text-zinc-200">
-                  <Image
-                    src="/articles/cartivern/cartivern-app-icon.png"
-                    alt="Cartivern icon"
-                    width={32}
-                    height={32}
-                    sizes="32px"
-                    className="h-4 w-4 rounded-[4px] object-contain"
-                  />
-                  <span>Flagship Build · Shopify App Store</span>
+        {/* MODE 1: SHOWCASE (Full Editorial Bento + 4-Card Highlight Row) */}
+        {viewMode === 'showcase' && (
+          <div className="mt-12 space-y-20">
+            {filtered.map((project, pIdx) => (
+              <div key={project.id}>
+                {pIdx > 0 && (
+                  <div className="mb-16">
+                    <SectionDividerTicks />
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-[28px] font-medium leading-[1.25] tracking-[-0.04em] text-[var(--p-fg)] sm:text-[32px]">
+                    {project.title}
+                  </h3>
+                  <div className="flex flex-wrap gap-2 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
+                    {project.tags.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
                 </div>
 
-                <h3 className="mt-5 font-serif text-[32px] font-normal leading-[1.12] tracking-[-0.015em] text-[#111318] sm:text-[36px] dark:text-white">
-                  Cartivern — Easy Delivery &amp; Pickup
-                </h3>
+                {/* 2-Column Bento Row */}
+                <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
+                  {/* Left Visual Card: Blurred Backdrop + Centered 16:10 UI + Floating Prompt Bar */}
+                  <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border border-[var(--p-border)] p-5 sm:min-h-[460px] sm:p-6 lg:col-span-7">
+                    {/* Atmospheric Blurred Backdrop */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/studio/backdrop-slate.jpg"
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-black/35"
+                    />
 
-                <p className="mt-4 text-[13.5px] leading-[1.7] text-[#525660] dark:text-zinc-400">
-                  End-to-end Shopify app combining Online Store 2.0 Theme App Extensions, server-side Checkout UI validation, real-time slot-capacity throttling, postal-code rate zones, and printable kitchen prep sheets for F&amp;B merchants.
-                </p>
+                    {/* Centered 16:10 Rounded UI Preview */}
+                    <div className="relative z-10 my-auto overflow-hidden rounded-xl border border-white/15 bg-[#0d0d0d] shadow-2xl">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={project.previewImage}
+                        alt={project.title}
+                        loading="lazy"
+                        className="aspect-[16/10] w-full object-cover"
+                      />
+                    </div>
 
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {['Remix', 'TypeScript', 'Shopify Functions', 'Prisma', 'Polaris'].map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#525660] dark:bg-zinc-950 dark:text-zinc-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                    {/* Floating Dark Prompt Bar with Spinning Loader */}
+                    <div className="relative z-10 mt-4 flex items-center gap-2.5 rounded-full border border-white/15 bg-black/75 px-4 py-2 font-mono text-[11.5px] tracking-normal text-white/90 backdrop-blur-md">
+                      <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#adfa1d]" />
+                      <span className="truncate">{project.promptText}</span>
+                    </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/articles/building-cartivern-shopify-pickup-and-local-delivery-app"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
-                >
-                  <span>Read Case Study</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
+                    {/* Bottom Metadata Bar */}
+                    <div className="relative z-10 mt-3 flex items-center justify-between font-mono text-[11px] tracking-normal text-white/75">
+                      <span>{project.client}</span>
+                      <span>
+                        {project.category} · {project.year}
+                      </span>
+                    </div>
+                  </div>
 
-            <div className="lg:col-span-7">
-              <div className="overflow-hidden rounded-[22px] border border-[#E5E7EB]/80 bg-white shadow-[0_12px_40px_-16px_rgba(17,19,24,0.1)] dark:border-zinc-800 dark:bg-zinc-950">
-                <div className="flex items-center justify-between border-b border-[#ECEEF2] bg-[#FAFAFB] px-4 py-2.5 font-mono text-[10px] text-[#646973] dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400">
-                  <span>admin.shopify.com / apps / cartivern</span>
-                  <span>PRODUCTION UI</span>
-                </div>
-                <img
-                  src="/articles/cartivern/screen-dashboard.png"
-                  alt="Cartivern — Easy Delivery & Pickup Shopify Admin Dashboard"
-                  loading="lazy"
-                  className="h-auto w-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </motion.article>
+                  {/* Right Narrative Card */}
+                  <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 sm:p-6 lg:col-span-5">
+                    <div>
+                      <div className="rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4">
+                        <p className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
+                          Overview
+                        </p>
+                        <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--p-fg)]">
+                          {project.summary}
+                        </p>
+                      </div>
 
-        {/* 2x2 Production Systems Editorial Grid */}
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {caseStudies.map((cs, idx) => (
-            <motion.article
-              key={cs.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.45, delay: idx * 0.05 }}
-              className="group flex flex-col justify-between rounded-[28px] border border-[#ECEEF2] bg-[#F8F9FA] p-6 transition-colors hover:border-[#D0D4DC] hover:bg-[#F4F5F7] sm:p-8 dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-700"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#646973] dark:text-zinc-400">
-                  <span className="inline-flex items-center gap-2 font-medium text-[#111318] dark:text-zinc-100">
-                    <span className="font-mono text-[11px] text-[#8B919E]">{cs.index}</span>
-                    <span>·</span>
-                    <span>{cs.client}</span>
-                  </span>
-                  <span className="font-mono text-[11px]">{cs.period}</span>
-                </div>
-
-                <h3 className="mt-4 font-serif text-[26px] font-normal leading-[1.18] tracking-[-0.015em] text-[#111318] sm:text-[28px] dark:text-white">
-                  {cs.title}
-                </h3>
-
-                <p className="mt-3 text-[13.5px] leading-[1.68] text-[#525660] dark:text-zinc-400">
-                  {cs.summary}
-                </p>
-
-                {/* Deliverables White Cards */}
-                <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {cs.deliverables.map((item) => {
-                    const inner = (
-                      <>
-                        <div className="min-w-0">
-                          <div className="truncate text-[12.5px] font-semibold text-[#111318] dark:text-zinc-100">
-                            {item.name}
-                          </div>
-                          <div className="mt-0.5 truncate font-mono text-[10px] text-[#646973] dark:text-zinc-400">
-                            {item.stack}
-                          </div>
-                        </div>
-                        {item.url && (
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F4F5F7] text-[#111318] transition-colors group-hover/link:bg-[#111318] group-hover/link:text-white dark:bg-zinc-800 dark:text-zinc-200 dark:group-hover/link:bg-white dark:group-hover/link:text-[#111318]">
-                            {item.linkType === 'play' ? (
-                              <FaGooglePlay className="h-2.5 w-2.5" />
-                            ) : (
-                              <ArrowUpRight className="h-3 w-3" />
-                            )}
+                      <div className="mt-5 space-y-3 text-[14px]">
+                        <div className="flex items-center justify-between border-b border-[var(--p-border)] pb-3">
+                          <span className="text-[var(--p-muted)]">Role</span>
+                          <span className="font-medium text-[var(--p-fg)]">
+                            {project.role}
                           </span>
-                        )}
-                      </>
-                    );
+                        </div>
+                        <div className="flex items-center justify-between border-b border-[var(--p-border)] pb-3">
+                          <span className="text-[var(--p-muted)]">Impact</span>
+                          <span className="text-right font-medium text-[var(--p-fg)]">
+                            {project.impact}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
 
-                    if (item.url) {
-                      return (
+                    <div className="mt-8">
+                      {project.isExternal ? (
                         <a
-                          key={item.name}
-                          href={item.url}
+                          href={project.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/link flex items-center justify-between gap-2 rounded-[16px] bg-white px-3.5 py-2.5 shadow-[0_1px_2px_rgba(17,19,24,0.03)] transition-all hover:-translate-y-0.5 hover:shadow-sm dark:bg-zinc-950/90"
+                          className="inline-flex items-center gap-2.5 rounded-full bg-[var(--p-fg)] pl-2.5 pr-5 py-2.5 text-[14px] font-medium text-[var(--p-bg)] transition-transform hover:scale-[1.03]"
                         >
-                          {inner}
+                          <DotGridBadge inverted size="sm" />
+                          <span>Learn more</span>
                         </a>
-                      );
-                    }
+                      ) : (
+                        <Link
+                          href={project.href}
+                          className="inline-flex items-center gap-2.5 rounded-full bg-[var(--p-fg)] pl-2.5 pr-5 py-2.5 text-[14px] font-medium text-[var(--p-bg)] transition-transform hover:scale-[1.03]"
+                        >
+                          <DotGridBadge inverted size="sm" />
+                          <span>Learn more</span>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
 
+                {/* Bottom 4-Column Highlight Grid */}
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {project.highlights.map((hl) => {
+                    const Icon = hl.icon;
                     return (
                       <div
-                        key={item.name}
-                        className="flex items-center justify-between gap-2 rounded-[16px] bg-white/75 px-3.5 py-2.5 dark:bg-zinc-950/60"
+                        key={hl.title}
+                        className="group/hl rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4 transition-transform duration-300 hover:-translate-y-1"
                       >
-                        {inner}
+                        <Icon className="h-5 w-5 text-[var(--p-fg)] transition-transform duration-300 group-hover/hl:-rotate-6 group-hover/hl:scale-110" />
+                        <h4 className="mt-3 text-[16px] font-medium leading-[1.4] text-[var(--p-fg)]">
+                          {hl.title}
+                        </h4>
+                        <p className="mt-1.5 line-clamp-3 text-[13.5px] leading-[1.55] text-[var(--p-muted)]">
+                          {hl.desc}
+                        </p>
                       </div>
                     );
                   })}
                 </div>
               </div>
+            ))}
+          </div>
+        )}
 
-              <div className="mt-6 flex items-center justify-between border-t border-[#E5E7EB] pt-4 text-xs text-[#646973] dark:border-zinc-800 dark:text-zinc-400">
-                <span>
-                  <strong className="font-semibold text-[#111318] dark:text-white">
-                    {cs.heroMetric}
-                  </strong>{' '}
-                  · {cs.location}
-                </span>
-                <a
-                  href="#experience"
-                  className="inline-flex items-center gap-1 font-medium text-[#111318] transition-opacity hover:opacity-70 dark:text-zinc-200"
-                >
-                  <span>Role details</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+        {/* MODE 2: GRID (Clean 3-Column Grid with Index Badge 01–05) */}
+        {viewMode === 'grid' && (
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((project) => (
+              <div
+                key={project.id}
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-4 transition-colors hover:border-[var(--p-fg)]/30"
+              >
+                <div>
+                  <div className="relative overflow-hidden rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.previewImage}
+                      alt={project.title}
+                      loading="lazy"
+                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-0.5 font-mono text-[11px] tracking-normal text-white backdrop-blur-md">
+                      {project.index}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 flex items-baseline justify-between gap-2">
+                    <h3 className="text-[18px] font-medium text-[var(--p-fg)]">
+                      {project.title}
+                    </h3>
+                    <span className="font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
+                      {project.year}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-[1.55] text-[var(--p-muted)]">
+                    {project.summary}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
+                    {project.tags.slice(0, 3).map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full bg-[var(--p-surface)] px-2.5 py-0.5"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5">
+                  {project.isExternal ? (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--p-fg)] px-4 py-2 text-[13px] font-medium text-[var(--p-bg)]"
+                    >
+                      <span>View project</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={project.href}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--p-fg)] px-4 py-2 text-[13px] font-medium text-[var(--p-bg)]"
+                    >
+                      <span>View project</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
+                </div>
               </div>
-            </motion.article>
+            ))}
+          </div>
+        )}
+
+        {/* MODE 3: 3D FLIPPABLE STACKED CARD DECK */}
+        {viewMode === 'deck' && deckCard && (
+          <div className="mt-12 flex flex-col items-center">
+            <div className="relative h-[430px] w-full max-w-[540px] [perspective:1200px]">
+              {/* Rotated Backing Deck Cards */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 translate-y-3 rotate-[-3deg] rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] opacity-45"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 translate-y-1.5 rotate-[2.5deg] rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] opacity-70"
+              />
+
+              {/* Active 3D Flippable + Drag-to-Throw Swipeable Card */}
+              <motion.div
+                key={deckCard.id}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.45}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -90 || info.velocity.x < -350) {
+                    setFlipped(false);
+                    setDeckIdx((i) => (i + 1) % filtered.length);
+                  } else if (info.offset.x > 90 || info.velocity.x > 350) {
+                    setFlipped(false);
+                    setDeckIdx((i) => (i - 1 + filtered.length) % filtered.length);
+                  }
+                }}
+                whileDrag={{ scale: 0.98, rotateZ: -3 }}
+                onClick={() => setFlipped((f) => !f)}
+                animate={{ rotateY: flipped ? 180 : 0 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="preserve-3d relative h-full w-full cursor-grab active:cursor-grabbing"
+              >
+                {/* FRONT FACE */}
+                <div className="backface-hidden absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 shadow-2xl">
+                  <div className="relative overflow-hidden rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={deckCard.previewImage}
+                      alt={deckCard.title}
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-black/75 px-3 py-1 font-mono text-[11px] tracking-normal text-white">
+                      {deckCard.index} / {String(filtered.length).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-[22px] font-medium text-[var(--p-fg)]">
+                      {deckCard.title}
+                    </h3>
+                    <p className="mt-1 text-[13.5px] text-[var(--p-muted)]">
+                      {deckCard.client} · {deckCard.year}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
+                    <span>Front · tap to flip</span>
+                    <Repeat2 className="h-4 w-4 text-[var(--p-fg)]" />
+                  </div>
+                </div>
+
+                {/* BACK FACE */}
+                <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-6 shadow-2xl">
+                  <div>
+                    <span className="font-mono text-[11px] uppercase tracking-normal text-[#adfa1d]">
+                      Architecture &amp; Deliverables
+                    </span>
+                    <h3 className="mt-2 text-[22px] font-medium text-[var(--p-fg)]">
+                      {deckCard.title}
+                    </h3>
+                    <p className="mt-3 text-[14px] leading-[1.6] text-[var(--p-muted)]">
+                      {deckCard.summary}
+                    </p>
+                    <div className="mt-5 space-y-2">
+                      {deckCard.highlights.slice(0, 3).map((hl) => (
+                        <div
+                          key={hl.title}
+                          className="rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-2 text-[13px]"
+                        >
+                          <strong className="font-medium text-[var(--p-fg)]">
+                            {hl.title}:
+                          </strong>{' '}
+                          <span className="text-[var(--p-muted)]">{hl.desc}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
+                      Back · tap to flip
+                    </span>
+                    <Link
+                      href={deckCard.href}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--p-fg)] px-4 py-2 text-[13px] font-medium text-[var(--p-bg)]"
+                    >
+                      <span>Open</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Deck Controls */}
+            <div className="mt-8 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setFlipped(false);
+                  setDeckIdx((i) => (i - 1 + filtered.length) % filtered.length);
+                }}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)] hover:bg-[var(--p-surface)]"
+                aria-label="Previous project card"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setFlipped((f) => !f)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 font-mono text-[12px] tracking-normal text-[var(--p-fg)] hover:bg-[var(--p-surface)]"
+              >
+                <Repeat2 className="h-3.5 w-3.5" />
+                <span>Flip</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFlipped(false);
+                  setDeckIdx((i) => (i + 1) % filtered.length);
+                }}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)] hover:bg-[var(--p-surface)]"
+                aria-label="Next project card"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
+
+      <SectionDividerTicks />
+
+      {/* SECTION 5: EXPERIMENTS (FEATURING CARTIVERN + REAL BUILDS, 3-COL 16:9 GRID) */}
+      <section
+        id="experiments"
+        aria-label="Experiments and Flagship Builds"
+        className="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-[32px] font-medium leading-[42px] tracking-[-0.04em] text-[var(--p-fg)]">
+              Experiments
+            </h2>
+            <p className="mt-1 text-[15px] text-[var(--p-muted)]">
+              Interactive products, Shopify apps, and technical R&amp;D—led by Cartivern.
+            </p>
+          </div>
+          <span className="font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
+            0{EXPERIMENTS.length} LIVE BUILDS
+          </span>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {EXPERIMENTS.map((exp) => (
+            <article key={exp.title} className="group flex flex-col justify-between">
+              <div>
+                <div className="relative overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[#0c0c0c]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={exp.image}
+                    alt={exp.title}
+                    loading="lazy"
+                    className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-0.5 font-mono text-[10.5px] tracking-normal text-white/90 backdrop-blur-md">
+                    {exp.badge}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 text-[18px] font-medium text-[var(--p-fg)]">
+                  {exp.title}
+                </h3>
+                <p className="mt-1.5 line-clamp-3 text-[14px] leading-[1.6] text-[var(--p-muted)]">
+                  {exp.desc}
+                </p>
+              </div>
+
+              <div className="mt-5 flex justify-end">
+                {exp.isExternal ? (
+                  <a
+                    href={exp.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] px-4 py-1.5 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
+                  >
+                    <span>Give it a try</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  <Link
+                    href={exp.href}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] px-4 py-1.5 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
+                  >
+                    <span>Give it a try</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
+              </div>
+            </article>
           ))}
         </div>
-
-        {/* Subtle Contextual Link to Specialized Architecture Pillar */}
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/services/shopify-nextjs-developer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525660] underline-offset-4 transition-colors hover:text-[#111318] hover:underline dark:text-zinc-400 dark:hover:text-white"
-          >
-            <span>Explore Custom Shopify &amp; Next.js Architecture →</span>
-          </Link>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

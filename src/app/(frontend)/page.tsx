@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/layout/Navbar';
+import { SiteShell } from '@/components/shell/SiteShell';
 import { HeroSection } from '@/components/sections/HeroSection';
+import { EditorialStatement } from '@/components/sections/EditorialStatement';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { CaseStudies } from '@/components/sections/CaseStudies';
 import { ExperienceTimeline } from '@/components/sections/ExperienceTimeline';
@@ -90,7 +92,7 @@ export default async function HomePage() {
   const homeJsonLd = buildHomePageJsonLd(profile, caseStudies, articles);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-white dark:bg-[#0B0C0F]">
+    <SiteShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }}
@@ -98,11 +100,12 @@ export default async function HomePage() {
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <AboutSection profile={profile} />
+        <EditorialStatement />
         <CaseStudies caseStudies={caseStudies} />
+        <AboutSection profile={profile} />
         <ExperienceTimeline experiences={experiences} profile={profile} />
-        <FeaturedArticles articles={articles} />
         <TechMatrix techStack={techStack} />
+        <FeaturedArticles articles={articles} />
         <OpenSourceTelemetry
           repositories={repositories}
           fallbackTotals={profile.fallbackContributionTotals}
@@ -110,6 +113,6 @@ export default async function HomePage() {
         />
       </main>
       <Footer profile={profile} />
-    </div>
+    </SiteShell>
   );
 }
