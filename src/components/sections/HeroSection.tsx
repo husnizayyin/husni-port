@@ -36,7 +36,7 @@ const HERO_ACCORDION = [
   },
   {
     title: 'I architect and build real systems',
-    body: 'From custom Shopify delivery & pickup apps (Cartivern) and Payload CMS v3 portals to offline-ready Flutter POS and mining HRIS.',
+    body: 'I build software designed to hold up in real-world operations, spanning custom e-commerce tools, multi-tenant portals, POS, and HRIS.',
   },
   {
     title: 'Full-stack & mobile engineering',
