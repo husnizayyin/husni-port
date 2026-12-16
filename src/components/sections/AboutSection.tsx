@@ -9,10 +9,10 @@ import { SectionDividerTicks } from '@/components/shell/SiteShell';
 import { ThreeLiquidMetalRim } from '@/components/three/ThreeLiquidMetalRim';
 
 const QUICK_QUESTIONS = [
-  'Ceritakan tentang Cartivern',
-  'Apa saja artikel yang ditulis Husni?',
-  'Bagaimana cara menghubungi atau hire Husni?',
-  'Ringkas pengalaman kerja Husni di Singapura & Indonesia',
+  'Tell me about Cartivern',
+  'What articles has Husni written?',
+  'How can I contact or hire Husni?',
+  'Summarize his experience in Singapore & Indonesia',
 ] as const;
 
 interface ChatItem {
@@ -61,7 +61,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
           text:
             data.answer ||
             data.error ||
-            `Maaf, terjadi kendala sementara. Kamu bisa langsung hubungi Husni di ${profile.email}.`,
+            `Sorry, the assistant is taking a quick breather. You can reach Husni directly at ${profile.email}.`,
           sources: data.sources || [],
         },
       ]);
@@ -70,7 +70,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
         ...prev,
         {
           role: 'assistant',
-          text: `Maaf, koneksi ke asisten AI terputus. Kamu bisa cek proyek di /#work atau hubungi ${profile.email}.`,
+          text: `Sorry, the assistant is temporarily unavailable. You can explore projects at /#work or reach out at ${profile.email}.`,
         },
       ]);
     } finally {
@@ -203,7 +203,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
           )}
 
           <p className="mt-3 text-center font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
-            Answers are written by AI (RAG) strictly from what is on this site.
+            Answers are written by AI from what is on this site.
           </p>
         </div>
 

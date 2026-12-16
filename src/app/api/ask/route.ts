@@ -295,19 +295,11 @@ ${retrievedContext}`;
       .map((c) => ({ title: c.title, url: c.url! }));
 
     if (!answerText) {
-      console.error('Gemini RAG unavailable:', lastError);
-      const looksIndonesian =
-        /\b(apa|siapa|bagaimana|gimana|dimana|kapan|tentang|saya|kamu|artikel|proyek|kontak|hubungi|pengalaman|kerja|bisa|buat|ceritakan|ringkas)\b/i.test(
-          question
-        );
+      console.error('Gemini assistant unavailable:', lastError);
 
       const politeFallback = isBusyOrExhausted
-        ? looksIndonesian
-          ? 'Asisten saat ini sedang beristirahat sejenak karena tingginya kunjungan. Sambil menunggu, kamu tetap bisa menjelajahi proyek unggulan di /#work, membaca catatan teknis di /articles, atau menghubungi Husni secara langsung melalui husni.zayyin98@gmail.com.'
-          : 'The assistant is taking a short breather right now due to high visitor activity. In the meantime, feel free to explore featured projects at /#work, read engineering notes at /articles, or reach out to Husni directly at husni.zayyin98@gmail.com.'
-        : looksIndonesian
-          ? 'Maaf, asisten sedang belum dapat merespons saat ini. Kamu tetap bisa melihat karya Husni di /#work, membaca artikel di /articles, atau menghubungi langsung melalui husni.zayyin98@gmail.com.'
-          : 'Sorry, the assistant is temporarily unavailable right now. You can still browse Husni’s work at /#work, read articles at /articles, or reach out directly at husni.zayyin98@gmail.com.';
+        ? 'The assistant is taking a short breather right now due to high visitor activity. In the meantime, feel free to explore featured projects at /#work, read articles at /articles, or reach out to Husni directly at husni.zayyin98@gmail.com.'
+        : 'Sorry, the assistant is temporarily unavailable right now. You can still browse Husni’s work at /#work, read articles at /articles, or reach out directly at husni.zayyin98@gmail.com.';
 
       return NextResponse.json(
         {

@@ -59,7 +59,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [messages, setMessages] = useState<{ role: 'ai' | 'user'; text: string }[]>([
     {
       role: 'ai',
-      text: 'Hi! I’m Husni’s RAG assistant. Ask me anything about his projects, Cartivern, articles, or how to contact him.',
+      text: 'Hi! I’m Husni’s site assistant. Ask me anything about his projects, Cartivern, articles, or how to contact him.',
     },
   ]);
 
