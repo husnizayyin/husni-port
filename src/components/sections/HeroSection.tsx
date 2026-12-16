@@ -148,14 +148,33 @@ export function HeroSection() {
           <div className="min-h-[92px] sm:min-h-[104px]">
             <h1
               key={ROTATING_ROLES[roleIdx]}
-              className="animate-vapor-in text-[clamp(34px,3.6vw,46px)] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--p-fg)]"
+              className="text-[clamp(34px,3.6vw,46px)] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--p-fg)]"
             >
-              {ROTATING_ROLES[roleIdx]}
+              {ROTATING_ROLES[roleIdx].split(' ').map((word, wIdx) => (
+                <span key={`${word}-${wIdx}`} className="mr-[0.26em] inline-block whitespace-nowrap">
+                  {word.split('').map((ch, cIdx) => {
+                    const idx = wIdx * 7 + cIdx;
+                    const drift = ((idx % 5) - 2) * 0.04;
+                    return (
+                      <span
+                        key={`${ch}-${cIdx}`}
+                        className="animate-vapor-in inline-block"
+                        style={{
+                          ['--vapor-x' as string]: `${drift}em`,
+                          animationDelay: `${idx * 26}ms`,
+                        }}
+                      >
+                        {ch}
+                      </span>
+                    );
+                  })}
+                </span>
+              ))}
             </h1>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            {/* Press-and-Hold Liquid Fill CTA */}
+            {/* Press-and-Hold Liquid Fill CTA with Animated SVG Wave Meniscus */}
             <button
               type="button"
               onMouseDown={startHold}
@@ -163,25 +182,77 @@ export function HeroSection() {
               onMouseLeave={stopHold}
               onTouchStart={startHold}
               onTouchEnd={stopHold}
-              className="relative overflow-hidden rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-5 py-2.5 text-[14px] font-medium text-[var(--p-fg)] select-none transition-transform active:scale-[0.98]"
+              className="relative inline-grid h-11 touch-none place-items-center overflow-hidden rounded-full border border-[var(--p-border)] bg-[var(--p-bg)] px-5 text-[14px] font-medium text-[var(--p-fg)] select-none transition-transform active:scale-[0.98]"
             >
+              {/* Clip wrapper */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 bg-[#18405f] transition-[height] duration-75"
-                style={{ height: `${fillPct}%` }}
-              />
+                className="pointer-events-none absolute inset-0"
+                style={{ clipPath: 'inset(0px round 9999px)' }}
+              >
+                <span
+                  className="absolute inset-0 transition-[transform] duration-75"
+                  style={{
+                    transform: `translateY(${115 - fillPct * 1.15}%)`,
+                    backgroundColor: theme === 'dark' ? '#18405f' : '#b2dffa',
+                    color: theme === 'dark' ? '#18405f' : '#b2dffa',
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 240 24"
+                    preserveAspectRatio="none"
+                    className="animate-liquid-wave absolute -top-5 left-0 h-6 w-[200%]"
+                  >
+                    <path
+                      d="M0 12C20 2 40 2 60 12s40 10 60 0 40-10 60 0 40 10 60 0v12H0Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+              </span>
               <span className="relative z-10">
-                {holding ? 'Keep holding...' : 'About me'}
+                {holding ? 'Keep holding' : 'About me'}
               </span>
             </button>
 
-            {/* Shimmer Outline CTA */}
+            {/* 4-Layer Metallic Chrome Rim + Specular Glass Sheen + Inset-Bevel CTA */}
             <a
               href="#work"
-              className="ui-shimmer inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-transparent px-5 py-2.5 text-[14px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40"
+              className="group relative isolate inline-flex h-11 items-center justify-center overflow-hidden rounded-full px-5 text-[14px] font-medium text-[var(--p-fg)] select-none shadow-[0_8px_22px_rgba(0,0,0,0.16)]"
             >
-              <span>See my work</span>
-              <ArrowUpRight className="h-4 w-4" />
+              {/* Layer 1: Chrome metallic gradient border */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-[-18%] z-0 w-[136%] rounded-[inherit]"
+                style={{
+                  background:
+                    'linear-gradient(105deg, #111 0%, #737373 14%, #fafafa 26%, #525252 38%, #0a0a0a 50%, #a3a3a3 64%, #fff 75%, #404040 87%, #111 100%)',
+                }}
+              />
+              {/* Layer 2: Sweeping specular glass sheen */}
+              <span
+                aria-hidden="true"
+                className="animate-sheen-sweep pointer-events-none absolute inset-y-0 left-[-20%] z-[1] w-[48%] opacity-55 blur-[3px] mix-blend-screen"
+                style={{
+                  background:
+                    'linear-gradient(90deg, transparent, rgba(255,255,255,0.55) 48%, transparent)',
+                }}
+              />
+              {/* Layer 3: Inner surface mask (creates 2px chrome rim) */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[2px] z-[2] rounded-[inherit] bg-[var(--p-bg)] transition-colors duration-300 group-hover:bg-[var(--p-surface)]"
+              />
+              {/* Layer 4: Inner glass specular bevel highlight */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[2px] z-[3] rounded-[inherit] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(0,0,0,0.16)]"
+              />
+              {/* Layer 5: Label */}
+              <span className="relative z-10 inline-flex items-center gap-1.5">
+                <span>See my work</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
             </a>
           </div>
         </div>

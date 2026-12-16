@@ -77,35 +77,51 @@
   z-index: -1;
 }
 
-/* 2. Hero Rotating Role Vapor-In / Vapor-Out */
+/* 2. Hero Rotating Role Per-Character Vapor-In */
 @keyframes vapor-in {
   0% {
     opacity: 0;
     filter: blur(12px);
-    transform: translateY(0.35em) scale(1.22);
+    transform: translate(var(--vapor-x, 0px), 0.35em) scale(1.32);
+  }
+  60% {
+    opacity: 0.85;
   }
   100% {
     opacity: 1;
     filter: blur(0px);
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes vapor-out {
-  0% {
-    opacity: 1;
-    filter: blur(0px);
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    opacity: 0;
-    filter: blur(14px);
-    transform: translate(0.25em, -0.5em) scale(1.16);
+    transform: none;
   }
 }
 
 .animate-vapor-in {
-  animation: vapor-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: vapor-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes liquid-wave {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-liquid-wave {
+  animation: liquid-wave 1.8s linear infinite;
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-12deg);
+  }
+  55%, 100% {
+    transform: translateX(340%) skewX(-12deg);
+  }
+}
+
+.animate-sheen-sweep {
+  animation: sheen-sweep 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 /* 3. Hero Sky Cloud Drift & Sun Breathe (Light Mode) */
@@ -205,12 +221,25 @@
   animation: orbit-spin 5.5s linear infinite;
 }
 
-/* 7. Glassmorphic Pill Surface */
+/* 7. Liquid-Glass Pill Surface (Specular Rim + Blur 40px Saturate 200%) */
 .ui-glass {
-  background: var(--p-glass);
-  border: 1px solid var(--p-glass-border);
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 10px 40px -10px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(40px) saturate(2);
   -webkit-backdrop-filter: blur(40px) saturate(2);
+}
+
+.dark .ui-glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 10px 40px -10px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
 }
 
 /* 8. 3D Flip Card Utility for Works Deck Mode */

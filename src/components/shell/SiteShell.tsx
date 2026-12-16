@@ -131,15 +131,55 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[var(--p-bg)] text-[var(--p-fg)]">
-      {/* Top & Bottom Fixed Viewport Edge Fades */}
+      {/* Top & Bottom 6-Layer Progressive Frosted-Glass Edge Blurs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-30 h-24 bg-gradient-to-b from-[var(--p-bg)] via-[var(--p-bg)]/60 to-transparent"
-      />
+        className="pointer-events-none fixed inset-x-0 top-0 z-30 h-24"
+      >
+        {[
+          { blur: '0.5px', stop1: '50%', stop2: '100%' },
+          { blur: '1px', stop1: '41.67%', stop2: '83.33%' },
+          { blur: '2px', stop1: '33.33%', stop2: '66.67%' },
+          { blur: '4px', stop1: '25%', stop2: '50%' },
+          { blur: '7px', stop1: '16.67%', stop2: '33.33%' },
+          { blur: '11px', stop1: '8.33%', stop2: '16.67%' },
+        ].map((layer) => (
+          <div
+            key={`top-${layer.blur}`}
+            className="absolute inset-0"
+            style={{
+              backdropFilter: `blur(${layer.blur})`,
+              WebkitBackdropFilter: `blur(${layer.blur})`,
+              maskImage: `linear-gradient(to bottom, #000 0%, #000 ${layer.stop1}, transparent ${layer.stop2})`,
+              WebkitMaskImage: `linear-gradient(to bottom, #000 0%, #000 ${layer.stop1}, transparent ${layer.stop2})`,
+            }}
+          />
+        ))}
+      </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-16 bg-gradient-to-t from-[var(--p-bg)] via-[var(--p-bg)]/50 to-transparent"
-      />
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-16"
+      >
+        {[
+          { blur: '0.5px', stop1: '50%', stop2: '100%' },
+          { blur: '1px', stop1: '41.67%', stop2: '83.33%' },
+          { blur: '2px', stop1: '33.33%', stop2: '66.67%' },
+          { blur: '4px', stop1: '25%', stop2: '50%' },
+          { blur: '7px', stop1: '16.67%', stop2: '33.33%' },
+          { blur: '11px', stop1: '8.33%', stop2: '16.67%' },
+        ].map((layer) => (
+          <div
+            key={`bot-${layer.blur}`}
+            className="absolute inset-0"
+            style={{
+              backdropFilter: `blur(${layer.blur})`,
+              WebkitBackdropFilter: `blur(${layer.blur})`,
+              maskImage: `linear-gradient(to top, #000 0%, #000 ${layer.stop1}, transparent ${layer.stop2})`,
+              WebkitMaskImage: `linear-gradient(to top, #000 0%, #000 ${layer.stop1}, transparent ${layer.stop2})`,
+            }}
+          />
+        ))}
+      </div>
 
       {/* Top-Right Circular Radial Theme Toggle (52x52px) */}
       <button

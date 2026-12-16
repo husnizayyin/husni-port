@@ -161,10 +161,10 @@ export function Navbar() {
         onMouseLeave={() => setOpenMenu(null)}
         className="fixed left-1/2 top-6 z-50 flex -translate-x-1/2 items-center gap-2"
       >
-        {/* Main Floating Glass Pill (h-[48px]) */}
+        {/* Main Floating Liquid-Glass Pill (h-[48px]) */}
         <nav
           aria-label="Primary"
-          className="flex h-[48px] items-center gap-0.5 rounded-full border border-black/[0.08] bg-neutral-200/70 px-1.5 text-[14px] font-normal text-[var(--p-fg)] shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-all duration-500 dark:border-white/15 dark:bg-white/10 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
+          className="ui-glass flex h-[48px] items-center gap-0.5 rounded-full px-1.5 text-[14px] font-normal text-[var(--p-fg)] transition-all duration-500"
         >
           {/* Home */}
           <Link
