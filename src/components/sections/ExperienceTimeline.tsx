@@ -48,21 +48,23 @@ export function ExperienceTimeline({ experiences, profile }: ExperienceTimelineP
             </div>
           ))}
 
-          {/* Education Row */}
-          <div className="grid grid-cols-1 gap-2 py-5 text-[15px] sm:grid-cols-12 sm:items-baseline sm:gap-4">
-            <div className="font-medium text-[var(--p-fg)] sm:col-span-4">
-              {profile.education.degree}
+          {/* Education Row (only if populated) */}
+          {profile.education?.degree && (
+            <div className="grid grid-cols-1 gap-2 py-5 text-[15px] sm:grid-cols-12 sm:items-baseline sm:gap-4">
+              <div className="font-medium text-[var(--p-fg)] sm:col-span-4">
+                {profile.education.degree}
+              </div>
+              <div className="text-[var(--p-muted)] sm:col-span-3">
+                {profile.education.university}
+              </div>
+              <div className="text-[var(--p-muted)] sm:col-span-3">
+                Surabaya, Indonesia
+              </div>
+              <div className="font-mono text-[13px] tracking-normal text-[var(--p-muted)] sm:col-span-2 sm:text-right">
+                GPA {profile.education.gpa}
+              </div>
             </div>
-            <div className="text-[var(--p-muted)] sm:col-span-3">
-              {profile.education.university}
-            </div>
-            <div className="text-[var(--p-muted)] sm:col-span-3">
-              Surabaya, Indonesia
-            </div>
-            <div className="font-mono text-[13px] tracking-normal text-[var(--p-muted)] sm:col-span-2 sm:text-right">
-              GPA {profile.education.gpa}
-            </div>
-          </div>
+          )}
         </div>
       </section>
     </div>

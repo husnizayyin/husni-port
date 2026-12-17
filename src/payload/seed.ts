@@ -323,10 +323,11 @@ async function seed() {
       heroHeadline: PROFILE.heroHeadline,
       heroSubheadline: PROFILE.heroSubheadline,
       education: {
-        university: PROFILE.education.university,
-        degree: PROFILE.education.degree,
-        gpa: PROFILE.education.gpa,
-        thesis: PROFILE.education.thesis,
+        university: 'Universitas 17 Agustus 1945 Surabaya',
+        degree: 'Bachelor of Informatics Engineering',
+        gpa: '3.31 / 4.00',
+        thesis:
+          'Final Project: Developed an integrated Warehouse Management System (WMS) and Courier Management System.',
       },
       ledger: PROFILE.ledger.map((l) => ({
         label: l.label,
