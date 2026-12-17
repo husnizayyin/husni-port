@@ -4,23 +4,9 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Bot, Check, Copy } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
-import { useTheme } from '@/context/ThemeProvider';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
-import { ThreeFooterGlyphs } from '@/components/three/ThreeFooterGlyphs';
-
-const ASCII_ART = `
-  _   _  _   _  ____  _   _  ___
- | | | || | | |/ ___|| \\ | ||_ _|
- | |_| || | | |\\___ \\|  \\| | | |
- |  _  || |_| | ___) | |\\  | | |
- |_| |_| \\___/ |____/|_| \\_||___|
-
-   ENGINEERED FOR REAL OPERATIONS
-    NEXT.JS · FLUTTER · SHOPIFY
-`;
 
 export function Footer({ profile }: { profile: CmsProfile }) {
-  const { theme } = useTheme();
   const [agentMode, setAgentMode] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -59,26 +45,13 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
         <SectionDividerTicks />
 
         {/* Handwritten Quote in Reenie Beanie with Pen-Stroke Wipe Reveal */}
-        <div className="px-6 pt-20 pb-10 text-center sm:px-10 sm:pt-28">
+        <div className="px-6 py-20 text-center sm:px-10 sm:py-24">
           <p
             style={{ fontFamily: 'var(--font-reenie), "Reenie Beanie", cursive' }}
             className="animate-hw-wipe font-hand mx-auto max-w-2xl text-[32px] leading-[1.15] tracking-[-0.02em] text-[var(--p-fg)] sm:text-[40px]"
           >
             &ldquo;The best code quietly makes everyday operations reliable for the people who rely on it.&rdquo;
           </p>
-        </div>
-
-        {/* Interactive Three.js WebGL Glyph Field + Clean HUSNI ASCII Overlay */}
-        <div className="relative overflow-hidden px-4 pb-12">
-          <div className="opacity-55">
-            <ThreeFooterGlyphs theme={theme} />
-          </div>
-          <pre
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 m-auto flex w-fit select-none items-center justify-center font-mono text-[10px] font-medium leading-[1.2] tracking-normal text-[var(--p-fg)] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-[13px]"
-          >
-            {ASCII_ART}
-          </pre>
         </div>
 
         <SectionDividerTicks />

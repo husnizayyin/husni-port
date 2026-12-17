@@ -103,7 +103,7 @@ export default async function HomePage() {
         <EditorialStatement />
         <CaseStudies caseStudies={caseStudies} />
         <AboutSection profile={profile} />
-        <ExperienceTimeline experiences={experiences} profile={profile} />
+        <ExperienceTimeline experiences={experiences} />
         <TechMatrix techStack={techStack} />
         <FeaturedArticles articles={articles} />
         <OpenSourceTelemetry

@@ -1,47 +1,9 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, RefreshCw, RotateCcw } from 'lucide-react';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
-
-const FISHEYE_LOGOS = [
-  {
-    name: 'HS Budiman',
-    logo: '/logos/budiman.png',
-    bg: 'bg-white',
-  },
-  {
-    name: 'Delish SG',
-    logo: '/logos/delish.png',
-    bg: 'bg-white',
-  },
-  {
-    name: 'Sinar Terang Mandiri',
-    logo: '/logos/stm.jpg',
-    bg: 'bg-white',
-  },
-  {
-    name: 'Archangel Digital SG',
-    logo: '/logos/archangel.png',
-    bg: 'bg-white',
-  },
-  {
-    name: 'Anyar Group',
-    logo: '/logos/anyar.svg',
-    bg: 'bg-white',
-  },
-  {
-    name: 'Cartivern',
-    logo: '/logos/cartivern.png',
-    bg: 'bg-white',
-  },
-  {
-    name: 'ParentGuide SG',
-    logo: '/logos/parentguide.png',
-    bg: 'bg-white',
-  },
-] as const;
 
 const CARTIVERN_SLOTS = [
   { time: '11:00 – 12:00', booked: 4, limit: 10 },
@@ -83,9 +45,6 @@ const ISR_STEPS = [
 ] as const;
 
 export function EditorialStatement() {
-  const [centerIdx, setCenterIdx] = useState(3);
-  const dragStartX = useRef<number | null>(null);
-
   // Card 1: Cartivern interactive cart picker
   const [slotMode, setSlotMode] = useState<'pickup' | 'delivery'>('pickup');
   const [slotTime, setSlotTime] = useState<string>('14:00 – 14:30');
@@ -99,21 +58,6 @@ export function EditorialStatement() {
   // Card 4: Multi-branch ERP & HRIS sync
   const [branchIdx, setBranchIdx] = useState(0);
 
-  const handleDragStart = (e: React.PointerEvent) => {
-    dragStartX.current = e.clientX;
-  };
-
-  const handleDragEnd = (e: React.PointerEvent) => {
-    if (dragStartX.current === null) return;
-    const dx = e.clientX - dragStartX.current;
-    dragStartX.current = null;
-    if (dx > 35) {
-      setCenterIdx((i) => (i - 1 + FISHEYE_LOGOS.length) % FISHEYE_LOGOS.length);
-    } else if (dx < -35) {
-      setCenterIdx((i) => (i + 1) % FISHEYE_LOGOS.length);
-    }
-  };
-
   const selectedSlot =
     CARTIVERN_SLOTS.find((s) => s.time === slotTime) ?? CARTIVERN_SLOTS[1];
   const generatedTag = `${slotMode}-2026-12-19-${slotTime.slice(0, 5).replace(':', '')}`;
@@ -123,83 +67,7 @@ export function EditorialStatement() {
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
       <SectionDividerTicks />
 
-      {/* SECTION 2: 3D DRAGGABLE LOGO CAROUSEL */}
-      <section
-        aria-label="Companies and products"
-        className="px-6 py-16 sm:px-10 sm:py-20"
-      >
-        <div className="flex flex-col items-center">
-          <h2 className="text-center text-[16px] font-medium text-[var(--p-muted)]">
-            Companies and products I&apos;ve built for
-          </h2>
-          <span className="mt-1 font-mono text-[10.5px] tracking-normal text-[var(--p-muted)]/60">
-            DRAG OR CLICK TO ROTATE
-          </span>
-        </div>
-
-        <div
-          onPointerDown={handleDragStart}
-          onPointerUp={handleDragEnd}
-          className="mt-6 cursor-grab select-none overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card-deep)] px-4 py-12 active:cursor-grabbing [perspective:1000px]"
-        >
-          <div className="relative mx-auto flex h-[132px] max-w-[820px] items-center justify-center">
-            {FISHEYE_LOGOS.map((item, idx) => {
-              const total = FISHEYE_LOGOS.length;
-              let rel = idx - centerIdx;
-              if (rel > total / 2) rel -= total;
-              if (rel < -total / 2) rel += total;
-
-              const abs = Math.abs(rel);
-              const x = rel * 114;
-              const scale = Math.max(0.62, 1.12 - abs * 0.16);
-              const rotateY = rel * -18;
-              const opacity = Math.max(0.32, 1 - abs * 0.2);
-
-              return (
-                <motion.button
-                  key={item.name}
-                  type="button"
-                  onClick={() => setCenterIdx(idx)}
-                  animate={{
-                    x,
-                    scale,
-                    rotateY,
-                    opacity,
-                    zIndex: 20 - abs,
-                  }}
-                  transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-                  title={item.name}
-                  className="group absolute flex flex-col items-center gap-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-[var(--brand-text)]"
-                >
-                  <div
-                    className={`flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-[var(--p-border)] p-3 shadow-md transition-all duration-300 ${item.bg} ${
-                      abs === 0 ? 'ring-2 ring-[var(--p-fg)]/25 dark:ring-[#adfa1d]/60' : ''
-                    }`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={item.logo}
-                      alt={`${item.name} logo`}
-                      loading="lazy"
-                      draggable={false}
-                      className={`h-full w-full object-contain transition-all duration-300 ${
-                        abs === 0 ? 'grayscale-0' : 'grayscale group-hover:grayscale-0'
-                      }`}
-                    />
-                  </div>
-                  <span className="whitespace-nowrap font-mono text-[10.5px] tracking-normal text-[var(--p-muted)] group-hover:text-[var(--p-fg)]">
-                    {item.name}
-                  </span>
-                </motion.button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <SectionDividerTicks />
-
-      {/* SECTION 3: PRODUCTION SYSTEM SNAPSHOTS (4 FOCUSED, REAL INTERACTIVE DEMOS) */}
+      {/* SECTION 2: PRODUCTION SYSTEM SNAPSHOTS (4 FOCUSED, REAL INTERACTIVE DEMOS) */}
       <section
         aria-label="Production system snapshots"
         className="px-6 py-20 sm:px-10 sm:py-24"

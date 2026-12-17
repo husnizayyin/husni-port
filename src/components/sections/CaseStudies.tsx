@@ -2,20 +2,15 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
   Cpu,
   Database,
   Globe,
   Layers,
   LayoutGrid,
-  Repeat2,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Store,
 } from 'lucide-react';
 import type { CmsCaseStudy } from '@/lib/cms-types';
@@ -23,7 +18,7 @@ import { SectionDividerTicks } from '@/components/shell/SiteShell';
 import { DotGridBadge } from '@/components/layout/Navbar';
 import { cn } from '@/lib/utils';
 
-type ViewMode = 'showcase' | 'grid' | 'deck';
+type ViewMode = 'showcase' | 'grid';
 
 interface ShowcaseProject {
   id: string;
@@ -44,14 +39,6 @@ interface ShowcaseProject {
 }
 
 const EXPERIMENTS = [
-  {
-    title: 'Cartivern: Pickup & Delivery',
-    desc: 'Shopify pickup and local delivery scheduling app with configurable time slots, lead times, capacity limits, postal zones, and order exports.',
-    image: '/studio/exp-cartivern.jpg',
-    href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
-    isExternal: false,
-    badge: 'Flagship · Shopify App',
-  },
   {
     title: 'ArtCraft: Crafting Engine',
     desc: 'Intentional web-based creative crafting engine built with TypeScript for digital artists, UI designers, and interactive media workflows.',
@@ -174,8 +161,6 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
   const projects = useMemo(() => buildProjectsFromCms(caseStudies), [caseStudies]);
   const [selectedCat, setSelectedCat] = useState<string>('All');
   const [viewMode, setViewMode] = useState<ViewMode>('showcase');
-  const [deckIdx, setDeckIdx] = useState(0);
-  const [flipped, setFlipped] = useState(false);
   const [activeSlideByProject, setActiveSlideByProject] = useState<Record<string, number>>({});
 
   const categories = useMemo(() => {
@@ -194,14 +179,11 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
     [projects, selectedCat]
   );
 
-  const safeDeckIdx = deckIdx % Math.max(1, filtered.length);
-  const deckCard = filtered[safeDeckIdx] ?? projects[0];
-
   return (
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
       <SectionDividerTicks />
 
-      {/* SECTION 4: WORKS (Showcase | Grid | 3D Deck) */}
+      {/* SECTION 4: WORKS (Showcase | Grid) */}
       <section
         id="work"
         aria-label="Selected Works"
@@ -211,7 +193,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
           Works.
         </h2>
 
-        {/* Toolbar Row: Category Filter Pills (Left) + 3-Mode View Switcher (Right) */}
+        {/* Toolbar Row: Category Filter Pills (Left) + 2-Mode View Switcher (Right) */}
         <div className="mt-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div className="flex flex-wrap items-center gap-2">
             {categories.map(([cat, count]) => {
@@ -220,11 +202,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => {
-                    setSelectedCat(cat);
-                    setDeckIdx(0);
-                    setFlipped(false);
-                  }}
+                  onClick={() => setSelectedCat(cat)}
                   className={cn(
                     'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13.5px] font-medium transition-colors',
                     active
@@ -239,22 +217,18 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
             })}
           </div>
 
-          {/* 3-Mode View Switcher */}
+          {/* 2-Mode View Switcher (Showcase | Grid) */}
           <div className="inline-flex self-start rounded-full border border-[var(--p-border)] bg-[var(--p-card)] p-1 text-[13px] lg:self-auto">
             {(
               [
-                { id: 'showcase', label: 'Showcase', Icon: Sparkles },
+                { id: 'showcase', label: 'Showcase', Icon: Layers },
                 { id: 'grid', label: 'Grid', Icon: LayoutGrid },
-                { id: 'deck', label: 'Deck', Icon: Layers },
               ] as const
             ).map(({ id, label, Icon }) => (
               <button
                 key={id}
                 type="button"
-                onClick={() => {
-                  setViewMode(id);
-                  setFlipped(false);
-                }}
+                onClick={() => setViewMode(id)}
                 className={cn(
                   'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors',
                   viewMode === id
@@ -520,152 +494,11 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
           </div>
         )}
 
-        {/* MODE 3: 3D FLIPPABLE STACKED CARD DECK */}
-        {viewMode === 'deck' && deckCard && (
-          <div className="mt-12 flex flex-col items-center">
-            <div className="relative h-[430px] w-full max-w-[540px] [perspective:1200px]">
-              {/* Rotated Backing Deck Cards */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 translate-y-3 rotate-[-3deg] rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] opacity-45"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 translate-y-1.5 rotate-[2.5deg] rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] opacity-70"
-              />
-
-              {/* Active 3D Flippable + Drag-to-Throw Swipeable Card */}
-              <motion.div
-                key={deckCard.id}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.45}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -90 || info.velocity.x < -350) {
-                    setFlipped(false);
-                    setDeckIdx((i) => (i + 1) % filtered.length);
-                  } else if (info.offset.x > 90 || info.velocity.x > 350) {
-                    setFlipped(false);
-                    setDeckIdx((i) => (i - 1 + filtered.length) % filtered.length);
-                  }
-                }}
-                whileDrag={{ scale: 0.98, rotateZ: -3 }}
-                onClick={() => setFlipped((f) => !f)}
-                animate={{ rotateY: flipped ? 180 : 0 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="preserve-3d relative h-full w-full cursor-grab active:cursor-grabbing"
-              >
-                {/* FRONT FACE */}
-                <div className="backface-hidden absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 shadow-2xl">
-                  <div className="relative overflow-hidden rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={deckCard.previewImage}
-                      alt={deckCard.title}
-                      className="aspect-[16/10] w-full object-cover"
-                    />
-                    <span className="absolute left-3 top-3 rounded-full bg-black/75 px-3 py-1 font-mono text-[11px] tracking-normal text-white">
-                      {deckCard.index} / {String(filtered.length).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-[22px] font-medium text-[var(--p-fg)]">
-                      {deckCard.title}
-                    </h3>
-                    <p className="mt-1 text-[13.5px] text-[var(--p-muted)]">
-                      {deckCard.client} · {deckCard.year}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
-                    <span>Front · tap to flip</span>
-                    <Repeat2 className="h-4 w-4 text-[var(--p-fg)]" />
-                  </div>
-                </div>
-
-                {/* BACK FACE */}
-                <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-6 shadow-2xl">
-                  <div>
-                    <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--brand-text)]">
-                      Architecture &amp; Deliverables
-                    </span>
-                    <h3 className="mt-2 text-[22px] font-medium text-[var(--p-fg)]">
-                      {deckCard.title}
-                    </h3>
-                    <p className="mt-3 text-[14px] leading-[1.6] text-[var(--p-muted)]">
-                      {deckCard.summary}
-                    </p>
-                    <div className="mt-5 space-y-2">
-                      {deckCard.highlights.slice(0, 3).map((hl) => (
-                        <div
-                          key={hl.title}
-                          className="rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-2 text-[13px]"
-                        >
-                          <strong className="font-medium text-[var(--p-fg)]">
-                            {hl.title}:
-                          </strong>{' '}
-                          <span className="text-[var(--p-muted)]">{hl.desc}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
-                      Back · tap to flip
-                    </span>
-                    <Link
-                      href={deckCard.href}
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--p-fg)] px-4 py-2 text-[13px] font-medium text-[var(--p-bg)]"
-                    >
-                      <span>Open</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Deck Controls */}
-            <div className="mt-8 flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setFlipped(false);
-                  setDeckIdx((i) => (i - 1 + filtered.length) % filtered.length);
-                }}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)] hover:bg-[var(--p-surface)]"
-                aria-label="Previous project card"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setFlipped((f) => !f)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 font-mono text-[12px] tracking-normal text-[var(--p-fg)] hover:bg-[var(--p-surface)]"
-              >
-                <Repeat2 className="h-3.5 w-3.5" />
-                <span>Flip</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setFlipped(false);
-                  setDeckIdx((i) => (i + 1) % filtered.length);
-                }}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)] hover:bg-[var(--p-surface)]"
-                aria-label="Next project card"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        )}
       </section>
 
       <SectionDividerTicks />
 
-      {/* SECTION 5: EXPERIMENTS (FEATURING CARTIVERN + REAL BUILDS, 3-COL 16:9 GRID) */}
+      {/* SECTION 5: EXPERIMENTS (OTHER REAL BUILDS, 3-COL 16:9 GRID) */}
       <section
         id="experiments"
         aria-label="Experiments and Flagship Builds"

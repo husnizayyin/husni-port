@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, CloudRain, Pause, Play, Snowflake, Sun, Wind } from 'lucide-react';
+import { ArrowUpRight, CloudRain, Download, Pause, Play, Snowflake, Sun, Wind } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeProvider';
+import { PROFILE } from '@/data/profile';
 import {
   HeroWeatherThree,
   type WeatherScene,
@@ -54,12 +55,6 @@ export function HeroSection() {
   const [openAcc, setOpenAcc] = useState<number>(0);
   const [eyeOffset, setEyeOffset] = useState({ x: 0, y: 0 });
 
-  // Press-and-hold liquid fill button state
-  const [holding, setHolding] = useState(false);
-  const [fillPct, setFillPct] = useState(0);
-  const holdRafRef = useRef<number | null>(null);
-  const holdStartRef = useRef<number>(0);
-
   const currentWeather = WEATHER_ORDER[weatherIdx];
   const WeatherIcon = WEATHER_META[currentWeather].Icon;
 
@@ -101,36 +96,6 @@ export function HeroSection() {
     window.addEventListener('mousemove', onMove, { passive: true });
     return () => window.removeEventListener('mousemove', onMove);
   }, []);
-
-  // Press-and-hold liquid fill handler
-  const startHold = () => {
-    setHolding(true);
-    holdStartRef.current = performance.now();
-    const duration = 900;
-
-    const tick = (now: number) => {
-      const pct = Math.min(100, ((now - holdStartRef.current) / duration) * 100);
-      setFillPct(pct);
-      if (pct >= 100) {
-        setHolding(false);
-        setFillPct(0);
-        document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-      holdRafRef.current = requestAnimationFrame(tick);
-    };
-
-    holdRafRef.current = requestAnimationFrame(tick);
-  };
-
-  const stopHold = () => {
-    setHolding(false);
-    if (holdRafRef.current) {
-      cancelAnimationFrame(holdRafRef.current);
-      holdRafRef.current = null;
-    }
-    setFillPct(0);
-  };
 
   return (
     <section
@@ -190,60 +155,24 @@ export function HeroSection() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            {/* Press-and-Hold Liquid Fill CTA (with keyboard Enter/Space activation) */}
-            <button
-              type="button"
-              onMouseDown={startHold}
-              onMouseUp={stopHold}
-              onMouseLeave={stopHold}
-              onTouchStart={startHold}
-              onTouchEnd={stopHold}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              className="relative inline-grid h-11 min-h-[44px] touch-none place-items-center overflow-hidden rounded-full border border-[var(--p-border)] bg-[var(--p-bg)] px-5 text-[14px] font-medium text-[var(--p-fg)] select-none transition-transform active:scale-[0.98]"
-            >
-              {/* Clip wrapper */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{ clipPath: 'inset(0px round 9999px)' }}
-              >
-                <span
-                  className="absolute inset-0 transition-[transform] duration-75"
-                  style={{
-                    transform: `translateY(${115 - fillPct * 1.15}%)`,
-                    backgroundColor: theme === 'dark' ? '#18405f' : '#b2dffa',
-                    color: theme === 'dark' ? '#18405f' : '#b2dffa',
-                  }}
-                >
-                  <svg
-                    viewBox="0 0 240 24"
-                    preserveAspectRatio="none"
-                    className="animate-liquid-wave absolute -top-5 left-0 h-6 w-[200%]"
-                  >
-                    <path
-                      d="M0 12C20 2 40 2 60 12s40 10 60 0 40-10 60 0 40 10 60 0v12H0Z"
-                      fill="currentColor"
-                    />
-                  </svg>
-                </span>
-              </span>
-              <span className="relative z-10">
-                {holding ? 'Keep holding' : 'About me'}
-              </span>
-            </button>
-
-            {/* Primary Solid CTA */}
+            {/* Primary Direct-Click CTA */}
             <a
               href="#work"
               className="group inline-flex h-11 min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[var(--p-fg)] px-5 text-[14px] font-medium text-[var(--p-bg)] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
             >
-              <span>See my work</span>
+              <span>View case studies</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+
+            {/* Secondary Direct-Click CTA */}
+            <a
+              href={PROFILE.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-5 text-[14px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40 hover:bg-[var(--p-surface)]"
+            >
+              <Download className="h-4 w-4" />
+              <span>Download CV</span>
             </a>
           </div>
         </div>

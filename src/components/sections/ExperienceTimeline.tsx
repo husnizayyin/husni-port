@@ -1,15 +1,14 @@
 'use client';
 
 import React from 'react';
-import type { CmsCareerEntry, CmsProfile } from '@/lib/cms-types';
+import type { CmsCareerEntry } from '@/lib/cms-types';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
 
 interface ExperienceTimelineProps {
   experiences: CmsCareerEntry[];
-  profile: CmsProfile;
 }
 
-export function ExperienceTimeline({ experiences, profile }: ExperienceTimelineProps) {
+export function ExperienceTimeline({ experiences }: ExperienceTimelineProps) {
   return (
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
       <SectionDividerTicks />
@@ -17,7 +16,7 @@ export function ExperienceTimeline({ experiences, profile }: ExperienceTimelineP
       {/* SECTION 6C: JOURNEY (Minimalist 4-Column Career Table) */}
       <section
         id="experience"
-        aria-label="Career Journey and Education"
+        aria-label="Career Journey"
         className="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24"
       >
         <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
@@ -47,24 +46,6 @@ export function ExperienceTimeline({ experiences, profile }: ExperienceTimelineP
               </div>
             </div>
           ))}
-
-          {/* Education Row (only if populated) */}
-          {profile.education?.degree && (
-            <div className="grid grid-cols-1 gap-2 py-5 text-[15px] sm:grid-cols-12 sm:items-baseline sm:gap-4">
-              <div className="font-medium text-[var(--p-fg)] sm:col-span-4">
-                {profile.education.degree}
-              </div>
-              <div className="text-[var(--p-muted)] sm:col-span-3">
-                {profile.education.university}
-              </div>
-              <div className="text-[var(--p-muted)] sm:col-span-3">
-                Surabaya, Indonesia
-              </div>
-              <div className="font-mono text-[13px] tracking-normal text-[var(--p-muted)] sm:col-span-2 sm:text-right">
-                GPA {profile.education.gpa}
-              </div>
-            </div>
-          )}
         </div>
       </section>
     </div>
