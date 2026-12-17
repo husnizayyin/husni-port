@@ -230,7 +230,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             </p>
           </div>
 
-          {/* Asymmetric 3-Photo Bento Collage with Blur-to-Sharp Reveal & Sibling Dim */}
+          {/* Asymmetric 4-Photo Bento Collage with Blur-to-Sharp Reveal & Sibling Dim */}
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-12">
             <motion.div
               initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
@@ -239,7 +239,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={() => setHoveredPhoto(0)}
               onMouseLeave={() => setHoveredPhoto(null)}
-              className={`col-span-2 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-5 ${
+              className={`col-span-2 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-4 ${
                 hoveredPhoto !== null && hoveredPhoto !== 0 ? 'opacity-50' : 'opacity-100'
               }`}
             >
@@ -252,16 +252,32 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               />
             </motion.div>
 
-            <div
-              aria-hidden="true"
-              className="hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-surface)] md:col-span-2 md:block"
-            />
+            {/* Center Candid Coding Photo */}
+            <motion.div
+              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={() => setHoveredPhoto(3)}
+              onMouseLeave={() => setHoveredPhoto(null)}
+              className={`col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-3 ${
+                hoveredPhoto !== null && hoveredPhoto !== 3 ? 'opacity-50' : 'opacity-100'
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/studio/husni-coding-desk.jpg"
+                alt="Husni Zayyin Ansori coding at desk"
+                loading="lazy"
+                className="h-[240px] w-full object-cover object-center sm:h-[340px]"
+              />
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
               whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={() => setHoveredPhoto(1)}
               onMouseLeave={() => setHoveredPhoto(null)}
               className={`col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-5 ${

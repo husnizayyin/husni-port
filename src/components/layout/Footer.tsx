@@ -9,18 +9,14 @@ import { SectionDividerTicks } from '@/components/shell/SiteShell';
 import { ThreeFooterGlyphs } from '@/components/three/ThreeFooterGlyphs';
 
 const ASCII_ART = `
-                      ....::::::::::::....
-               ..::'''                    '''::..
-            .::'      ___  _   _  ____  _   _  ___ '::.
-          .::'       / / || | | |/ ___|| \\ | ||_ _|  '::.
-         ::'        / /  || |_| |\\___ \\|  \\| | | |     '::
-        ::         / /   ||  _  | ___) | |\\  | | |       ::
-        ::        /_/    ||_| |_||____/|_| \\_||___|      ::
-         ::.          ENGINEERED FOR REAL OPERATIONS   .::
-          '::.      NEXT.JS · FLUTTER · SHOPIFY      .::'
-            '::..                                ..::'
-               ''::....                    ....::''
-                      ''''::::::::::::''''
+  _   _  _   _  ____  _   _  ___
+ | | | || | | |/ ___|| \\ | ||_ _|
+ | |_| || | | |\\___ \\|  \\| | | |
+ |  _  || |_| | ___) | |\\  | | |
+ |_| |_| \\___/ |____/|_| \\_||___|
+
+   ENGINEERED FOR REAL OPERATIONS
+    NEXT.JS · FLUTTER · SHOPIFY
 `;
 
 export function Footer({ profile }: { profile: CmsProfile }) {
@@ -72,12 +68,14 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
           </p>
         </div>
 
-        {/* Interactive Three.js WebGL Glyph Field + ASCII Art Overlay */}
+        {/* Interactive Three.js WebGL Glyph Field + Clean HUSNI ASCII Overlay */}
         <div className="relative overflow-hidden px-4 pb-12">
-          <ThreeFooterGlyphs theme={theme} />
+          <div className="opacity-55">
+            <ThreeFooterGlyphs theme={theme} />
+          </div>
           <pre
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 m-auto flex w-fit select-none items-center justify-center font-mono text-[7.5px] leading-[1.25] tracking-normal text-[var(--p-muted)]/55 sm:text-[10.5px]"
+            className="pointer-events-none absolute inset-0 m-auto flex w-fit select-none items-center justify-center font-mono text-[10px] font-medium leading-[1.2] tracking-normal text-[var(--p-fg)] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-[13px]"
           >
             {ASCII_ART}
           </pre>
