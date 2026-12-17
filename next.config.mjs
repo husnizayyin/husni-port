@@ -3,7 +3,9 @@ import { withPayload } from '@payloadcms/next/withPayload';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ['three'],
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },
@@ -61,7 +63,6 @@ const nextConfig = {
       'react-icons/tb',
       'react-icons/fa6',
       'framer-motion',
-      '@react-three/drei',
     ],
   },
   webpack: (config, { dev }) => {

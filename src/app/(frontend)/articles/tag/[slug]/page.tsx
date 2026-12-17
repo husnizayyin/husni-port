@@ -16,14 +16,15 @@ import {
 } from '@/lib/seo';
 
 export const revalidate = 3600;
+export const dynamicParams = true;
 
 interface TagPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Render tag archives on-demand via ISR to avoid prerendering 80+ tag routes on every deploy
 export async function generateStaticParams() {
-  const tags = await getAllTags();
-  return tags.map((tag) => ({ slug: tag.slug }));
+  return [];
 }
 
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {

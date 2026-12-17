@@ -1,0 +1,14 @@
+# Exclude unused/heavy local assets and reference folders from Vercel uploads
+public/fps-video
+screenshots
+patch 1
+My Banner.jpg
+IMG_3505.jpg
+CV-Husni Zayyin Ansori.pdf
+avatar_husni_blink.svg
+gen-lang-client-*.json
+.agents
+.claude
+DESIGN.md
+AGENTS.md
+CLAUDE.md
