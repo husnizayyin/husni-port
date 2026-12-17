@@ -14,13 +14,7 @@ export const PROFILE = {
     'Software engineered for real operations—from consumer storefronts to internal ERP.',
   heroSubheadline:
     '5+ years shipping production Next.js platforms, Flutter & React Native apps, and Laravel/PostgreSQL back-office systems for teams across Singapore and Indonesia.',
-  education: {
-    university: 'Universitas 17 Agustus 1945 Surabaya',
-    degree: 'Bachelor of Informatics Engineering',
-    gpa: '3.31 / 4.00',
-    thesis:
-      'Final Project: Developed an integrated Warehouse Management System (WMS) and Courier Management System.',
-  },
+  
   ledger: [
     {
       label: 'Currently',
