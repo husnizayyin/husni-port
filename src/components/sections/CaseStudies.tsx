@@ -53,7 +53,7 @@ const EXPERIMENTS = [
     badge: 'Flagship · Shopify App',
   },
   {
-    title: 'ArtCraft — Crafting Engine',
+    title: 'ArtCraft: Crafting Engine',
     desc: 'Intentional web-based creative crafting engine built with TypeScript for digital artists, UI designers, and interactive media workflows.',
     image: '/studio/exp-artcraft.jpg',
     href: 'https://github.com/husnizayyin/artcraft',
@@ -61,7 +61,7 @@ const EXPERIMENTS = [
     badge: 'TypeScript · Canvas',
   },
   {
-    title: 'MyMirror — Smart IoT Client',
+    title: 'MyMirror: Smart IoT Client',
     desc: 'Flutter smart-home mirror interface delivering real-time environmental telemetry, modular widgets, and automated morning routines.',
     image: '/studio/exp-iot-mirror.jpg',
     href: 'https://github.com/husnizayyin/mymirror',
@@ -162,7 +162,7 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
       highlights: cs.deliverables.slice(0, 4).map((d, hIdx) => ({
         icon: [Globe, Smartphone, Layers, Database][hIdx % 4],
         title: d.name,
-        desc: `${d.stack} — ${d.detail}`,
+        desc: `${d.stack}: ${d.detail}`,
       })),
     };
   });
@@ -348,7 +348,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                                     }))
                                   }
                                   className={cn(
-                                    'rounded-full border px-2.5 py-1 font-mono text-[10.5px] tracking-normal backdrop-blur-md transition-colors',
+                                    'rounded-full border px-2.5 py-1 font-mono text-[10.5px] tracking-normal transition-colors',
                                     activeIdx === sIdx
                                       ? 'border-[#adfa1d] bg-black/80 text-[#adfa1d]'
                                       : 'border-white/15 bg-black/50 text-white/75 hover:border-white/35 hover:text-white'
@@ -466,7 +466,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                       loading="lazy"
                       className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-0.5 font-mono text-[11px] tracking-normal text-white backdrop-blur-md">
+                    <span className="absolute left-3 top-3 rounded-full bg-black/80 px-2.5 py-0.5 font-mono text-[11px] tracking-normal text-white">
                       {project.index}
                     </span>
                   </div>
@@ -585,7 +585,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                 {/* BACK FACE */}
                 <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-6 shadow-2xl">
                   <div>
-                    <span className="font-mono text-[11px] uppercase tracking-normal text-[#adfa1d]">
+                    <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--brand-text)]">
                       Architecture &amp; Deliverables
                     </span>
                     <h3 className="mt-2 text-[22px] font-medium text-[var(--p-fg)]">
@@ -697,7 +697,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                     loading="lazy"
                     className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-0.5 font-mono text-[10.5px] tracking-normal text-white/90 backdrop-blur-md">
+                  <span className="absolute left-3 top-3 rounded-full bg-black/80 px-2.5 py-0.5 font-mono text-[10.5px] tracking-normal text-white/95">
                     {exp.badge}
                   </span>
                 </div>

@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   const ogImage = buildOgImageFromCms(
     tag.meta?.image || profile.meta?.image,
     articles[0]?.heroImage?.src || '/og-image.jpg',
-    `${tag.name} Articles — ${profile.name}`
+    `${tag.name} Articles | ${profile.name}`
   );
 
   return {

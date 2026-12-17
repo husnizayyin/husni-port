@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const ogImage = buildOgImageFromCms(
     profile.meta?.image,
     '/og-image.jpg',
-    `${profile.name} — ${profile.role}`
+    `${profile.name}: ${profile.role}`
   );
 
   const caseStudyTags = Array.from(

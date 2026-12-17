@@ -154,7 +154,13 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             className="mt-8"
           >
             <ThreeLiquidMetalRim>
-              <div className="flex flex-col gap-3 rounded-[18.2px] bg-[var(--p-card)] px-4 py-3.5">
+              <div className="flex flex-col gap-3 rounded-[18.2px] bg-[var(--p-card)] px-4 py-3.5 focus-within:ring-2 focus-within:ring-[var(--brand-text)]">
+                <label
+                  htmlFor="ask-husni-input"
+                  className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]"
+                >
+                  Ask about Husni&apos;s work
+                </label>
                 <input
                   id="ask-husni-input"
                   name="question"
@@ -170,7 +176,8 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
                     type="button"
                     onClick={() => setShowPresets((p) => !p)}
                     aria-label="Toggle suggested prompts"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+                    aria-expanded={showPresets}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -179,7 +186,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
                     type="submit"
                     disabled={loading || !question.trim()}
                     aria-label="Submit question"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-fg)] text-[var(--p-bg)] transition-transform hover:scale-105 disabled:opacity-40"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-fg)] text-[var(--p-bg)] transition-transform hover:scale-105 disabled:opacity-40"
                   >
                     {loading ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -218,7 +225,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             About me
           </p>
           <h3 className="mt-4 max-w-3xl text-[26px] font-medium leading-[1.35] tracking-[-0.04em] text-[var(--p-fg)] sm:text-[32px]">
-            I’m {profile.name}—a {profile.role} crafting production web, mobile, and enterprise systems across Singapore and Indonesia.
+            I’m {profile.name}, a {profile.role} crafting production web, mobile, and enterprise systems across Singapore and Indonesia.
           </h3>
 
           <div className="mt-6 grid max-w-3xl grid-cols-1 gap-4 text-[15px] leading-[1.65] text-[var(--p-muted)] sm:grid-cols-2">

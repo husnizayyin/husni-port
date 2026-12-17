@@ -142,6 +142,19 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', updateOnScroll);
   }, [isHome]);
 
+  // Close mega-menu or mobile drawer on Escape
+  useEffect(() => {
+    if (!openMenu && !mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [openMenu, mobileOpen]);
+
   const activeItems =
     openMenu === 'experiments' ? EXPERIMENT_MENU_ITEMS : WORK_MENU_ITEMS;
   const activePreview = activeItems[hoverIdx]?.preview ?? activeItems[0].preview;
@@ -161,10 +174,10 @@ export function Navbar() {
         onMouseLeave={() => setOpenMenu(null)}
         className="fixed left-1/2 top-6 z-50 flex -translate-x-1/2 items-center gap-2"
       >
-        {/* Main Floating Liquid-Glass Pill (h-[48px]) */}
+        {/* Main Floating Liquid-Glass Pill (h-[52px] on mobile for 44px tap targets) */}
         <nav
           aria-label="Primary"
-          className="ui-glass flex h-[48px] items-center gap-0.5 rounded-full px-1.5 text-[14px] font-normal text-[var(--p-fg)] transition-all duration-500"
+          className="ui-glass flex h-[52px] items-center gap-0.5 rounded-full px-1.5 text-[14px] font-normal text-[var(--p-fg)] transition-all duration-500 md:h-[48px]"
         >
           {/* Home */}
           <Link
@@ -174,8 +187,8 @@ export function Navbar() {
               if (isHome) setActiveNav('home');
             }}
             className={cn(
-              'relative z-10 flex h-[38px] items-center justify-center rounded-full transition-all duration-300',
-              expanded ? 'px-3' : 'w-[38px] px-0',
+              'relative z-10 flex h-[44px] items-center justify-center rounded-full transition-all duration-300 md:h-[38px]',
+              expanded ? 'px-3' : 'w-[44px] px-0 md:w-[38px]',
               activeNav === 'home' && isHome
                 ? 'text-[var(--p-fg)] font-medium'
                 : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -372,7 +385,8 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((p) => !p)}
             aria-label="Toggle mobile menu"
-            className="flex h-[38px] items-center gap-1.5 rounded-full px-3 md:hidden"
+            aria-expanded={mobileOpen}
+            className="flex h-[44px] min-w-[44px] items-center gap-1.5 rounded-full px-3.5 md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             <span className="text-[13.5px]">Menu</span>

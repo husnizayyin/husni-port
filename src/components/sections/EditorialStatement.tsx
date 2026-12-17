@@ -169,7 +169,7 @@ export function EditorialStatement() {
                   }}
                   transition={{ type: 'spring', stiffness: 280, damping: 26 }}
                   title={item.name}
-                  className="group absolute flex flex-col items-center gap-2.5 focus:outline-none"
+                  className="group absolute flex flex-col items-center gap-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-[var(--brand-text)]"
                 >
                   <div
                     className={`flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-[var(--p-border)] p-3 shadow-md transition-all duration-300 ${item.bg} ${
@@ -209,7 +209,7 @@ export function EditorialStatement() {
             Production systems I build, from storefront widgets to internal operations.
           </h2>
           <p className="mt-3 text-[15.5px] leading-[1.6] text-[var(--p-muted)]">
-            Interactive snapshots of real modules I&apos;ve shipped across Shopify apps, web platforms, mobile retail apps, and enterprise HRIS.
+            Interactive sample previews of real modules I&apos;ve shipped across Shopify apps, web platforms, mobile retail apps, and enterprise HRIS. Displayed counts and timings are illustrative demo values.
           </p>
         </div>
 
@@ -254,7 +254,7 @@ export function EditorialStatement() {
                         type="button"
                         disabled={isFull}
                         onClick={() => setSlotTime(slot.time)}
-                        className={`rounded-full border px-3 py-1 font-mono text-[11px] tracking-normal transition-colors ${
+                        className={`min-h-[44px] rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-normal transition-colors sm:min-h-0 sm:py-1 ${
                           isFull
                             ? 'cursor-not-allowed border-[var(--p-border)] bg-[var(--p-surface)] text-[var(--p-muted)]/50 line-through'
                             : isSelected
@@ -298,7 +298,7 @@ export function EditorialStatement() {
                   type="button"
                   onClick={() => setSlipKey((k) => k + 1)}
                   aria-label="Replay order slip preview"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--p-border)] px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[var(--p-border)] px-3 py-1 font-mono text-[10.5px] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)] sm:min-h-0 sm:py-0.5"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>Replay</span>
@@ -353,7 +353,7 @@ export function EditorialStatement() {
                 <button
                   type="button"
                   onClick={() => setIsrRunKey((k) => k + 1)}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--p-border)] px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[var(--p-border)] px-3 py-1 font-mono text-[10.5px] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)] sm:min-h-0 sm:py-0.5"
                 >
                   <RefreshCw className="h-3 w-3" />
                   <span>Simulate publish</span>
@@ -391,7 +391,7 @@ export function EditorialStatement() {
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
-                  Mobile ERP &amp; HRIS · Live Sync
+                  Mobile ERP &amp; HRIS · Sample Sync
                 </span>
                 <span className="rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-2.5 py-0.5 font-mono text-[10px] tracking-normal text-[var(--p-muted)]">
                   FLUTTER · LARAVEL
@@ -405,7 +405,7 @@ export function EditorialStatement() {
                       key={branch.id}
                       type="button"
                       onClick={() => setBranchIdx(idx)}
-                      className={`rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
+                      className={`min-h-[44px] rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-colors sm:min-h-0 sm:py-1 ${
                         branchIdx === idx
                           ? 'border-[var(--p-fg)] bg-[var(--p-fg)] text-[var(--p-bg)]'
                           : 'border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] hover:text-[var(--p-fg)]'

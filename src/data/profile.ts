@@ -11,7 +11,7 @@ export const PROFILE = {
   email: 'husni.zayyin98@gmail.com',
   cvUrl: '/cv/CV-Husni-Zayyin-Ansori.pdf',
   heroHeadline:
-    'Software engineered for real operations—from consumer storefronts to internal ERP.',
+    'Software engineered for real operations, from consumer storefronts to internal ERP.',
   heroSubheadline:
     '5+ years shipping production Next.js platforms, Flutter & React Native apps, and Laravel/PostgreSQL back-office systems for teams across Singapore and Indonesia.',
   

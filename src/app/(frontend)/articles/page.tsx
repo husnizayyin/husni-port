@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const categories = Array.from(new Set(articles.map((a) => a.category)));
   const title = 'Engineering Articles & Architecture Case Notes';
-  const ogTitle = `Engineering Articles & Production Breakdowns — ${profile.name}`;
+  const ogTitle = `Engineering Articles & Production Breakdowns | ${profile.name}`;
   const description = `In-depth software engineering articles (${articles.length} published) and production case studies by ${profile.name} covering ${categories.slice(0, 4).join(', ')}.`;
   const ogImage = buildOgImageFromCms(
     profile.meta?.image,

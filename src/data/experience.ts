@@ -91,7 +91,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     architecture: [
       'Developed and led Daily A Team App using Flutter to manage multi-branch staff operations, schedules, and attendance.',
       'Built and maintained Triwarna Member App and RKM Member App in React Native for digital member cards, points, and store catalogs.',
-      'Integrated mobile apps seamlessly with Daily Enterprise (React.js, Laravel, MS SQL Server & MySQL) for real-time retail data sync.',
+      'Integrated mobile apps directly with Daily Enterprise (React.js, Laravel, MS SQL Server & MySQL) for real-time retail data sync.',
     ],
     outcomes: [
       { value: '4 Products', label: 'Launched in production' },
@@ -120,7 +120,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroMetric: '2 Products',
     heroMetricLabel: 'Launched in Production',
     summary:
-      'Built and launched 2 integrated enterprise systems—an automated mining payroll platform and a facial recognition attendance system—improving operational efficiency by 30%.',
+      'Built and launched 2 integrated enterprise systems (an automated mining payroll platform and a facial recognition attendance system), improving operational efficiency by 30%.',
     challenge:
       'Manual attendance verification and complex mining shift calculations slowed down monthly payroll processing and management reporting.',
     architecture: [
@@ -190,7 +190,7 @@ export const CAREER_TIMELINE: CareerEntry[] = [
     description:
       'Developing end-to-end web and mobile applications using Next.js, React, PostgreSQL, and Flutter, while extending Shopify (Liquid) and Wix Studio (Velo) for enterprise and international clients.',
     highlights: [
-      'Full-Stack Engineering: Developing end-to-end applications using Next.js, React, and PostgreSQL, focusing on seamless system integration and robust API structures.',
+      'Full-Stack Engineering: Developing end-to-end applications using Next.js, React, and PostgreSQL, focusing on clean system integration and reliable API structures.',
       'Cross-Platform Mobile Development: Building and maintaining high-performance mobile apps using Flutter (BLoC & GetX), ensuring a native-like experience across iOS and Android.',
       'Advanced Platform Integration: Extending the capabilities of Shopify (Liquid) and Wix Studio (Velo) through custom-coded solutions with rapid time-to-market.',
       'System Architecture: Engineering complex software ecosystems, including multi-store retail systems, WMS, and POS components.',
@@ -275,7 +275,7 @@ export const CAREER_TIMELINE: CareerEntry[] = [
     accent: '#EC4899',
     headline: 'Native Kotlin Android Application Development',
     description:
-      'Developed native Android mobile applications using Kotlin with responsive layouts and seamless API integration.',
+      'Developed native Android mobile applications using Kotlin with responsive layouts and reliable API integration.',
     highlights: [
       'Built the native Kotlin Android Bosbis intercity bus ticketing app with live route lookup and interactive seat selection.',
       'Integrated RESTful booking and payment APIs with reliable error handling across unstable mobile networks.',

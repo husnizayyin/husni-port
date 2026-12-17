@@ -28,7 +28,7 @@ export function ShareArticleBar({ article, authorName, variant = 'compact' }: Sh
     }
   }, [article.slug]);
 
-  const shareTitle = `${article.title} — Husni Zayyin Ansori`;
+  const shareTitle = `${article.title} | Husni Zayyin Ansori`;
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedTitle = encodeURIComponent(shareTitle);
   const encodedWhatsApp = encodeURIComponent(`${article.title}\n\n${shareUrl}`);

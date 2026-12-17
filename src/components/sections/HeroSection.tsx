@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, CloudRain, Snowflake, Sparkles, Sun } from 'lucide-react';
+import { ArrowUpRight, CloudRain, Pause, Play, Snowflake, Sun, Wind } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeProvider';
 import {
@@ -16,7 +16,7 @@ const WEATHER_META: Record<
   WeatherScene,
   { label: string; Icon: React.ComponentType<{ className?: string }> }
 > = {
-  aurora: { label: 'Aurora', Icon: Sparkles },
+  aurora: { label: 'Aurora', Icon: Wind },
   rain: { label: 'Rain', Icon: CloudRain },
   snow: { label: 'Snow', Icon: Snowflake },
   godrays: { label: 'God Rays', Icon: Sun },
@@ -40,7 +40,7 @@ const HERO_ACCORDION = [
   },
   {
     title: 'Full-stack & mobile engineering',
-    body: 'I own the entire lifecycle—UI craft, Next.js, Flutter, Laravel, PostgreSQL, and Cloudflare edge infrastructure—without agency handoff delays.',
+    body: 'I own the entire lifecycle (UI craft, Next.js, Flutter, Laravel, PostgreSQL, and Cloudflare edge infrastructure) without agency handoff delays.',
   },
 ] as const;
 
@@ -50,6 +50,7 @@ export function HeroSection() {
 
   const [weatherIdx, setWeatherIdx] = useState(0);
   const [roleIdx, setRoleIdx] = useState(0);
+  const [rolePaused, setRolePaused] = useState(false);
   const [openAcc, setOpenAcc] = useState<number>(0);
   const [eyeOffset, setEyeOffset] = useState({ x: 0, y: 0 });
 
@@ -66,13 +67,20 @@ export function HeroSection() {
     setWeatherIdx((prev) => (prev + 1) % WEATHER_ORDER.length);
   };
 
-  // Rotating vapor-in role title
+  // Rotating vapor-in role title (respects prefers-reduced-motion and pause control)
   useEffect(() => {
+    if (rolePaused) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
     const id = window.setInterval(() => {
       setRoleIdx((prev) => (prev + 1) % ROTATING_ROLES.length);
     }, 3400);
     return () => window.clearInterval(id);
-  }, []);
+  }, [rolePaused]);
 
   // Cursor-tracking parallax for center avatar
   useEffect(() => {
@@ -138,11 +146,19 @@ export function HeroSection() {
 
       {/* 3-Column Hero Grid */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10">
-        {/* LEFT COLUMN: Rotating Vapor H1 + Press-and-Hold Liquid Button + Shimmer Outline CTA */}
+        {/* LEFT COLUMN: Rotating Vapor H1 + Press-and-Hold Liquid Button + Primary CTA */}
         <div className="flex flex-col items-start">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-3 py-1 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#adfa1d]" />
-            <span>JAKARTA &amp; SINGAPORE · 5+ YRS</span>
+          <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
+            <span>Jakarta &amp; Singapore · 5+ yrs</span>
+            <button
+              type="button"
+              onClick={() => setRolePaused((p) => !p)}
+              aria-label={rolePaused ? 'Resume role rotation' : 'Pause role rotation'}
+              aria-pressed={rolePaused}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+            >
+              {rolePaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+            </button>
           </div>
 
           <div className="min-h-[92px] sm:min-h-[104px]">
@@ -174,7 +190,7 @@ export function HeroSection() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            {/* Press-and-Hold Liquid Fill CTA with Animated SVG Wave Meniscus */}
+            {/* Press-and-Hold Liquid Fill CTA (with keyboard Enter/Space activation) */}
             <button
               type="button"
               onMouseDown={startHold}
@@ -182,7 +198,13 @@ export function HeroSection() {
               onMouseLeave={stopHold}
               onTouchStart={startHold}
               onTouchEnd={stopHold}
-              className="relative inline-grid h-11 touch-none place-items-center overflow-hidden rounded-full border border-[var(--p-border)] bg-[var(--p-bg)] px-5 text-[14px] font-medium text-[var(--p-fg)] select-none transition-transform active:scale-[0.98]"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+              className="relative inline-grid h-11 min-h-[44px] touch-none place-items-center overflow-hidden rounded-full border border-[var(--p-border)] bg-[var(--p-bg)] px-5 text-[14px] font-medium text-[var(--p-fg)] select-none transition-transform active:scale-[0.98]"
             >
               {/* Clip wrapper */}
               <span
@@ -215,44 +237,13 @@ export function HeroSection() {
               </span>
             </button>
 
-            {/* 4-Layer Metallic Chrome Rim + Specular Glass Sheen + Inset-Bevel CTA */}
+            {/* Primary Solid CTA */}
             <a
               href="#work"
-              className="group relative isolate inline-flex h-11 items-center justify-center overflow-hidden rounded-full px-5 text-[14px] font-medium text-[var(--p-fg)] select-none shadow-[0_8px_22px_rgba(0,0,0,0.16)]"
+              className="group inline-flex h-11 min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[var(--p-fg)] px-5 text-[14px] font-medium text-[var(--p-bg)] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
             >
-              {/* Layer 1: Chrome metallic gradient border */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-[-18%] z-0 w-[136%] rounded-[inherit]"
-                style={{
-                  background:
-                    'linear-gradient(105deg, #111 0%, #737373 14%, #fafafa 26%, #525252 38%, #0a0a0a 50%, #a3a3a3 64%, #fff 75%, #404040 87%, #111 100%)',
-                }}
-              />
-              {/* Layer 2: Sweeping specular glass sheen */}
-              <span
-                aria-hidden="true"
-                className="animate-sheen-sweep pointer-events-none absolute inset-y-0 left-[-20%] z-[1] w-[48%] opacity-55 blur-[3px] mix-blend-screen"
-                style={{
-                  background:
-                    'linear-gradient(90deg, transparent, rgba(255,255,255,0.55) 48%, transparent)',
-                }}
-              />
-              {/* Layer 3: Inner surface mask (creates 2px chrome rim) */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-[2px] z-[2] rounded-[inherit] bg-[var(--p-bg)] transition-colors duration-300 group-hover:bg-[var(--p-surface)]"
-              />
-              {/* Layer 4: Inner glass specular bevel highlight */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-[2px] z-[3] rounded-[inherit] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(0,0,0,0.16)]"
-              />
-              {/* Layer 5: Label */}
-              <span className="relative z-10 inline-flex items-center gap-1.5">
-                <span>See my work</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </span>
+              <span>See my work</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
         </div>
@@ -273,6 +264,9 @@ export function HeroSection() {
             <img
               src="/studio/avatar_husni_blink.svg"
               alt="Husni Zayyin Ansori animated avatar"
+              width={340}
+              height={340}
+              fetchPriority="high"
               className="h-full w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.35)]"
             />
           </div>
@@ -294,8 +288,8 @@ export function HeroSection() {
                   )}
                 >
                   <span>{item.title}</span>
-                  <span className="font-mono text-[12px] opacity-60">
-                    {isOpen ? '—' : '+'}
+                  <span className="font-mono text-[12px] opacity-60" aria-hidden="true">
+                    {isOpen ? '−' : '+'}
                   </span>
                 </button>
                 <AnimatePresence initial={false}>
@@ -323,10 +317,10 @@ export function HeroSection() {
       <button
         type="button"
         onClick={cycleWeather}
-        className="ui-glass absolute bottom-6 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] tracking-normal text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+        className="absolute bottom-6 left-1/2 z-20 inline-flex min-h-[44px] -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 font-mono text-[11px] tracking-normal text-[var(--p-muted)] shadow-sm transition-colors hover:text-[var(--p-fg)]"
         title="Click to switch Hero atmosphere"
       >
-        <WeatherIcon className="h-3.5 w-3.5 text-[#adfa1d]" />
+        <WeatherIcon className="h-3.5 w-3.5 text-[var(--brand-text)]" />
         <span>{WEATHER_META[currentWeather].label}</span>
         <span className="opacity-40">·</span>
         <span className="opacity-70">Switch sky</span>

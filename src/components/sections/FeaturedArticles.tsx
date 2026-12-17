@@ -66,7 +66,7 @@ export function FeaturedArticles({ articles }: { articles: CmsArticle[] }) {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-[20px] font-medium leading-[1.3] text-[var(--p-fg)] transition-colors group-hover:text-[#adfa1d]">
+                  <h3 className="mt-3 text-[20px] font-medium leading-[1.3] text-[var(--p-fg)] transition-colors group-hover:text-[var(--brand-text)]">
                     {article.title}
                   </h3>
 

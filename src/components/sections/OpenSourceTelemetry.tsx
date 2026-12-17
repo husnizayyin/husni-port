@@ -421,7 +421,7 @@ export function OpenSourceTelemetry({
                             onFocus={() => setHoveredCell({ w: wIdx, d: dIdx, day })}
                             onClick={() => setHoveredCell({ w: wIdx, d: dIdx, day })}
                             className={cn(
-                              'relative aspect-square w-full rounded-[3px] transition-transform duration-150 focus:outline-none',
+                              'relative aspect-square w-full rounded-[3px] transition-transform duration-150 focus-visible:ring-2 focus-visible:ring-[var(--brand-text)]',
                               levelClasses[day.level] ?? levelClasses[0],
                               isHovered && 'z-20 scale-125 ring-2 ring-[#111318] dark:ring-white',
                               dimmed && 'opacity-20'
@@ -502,7 +502,7 @@ export function OpenSourceTelemetry({
                     <div className="flex items-center gap-3 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
                       {repo.stars > 0 && (
                         <span className="inline-flex items-center gap-1">
-                          <Star className="h-3.5 w-3.5 text-[#adfa1d]" />
+                          <Star className="h-3.5 w-3.5 text-[var(--brand-text)]" />
                           {repo.stars}
                         </span>
                       )}

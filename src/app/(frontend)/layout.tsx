@@ -56,7 +56,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const ogImage = buildOgImageFromCms(
     profile.meta?.image,
     '/og-image.jpg',
-    `${profile.name} — ${profile.role}`
+    `${profile.name}: ${profile.role}`
   );
 
   const dynamicKeywords = Array.from(
@@ -158,7 +158,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap"
           rel="stylesheet"
         />
         <JsonLd data={personJsonLd} />

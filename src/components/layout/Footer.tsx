@@ -64,7 +64,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
             style={{ fontFamily: 'var(--font-reenie), "Reenie Beanie", cursive' }}
             className="animate-hw-wipe font-hand mx-auto max-w-2xl text-[32px] leading-[1.15] tracking-[-0.02em] text-[var(--p-fg)] sm:text-[40px]"
           >
-            &ldquo;The best code quietly makes everyday operations effortless for the people who rely on it.&rdquo;
+            &ldquo;The best code quietly makes everyday operations reliable for the people who rely on it.&rdquo;
           </p>
         </div>
 
@@ -86,7 +86,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
         {/* Optional Raw Markdown View for AI Agents */}
         {agentMode && (
           <div className="border-b border-[var(--p-border)] bg-[var(--p-card-deep)] p-6 sm:p-10">
-            <div className="mb-3 flex items-center justify-between font-mono text-[12px] tracking-normal text-[#adfa1d]">
+            <div className="mb-3 flex items-center justify-between font-mono text-[12px] tracking-normal text-[var(--brand-text)]">
               <span>AGENT-READABLE MARKDOWN (/llms.txt)</span>
               <button
                 type="button"
@@ -112,7 +112,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
               H.
             </Link>
             <p className="mt-4 max-w-xs text-[14px] leading-[1.6] text-[var(--p-muted)]">
-              {profile.name} — {profile.role}. {profile.availability}.
+              {profile.name}, {profile.role}. {profile.availability}.
             </p>
             <button
               type="button"
@@ -121,7 +121,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#adfa1d]" />
+                  <Check className="h-3.5 w-3.5 text-[var(--brand-text)]" />
                   <span>Copied {profile.email}</span>
                 </>
               ) : (
@@ -195,9 +195,9 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
           <button
             type="button"
             onClick={() => setAgentMode((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-3.5 py-1.5 text-[11.5px] text-[var(--p-fg)] transition-colors hover:border-[#adfa1d]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 text-[11.5px] text-[var(--p-fg)] transition-colors hover:border-[var(--brand-text)]"
           >
-            <Bot className="h-3.5 w-3.5 text-[#adfa1d]" />
+            <Bot className="h-3.5 w-3.5 text-[var(--brand-text)]" />
             <span>{agentMode ? 'Hide AI agent view' : 'View as AI agent'}</span>
           </button>
 

@@ -46,9 +46,9 @@ export async function generateMetadata({
     ? rawMetaTitle.toLowerCase().includes(profile.name.toLowerCase())
       ? { absolute: rawMetaTitle }
       : rawMetaTitle
-    : `${category.name} — Engineering Articles`;
+    : `${category.name}: Engineering Articles`;
   const ogTitle =
-    rawMetaTitle || `${category.name} — Engineering Articles | ${profile.name}`;
+    rawMetaTitle || `${category.name}: Engineering Articles | ${profile.name}`;
   const description =
     category.meta?.description?.trim() ||
     category.description ||
@@ -57,7 +57,7 @@ export async function generateMetadata({
   const ogImage = buildOgImageFromCms(
     category.meta?.image || profile.meta?.image,
     articles[0]?.heroImage?.src || '/og-image.jpg',
-    `${category.name} — ${profile.name}`
+    `${category.name} | ${profile.name}`
   );
 
   return {

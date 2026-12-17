@@ -39,7 +39,7 @@ function renderInline(text: string): React.ReactNode[] {
             href={mdHref}
             target={isExternal ? '_blank' : undefined}
             rel={isExternal ? 'noopener noreferrer' : undefined}
-            className="inline-flex items-baseline gap-0.5 font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[#adfa1d] hover:decoration-[#adfa1d]"
+            className="inline-flex items-baseline gap-0.5 font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--brand-text)] hover:decoration-[var(--brand-text)]"
           >
             <span>{cleanLabel}</span>
             <ArrowUpRight className="inline h-3 w-3 shrink-0 translate-y-[1px]" />
@@ -50,7 +50,7 @@ function renderInline(text: string): React.ReactNode[] {
           <Link
             key={`link-${keyIdx++}`}
             href={mdHref}
-            className="inline-flex items-baseline gap-0.5 font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[#adfa1d] hover:decoration-[#adfa1d]"
+            className="inline-flex items-baseline gap-0.5 font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--brand-text)] hover:decoration-[var(--brand-text)]"
           >
             <span>{cleanLabel}</span>
             <ArrowUpRight className="inline h-3 w-3 shrink-0 translate-y-[1px]" />
@@ -77,7 +77,7 @@ function renderInline(text: string): React.ReactNode[] {
         <a
           key={`mail-${keyIdx++}`}
           href={`mailto:${email}`}
-          className="font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[#adfa1d] hover:decoration-[#adfa1d]"
+          className="font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--brand-text)] hover:decoration-[var(--brand-text)]"
         >
           {email}
         </a>
@@ -87,7 +87,7 @@ function renderInline(text: string): React.ReactNode[] {
         <Link
           key={`path-${keyIdx++}`}
           href={internalPath}
-          className="inline-flex items-baseline gap-0.5 font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[#adfa1d] hover:decoration-[#adfa1d]"
+          className="inline-flex items-baseline gap-0.5 font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--brand-text)] hover:decoration-[var(--brand-text)]"
         >
           <span>{internalPath}</span>
           <ArrowUpRight className="inline h-3 w-3 shrink-0 translate-y-[1px]" />

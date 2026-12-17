@@ -36,7 +36,7 @@ export function generateHusniAiAnswer(question: string): string {
     return 'Husni has 5+ years of production experience across Singapore & Indonesia: currently Remote Software Engineer at Archangel Digital Studios (SG, 6 live products), previously Full Stack Developer at PT Stars Global Resources / Sinar Terang Mandiri Tbk (Mining HRIS & Payroll, +30% efficiency), and 3+ years as Mobile Developer at PT Anyar Retail Indonesia (Anyar Group, 4 retail ERP & loyalty apps).';
   }
   if (q.includes('remote') || q.includes('hire') || q.includes('open') || q.includes('contact')) {
-    return `Yes! Husni is ${PROFILE.availability}, based in ${PROFILE.location} (${PROFILE.timezone}) with seamless APAC & EU overlap. Reach him directly at ${PROFILE.email} or download his CV from the navbar/footer.`;
+    return `Yes! Husni is ${PROFILE.availability}, based in ${PROFILE.location} (${PROFILE.timezone}) with direct APAC & EU overlap. Reach him at ${PROFILE.email} or download his CV from the navbar/footer.`;
   }
   return `Husni Zayyin Ansori is a Senior Full-Stack Software Engineer (5+ yrs) who has shipped 15+ production systems across web (Next.js, Payload CMS v3, Shopify), mobile (Flutter, React Native), and enterprise ERP/HRIS (Laravel, PostgreSQL). Ask about Cartivern, his experience in Singapore/Indonesia, or his tech stack!`;
 }
@@ -85,6 +85,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return () => obs.disconnect();
   }, []);
 
+  // Close AI chat dialog on Escape
+  useEffect(() => {
+    if (!chatOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setChatOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [chatOpen]);
+
   const handleSend = async (text: string) => {
     const trimmed = text.trim();
     if (!trimmed || chatLoading) return;
@@ -132,62 +142,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[var(--p-bg)] text-[var(--p-fg)]">
-      {/* Top & Bottom 6-Layer Progressive Frosted-Glass Edge Blurs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-30 h-24"
-      >
-        {[
-          { blur: '0.5px', stop1: '50%', stop2: '100%' },
-          { blur: '1px', stop1: '41.67%', stop2: '83.33%' },
-          { blur: '2px', stop1: '33.33%', stop2: '66.67%' },
-          { blur: '4px', stop1: '25%', stop2: '50%' },
-          { blur: '7px', stop1: '16.67%', stop2: '33.33%' },
-          { blur: '11px', stop1: '8.33%', stop2: '16.67%' },
-        ].map((layer) => (
-          <div
-            key={`top-${layer.blur}`}
-            className="absolute inset-0"
-            style={{
-              backdropFilter: `blur(${layer.blur})`,
-              WebkitBackdropFilter: `blur(${layer.blur})`,
-              maskImage: `linear-gradient(to bottom, #000 0%, #000 ${layer.stop1}, transparent ${layer.stop2})`,
-              WebkitMaskImage: `linear-gradient(to bottom, #000 0%, #000 ${layer.stop1}, transparent ${layer.stop2})`,
-            }}
-          />
-        ))}
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-16"
-      >
-        {[
-          { blur: '0.5px', stop1: '50%', stop2: '100%' },
-          { blur: '1px', stop1: '41.67%', stop2: '83.33%' },
-          { blur: '2px', stop1: '33.33%', stop2: '66.67%' },
-          { blur: '4px', stop1: '25%', stop2: '50%' },
-          { blur: '7px', stop1: '16.67%', stop2: '33.33%' },
-          { blur: '11px', stop1: '8.33%', stop2: '16.67%' },
-        ].map((layer) => (
-          <div
-            key={`bot-${layer.blur}`}
-            className="absolute inset-0"
-            style={{
-              backdropFilter: `blur(${layer.blur})`,
-              WebkitBackdropFilter: `blur(${layer.blur})`,
-              maskImage: `linear-gradient(to top, #000 0%, #000 ${layer.stop1}, transparent ${layer.stop2})`,
-              WebkitMaskImage: `linear-gradient(to top, #000 0%, #000 ${layer.stop1}, transparent ${layer.stop2})`,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Top-Right Circular Radial Theme Toggle (52x52px) */}
+      {/* Top-Right Circular Radial Theme Toggle (52x52px solid surface) */}
       <button
         type="button"
         onClick={handleThemeClick}
         aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        className="ui-glass fixed right-5 top-6 z-50 flex h-[52px] w-[52px] items-center justify-center rounded-full text-[var(--p-fg)] transition-transform duration-300 hover:scale-105 active:scale-95 sm:right-6"
+        className="fixed right-5 top-6 z-50 flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)] shadow-md transition-transform duration-300 hover:scale-105 active:scale-95 sm:right-6"
       >
         {theme === 'dark' ? (
           <Sun className="h-[18px] w-[18px]" />
@@ -274,7 +234,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => setChatOpen(false)}
                   aria-label="Close assistant"
-                  className="rounded-full p-1 text-[var(--p-muted)] transition-colors hover:bg-[var(--p-surface)] hover:text-[var(--p-fg)]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--p-muted)] transition-colors hover:bg-[var(--p-surface)] hover:text-[var(--p-fg)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -310,38 +270,42 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 ))}
               </div>
 
-              {/* Orbit-Glow Input */}
+              {/* Crisp Bordered Chat Input */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   handleSend(chatInput);
                 }}
-                className="p-3 pt-1"
+                className="p-3 pt-2"
               >
-                <div className="ui-orbit-glow">
-                  <div className="relative z-10 flex items-center gap-2 rounded-[18.5px] bg-[var(--p-card)] px-3 py-1.5">
-                    <input
-                      id="floating-ai-chat-input"
-                      name="chatQuestion"
-                      type="text"
-                      value={chatInput}
-                      onChange={(e) => setChatInput(e.target.value)}
-                      placeholder="Ask about projects or articles..."
-                      className="w-full bg-transparent text-[13px] text-[var(--p-fg)] placeholder:text-[var(--p-muted)] focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      disabled={chatLoading || !chatInput.trim()}
-                      aria-label="Send message"
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--p-fg)] text-[var(--p-bg)] disabled:opacity-40"
-                    >
-                      {chatLoading ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <ArrowUp className="h-3.5 w-3.5" />
-                      )}
-                    </button>
-                  </div>
+                <label
+                  htmlFor="floating-ai-chat-input"
+                  className="mb-1 block font-mono text-[10.5px] uppercase tracking-normal text-[var(--p-muted)]"
+                >
+                  Ask a question
+                </label>
+                <div className="flex items-center gap-2 rounded-2xl border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3 py-1 transition-colors focus-within:border-[var(--brand-text)] focus-within:ring-2 focus-within:ring-[var(--brand-text)]/30">
+                  <input
+                    id="floating-ai-chat-input"
+                    name="chatQuestion"
+                    type="text"
+                    value={chatInput}
+                    onChange={(e) => setChatInput(e.target.value)}
+                    placeholder="Ask about projects or articles..."
+                    className="min-h-[40px] w-full bg-transparent text-[13px] text-[var(--p-fg)] placeholder:text-[var(--p-muted)] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={chatLoading || !chatInput.trim()}
+                    aria-label="Send message"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--p-fg)] text-[var(--p-bg)] disabled:opacity-40"
+                  >
+                    {chatLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <ArrowUp className="h-4 w-4" />
+                    )}
+                  </button>
                 </div>
               </form>
             </motion.div>
@@ -352,7 +316,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={() => setChatOpen((prev) => !prev)}
           aria-label="Toggle AI assistant"
-          className="ui-glass ml-auto flex h-[52px] w-[52px] items-center justify-center rounded-full text-[var(--p-fg)] transition-transform duration-300 hover:scale-105 active:scale-95"
+          aria-expanded={chatOpen}
+          className="ml-auto flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)] shadow-md transition-transform duration-300 hover:scale-105 active:scale-95"
         >
           {chatOpen ? (
             <X className="h-[18px] w-[18px]" />

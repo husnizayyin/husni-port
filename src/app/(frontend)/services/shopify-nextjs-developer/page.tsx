@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const ogImage = buildOgImageFromCms(
     profile.meta?.image,
     '/og-image.jpg',
-    `${title} — ${profile.name}`
+    `${title} | ${profile.name}`
   );
 
   return {
@@ -84,7 +84,7 @@ const CAPABILITIES: CapabilityBlock[] = [
     index: '01',
     title: 'Custom Shopify App & Checkout UI Development',
     summary:
-      'Production Shopify apps built on modern Online Store 2.0 Theme App Extensions, server-validated Checkout UI Extensions, Shopify Functions, Remix, Prisma, and Polaris—engineered for high-volume F&B, catering, and multi-outlet retail operations.',
+      'Production Shopify apps built on modern Online Store 2.0 Theme App Extensions, server-validated Checkout UI Extensions, Shopify Functions, Remix, Prisma, and Polaris, engineered for high-volume F&B, catering, and multi-outlet retail operations.',
     highlights: [
       'Online Store 2.0 Theme App Extensions & Checkout UI validation',
       'Shopify Functions for custom delivery rates, postal-code zones & fulfillment rules',
@@ -94,17 +94,17 @@ const CAPABILITIES: CapabilityBlock[] = [
     icon: 'shopify',
     caseStudies: [
       {
-        title: 'Cartivern — Shopify Pickup & Local Delivery App',
+        title: 'Cartivern: Shopify Pickup & Local Delivery App',
         href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
         tag: 'Shopify App Store',
       },
       {
-        title: 'Custom Shopify Bento & Catering Engine — Tora Tora Tora SG',
+        title: 'Custom Shopify Bento & Catering Engine (Tora Tora Tora SG)',
         href: '/articles/custom-shopify-bento-catering-engine-tora-tora-tora-singapore',
         tag: 'Shopify Commerce',
       },
       {
-        title: 'Occasion-Driven Shopify Catering Storefront — Delish.sg',
+        title: 'Occasion-Driven Shopify Catering Storefront (Delish.sg)',
         href: '/articles/occasion-driven-shopify-catering-storefront-delish-sg',
         tag: 'Storefront Engineering',
       },
@@ -114,7 +114,7 @@ const CAPABILITIES: CapabilityBlock[] = [
     index: '02',
     title: 'Enterprise Next.js & Payload CMS v3 Platforms',
     summary:
-      'High-speed, SEO-engineered web platforms running Payload CMS v3 natively inside the Next.js App Router on PostgreSQL—combining direct Local API queries, instant on-demand ISR revalidation, and editorial publishing workflows with zero headless middleware overhead.',
+      'High-speed, SEO-engineered web platforms running Payload CMS v3 natively inside the Next.js App Router on PostgreSQL, combining direct Local API queries, instant on-demand ISR revalidation, and editorial publishing workflows with zero headless middleware overhead.',
     highlights: [
       'Unified Next.js App Router + Payload CMS v3 architecture on PostgreSQL',
       'Sub-second directory search, dynamic taxonomies & structured JSON-LD SEO',
@@ -139,7 +139,7 @@ const CAPABILITIES: CapabilityBlock[] = [
         tag: 'Singapore Portal',
       },
       {
-        title: 'SGAT Digital Sanctuary Portal — Next.js Singapore',
+        title: 'SGAT Digital Sanctuary Portal (Next.js Singapore)',
         href: '/articles/sgat-digital-sanctuary-portal-nextjs-singapore',
         tag: 'Next.js Platform',
       },
@@ -149,7 +149,7 @@ const CAPABILITIES: CapabilityBlock[] = [
     index: '03',
     title: 'Cross-Platform Flutter & Enterprise ERP/HRIS Systems',
     summary:
-      'Offline-capable mobile apps and back-office ERP/HRIS platforms built with clean Flutter architecture (MVVM, Riverpod/BLoC), Laravel/PostgreSQL APIs, and interactive API documentation—proven to deliver 30% HRIS operational efficiency gains across retail and mining teams.',
+      'Offline-capable mobile apps and back-office ERP/HRIS platforms built with clean Flutter architecture (MVVM, Riverpod/BLoC), Laravel/PostgreSQL APIs, and interactive API documentation, proven to deliver 30% HRIS operational efficiency gains across retail and mining teams.',
     highlights: [
       '30% HRIS efficiency gain across attendance, leave & field-operations workflows',
       'Offline-capable Flutter POS with resilient local sync & clean MVVM architecture',
@@ -164,7 +164,7 @@ const CAPABILITIES: CapabilityBlock[] = [
         tag: 'Mobile Architecture',
       },
       {
-        title: 'Designing Interactive HRIS API Docs — MalikaGo',
+        title: 'Designing Interactive HRIS API Docs: MalikaGo',
         href: '/articles/designing-interactive-hris-api-docs-malikago',
         tag: 'Enterprise HRIS',
       },
@@ -253,7 +253,7 @@ export default async function ShopifyNextjsDeveloperPage() {
               <strong className="font-semibold text-[#111318] dark:text-white">
                 5+ years of experience shipping 15+ production platforms
               </strong>
-              —delivering{' '}
+              , delivering{' '}
               <strong className="font-semibold text-[#111318] dark:text-white">
                 2x faster time-to-market
               </strong>{' '}

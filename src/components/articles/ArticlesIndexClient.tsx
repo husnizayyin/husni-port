@@ -116,24 +116,33 @@ export function ArticlesIndexClient({
             </div>
 
             <div className="relative w-full lg:w-64">
-              <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8B919E]" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search articles or stack..."
-                className="w-full border-b border-[#E2E5EB] bg-transparent py-2 pl-6 pr-6 text-[13px] text-[#111318] placeholder:text-[#8B919E] focus:border-[#111318] focus:outline-none dark:border-zinc-800 dark:text-white dark:focus:border-white"
-              />
-              {query && (
-                <button
-                  type="button"
-                  aria-label="Clear search"
-                  onClick={() => setQuery('')}
-                  className="absolute right-0 top-1/2 -translate-y-1/2 text-[#8B919E] hover:text-[#111318] dark:hover:text-white"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
+              <label
+                htmlFor="articles-search-input"
+                className="mb-1 block font-mono text-[10.5px] uppercase tracking-normal text-[#595959] dark:text-zinc-400"
+              >
+                Search articles
+              </label>
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#595959] dark:text-zinc-400" />
+                <input
+                  id="articles-search-input"
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search articles or stack..."
+                  className="min-h-[44px] w-full border-b border-[#E2E5EB] bg-transparent py-2 pl-6 pr-10 text-[13px] text-[#111318] placeholder:text-[#595959] focus:border-[#111318] dark:border-zinc-800 dark:text-white dark:placeholder:text-zinc-400 dark:focus:border-white"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => setQuery('')}
+                    className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-[#595959] hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </header>
