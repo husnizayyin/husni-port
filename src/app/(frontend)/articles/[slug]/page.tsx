@@ -19,16 +19,15 @@ import {
 } from '@/lib/seo';
 
 export const revalidate = 3600;
+export const dynamicParams = true;
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Render article pages on-demand via ISR to avoid querying DB for every article during build
 export async function generateStaticParams() {
-  const articles = await getPublishedArticles();
-  return articles.map((article) => ({
-    slug: article.slug,
-  }));
+  return [];
 }
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {

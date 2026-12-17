@@ -16,14 +16,15 @@ import {
 } from '@/lib/seo';
 
 export const revalidate = 3600;
+export const dynamicParams = true;
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Render category archives on-demand via ISR to keep builds fast
 export async function generateStaticParams() {
-  const categories = await getAllCategories();
-  return categories.map((cat) => ({ slug: cat.slug }));
+  return [];
 }
 
 export async function generateMetadata({

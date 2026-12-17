@@ -1,7 +1,24 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Color,
+  Float32BufferAttribute,
+  Group,
+  IcosahedronGeometry,
+  LineBasicMaterial,
+  LineSegments,
+  Mesh,
+  MeshBasicMaterial,
+  PerspectiveCamera,
+  Points,
+  PointsMaterial,
+  Scene,
+  Vector3,
+  WebGLRenderer,
+} from 'three';
 
 const NODES = [
   { label: 'Next.js & Payload CMS', primary: true },
@@ -42,9 +59,9 @@ export function ThreeSkillConstellation({
     const container = hostRef.current;
     if (!container) return;
 
-    let renderer: THREE.WebGLRenderer;
+    let renderer: WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({
+      renderer = new WebGLRenderer({
         alpha: true,
         antialias: true,
         powerPreference: 'high-performance',
@@ -64,37 +81,37 @@ export function ThreeSkillConstellation({
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+    const scene = new Scene();
+    const camera = new PerspectiveCamera(45, width / height, 0.1, 100);
     camera.position.z = 5.4;
 
-    const constellation = new THREE.Group();
+    const constellation = new Group();
     scene.add(constellation);
 
     const isDark = theme === 'dark';
 
     // Subtle wireframe geodesic sphere
-    const wireGeo = new THREE.IcosahedronGeometry(1.75, 2);
-    const wireMat = new THREE.MeshBasicMaterial({
+    const wireGeo = new IcosahedronGeometry(1.75, 2);
+    const wireMat = new MeshBasicMaterial({
       color: isDark ? 0xffffff : 0x0a0a0a,
       wireframe: true,
       transparent: true,
       opacity: 0.05,
     });
-    constellation.add(new THREE.Mesh(wireGeo, wireMat));
+    constellation.add(new Mesh(wireGeo, wireMat));
 
     // Fibonacci sphere positions for NODES
-    const nodeVectors: THREE.Vector3[] = [];
+    const nodeVectors: Vector3[] = [];
     const nodePos = new Float32Array(NODES.length * 3);
     const nodeColors = new Float32Array(NODES.length * 3);
-    const lime = new THREE.Color('#adfa1d');
-    const ink = new THREE.Color(isDark ? '#fafafa' : '#171717');
+    const lime = new Color('#adfa1d');
+    const ink = new Color(isDark ? '#fafafa' : '#171717');
 
     for (let i = 0; i < NODES.length; i++) {
       const phi = Math.acos(1 - (2 * (i + 0.5)) / NODES.length);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
       const r = 1.85;
-      const v = new THREE.Vector3(
+      const v = new Vector3(
         r * Math.sin(phi) * Math.cos(theta),
         r * Math.cos(phi),
         r * Math.sin(phi) * Math.sin(theta)
@@ -110,16 +127,16 @@ export function ThreeSkillConstellation({
       nodeColors[i * 3 + 2] = c.b;
     }
 
-    const ptsGeo = new THREE.BufferGeometry();
-    ptsGeo.setAttribute('position', new THREE.BufferAttribute(nodePos, 3));
-    ptsGeo.setAttribute('color', new THREE.BufferAttribute(nodeColors, 3));
-    const ptsMat = new THREE.PointsMaterial({
+    const ptsGeo = new BufferGeometry();
+    ptsGeo.setAttribute('position', new BufferAttribute(nodePos, 3));
+    ptsGeo.setAttribute('color', new BufferAttribute(nodeColors, 3));
+    const ptsMat = new PointsMaterial({
       size: 0.14,
       vertexColors: true,
       transparent: true,
       opacity: 0.95,
     });
-    constellation.add(new THREE.Points(ptsGeo, ptsMat));
+    constellation.add(new Points(ptsGeo, ptsMat));
 
     // Connecting LineSegments between nearby nodes
     const lineVerts: number[] = [];
@@ -137,17 +154,17 @@ export function ThreeSkillConstellation({
         }
       }
     }
-    const lineGeo = new THREE.BufferGeometry();
+    const lineGeo = new BufferGeometry();
     lineGeo.setAttribute(
       'position',
-      new THREE.Float32BufferAttribute(lineVerts, 3)
+      new Float32BufferAttribute(lineVerts, 3)
     );
-    const lineMat = new THREE.LineBasicMaterial({
+    const lineMat = new LineBasicMaterial({
       color: isDark ? 0xffffff : 0x171717,
       transparent: true,
       opacity: 0.16,
     });
-    constellation.add(new THREE.LineSegments(lineGeo, lineMat));
+    constellation.add(new LineSegments(lineGeo, lineMat));
 
     // Background 3D Starfield
     const starCount = window.innerWidth < 768 ? 90 : 180;
@@ -157,15 +174,15 @@ export function ThreeSkillConstellation({
       starPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
       starPos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 2;
     }
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-    const starMat = new THREE.PointsMaterial({
+    const starGeo = new BufferGeometry();
+    starGeo.setAttribute('position', new BufferAttribute(starPos, 3));
+    const starMat = new PointsMaterial({
       size: 0.035,
       color: isDark ? 0xffffff : 0x525252,
       transparent: true,
       opacity: 0.35,
     });
-    const stars = new THREE.Points(starGeo, starMat);
+    const stars = new Points(starGeo, starMat);
     scene.add(stars);
 
     // Drag to orbit + pointer parallax
@@ -221,7 +238,7 @@ export function ThreeSkillConstellation({
 
     let raf = 0;
     let frame = 0;
-    const tempVec = new THREE.Vector3();
+    const tempVec = new Vector3();
 
     const tick = () => {
       raf = requestAnimationFrame(tick);

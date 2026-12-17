@@ -31,7 +31,6 @@
     "framer-motion": "^12.43.0",
     "graphql": "^16.15.0",
     "lucide-react": "^0.468.0",
-    "mermaid": "^12.4.1",
     "next": "15.4.11",
     "payload": "3.94.2",
     "react": "19.1.0",

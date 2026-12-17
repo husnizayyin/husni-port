@@ -3,6 +3,32 @@
 import React, { useEffect, useId, useState } from 'react';
 import { Check, Code2, Copy, GitBranch } from 'lucide-react';
 
+const MERMAID_CDN_URL =
+  'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs';
+
+interface MermaidAPI {
+  initialize: (config: Record<string, unknown>) => void;
+  render: (id: string, text: string) => Promise<{ svg: string }>;
+}
+
+let mermaidLoader: Promise<MermaidAPI> | null = null;
+
+function loadMermaid(): Promise<MermaidAPI> {
+  if (!mermaidLoader) {
+    mermaidLoader = (
+      import(/* webpackIgnore: true */ MERMAID_CDN_URL) as Promise<{
+        default: MermaidAPI;
+      }>
+    )
+      .then((mod) => mod.default)
+      .catch((err) => {
+        mermaidLoader = null;
+        throw err;
+      });
+  }
+  return mermaidLoader;
+}
+
 interface MermaidDiagramProps {
   chart: string;
   filename: string;
@@ -43,7 +69,7 @@ export function MermaidDiagram({
 
     async function renderDiagram() {
       try {
-        const mermaid = (await import('mermaid')).default;
+        const mermaid = await loadMermaid();
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'loose',
