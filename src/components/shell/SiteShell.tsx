@@ -5,7 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp, Loader2, MessageCircle, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
 import { PROFILE } from '@/data/profile';
-import { ChatMessageContent } from '@/components/shell/ChatMessageContent';
+import type { ChatArticlePreview } from '@/lib/cms-types';
+import {
+  ChatArticleCards,
+  ChatMessageContent,
+} from '@/components/shell/ChatMessageContent';
 import { cn } from '@/lib/utils';
 
 const SPY_SECTIONS = [
@@ -57,7 +61,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
-  const [messages, setMessages] = useState<{ role: 'ai' | 'user'; text: string }[]>([
+  const [messages, setMessages] = useState<
+    { role: 'ai' | 'user'; text: string; articles?: ChatArticlePreview[] }[]
+  >([
     {
       role: 'ai',
       text: 'Hey! Ask me anything about Husni’s work, Cartivern, articles, or how to get in touch.',
@@ -114,12 +120,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: trimmed, history }),
       });
-      const data = (await res.json()) as { answer?: string; error?: string };
+      const data = (await res.json()) as {
+        answer?: string;
+        articles?: ChatArticlePreview[];
+        error?: string;
+      };
       setMessages((prev) => [
         ...prev,
         {
           role: 'ai',
           text: data.answer || data.error || generateHusniAiAnswer(trimmed),
+          articles: data.articles || [],
         },
       ]);
     } catch {
@@ -240,18 +251,25 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 </button>
               </div>
 
-              <div className="ui-scroll max-h-[260px] space-y-3 overflow-y-auto p-4 text-[13.5px] leading-[1.55]">
+              <div className="ui-scroll max-h-[300px] space-y-3 overflow-y-auto p-4 text-[13.5px] leading-[1.55]">
                 {messages.map((m, idx) => (
                   <div
                     key={idx}
                     className={cn(
-                      'rounded-2xl px-3.5 py-2.5',
+                      'min-w-0 rounded-2xl px-3.5 py-2.5',
                       m.role === 'user'
                         ? 'ml-8 rounded-br-sm bg-[var(--p-fg)] text-[var(--p-bg)]'
                         : 'mr-4 rounded-tl-sm border border-[var(--p-border)] bg-[var(--p-surface)] text-[var(--p-fg)]'
                     )}
                   >
-                    {m.role === 'user' ? m.text : <ChatMessageContent text={m.text} />}
+                    {m.role === 'user' ? (
+                      m.text
+                    ) : (
+                      <>
+                        <ChatMessageContent text={m.text} />
+                        <ChatArticleCards articles={m.articles} compact />
+                      </>
+                    )}
                   </div>
                 ))}
               </div>

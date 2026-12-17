@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import type { ChatArticlePreview } from '@/lib/cms-types';
 import {
   getPortfolioCaseStudies,
   getPortfolioExperiences,
@@ -47,6 +48,7 @@ function scoreChunk(chunk: RagChunk, queryTokens: string[]): number {
 async function buildKnowledgeBase(): Promise<{
   coreProfileText: string;
   chunks: RagChunk[];
+  articleBySlug: Map<string, ChatArticlePreview>;
 }> {
   const [profile, caseStudies, experiences, techStack, repositories, articles] =
     await Promise.all([
@@ -140,8 +142,23 @@ async function buildKnowledgeBase(): Promise<{
     });
   }
 
-  // Published Articles chunks
+  // Published Articles chunks + preview metadata lookup
+  const articleBySlug = new Map<string, ChatArticlePreview>();
   for (const art of articles) {
+    const previewImage = art.heroImage?.src || art.meta?.image?.url || undefined;
+    const previewImageAlt =
+      art.heroImage?.alt || art.meta?.image?.alt || art.title;
+
+    articleBySlug.set(art.slug, {
+      slug: art.slug,
+      title: art.title,
+      url: `/articles/${art.slug}`,
+      image: previewImage,
+      imageAlt: previewImageAlt,
+      category: art.category,
+      readTime: art.readTime,
+    });
+
     chunks.push({
       id: `article-${art.slug}`,
       source: 'Article',
@@ -162,7 +179,39 @@ async function buildKnowledgeBase(): Promise<{
     });
   }
 
-  return { coreProfileText, chunks };
+  return { coreProfileText, chunks, articleBySlug };
+}
+
+function extractArticlePreviews(
+  answerText: string | null,
+  sources: { title: string; url: string }[],
+  articleBySlug: Map<string, ChatArticlePreview>
+): ChatArticlePreview[] {
+  const seen = new Set<string>();
+  const previews: ChatArticlePreview[] = [];
+
+  const addSlug = (slug: string) => {
+    if (seen.has(slug) || previews.length >= 4) return;
+    const article = articleBySlug.get(slug);
+    if (article) {
+      seen.add(slug);
+      previews.push(article);
+    }
+  };
+
+  if (answerText) {
+    const matches = answerText.matchAll(/\/articles\/([a-zA-Z0-9_-]+)/g);
+    for (const m of matches) {
+      if (m[1]) addSlug(m[1]);
+    }
+  }
+
+  for (const src of sources) {
+    const m = src.url.match(/^\/articles\/([a-zA-Z0-9_-]+)$/);
+    if (m?.[1]) addSlug(m[1]);
+  }
+
+  return previews;
 }
 
 export async function POST(req: Request) {
@@ -197,7 +246,7 @@ export async function POST(req: Request) {
     }
 
     // 1. Live RAG Retrieval from Portfolio CMS & Articles
-    const { coreProfileText, chunks } = await buildKnowledgeBase();
+    const { coreProfileText, chunks, articleBySlug } = await buildKnowledgeBase();
     const queryTokens = tokenize(question);
 
     const ranked = chunks
@@ -290,10 +339,18 @@ ${retrievedContext}`;
       }
     }
 
-    const sources = topChunks
+    const rawSources = topChunks
       .filter((c) => c.url && scoreChunk(c, queryTokens) > 0)
       .slice(0, 3)
       .map((c) => ({ title: c.title, url: c.url! }));
+
+    const referencedArticles = extractArticlePreviews(
+      answerText,
+      rawSources,
+      articleBySlug
+    );
+    const articleUrlSet = new Set(referencedArticles.map((a) => a.url));
+    const sources = rawSources.filter((s) => !articleUrlSet.has(s.url));
 
     if (!answerText) {
       console.error('Gemini assistant unavailable:', lastError);
@@ -306,6 +363,7 @@ ${retrievedContext}`;
         {
           answer: politeFallback,
           sources,
+          articles: referencedArticles,
         },
         { status: 200 }
       );
@@ -314,6 +372,7 @@ ${retrievedContext}`;
     return NextResponse.json({
       answer: answerText,
       sources,
+      articles: referencedArticles,
     });
   } catch (err) {
     console.error('/api/ask error:', err);

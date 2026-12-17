@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import type { ChatArticlePreview } from '@/lib/cms-types';
 
 /**
  * Renders chat replies cleanly:
@@ -39,10 +40,13 @@ function renderInline(text: string): React.ReactNode[] {
             href={mdHref}
             target={isExternal ? '_blank' : undefined}
             rel={isExternal ? 'noopener noreferrer' : undefined}
-            className="inline-flex items-baseline gap-0.5 font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--brand-text)] hover:decoration-[var(--brand-text)]"
+            className="inline font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--brand-text)] hover:decoration-[var(--brand-text)]"
           >
-            <span>{cleanLabel}</span>
-            <ArrowUpRight className="inline h-3 w-3 shrink-0 translate-y-[1px]" />
+            {cleanLabel}
+            <ArrowUpRight
+              aria-hidden="true"
+              className="ml-0.5 inline-block h-3 w-3 shrink-0 align-baseline"
+            />
           </a>
         );
       } else {
@@ -50,10 +54,13 @@ function renderInline(text: string): React.ReactNode[] {
           <Link
             key={`link-${keyIdx++}`}
             href={mdHref}
-            className="inline-flex items-baseline gap-0.5 font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--brand-text)] hover:decoration-[var(--brand-text)]"
+            className="inline font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--brand-text)] hover:decoration-[var(--brand-text)]"
           >
-            <span>{cleanLabel}</span>
-            <ArrowUpRight className="inline h-3 w-3 shrink-0 translate-y-[1px]" />
+            {cleanLabel}
+            <ArrowUpRight
+              aria-hidden="true"
+              className="ml-0.5 inline-block h-3 w-3 shrink-0 align-baseline"
+            />
           </Link>
         );
       }
@@ -87,10 +94,13 @@ function renderInline(text: string): React.ReactNode[] {
         <Link
           key={`path-${keyIdx++}`}
           href={internalPath}
-          className="inline-flex items-baseline gap-0.5 font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--brand-text)] hover:decoration-[var(--brand-text)]"
+          className="inline font-medium text-[var(--p-fg)] underline decoration-[var(--p-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--brand-text)] hover:decoration-[var(--brand-text)]"
         >
-          <span>{internalPath}</span>
-          <ArrowUpRight className="inline h-3 w-3 shrink-0 translate-y-[1px]" />
+          {internalPath}
+          <ArrowUpRight
+            aria-hidden="true"
+            className="ml-0.5 inline-block h-3 w-3 shrink-0 align-baseline"
+          />
         </Link>
       );
     }
@@ -148,4 +158,107 @@ export function ChatMessageContent({ text }: { text: string }) {
   flushList(lines.length);
 
   return <div className="space-y-2">{blocks}</div>;
+}
+
+function ChatArticleCard({
+  article,
+  horizontal,
+  compact,
+}: {
+  article: ChatArticlePreview;
+  horizontal: boolean;
+  compact: boolean;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const showImage = Boolean(article.image) && !imgFailed;
+  const metaParts = [article.category, article.readTime].filter(Boolean);
+
+  return (
+    <Link
+      href={article.url}
+      className={`group flex min-w-0 overflow-hidden rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] transition-[border-color,transform] duration-200 hover:border-[var(--p-fg)]/35 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100 ${
+        horizontal ? 'flex-col sm:flex-row' : 'flex-col'
+      }`}
+    >
+      {showImage && (
+        <div
+          className={`relative shrink-0 overflow-hidden bg-[var(--p-surface)] ${
+            horizontal
+              ? 'aspect-[16/9] w-full sm:aspect-[16/10] sm:w-[168px]'
+              : 'aspect-[16/9] w-full'
+          }`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={article.image}
+            alt={article.imageAlt || article.title}
+            width={640}
+            height={360}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </div>
+      )}
+
+      <div
+        className={`flex min-w-0 flex-1 flex-col justify-between ${
+          compact ? 'p-2.5' : 'p-3 sm:p-3.5'
+        }`}
+      >
+        <div className="min-w-0">
+          {metaParts.length > 0 && (
+            <p className="truncate font-mono text-[10.5px] tracking-normal text-[var(--p-muted)]">
+              {metaParts.join(' · ')}
+            </p>
+          )}
+          <p
+            className={`mt-1 line-clamp-2 font-medium leading-[1.35] text-[var(--p-fg)] transition-colors group-hover:text-[var(--brand-text)] ${
+              compact ? 'text-[12.5px]' : 'text-[13.5px]'
+            }`}
+          >
+            {article.title}
+          </p>
+        </div>
+
+        <span className="mt-2 inline-flex items-center gap-1 font-mono text-[10.5px] tracking-normal text-[var(--p-muted)] transition-colors group-hover:text-[var(--brand-text)]">
+          <span>Read article</span>
+          <ArrowUpRight aria-hidden="true" className="h-3 w-3 shrink-0" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export function ChatArticleCards({
+  articles,
+  compact = false,
+}: {
+  articles?: ChatArticlePreview[];
+  compact?: boolean;
+}) {
+  if (!articles || articles.length === 0) return null;
+
+  const isSingleHorizontal = !compact && articles.length === 1;
+
+  return (
+    <div
+      className={
+        compact
+          ? 'mt-2.5 space-y-2'
+          : isSingleHorizontal
+            ? 'mt-3.5'
+            : 'mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2'
+      }
+    >
+      {articles.map((article) => (
+        <ChatArticleCard
+          key={article.slug}
+          article={article}
+          horizontal={isSingleHorizontal}
+          compact={compact}
+        />
+      ))}
+    </div>
+  );
 }

@@ -4,10 +4,13 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUp, ArrowUpRight, Loader2, Plus } from 'lucide-react';
-import type { CmsProfile } from '@/lib/cms-types';
+import type { ChatArticlePreview, CmsProfile } from '@/lib/cms-types';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
 import { ThreeLiquidMetalRim } from '@/components/three/ThreeLiquidMetalRim';
-import { ChatMessageContent } from '@/components/shell/ChatMessageContent';
+import {
+  ChatArticleCards,
+  ChatMessageContent,
+} from '@/components/shell/ChatMessageContent';
 
 const QUICK_QUESTIONS = [
   'Tell me about Cartivern',
@@ -20,6 +23,7 @@ interface ChatItem {
   role: 'user' | 'assistant';
   text: string;
   sources?: { title: string; url: string }[];
+  articles?: ChatArticlePreview[];
 }
 
 export function AboutSection({ profile }: { profile: CmsProfile }) {
@@ -52,6 +56,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
       const data = (await res.json()) as {
         answer?: string;
         sources?: { title: string; url: string }[];
+        articles?: ChatArticlePreview[];
         error?: string;
       };
 
@@ -64,6 +69,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             data.error ||
             `Sorry, the assistant is taking a quick breather. You can reach Husni directly at ${profile.email}.`,
           sources: data.sources || [],
+          articles: data.articles || [],
         },
       ]);
     } catch {
@@ -109,8 +115,9 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
                     <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[11px] font-semibold text-[var(--p-fg)]">
                       H
                     </span>
-                    <div className="max-w-[88%] rounded-2xl rounded-tl-sm border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-3.5 text-[14.5px] text-[var(--p-fg)] shadow-sm">
+                    <div className="min-w-0 max-w-[88%] rounded-2xl rounded-tl-sm border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-3.5 text-[14.5px] text-[var(--p-fg)] shadow-sm">
                       <ChatMessageContent text={msg.text} />
+                      <ChatArticleCards articles={msg.articles} />
 
                       {msg.sources && msg.sources.length > 0 && (
                         <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--p-border)] pt-3">

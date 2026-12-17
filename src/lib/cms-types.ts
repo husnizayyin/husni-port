@@ -56,6 +56,16 @@ export interface CmsArticleImage {
   caption?: string;
 }
 
+export interface ChatArticlePreview {
+  slug: string;
+  title: string;
+  url: string;
+  image?: string;
+  imageAlt?: string;
+  category?: string;
+  readTime?: string;
+}
+
 export interface CmsArticle {
   slug: string;
   title: string;
