@@ -17,6 +17,9 @@ import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c08
 import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
+import { AdminNavIcon as AdminNavIcon_ba6a6e38b1dc56a5c993e7406b376ac8 } from '../../../payload/components/admin/AdminBrandLogo'
+import { AdminLoginLogo as AdminLoginLogo_ba6a6e38b1dc56a5c993e7406b376ac8 } from '../../../payload/components/admin/AdminBrandLogo'
+import { AdminDashboardOverview as AdminDashboardOverview_98647d09bd54b0de8b879ba6de5c1a1f } from '../../../payload/components/admin/AdminDashboardOverview'
 import { AnalyticsDashboardBanner as AnalyticsDashboardBanner_fbf976322c8d5909ecab026fec5b2ff6 } from '../../../payload/components/analytics/AnalyticsDashboardBanner'
 import { AnalyticsNavLink as AnalyticsNavLink_8f28396192537a81998f259a7dde02ce } from '../../../payload/components/analytics/AnalyticsNavLink'
 import { AnalyticsView as AnalyticsView_147dbdefe19c48544f03ac4fecd891cc } from '../../../payload/components/analytics/AnalyticsView'
@@ -44,6 +47,9 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
+  "./payload/components/admin/AdminBrandLogo#AdminNavIcon": AdminNavIcon_ba6a6e38b1dc56a5c993e7406b376ac8,
+  "./payload/components/admin/AdminBrandLogo#AdminLoginLogo": AdminLoginLogo_ba6a6e38b1dc56a5c993e7406b376ac8,
+  "./payload/components/admin/AdminDashboardOverview#AdminDashboardOverview": AdminDashboardOverview_98647d09bd54b0de8b879ba6de5c1a1f,
   "./payload/components/analytics/AnalyticsDashboardBanner#AnalyticsDashboardBanner": AnalyticsDashboardBanner_fbf976322c8d5909ecab026fec5b2ff6,
   "./payload/components/analytics/AnalyticsNavLink#AnalyticsNavLink": AnalyticsNavLink_8f28396192537a81998f259a7dde02ce,
   "./payload/components/analytics/AnalyticsView#AnalyticsView": AnalyticsView_147dbdefe19c48544f03ac4fecd891cc,

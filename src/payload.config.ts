@@ -196,8 +196,13 @@ export default buildConfig({
       titleSuffix: '— Husni Portfolio CMS',
     },
     components: {
+      graphics: {
+        Logo: './payload/components/admin/AdminBrandLogo#AdminLoginLogo',
+        Icon: './payload/components/admin/AdminBrandLogo#AdminNavIcon',
+      },
       beforeNavLinks: ['./payload/components/analytics/AnalyticsNavLink#AnalyticsNavLink'],
       beforeDashboard: [
+        './payload/components/admin/AdminDashboardOverview#AdminDashboardOverview',
         './payload/components/analytics/AnalyticsDashboardBanner#AnalyticsDashboardBanner',
       ],
       views: {

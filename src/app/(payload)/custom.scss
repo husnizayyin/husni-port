@@ -1,1 +1,452 @@
-/* Custom Payload Admin overrides (keep empty to use default Payload styles) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   Husni CMS — Zinc Dark / Slate Light Administrative Theme
+   Matches the sleek monochrome Zinc/Slate admin aesthetic
+   ========================================================================== */
+
+:root,
+html,
+html[data-theme='light'] {
+  --cms-bg-main: #f8fafc;
+  --cms-sidebar-bg: #ffffff;
+  --cms-header-bg: #ffffff;
+  --cms-card-bg: #ffffff;
+  --cms-controls-bg: #f1f5f9;
+  --cms-input-bg: #ffffff;
+  --cms-th-bg: #f8fafc;
+  --cms-tr-hover: #f8fafc;
+  --cms-border: #e2e8f0;
+  --cms-border-subtle: #f1f5f9;
+  --cms-text-main: #0f172a;
+  --cms-text-secondary: #334155;
+  --cms-text-muted: #64748b;
+  --cms-active-item: #f1f5f9;
+  --cms-active-item-text: #0f172a;
+  --cms-primary-bg: #0f172a;
+  --cms-primary-fg: #ffffff;
+
+  /* Map into Payload v3 elevation tokens */
+  --theme-bg: var(--cms-bg-main);
+  --theme-elevation-0: var(--cms-bg-main);
+  --theme-elevation-50: var(--cms-card-bg);
+  --theme-elevation-100: var(--cms-controls-bg);
+  --theme-elevation-150: var(--cms-border);
+  --theme-elevation-200: var(--cms-border);
+  --theme-elevation-500: var(--cms-text-muted);
+  --theme-elevation-800: var(--cms-text-main);
+  --theme-text: var(--cms-text-main);
+  --theme-input-bg: var(--cms-input-bg);
+  --theme-border-color: var(--cms-border);
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html[data-theme='dark'] {
+  --cms-bg-main: #09090b;
+  --cms-sidebar-bg: #121215;
+  --cms-header-bg: #121215;
+  --cms-card-bg: #18181b;
+  --cms-controls-bg: #0f0f12;
+  --cms-input-bg: #0f0f12;
+  --cms-th-bg: #0f0f12;
+  --cms-tr-hover: #141417;
+  --cms-border: #27272a;
+  --cms-border-subtle: #1f1f23;
+  --cms-text-main: #f4f4f5;
+  --cms-text-secondary: #d4d4d8;
+  --cms-text-muted: #a1a1aa;
+  --cms-active-item: #27272a;
+  --cms-active-item-text: #ffffff;
+  --cms-primary-bg: #f4f4f5;
+  --cms-primary-fg: #09090b;
+
+  /* Map into Payload v3 dark elevation tokens */
+  --theme-bg: var(--cms-bg-main);
+  --theme-elevation-0: var(--cms-bg-main);
+  --theme-elevation-50: var(--cms-sidebar-bg);
+  --theme-elevation-100: var(--cms-card-bg);
+  --theme-elevation-150: var(--cms-controls-bg);
+  --theme-elevation-200: var(--cms-border);
+  --theme-elevation-250: #2e2e32;
+  --theme-elevation-500: var(--cms-text-muted);
+  --theme-elevation-800: var(--cms-text-main);
+  --theme-text: var(--cms-text-main);
+  --theme-input-bg: var(--cms-input-bg);
+  --theme-border-color: var(--cms-border);
+}
+
+/* Global Typography & Tabular Numerals */
+html,
+body,
+input,
+button,
+select,
+textarea,
+table,
+th,
+td {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tnum';
+}
+
+body {
+  background-color: var(--cms-bg-main) !important;
+  color: var(--cms-text-main) !important;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   1. Login Page (/admin/login) — Ambient Dark Glass Card + Blue Gradient CTA
+   ========================================================================== */
+.template-minimal:has(.login) {
+  min-height: 100vh;
+  background-color: #0b0f17 !important;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem !important;
+}
+
+.template-minimal:has(.login) .template-minimal__wrap {
+  width: 100%;
+  max-width: 440px !important;
+  margin: 0 auto !important;
+  padding: 2.25rem 2rem !important;
+  border-radius: 14px !important;
+  background: #18181b !important;
+  border: 1px solid #27272a !important;
+  box-shadow:
+    0 20px 45px -10px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(16px);
+  color: #f4f4f5 !important;
+}
+
+.login__form input[type='email'],
+.login__form input[type='password'],
+.login__form input[type='text'] {
+  height: 42px !important;
+  background: #0f0f12 !important;
+  border: 1px solid #27272a !important;
+  border-radius: 8px !important;
+  color: #f4f4f5 !important;
+  font-size: 13px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login__form input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18) !important;
+  outline: none !important;
+}
+
+.login__form .field-label {
+  color: #d4d4d8 !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+
+.login__form button[type='submit'] {
+  width: 100% !important;
+  height: 42px !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.login__form button[type='submit']:hover {
+  opacity: 0.94;
+}
+
+/* ==========================================================================
+   2. Sidebar Navigation & Top Header Bar
+   ========================================================================== */
+.nav {
+  background-color: var(--cms-sidebar-bg) !important;
+  border-right: 1px solid var(--cms-border) !important;
+}
+
+.nav-group__label {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--cms-text-muted) !important;
+}
+
+.nav__link {
+  border-radius: 6px !important;
+  padding: 0.48rem 0.7rem !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--cms-text-secondary) !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.nav__link:hover,
+.nav__link.active {
+  background-color: var(--cms-active-item) !important;
+  color: var(--cms-active-item-text) !important;
+  font-weight: 600 !important;
+}
+
+.nav__link-indicator {
+  display: none !important;
+}
+
+.app-header {
+  background-color: var(--cms-header-bg) !important;
+  border-bottom: 1px solid var(--cms-border) !important;
+  min-height: 52px !important;
+}
+
+.step-nav {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--cms-text-muted) !important;
+}
+
+.step-nav a:hover,
+.step-nav__last {
+  color: var(--cms-text-main) !important;
+}
+
+/* ==========================================================================
+   3. Dashboard Modules (Hide redundant default cards; style custom overview)
+   ========================================================================== */
+.dashboard__wrap .dashboard__group {
+  display: none !important;
+}
+
+.cms-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cms-welcome-card {
+  background: var(--cms-card-bg);
+  border: 1px solid var(--cms-border);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cms-welcome-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--cms-text-main);
+}
+
+.cms-welcome-sub {
+  margin: 0.3rem 0 0;
+  font-size: 13px;
+  color: var(--cms-text-muted);
+}
+
+.cms-group-heading {
+  margin: 0 0 0.85rem;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--cms-text-main);
+}
+
+.cms-module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.cms-module-card {
+  background: var(--cms-card-bg);
+  border: 1px solid var(--cms-border);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cms-module-card:hover {
+  border-color: var(--cms-text-muted);
+}
+
+.cms-module-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cms-module-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--cms-text-main);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.cms-module-icon {
+  color: var(--cms-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cms-module-plus {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--cms-controls-bg);
+  border: 1px solid var(--cms-border);
+  color: var(--cms-text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1;
+  transition: background-color 0.15s ease;
+}
+
+.cms-module-plus:hover {
+  background: var(--cms-active-item);
+}
+
+.cms-module-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.cms-module-count {
+  color: var(--cms-text-muted);
+  font-weight: 500;
+}
+
+.cms-module-manage {
+  color: var(--cms-text-main);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   4. Collection List Tables, Inputs, Buttons & Document Edit Cards
+   ========================================================================== */
+.table {
+  background: var(--cms-card-bg) !important;
+  border: 1px solid var(--cms-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.table table {
+  border-collapse: collapse !important;
+}
+
+.table thead th {
+  background: var(--cms-th-bg) !important;
+  color: var(--cms-text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid var(--cms-border) !important;
+  height: 40px !important;
+}
+
+.table tbody tr {
+  background: transparent !important;
+  border-bottom: 1px solid var(--cms-border) !important;
+  transition: background-color 0.12s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--cms-tr-hover) !important;
+}
+
+.table tbody td {
+  font-size: 12.5px !important;
+  color: var(--cms-text-main) !important;
+}
+
+/* Primary Buttons (High-Contrast Monochrome Zinc/Slate) */
+.btn--style-primary {
+  background-color: var(--cms-primary-bg) !important;
+  color: var(--cms-primary-fg) !important;
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.btn--style-secondary,
+.btn--style-pill {
+  background-color: var(--cms-controls-bg) !important;
+  color: var(--cms-text-main) !important;
+  border: 1px solid var(--cms-border) !important;
+  border-radius: 6px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+
+/* Inputs & Selects */
+.field-type input:not([type='checkbox']):not([type='radio']),
+.field-type textarea,
+.rs__control,
+.search-filter__input {
+  background-color: var(--cms-input-bg) !important;
+  border: 1px solid var(--cms-border) !important;
+  border-radius: 6px !important;
+  color: var(--cms-text-main) !important;
+  font-size: 13px !important;
+}
+
+.field-type input:focus,
+.field-type textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18) !important;
+}
+
+/* Document Edit Sidebar & Controls */
+.doc-controls {
+  background-color: var(--cms-header-bg) !important;
+  border-bottom: 1px solid var(--cms-border) !important;
+}
+
+.document-fields__sidebar-wrap {
+  background-color: var(--cms-card-bg) !important;
+  border-left: 1px solid var(--cms-border) !important;
+}
+
+/* Style the existing Analytics banner to blend seamlessly with Zinc cards */
+.ga-dashboard-cta {
+  background: var(--cms-card-bg) !important;
+  border: 1px solid var(--cms-border) !important;
+  border-radius: 8px !important;
+}
+
+.ga-dashboard-cta-btn {
+  background: var(--cms-primary-bg) !important;
+  color: var(--cms-primary-fg) !important;
+  border-radius: 6px !important;
+}
