@@ -16,9 +16,6 @@
     "seed:taxonomy": "tsx src/payload/seed-taxonomy.ts"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^5.1.0",
-    "@fontsource-variable/jetbrains-mono": "^5.1.0",
-    "@fontsource-variable/schibsted-grotesk": "^5.1.0",
     "@payloadcms/db-postgres": "3.94.2",
     "@payloadcms/next": "3.94.2",
     "@payloadcms/plugin-redirects": "3.94.2",

@@ -1,14 +1,9 @@
-# Exclude unused/heavy local assets and reference folders from Vercel uploads
-public/fps-video
-screenshots
-patch 1
-My Banner.jpg
-IMG_3505.jpg
-CV-Husni Zayyin Ansori.pdf
-avatar_husni_blink.svg
+# Exclude local config, credentials, and agent docs from Vercel uploads
 gen-lang-client-*.json
+.agent
 .agents
 .claude
+.codex
 DESIGN.md
 AGENTS.md
 CLAUDE.md

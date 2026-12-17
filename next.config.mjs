@@ -74,7 +74,6 @@ const nextConfig = {
           '**/node_modules/**',
           '**/.git/**',
           '**/.next/**',
-          '**/public/fps-video/**',
         ],
       };
     }
