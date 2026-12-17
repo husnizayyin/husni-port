@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
+import { pingIndexNow } from '@/lib/indexnow';
 
 export function safeRevalidatePath(path: string, type?: 'page' | 'layout') {
   try {
@@ -22,7 +23,10 @@ export function safeRevalidateTag(tag: string) {
 
 export function revalidatePortfolioHome() {
   safeRevalidatePath('/');
+  safeRevalidatePath('/sitemap');
+  safeRevalidatePath('/llms.txt');
   safeRevalidateTag('portfolio-home');
+  void pingIndexNow(['/', '/sitemap', '/llms.txt']);
 }
 
 export function revalidateArticleRoutes(slug?: string | null) {
@@ -31,6 +35,9 @@ export function revalidateArticleRoutes(slug?: string | null) {
   safeRevalidatePath('/articles/tag/[slug]', 'page');
   safeRevalidatePath('/articles/category/[slug]', 'page');
   safeRevalidatePath('/sitemap.xml');
+  safeRevalidatePath('/sitemap');
+  safeRevalidatePath('/llms.txt');
+  safeRevalidatePath('/llms-full.txt');
   if (slug) {
     safeRevalidatePath(`/articles/${slug}`);
   }
@@ -38,6 +45,12 @@ export function revalidateArticleRoutes(slug?: string | null) {
   safeRevalidateTag('tags');
   safeRevalidateTag('categories');
   safeRevalidateTag('portfolio-home');
+  void pingIndexNow([
+    '/',
+    '/articles',
+    '/sitemap',
+    ...(slug ? [`/articles/${slug}`] : []),
+  ]);
 }
 
 export function revalidateTagRoutes(slug?: string | null) {

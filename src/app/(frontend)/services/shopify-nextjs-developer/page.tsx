@@ -8,6 +8,7 @@ import {
   SITE_FAQS,
   SITE_URL,
   buildOgImageFromCms,
+  buildServicesFaqJsonLd,
   serializeJsonLd,
 } from '@/lib/seo';
 
@@ -212,6 +213,7 @@ export default async function ShopifyNextjsDeveloperPage() {
           },
         ],
       },
+      buildServicesFaqJsonLd(PAGE_URL),
     ],
   };
 

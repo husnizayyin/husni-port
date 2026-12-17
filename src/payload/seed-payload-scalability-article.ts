@@ -63,9 +63,9 @@ export const PAYLOAD_SCALABILITY_ARTICLE_SEED = {
     'Performance',
   ],
   seo: {
-    metaTitle: 'How Payload CMS Scales for High-Traffic Production Apps',
+    metaTitle: 'How Payload CMS 3 Handles High-Traffic Production Scale (2026)',
     metaDescription:
-      'Learn how Payload CMS handles high-traffic production workloads with Next.js Local API, PostgreSQL pooling, ISR, and Cloudflare R2—backed by ParentGuide.sg.',
+      'Payload CMS 3 scales for high-traffic production by running natively inside Next.js Local API, bounding PostgreSQL pools (max 20), offloading 99% of reads to ISR, and serving media via Cloudflare R2.',
   },
   keyTakeaways: [
     'Payload 3.x runs natively inside Next.js App Router, replacing external REST/GraphQL network hops with direct in-memory Local API queries.',

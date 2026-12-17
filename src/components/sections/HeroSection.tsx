@@ -1,15 +1,22 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { ArrowUpRight, CloudRain, Download, Pause, Play, Snowflake, Sun, Wind } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeProvider';
 import { PROFILE } from '@/data/profile';
-import {
-  HeroWeatherThree,
-  type WeatherScene,
-} from '@/components/three/HeroWeatherThree';
+import type { WeatherScene } from '@/components/three/HeroWeatherThree';
+import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
+
+const HeroWeatherThree = dynamic(
+  () =>
+    import('@/components/three/HeroWeatherThree').then(
+      (mod) => mod.HeroWeatherThree
+    ),
+  { ssr: false }
+);
 
 const WEATHER_ORDER: WeatherScene[] = ['aurora', 'rain', 'snow', 'godrays'];
 
@@ -126,33 +133,22 @@ export function HeroSection() {
             </button>
           </div>
 
-          <div className="min-h-[92px] sm:min-h-[104px]">
-            <h1
+          <h1 className="text-[clamp(34px,3.8vw,48px)] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--p-fg)]">
+            Husni Zayyin Ansori
+          </h1>
+
+          <div className="mt-2.5 min-h-[34px] sm:min-h-[38px]">
+            <p
               key={ROTATING_ROLES[roleIdx]}
-              className="text-[clamp(34px,3.6vw,46px)] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--p-fg)]"
+              className="text-[clamp(18px,2vw,23px)] font-medium leading-[1.25] tracking-[-0.02em] text-[var(--brand-text)]"
             >
-              {ROTATING_ROLES[roleIdx].split(' ').map((word, wIdx) => (
-                <span key={`${word}-${wIdx}`} className="mr-[0.26em] inline-block whitespace-nowrap">
-                  {word.split('').map((ch, cIdx) => {
-                    const idx = wIdx * 7 + cIdx;
-                    const drift = ((idx % 5) - 2) * 0.04;
-                    return (
-                      <span
-                        key={`${ch}-${cIdx}`}
-                        className="animate-vapor-in inline-block"
-                        style={{
-                          ['--vapor-x' as string]: `${drift}em`,
-                          animationDelay: `${idx * 26}ms`,
-                        }}
-                      >
-                        {ch}
-                      </span>
-                    );
-                  })}
-                </span>
-              ))}
-            </h1>
+              {ROTATING_ROLES[roleIdx]}
+            </p>
           </div>
+
+          <p className="mt-3 max-w-md text-[14.5px] leading-[1.6] text-[var(--p-muted)]">
+            Senior Full-Stack Software Engineer architecting scalable Next.js, Payload CMS v3, Flutter, and custom Shopify systems for Singapore and global teams.
+          </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {/* Primary Direct-Click CTA */}
@@ -169,6 +165,12 @@ export function HeroSection() {
               href={PROFILE.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('cv_download', {
+                  location: 'hero',
+                  file_name: 'CV-Husni-Zayyin-Ansori.pdf',
+                })
+              }
               className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-5 text-[14px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40 hover:bg-[var(--p-surface)]"
             >
               <Download className="h-4 w-4" />

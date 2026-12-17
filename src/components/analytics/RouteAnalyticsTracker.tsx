@@ -23,7 +23,11 @@ export function RouteAnalyticsTracker() {
       ? 'article_detail'
       : pathname === '/articles'
         ? 'articles_index'
-        : 'portfolio_home';
+        : pathname.startsWith('/services/')
+          ? 'service_page'
+          : pathname === '/sitemap'
+            ? 'html_sitemap'
+            : 'portfolio_home';
 
     trackEvent('virtual_pageview', {
       page_path: pathname,

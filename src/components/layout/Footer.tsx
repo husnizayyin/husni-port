@@ -5,12 +5,17 @@ import Link from 'next/link';
 import { Bot, Check, Copy } from 'lucide-react';
 import type { CmsProfile } from '@/lib/cms-types';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
+import { trackEvent } from '@/lib/analytics';
 
 export function Footer({ profile }: { profile: CmsProfile }) {
   const [agentMode, setAgentMode] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
+    trackEvent('contact_click', {
+      method: 'copy_email',
+      location: 'footer',
+    });
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(profile.email).catch(() => {});
       setCopied(true);
@@ -117,6 +122,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
                 { label: 'Experiments', href: '/#experiments' },
                 { label: 'Articles', href: '/articles' },
                 { label: 'Services', href: '/services/shopify-nextjs-developer' },
+                { label: 'Sitemap', href: '/sitemap' },
               ].map((item) => (
                 <li key={item.label}>
                   <Link
@@ -141,6 +147,13 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('contact_click', {
+                        method: s.label.toLowerCase(),
+                        location: 'footer',
+                        destination_url: s.href,
+                      })
+                    }
                     className="block py-2.5 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
                   >
                     {s.label}
@@ -152,6 +165,13 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
                   href={profile.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => {
+                    trackEvent('cv_download', {
+                      location: 'footer',
+                      file_name: 'CV-Husni-Zayyin-Ansori.pdf',
+                    });
+                    trackEvent('click_resume', { location: 'footer' });
+                  }}
                   className="block py-2.5 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
                 >
                   Download CV
@@ -174,7 +194,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
             <span>{agentMode ? 'Hide AI agent view' : 'View as AI agent'}</span>
           </button>
 
-          <span>© {new Date().getFullYear()} {profile.location}</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} {profile.location}</span>
         </div>
       </div>
 

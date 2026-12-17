@@ -267,6 +267,21 @@ export function ArticleDetailClient({
               </motion.figure>
             )}
 
+            {/* AEO Direct Answer / Summary Box */}
+            {(article.meta?.description || article.excerpt) && (
+              <section
+                aria-label="Quick Summary"
+                className="mt-8 rounded-[20px] border border-[#ECEEF2] bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-950/70"
+              >
+                <div className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#525660] dark:text-zinc-400">
+                  TL;DR · Direct Summary
+                </div>
+                <p className="mt-2.5 text-[15px] leading-[1.7] text-[#111318] dark:text-zinc-200">
+                  {article.meta?.description?.trim() || article.excerpt}
+                </p>
+              </section>
+            )}
+
             {/* Editorial Key Takeaways Summary */}
             <section
               aria-label="Key Takeaways"

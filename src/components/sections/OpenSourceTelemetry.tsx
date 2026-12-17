@@ -19,20 +19,20 @@ const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Se
 
 function buildDeterministicYear(year: number): ContributionDay[] {
   const days: ContributionDay[] = [];
-  const start = new Date(year, 0, 1);
-  const end = new Date(year, 11, 31);
+  const start = new Date(Date.UTC(year, 0, 1));
+  const end = new Date(Date.UTC(year, 11, 31));
   let seed = year * 1337;
   const nextRand = () => {
     seed = (seed * 16807) % 2147483647;
     return (seed - 1) / 2147483646;
   };
 
-  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
+  for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(d.getUTCDate()).padStart(2, '0');
     const r = nextRand();
-    const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+    const isWeekend = d.getUTCDay() === 0 || d.getUTCDay() === 6;
     const activeChance = year >= 2025 ? (isWeekend ? 0.45 : 0.78) : isWeekend ? 0.25 : 0.52;
     const count = r < activeChance ? Math.floor(nextRand() * 11) + 1 : 0;
     const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 8 ? 3 : 4;
@@ -44,12 +44,13 @@ function buildDeterministicYear(year: number): ContributionDay[] {
 function formatReadableDate(isoDate: string): string {
   const parts = isoDate.split('-').map(Number);
   if (parts.length !== 3) return isoDate;
-  const d = new Date(parts[0]!, parts[1]! - 1, parts[2]!);
+  const d = new Date(Date.UTC(parts[0]!, parts[1]! - 1, parts[2]!));
   return d.toLocaleDateString('en-US', {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
     year: 'numeric',
+    timeZone: 'UTC',
   });
 }
 
@@ -174,7 +175,7 @@ export function OpenSourceTelemetry({
     let current: (ContributionDay | null)[] = [];
     if (days.length > 0) {
       const [y, m, d] = days[0]!.date.split('-').map(Number);
-      const pad = new Date(y!, m! - 1, d!).getDay();
+      const pad = new Date(Date.UTC(y!, m! - 1, d!)).getUTCDay();
       for (let i = 0; i < pad; i++) current.push(null);
     }
     days.forEach((day) => {
@@ -292,7 +293,7 @@ export function OpenSourceTelemetry({
               <div>
                 <div className="flex flex-wrap items-baseline gap-3">
                   <span className="text-[34px] font-semibold leading-none tabular-nums tracking-[-0.04em] text-[var(--p-fg)]">
-                    {animatedTotal.toLocaleString()}
+                    {animatedTotal.toLocaleString('en-US')}
                   </span>
                   <span className="text-[14px] text-[var(--p-muted)]">
                     contributions in {selectedYear}

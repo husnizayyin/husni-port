@@ -158,12 +158,17 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap"
+          rel="preload"
+          as="style"
+          href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,400..700&display=swap"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,400..700&display=swap"
           rel="stylesheet"
         />
-        <JsonLd data={personJsonLd} />
       </head>
       <body className="relative min-h-screen bg-[#ffffff] font-sans text-[#0a0a0a] antialiased selection:bg-[#adfa1d] selection:text-[#0a0a0a] dark:bg-[#0a0a0a] dark:text-[#fafafa]">
+        <JsonLd data={personJsonLd} />
         <Script
           id="gtm-init"
           strategy="afterInteractive"

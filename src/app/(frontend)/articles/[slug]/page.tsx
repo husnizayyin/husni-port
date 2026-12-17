@@ -25,9 +25,14 @@ interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Render article pages on-demand via ISR to avoid querying DB for every article during build
+// Pre-render published article routes at build time with safe fallback for DB-less environments
 export async function generateStaticParams() {
-  return [];
+  try {
+    const articles = await getPublishedArticles();
+    return articles.map((article) => ({ slug: article.slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
@@ -111,9 +116,21 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     notFound();
   }
 
+  const currentTagSet = new Set(article.tags.map((t) => t.toLowerCase()));
   const relatedArticles = allArticles
     .filter((a) => a.slug !== article.slug)
-    .slice(0, 2);
+    .map((candidate) => {
+      let score = candidate.category === article.category ? 3 : 0;
+      for (const tag of candidate.tags) {
+        if (currentTagSet.has(tag.toLowerCase())) {
+          score += 2;
+        }
+      }
+      return { candidate, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((entry) => entry.candidate);
 
   const bodyImageUrls = extractLexicalImageUrls(article.content).map(toAbsoluteUrl);
   const articleJsonLd = buildArticleDetailJsonLd(article, profile, bodyImageUrls);
