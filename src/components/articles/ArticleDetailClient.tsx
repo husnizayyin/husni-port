@@ -338,10 +338,10 @@ export function ArticleDetailClient({
                       destination_url: article.liveUrl,
                     })
                   }
-                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
                 >
-                  <span>Open Live Site</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span>{article.liveCtaLabel ?? 'Open Live Site'}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </section>
             )}

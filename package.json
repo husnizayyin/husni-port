@@ -13,7 +13,8 @@
     "generate:importmap": "payload generate:importmap",
     "seed": "tsx src/payload/seed.ts",
     "seed:seo": "tsx src/payload/seed-seo.ts",
-    "seed:taxonomy": "tsx src/payload/seed-taxonomy.ts"
+    "seed:taxonomy": "tsx src/payload/seed-taxonomy.ts",
+    "seed:zmusic": "tsx src/payload/seed-zmusic-article.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
