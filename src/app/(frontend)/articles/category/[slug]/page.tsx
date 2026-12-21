@@ -37,7 +37,10 @@ export async function generateMetadata({
   ]);
 
   if (!data) {
-    return { title: 'Category Not Found' };
+    return {
+      title: 'Category Not Found',
+      robots: { index: false, follow: false },
+    };
   }
 
   const { category, articles } = data;

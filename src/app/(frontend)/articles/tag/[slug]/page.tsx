@@ -35,7 +35,10 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   ]);
 
   if (!data) {
-    return { title: 'Tag Not Found' };
+    return {
+      title: 'Tag Not Found',
+      robots: { index: false, follow: false },
+    };
   }
 
   const { tag, articles } = data;

@@ -1,9 +1,8 @@
 import type { MetadataRoute } from 'next';
-
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://husnizayn.com').replace(/\/$/, '');
+import { SITE_URL } from '@/lib/seo';
 
 // Note: /articles/tag/* is intentionally crawlable so Googlebot can read its meta robots="noindex, follow"
-// and permanently de-index legacy tag pages instead of leaving them stuck in the index.
+// and X-Robots-Tag header to cleanly de-index legacy tag pages without robots.txt conflicts.
 const SHARED_DISALLOW = ['/api/', '/admin', '/admin/', '/_next/data/'];
 
 export default function robots(): MetadataRoute.Robots {
@@ -17,29 +16,30 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: 'OAI-SearchBot',
         allow: ['/', '/api/media/file/'],
-        disallow: ['/api/', '/admin/'],
+        disallow: SHARED_DISALLOW,
       },
       {
         userAgent: 'GPTBot',
         allow: ['/', '/api/media/file/'],
-        disallow: ['/api/', '/admin/'],
+        disallow: SHARED_DISALLOW,
       },
       {
         userAgent: 'ClaudeBot',
         allow: ['/', '/api/media/file/'],
-        disallow: ['/api/', '/admin/'],
+        disallow: SHARED_DISALLOW,
       },
       {
         userAgent: 'PerplexityBot',
         allow: ['/', '/api/media/file/'],
-        disallow: ['/api/', '/admin/'],
+        disallow: SHARED_DISALLOW,
       },
       {
         userAgent: 'Google-Extended',
         allow: ['/', '/api/media/file/'],
-        disallow: ['/api/', '/admin/'],
+        disallow: SHARED_DISALLOW,
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

@@ -10,7 +10,10 @@ import type {
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://husnizayn.com'
-).replace(/\/$/, '');
+)
+  .replace(/^http:\/\//i, 'https://')
+  .replace(/^https:\/\/www\./i, 'https://')
+  .replace(/\/+$/, '');
 
 export const INDONESIAN_ARTICLE_SLUGS = new Set<string>([
   'dari-wfo-ke-wfa-software-engineer-remote-singapore',

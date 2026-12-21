@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllCategories, getPublishedArticles } from "@/lib/cms";
+import { SITE_URL } from "@/lib/seo";
 import { slugify } from "@/lib/slugify";
-
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://husnizayn.com').replace(/\/$/, '');
 
 export const revalidate = 3600;
 
@@ -13,10 +12,17 @@ function toValidDate(value?: string | null): Date {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [articles, categories] = await Promise.all([
-    getPublishedArticles(),
-    getAllCategories(),
-  ]);
+  let articles: Awaited<ReturnType<typeof getPublishedArticles>> = [];
+  let categories: Awaited<ReturnType<typeof getAllCategories>> = [];
+
+  try {
+    [articles, categories] = await Promise.all([
+      getPublishedArticles(),
+      getAllCategories(),
+    ]);
+  } catch (error) {
+    console.error('[sitemap] Failed to load CMS entries, falling back to core routes:', error);
+  }
 
   // Track real article counts & latest modification timestamps per category
   const categoryStats = new Map<string, { count: number; latest: Date }>();
@@ -40,25 +46,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  const articleEntries: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${SITE_URL}/articles/${article.slug}`,
-    lastModified: toValidDate(article.updatedAt || article.publishedIso),
-    changeFrequency: "monthly",
-    priority: article.featured ? 0.9 : 0.85,
-  }));
+  const seenUrls = new Set<string>();
+  const addUnique = (entry: MetadataRoute.Sitemap[number], list: MetadataRoute.Sitemap) => {
+    if (!seenUrls.has(entry.url)) {
+      seenUrls.add(entry.url);
+      list.push(entry);
+    }
+  };
 
-  // Only include categories that have at least 1 published article, using real lastModified
-  const categoryEntries: MetadataRoute.Sitemap = categories
-    .filter((category) => (categoryStats.get(category.slug)?.count ?? 0) >= 1)
-    .map((category) => ({
-      url: `${SITE_URL}/articles/category/${category.slug}`,
-      lastModified: categoryStats.get(category.slug)!.latest,
-      changeFrequency: "weekly",
-      priority: 0.75,
-    }));
-
-  // Note: /articles/tag/* URLs are intentionally excluded from sitemap and marked noindex
-  return [
+  const entries: MetadataRoute.Sitemap = [];
+  const coreEntries: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
       lastModified: latestSiteDate,
@@ -83,7 +80,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.7,
     },
-    ...articleEntries,
-    ...categoryEntries,
   ];
+
+  for (const entry of coreEntries) {
+    addUnique(entry, entries);
+  }
+
+  for (const article of articles) {
+    if (!article.slug || article.slug.includes('[')) continue;
+    addUnique(
+      {
+        url: `${SITE_URL}/articles/${article.slug}`,
+        lastModified: toValidDate(article.updatedAt || article.publishedIso),
+        changeFrequency: "monthly",
+        priority: article.featured ? 0.9 : 0.85,
+      },
+      entries
+    );
+  }
+
+  // Only include categories that have at least 1 published article, using real lastModified
+  for (const category of categories) {
+    if (!category.slug || (categoryStats.get(category.slug)?.count ?? 0) < 1) continue;
+    addUnique(
+      {
+        url: `${SITE_URL}/articles/category/${category.slug}`,
+        lastModified: categoryStats.get(category.slug)!.latest,
+        changeFrequency: "weekly",
+        priority: 0.75,
+      },
+      entries
+    );
+  }
+
+  // Note: /articles/tag/* URLs are intentionally excluded from sitemap and marked noindex
+  return entries;
 }

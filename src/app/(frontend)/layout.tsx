@@ -173,10 +173,41 @@ export default async function RootLayout({
           id="gtm-init"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
+            __html: `(function(){
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  window.gtag = gtag;
+  var isInternal = false;
+  try {
+    var sp = new URLSearchParams(window.location.search);
+    var t = sp.get('internal_traffic');
+    if (t === '1' || t === 'true') { localStorage.setItem('hz_internal_traffic', '1'); }
+    else if (t === '0' || t === 'false') { localStorage.removeItem('hz_internal_traffic'); }
+    var host = window.location.hostname.toLowerCase();
+    isInternal =
+      localStorage.getItem('hz_internal_traffic') === '1' ||
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '[::1]' ||
+      host.endsWith('.local') ||
+      host.endsWith('.vercel.app') ||
+      window.location.pathname.indexOf('/admin') === 0;
+  } catch (e) {}
+  window.__HZ_INTERNAL_TRAFFIC__ = isInternal;
+  if (isInternal) {
+    gtag('set', { traffic_type: 'internal' });
+  }
+  window.dataLayer.push({
+    page_path: window.location.pathname,
+    page_location: window.location.href,
+    page_title: document.title,
+    traffic_type: isInternal ? 'internal' : 'external'
+  });
+  gtag('js', new Date());
+  if (!isInternal) {
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  }
+})();`,
           }}
         />
         <Script

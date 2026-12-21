@@ -29,6 +29,15 @@ const nextConfig = {
           },
         ],
       },
+      {
+        source: '/articles/tag/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, follow',
+          },
+        ],
+      },
     ];
   },
   async redirects() {
@@ -41,6 +50,8 @@ const nextConfig = {
       },
       { source: '/articles/building-veyronix-shopify-pickup-and-local-delivery-app', destination: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app', permanent: true },
       { source: '/articles/tag/veyronix', destination: '/articles/tag/cartivern', permanent: true },
+      { source: '/articles/dari-wfo-ke-wfa-software-engineer-remote-singapura', destination: '/articles/dari-wfo-ke-wfa-software-engineer-remote-singapore', permanent: true },
+      { source: '/articles/dari-kubikel-wfo-ke-wfa-software-engineer-remote-singapura', destination: '/articles/dari-wfo-ke-wfa-software-engineer-remote-singapore', permanent: true },
       { source: '/blog', destination: '/articles', permanent: true },
       { source: '/blog/:slug', destination: '/articles/:slug', permanent: true },
       { source: '/posts', destination: '/articles', permanent: true },

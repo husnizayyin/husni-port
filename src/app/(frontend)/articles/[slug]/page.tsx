@@ -43,7 +43,10 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   ]);
 
   if (!article) {
-    return { title: 'Article Not Found' };
+    return {
+      title: 'Article Not Found',
+      robots: { index: false, follow: false },
+    };
   }
 
   const canonicalUrl = `${SITE_URL}/articles/${article.slug}`;
