@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, RefreshCw, RotateCcw } from 'lucide-react';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
+import { ZMusicWidget } from './ZMusicWidget';
 
 const CARTIVERN_SLOTS = [
   { time: '11:00 – 12:00', booked: 4, limit: 10 },
@@ -67,7 +68,7 @@ export function EditorialStatement() {
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
       <SectionDividerTicks />
 
-      {/* SECTION 2: PRODUCTION SYSTEM SNAPSHOTS (4 FOCUSED, REAL INTERACTIVE DEMOS) */}
+      {/* SECTION 2: PRODUCTION SYSTEM SNAPSHOTS (5 FOCUSED, REAL INTERACTIVE DEMOS) */}
       <section
         aria-label="Production system snapshots"
         className="px-6 py-20 sm:px-10 sm:py-24"
@@ -77,11 +78,14 @@ export function EditorialStatement() {
             Production systems I build, from storefront widgets to internal operations.
           </h2>
           <p className="mt-3 text-[15.5px] leading-[1.6] text-[var(--p-muted)]">
-            Interactive sample previews of real modules I&apos;ve shipped across Shopify apps, web platforms, mobile retail apps, and enterprise HRIS. Displayed counts and timings are illustrative demo values.
+            Interactive sample previews of real modules I&apos;ve shipped across open-source media apps, Shopify apps, web platforms, mobile retail apps, and enterprise HRIS. Displayed counts and timings are illustrative demo values.
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {/* 0. Z Music Interactive Synced Lyrics Player */}
+          <ZMusicWidget />
+
           {/* 1. Cartivern Interactive Cart Date & Time Picker */}
           <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5">
             <div>
