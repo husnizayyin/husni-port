@@ -136,6 +136,14 @@ export function ArticleDetailClient({
                     <a
                       key={sec.id}
                       href={`#${sec.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const target = document.getElementById(sec.id);
+                        if (target) {
+                          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                          window.history.replaceState(null, '', `#${sec.id}`);
+                        }
+                      }}
                       className="block text-[12.5px] leading-snug text-[#646973] transition-colors hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
                     >
                       {sec.heading}
