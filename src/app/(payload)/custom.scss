@@ -221,7 +221,9 @@ body {
 /* ==========================================================================
    3. Dashboard Modules (Hide redundant default cards; style custom overview)
    ========================================================================== */
-.dashboard__wrap .dashboard__group {
+.dashboard__wrap .dashboard__group,
+.dashboard .dashboard__group,
+.dashboard > :not(.cms-overview):not(.ga-dashboard-cta) {
   display: none !important;
 }
 
