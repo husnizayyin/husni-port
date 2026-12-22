@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   ArrowUpRight,
   Cpu,
@@ -12,13 +12,13 @@ import {
   ShieldCheck,
   Smartphone,
   Store,
-} from 'lucide-react';
-import type { CmsCaseStudy } from '@/lib/cms-types';
-import { SectionDividerTicks } from '@/components/shell/SiteShell';
-import { DotGridBadge } from '@/components/layout/Navbar';
-import { cn } from '@/lib/utils';
+} from "lucide-react";
+import type { CmsCaseStudy } from "@/lib/cms-types";
+import { SectionDividerTicks } from "@/components/shell/SiteShell";
+import { DotGridBadge } from "@/components/layout/Navbar";
+import { cn } from "@/lib/utils";
 
-type ViewMode = 'showcase' | 'grid';
+type ViewMode = "showcase" | "grid";
 
 interface ShowcaseProject {
   id: string;
@@ -27,7 +27,12 @@ interface ShowcaseProject {
   client: string;
   year: string;
   role: string;
-  category: 'Open Source' | 'Next.js & CMS' | 'Shopify App' | 'Mobile Apps' | 'Enterprise ERP';
+  category:
+    | "Open Source"
+    | "Next.js & CMS"
+    | "Shopify App"
+    | "Mobile Apps"
+    | "Enterprise ERP";
   tags: string[];
   summary: string;
   impact: string;
@@ -38,141 +43,163 @@ interface ShowcaseProject {
   liveUrl?: string;
   liveLabel?: string;
   isExternal?: boolean;
-  highlights: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string }[];
+  highlights: {
+    icon: React.ComponentType<{ className?: string }>;
+    title: string;
+    desc: string;
+  }[];
 }
 
 const EXPERIMENTS = [
   {
-    title: 'ArtCraft: Crafting Engine',
-    desc: 'Intentional web-based creative crafting engine built with TypeScript for digital artists, UI designers, and interactive media workflows.',
-    image: '/studio/exp-artcraft.jpg',
-    href: 'https://github.com/husnizayyin/artcraft',
+    title: "ArtCraft: Crafting Engine",
+    desc: "Intentional web-based creative crafting engine built with TypeScript for digital artists, UI designers, and interactive media workflows.",
+    image: "/studio/exp-artcraft.jpg",
+    href: "https://github.com/husnizayyin/artcraft",
     isExternal: true,
-    badge: 'TypeScript · Canvas',
+    badge: "TypeScript · Canvas",
   },
   {
-    title: 'MyMirror: Smart IoT Client',
-    desc: 'Flutter smart-home mirror interface delivering real-time environmental telemetry, modular widgets, and automated morning routines.',
-    image: '/studio/exp-iot-mirror.jpg',
-    href: 'https://github.com/husnizayyin/mymirror',
+    title: "MyMirror: Smart IoT Client",
+    desc: "Flutter smart-home mirror interface delivering real-time environmental telemetry, modular widgets, and automated morning routines.",
+    image: "/studio/exp-iot-mirror.jpg",
+    href: "https://github.com/husnizayyin/mymirror",
     isExternal: true,
-    badge: 'Flutter · IoT',
+    badge: "Flutter · IoT",
   },
   {
-    title: 'ViralReels Studio',
-    desc: 'Short-form video & reels web platform engineered in TypeScript for streamlined vertical playback and creator publishing workflows.',
-    image: '/articles/viralreels-studio.jpg',
-    href: 'https://github.com/husnizayyin/virals_reels',
+    title: "ViralReels Studio",
+    desc: "Short-form video & reels web platform engineered in TypeScript for streamlined vertical playback and creator publishing workflows.",
+    image: "/articles/viralreels-studio.jpg",
+    href: "https://github.com/husnizayyin/virals_reels",
     isExternal: true,
-    badge: 'Media · Web App',
+    badge: "Media · Web App",
   },
   {
-    title: 'Cloudflare Zero-Trust Dev',
-    desc: 'Remote full-stack engineering stack combining Cloudflare Tunnels, Zero Trust access policies, and R2 media pipelines.',
-    image: '/articles/cloudflare-dev-environment/03-cloudflare-tunnel-architecture.jpg',
-    href: '/articles',
+    title: "Cloudflare Zero-Trust Dev",
+    desc: "Remote full-stack engineering stack combining Cloudflare Tunnels, Zero Trust access policies, and R2 media pipelines.",
+    image:
+      "/articles/cloudflare-dev-environment/03-cloudflare-tunnel-architecture.jpg",
+    href: "/articles",
     isExternal: false,
-    badge: 'DevOps · Edge',
+    badge: "DevOps · Edge",
   },
   {
-    title: 'Payload CMS v3 Scalability',
-    desc: 'Production architecture blueprint for Next.js Local API, PostgreSQL connection pooling, on-demand ISR, and Cloudflare R2.',
-    image: '/articles/payload-cms-scalability-production/hero-payload-scalability.png',
-    href: '/articles',
+    title: "Payload CMS v3 Scalability",
+    desc: "Production architecture blueprint for Next.js Local API, PostgreSQL connection pooling, on-demand ISR, and Cloudflare R2.",
+    image:
+      "/articles/payload-cms-scalability-production/hero-payload-scalability.png",
+    href: "/articles",
     isExternal: false,
-    badge: 'Next.js · Payload v3',
+    badge: "Next.js · Payload v3",
   },
 ] as const;
 
 function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
   const zMusicFlagship: ShowcaseProject = {
-    id: 'z-music-flagship',
-    index: '01',
-    title: 'Z Music: Open-Source YouTube Music Alternative',
-    client: 'Open Source · Web App',
-    year: '2026',
-    role: 'Creator & Full-Stack Engineer',
-    category: 'Open Source',
-    tags: ['#OpenSource', '#React19', '#ThreeJS', '#PayloadCMS'],
+    id: "z-music-flagship",
+    index: "01",
+    title: "Z Music: Open-Source YouTube Music Alternative",
+    client: "Open Source · Web App",
+    year: "2026",
+    role: "Creator & Full-Stack Engineer",
+    category: "Open Source",
+    tags: ["#OpenSource", "#React19", "#ThreeJS", "#PayloadCMS"],
     summary:
-      'An open-source YouTube Music alternative built for the web with synchronized lyrics, custom Three.js WebGL scenes, regional charts across seven markets, and Payload CMS v3 + Neon PostgreSQL accounts. Native React Native mobile app in active development.',
-    impact: 'Web-only open source · React Native next',
+      "An open-source YouTube Music alternative built for the web with synchronized lyrics, custom Three.js WebGL scenes, regional charts across seven markets, and Payload CMS v3 + Neon PostgreSQL accounts. Native React Native mobile app in active development.",
+    impact: "Web-only open source · React Native next",
     previewImage:
-      '/articles/z-music/z-music-open-source-youtube-music-alternative-stage-dark.png',
+      "/articles/z-music/z-music-open-source-youtube-music-alternative-stage-dark.png",
     gallery: [
       {
-        url: '/articles/z-music/z-music-webgl-aurora-stage-player-dark.png',
-        label: 'WebGL Stage',
-        alt: 'Z Music Stage player with Three.js WebGL Aurora shader background',
+        url: "/articles/z-music/z-music-webgl-aurora-stage-player-dark.png",
+        label: "WebGL Stage",
+        alt: "Z Music Stage player with Three.js WebGL Aurora shader background",
       },
       {
-        url: '/articles/z-music/z-music-discover-regional-charts-dark.png',
-        label: 'Discover',
-        alt: 'Z Music Discover hub showing regional charts across seven countries',
+        url: "/articles/z-music/z-music-discover-regional-charts-dark.png",
+        label: "Discover",
+        alt: "Z Music Discover hub showing regional charts across seven countries",
       },
       {
-        url: '/articles/z-music/z-music-playlist-queue-drawer-auto-next.png',
-        label: 'Queue',
-        alt: 'Z Music slide-over Playlist and Next to Play queue drawer with Auto Next switch',
+        url: "/articles/z-music/z-music-playlist-queue-drawer-auto-next.png",
+        label: "Queue",
+        alt: "Z Music slide-over Playlist and Next to Play queue drawer with Auto Next switch",
       },
       {
-        url: '/articles/z-music/z-music-community-listeners-activity-feed.png',
-        label: 'Community',
-        alt: 'Z Music Community activity feed and listeners directory',
+        url: "/articles/z-music/z-music-community-listeners-activity-feed.png",
+        label: "Community",
+        alt: "Z Music Community activity feed and listeners directory",
       },
     ],
-    href: '/articles/z-music-open-source-youtube-music-alternative-web-app',
-    ctaLabel: 'Read architecture note',
-    liveUrl: 'https://z-music-tau.vercel.app',
-    liveLabel: 'Open Web App',
+    href: "/articles/z-music-open-source-youtube-music-alternative-web-app",
+    ctaLabel: "Read architecture note",
+    liveUrl: "https://z-music-tau.vercel.app",
+    liveLabel: "Open Web App",
     highlights: [
       {
         icon: Globe,
-        title: 'Web Listening Room',
-        desc: 'Synced LRCLIB lyrics with manual timing offset, Cmd+K YouTube Music catalog search, and regional charts across seven markets.',
+        title: "Web Listening Room",
+        desc: "Synced LRCLIB lyrics with manual timing offset, Cmd+K YouTube Music catalog search, and regional charts across seven markets.",
       },
       {
         icon: Layers,
-        title: 'Three.js WebGL Scenes',
-        desc: 'Four custom GLSL shaders (Aurora, Rain, Snow, God Rays) reacting to pointer movement and pausing when the tab is hidden.',
+        title: "Three.js WebGL Scenes",
+        desc: "Four custom GLSL shaders (Aurora, Rain, Snow, God Rays) reacting to pointer movement and pausing when the tab is hidden.",
       },
       {
         icon: Database,
-        title: 'Payload CMS v3 + Neon',
-        desc: 'HTTP-only cookie sessions, public/private playlists, synced queues, community feeds, and dynamic role-and-module RBAC.',
+        title: "Payload CMS v3 + Neon",
+        desc: "HTTP-only cookie sessions, public/private playlists, synced queues, community feeds, and dynamic role-and-module RBAC.",
       },
       {
         icon: Smartphone,
-        title: 'React Native Next',
-        desc: 'Native Android and iOS app under active development with Expo Router, Zustand, and a foreground media audio bridge.',
+        title: "React Native Next",
+        desc: "Native Android and iOS app under active development with Expo Router, Zustand, and a foreground media audio bridge.",
       },
     ],
   };
 
   const cartivernFlagship: ShowcaseProject = {
-    id: 'cartivern-flagship',
-    index: '02',
-    title: 'Cartivern: Pickup & Delivery',
-    client: 'Shopify App Store',
-    year: '2026',
-    role: 'Creator & Full-Stack Engineer',
-    category: 'Shopify App',
-    tags: ['#ShopifyOS2', '#Remix', '#TypeScript', '#Prisma'],
+    id: "cartivern-flagship",
+    index: "02",
+    title: "Cartivern: Pickup & Delivery",
+    client: "Shopify App Store",
+    year: "2026",
+    role: "Creator & Full-Stack Engineer",
+    category: "Shopify App",
+    tags: ["#ShopifyOS2", "#Remix", "#TypeScript", "#Prisma"],
     summary:
-      'A Shopify app for managing local delivery and store pickup across any retail business. Customers choose a date and time slot in the cart, backed by per-location schedules, lead times, and order limits.',
-    impact: 'Enforced slot limits & automated order tagging',
-    previewImage: '/articles/cartivern/screen-dashboard.png',
-    href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
-    ctaLabel: 'Read case study',
+      "A Shopify app for managing local delivery and store pickup across any retail business. Customers choose a date and time slot in the cart, backed by per-location schedules, lead times, and order limits.",
+    impact: "Enforced slot limits & automated order tagging",
+    previewImage: "/articles/cartivern/screen-dashboard.png",
+    href: "/articles/building-cartivern-shopify-pickup-and-local-delivery-app",
+    ctaLabel: "Read case study",
     highlights: [
-      { icon: Store, title: 'Cart & Drawer Picker', desc: 'Native Online Store 2.0 block for cart pages and slide-out drawers. Installs without editing theme code.' },
-      { icon: ShieldCheck, title: 'Slot Capacity Limits', desc: 'Set order caps per time slot or day to prevent overbooking across any store or fulfillment schedule.' },
-      { icon: Database, title: 'Zones & Lead Times', desc: 'Restrict local delivery by postal code and enforce order cutoffs, preparation times, and blackout dates.' },
-      { icon: Cpu, title: 'Order Fulfillment', desc: 'Automatic Shopify order tags, printable packing lists, and CSV exports built directly into Shopify Admin.' },
+      {
+        icon: Store,
+        title: "Cart & Drawer Picker",
+        desc: "Native Online Store 2.0 block for cart pages and slide-out drawers. Installs without editing theme code.",
+      },
+      {
+        icon: ShieldCheck,
+        title: "Slot Capacity Limits",
+        desc: "Set order caps per time slot or day to prevent overbooking across any store or fulfillment schedule.",
+      },
+      {
+        icon: Database,
+        title: "Zones & Lead Times",
+        desc: "Restrict local delivery by postal code and enforce order cutoffs, preparation times, and blackout dates.",
+      },
+      {
+        icon: Cpu,
+        title: "Order Fulfillment",
+        desc: "Automatic Shopify order tags, printable packing lists, and CSV exports built directly into Shopify Admin.",
+      },
     ],
   };
 
-  const zMusicFromCms = caseStudies.find((cs) => cs.id.includes('z-music'));
+  const zMusicFromCms = caseStudies.find((cs) => cs.id.includes("z-music"));
   const zMusicProject: ShowcaseProject = zMusicFromCms
     ? {
         ...zMusicFlagship,
@@ -180,7 +207,8 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
         client: zMusicFromCms.client || zMusicFlagship.client,
         role: zMusicFromCms.role || zMusicFlagship.role,
         summary: zMusicFromCms.summary || zMusicFlagship.summary,
-        previewImage: zMusicFromCms.coverImage?.url || zMusicFlagship.previewImage,
+        previewImage:
+          zMusicFromCms.coverImage?.url || zMusicFlagship.previewImage,
         gallery:
           zMusicFromCms.gallery && zMusicFromCms.gallery.length > 0
             ? zMusicFromCms.gallery
@@ -188,49 +216,51 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
       }
     : zMusicFlagship;
 
-  const remainingCaseStudies = caseStudies.filter((cs) => !cs.id.includes('z-music'));
+  const remainingCaseStudies = caseStudies.filter(
+    (cs) => !cs.id.includes("z-music"),
+  );
 
   const mapped: ShowcaseProject[] = remainingCaseStudies.map((cs, idx) => {
-    const isSg = cs.id.includes('archangel');
-    const isAnyar = cs.id.includes('anyar');
-    const isMining = cs.id.includes('stars') || cs.id.includes('mining');
+    const isSg = cs.id.includes("archangel");
+    const isAnyar = cs.id.includes("anyar");
+    const isMining = cs.id.includes("stars") || cs.id.includes("mining");
 
-    const category: ShowcaseProject['category'] = isSg
-      ? 'Next.js & CMS'
+    const category: ShowcaseProject["category"] = isSg
+      ? "Next.js & CMS"
       : isAnyar
-        ? 'Mobile Apps'
+        ? "Mobile Apps"
         : isMining
-          ? 'Enterprise ERP'
-          : 'Enterprise ERP';
+          ? "Enterprise ERP"
+          : "Enterprise ERP";
 
     const previewImage =
       cs.coverImage?.url ||
       (isSg
-        ? '/articles/parentguide-sg.png'
+        ? "/articles/parentguide-sg.png"
         : isAnyar
-          ? '/articles/daily-a-team/cover.png'
+          ? "/articles/daily-a-team/cover.png"
           : isMining
-            ? '/articles/career-journey/stars-global-photo.jpg'
-            : '/articles/malikago-api-docs.jpg');
+            ? "/articles/career-journey/stars-global-photo.jpg"
+            : "/articles/malikago-api-docs.jpg");
 
-    const extractedYear = cs.period.toLowerCase().includes('present')
-      ? '2026'
-      : (cs.period.match(/\d{4}(?!.*\d{4})/)?.[0] ?? '2025');
+    const extractedYear = cs.period.toLowerCase().includes("present")
+      ? "2026"
+      : (cs.period.match(/\d{4}(?!.*\d{4})/)?.[0] ?? "2025");
 
     return {
       id: cs.id,
-      index: String(idx + 3).padStart(2, '0'),
+      index: String(idx + 3).padStart(2, "0"),
       title: cs.title,
       client: cs.client,
       year: extractedYear,
       role: cs.role,
       category,
-      tags: cs.tags.slice(0, 4).map((t) => `#${t.replace(/\s+/g, '')}`),
+      tags: cs.tags.slice(0, 4).map((t) => `#${t.replace(/\s+/g, "")}`),
       summary: cs.summary,
       impact: `${cs.heroMetric} shipped · ${cs.location}`,
       previewImage,
       gallery: cs.gallery && cs.gallery.length > 0 ? cs.gallery : undefined,
-      href: cs.deliverables.find((d) => d.url)?.url || '#experience',
+      href: cs.deliverables.find((d) => d.url)?.url || "#experience",
       isExternal: Boolean(cs.deliverables.find((d) => d.url)?.url),
       highlights: cs.deliverables.slice(0, 4).map((d, hIdx) => ({
         icon: [Globe, Smartphone, Layers, Database][hIdx % 4],
@@ -244,10 +274,15 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
 }
 
 export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
-  const projects = useMemo(() => buildProjectsFromCms(caseStudies), [caseStudies]);
-  const [selectedCat, setSelectedCat] = useState<string>('All');
-  const [viewMode, setViewMode] = useState<ViewMode>('showcase');
-  const [activeSlideByProject, setActiveSlideByProject] = useState<Record<string, number>>({});
+  const projects = useMemo(
+    () => buildProjectsFromCms(caseStudies),
+    [caseStudies],
+  );
+  const [selectedCat, setSelectedCat] = useState<string>("All");
+  const [viewMode, setViewMode] = useState<ViewMode>("showcase");
+  const [activeSlideByProject, setActiveSlideByProject] = useState<
+    Record<string, number>
+  >({});
 
   const categories = useMemo(() => {
     const counts: Record<string, number> = { All: projects.length };
@@ -259,10 +294,10 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
 
   const filtered = useMemo(
     () =>
-      selectedCat === 'All'
+      selectedCat === "All"
         ? projects
         : projects.filter((p) => p.category === selectedCat),
-    [projects, selectedCat]
+    [projects, selectedCat],
   );
 
   return (
@@ -290,14 +325,16 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                   type="button"
                   onClick={() => setSelectedCat(cat)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13.5px] font-medium transition-colors',
+                    "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13.5px] font-medium transition-colors",
                     active
-                      ? 'border-[var(--p-fg)] bg-[var(--p-fg)] text-[var(--p-bg)]'
-                      : 'border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+                      ? "border-[var(--p-fg)] bg-[var(--p-fg)] text-[var(--p-bg)]"
+                      : "border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] hover:text-[var(--p-fg)]",
                   )}
                 >
                   <span>{cat}</span>
-                  <sup className="font-mono text-[10px] opacity-70">{count}</sup>
+                  <sup className="font-mono text-[10px] opacity-70">
+                    {count}
+                  </sup>
                 </button>
               );
             })}
@@ -307,8 +344,8 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
           <div className="inline-flex self-start rounded-full border border-[var(--p-border)] bg-[var(--p-card)] p-1 text-[13px] lg:self-auto">
             {(
               [
-                { id: 'showcase', label: 'Showcase', Icon: Layers },
-                { id: 'grid', label: 'Grid', Icon: LayoutGrid },
+                { id: "showcase", label: "Showcase", Icon: Layers },
+                { id: "grid", label: "Grid", Icon: LayoutGrid },
               ] as const
             ).map(({ id, label, Icon }) => (
               <button
@@ -316,10 +353,10 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                 type="button"
                 onClick={() => setViewMode(id)}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors',
+                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors",
                   viewMode === id
-                    ? 'bg-[var(--p-surface)] text-[var(--p-fg)]'
-                    : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+                    ? "bg-[var(--p-surface)] text-[var(--p-fg)]"
+                    : "text-[var(--p-muted)] hover:text-[var(--p-fg)]",
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -330,7 +367,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
         </div>
 
         {/* MODE 1: SHOWCASE (Full Editorial Bento + 4-Card Highlight Row) */}
-        {viewMode === 'showcase' && (
+        {viewMode === "showcase" && (
           <div className="mt-12 space-y-20">
             {filtered.map((project, pIdx) => (
               <div key={project.id}>
@@ -372,10 +409,20 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                     {(() => {
                       const slides = project.gallery?.length
                         ? [
-                            { url: project.previewImage, label: 'Cover', alt: project.title },
+                            {
+                              url: project.previewImage,
+                              label: "Cover",
+                              alt: project.title,
+                            },
                             ...project.gallery,
                           ]
-                        : [{ url: project.previewImage, label: 'Cover', alt: project.title }];
+                        : [
+                            {
+                              url: project.previewImage,
+                              label: "Cover",
+                              alt: project.title,
+                            },
+                          ];
                       const activeIdx = activeSlideByProject[project.id] ?? 0;
                       const currentSlide = slides[activeIdx] ?? slides[0];
                       const isGalleryScreen = activeIdx > 0;
@@ -389,8 +436,10 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                               alt={currentSlide.alt || project.title}
                               loading="lazy"
                               className={cn(
-                                'aspect-[16/10] w-full transition-all duration-300',
-                                isGalleryScreen ? 'bg-[#0b121b] object-contain p-2' : 'object-cover'
+                                "aspect-[16/10] w-full transition-all duration-300",
+                                isGalleryScreen
+                                  ? "bg-[#0b121b] object-contain p-2"
+                                  : "object-cover",
                               )}
                             />
                           </div>
@@ -408,10 +457,10 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                                     }))
                                   }
                                   className={cn(
-                                    'rounded-full border px-2.5 py-1 font-mono text-[10.5px] tracking-normal transition-colors',
+                                    "rounded-full border px-2.5 py-1 font-mono text-[10.5px] tracking-normal transition-colors",
                                     activeIdx === sIdx
-                                      ? 'border-[#adfa1d] bg-black/80 text-[#adfa1d]'
-                                      : 'border-white/15 bg-black/50 text-white/75 hover:border-white/35 hover:text-white'
+                                      ? "border-[#adfa1d] bg-black/80 text-[#adfa1d]"
+                                      : "border-white/15 bg-black/50 text-white/75 hover:border-white/35 hover:text-white",
                                   )}
                                 >
                                   {slide.label}
@@ -446,13 +495,17 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
 
                       <div className="mt-5 space-y-3 text-[14px]">
                         <div className="flex items-center justify-between gap-4 border-b border-[var(--p-border)] pb-3">
-                          <span className="shrink-0 text-[var(--p-muted)]">Role</span>
+                          <span className="shrink-0 text-[var(--p-muted)]">
+                            Role
+                          </span>
                           <span className="text-right font-medium text-[var(--p-fg)]">
                             {project.role}
                           </span>
                         </div>
                         <div className="flex items-center justify-between gap-4 border-b border-[var(--p-border)] pb-3">
-                          <span className="shrink-0 text-[var(--p-muted)]">Impact</span>
+                          <span className="shrink-0 text-[var(--p-muted)]">
+                            Impact
+                          </span>
                           <span className="text-right font-medium text-[var(--p-fg)]">
                             {project.impact}
                           </span>
@@ -469,7 +522,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                           className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[var(--p-fg)] pl-2.5 pr-5 py-2.5 text-[14px] font-medium text-[var(--p-bg)] transition-transform hover:scale-[1.03]"
                         >
                           <DotGridBadge inverted size="sm" />
-                          <span>{project.ctaLabel ?? 'View project'}</span>
+                          <span>{project.ctaLabel ?? "View project"}</span>
                         </a>
                       ) : (
                         <Link
@@ -477,7 +530,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                           className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[var(--p-fg)] pl-2.5 pr-5 py-2.5 text-[14px] font-medium text-[var(--p-bg)] transition-transform hover:scale-[1.03]"
                         >
                           <DotGridBadge inverted size="sm" />
-                          <span>{project.ctaLabel ?? 'View project'}</span>
+                          <span>{project.ctaLabel ?? "View project"}</span>
                         </Link>
                       )}
 
@@ -488,8 +541,11 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                           rel="noopener noreferrer"
                           className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-4 py-2.5 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/50"
                         >
-                          <span>{project.liveLabel ?? 'Open Web App'}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{project.liveLabel ?? "Open Web App"}</span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
                         </a>
                       )}
                     </div>
@@ -522,7 +578,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
         )}
 
         {/* MODE 2: GRID (Clean 3-Column Grid with Index Badge 01–05) */}
-        {viewMode === 'grid' && (
+        {viewMode === "grid" && (
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project) => (
               <div
@@ -591,7 +647,6 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
             ))}
           </div>
         )}
-
       </section>
 
       <SectionDividerTicks />
@@ -608,7 +663,8 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
               Experiments
             </h2>
             <p className="mt-1 text-[15px] text-[var(--p-muted)]">
-              Products, Shopify apps, and technical experiments, including Cartivern.
+              Products, Shopify apps, and technical experiments, including
+              Cartivern.
             </p>
           </div>
           <span className="font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
@@ -618,7 +674,10 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
 
         <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
           {EXPERIMENTS.map((exp) => (
-            <article key={exp.title} className="group flex flex-col justify-between">
+            <article
+              key={exp.title}
+              className="group flex flex-col justify-between"
+            >
               <div>
                 <div className="relative overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[#0c0c0c]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
