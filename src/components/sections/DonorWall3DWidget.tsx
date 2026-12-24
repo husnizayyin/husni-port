@@ -965,10 +965,23 @@ function HallThreeCanvas({
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'default',
+        failIfMajorPerformanceCaveat: false,
+      });
     } catch {
-      setWebglError(true);
-      return;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: false,
+          alpha: true,
+          failIfMajorPerformanceCaveat: false,
+        });
+      } catch {
+        setWebglError(true);
+        return;
+      }
     }
 
     const scene = new THREE.Scene();
@@ -1178,8 +1191,42 @@ function HallThreeCanvas({
 
   if (webglError) {
     return (
-      <div className="flex h-[290px] items-center justify-center bg-[#111214] px-4 text-center font-mono text-[12px] text-white/60 sm:h-[320px]">
-        3D WebGL preview unavailable in this browser. Select any wall 01 to 08 below to inspect bricks.
+      <div className="flex h-[290px] w-full flex-col items-center justify-center bg-[#111214] px-5 py-4 sm:h-[320px]">
+        <div className="mb-3 flex items-center gap-2 text-[11px] font-medium text-white/60">
+          <span>Architectural Hall Floorplan</span>
+          <span className="text-white/30">·</span>
+          <span className="text-white/45">Click any wall to inspect bricks</span>
+        </div>
+        <div className="grid w-full max-w-[440px] grid-cols-4 gap-2.5">
+          {WALLS.map((w) => {
+            const isSelected = zoomWallId === w.id;
+            return (
+              <button
+                key={w.id}
+                type="button"
+                onClick={() => onPickWall(w.id)}
+                className={`group flex flex-col items-start justify-between rounded-xl border p-3 text-left transition-all ${
+                  isSelected
+                    ? 'border-[#adfa1d] bg-[#1b2010] text-white'
+                    : 'border-white/10 bg-[#18191d] text-white/85 hover:border-[#d98a5f]/70 hover:bg-[#1f1c1a]'
+                }`}
+              >
+                <div className="flex w-full items-center justify-between">
+                  <span className="text-[11px] font-semibold text-[#d98a5f] group-hover:text-[#f0a57a]">
+                    Wall {w.code}
+                  </span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#adfa1d]/80" />
+                </div>
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-[#b86f46] to-[#e09a70]" />
+                </div>
+                <span className="mt-1.5 text-[10px] text-white/50">
+                  {w.brickRange[1] - w.brickRange[0] + 1} bricks
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     );
   }
@@ -1369,7 +1416,7 @@ export function DonorWall3DWidget() {
                   <button
                     type="button"
                     onClick={() => setStep('walkthrough')}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-emerald-600/50 bg-emerald-50 px-3 py-1 font-mono text-[10.5px] font-medium text-emerald-800 transition-colors hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p-fg)] dark:border-[#adfa1d]/40 dark:bg-[#adfa1d]/12 dark:text-[#adfa1d] dark:hover:bg-[#adfa1d]/20 sm:min-h-[28px] sm:py-0.5"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-emerald-700/40 bg-emerald-50 px-3 py-1 font-mono text-[10.5px] font-medium text-emerald-900 transition-colors hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p-fg)] dark:border-[#adfa1d]/45 dark:bg-[#161a0e] dark:text-[#adfa1d] dark:hover:bg-[#adfa1d]/20 sm:min-h-[28px] sm:py-0.5"
                   >
                     <Compass className="h-3 w-3" aria-hidden="true" />
                     <span>Walk through</span>
