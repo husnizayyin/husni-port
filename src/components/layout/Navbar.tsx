@@ -184,11 +184,12 @@ export function Navbar() {
             href={isHome ? '#home' : '/'}
             onClick={() => {
               setOpenMenu(null);
+              setMobileOpen(false);
               if (isHome) setActiveNav('home');
             }}
             className={cn(
               'relative z-10 flex h-[44px] items-center justify-center rounded-full transition-all duration-300 md:h-[38px]',
-              expanded ? 'px-3' : 'w-[44px] px-0 md:w-[38px]',
+              expanded ? 'w-[44px] px-0 md:w-auto md:px-3' : 'w-[44px] px-0 md:w-[38px]',
               activeNav === 'home' && isHome
                 ? 'text-[var(--p-fg)] font-medium'
                 : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -199,12 +200,47 @@ export function Navbar() {
             <Home className="h-[15px] w-[15px] shrink-0" />
             <span
               className={cn(
-                'overflow-hidden whitespace-nowrap transition-all duration-300',
+                'hidden overflow-hidden whitespace-nowrap transition-all duration-300 md:inline',
                 expanded ? 'ml-1.5 max-w-[54px] opacity-100' : 'ml-0 max-w-0 opacity-0'
               )}
             >
               Home
             </span>
+          </Link>
+
+          {/* Mobile Quick-Access: Works */}
+          <Link
+            href={isHome ? '#work' : '/#work'}
+            onClick={() => {
+              setMobileOpen(false);
+              if (isHome) setActiveNav('work');
+            }}
+            aria-label="Works"
+            className={cn(
+              'relative z-10 flex h-[44px] w-[44px] items-center justify-center rounded-full transition-colors md:hidden',
+              activeNav === 'work' && isHome
+                ? 'text-[var(--p-fg)] font-medium'
+                : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+            )}
+          >
+            {renderActivePill('work')}
+            <Briefcase className="h-[15px] w-[15px] shrink-0" />
+          </Link>
+
+          {/* Mobile Quick-Access: Articles */}
+          <Link
+            href="/articles"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Articles"
+            className={cn(
+              'relative z-10 flex h-[44px] w-[44px] items-center justify-center rounded-full transition-colors md:hidden',
+              (activeNav === 'articles' && isHome) || isArticlesRoute
+                ? 'text-[var(--p-fg)] font-medium'
+                : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+            )}
+          >
+            {renderActivePill('articles')}
+            <BookOpen className="h-[15px] w-[15px] shrink-0" />
           </Link>
 
           {/* Work Dropdown Trigger */}
@@ -390,10 +426,9 @@ export function Navbar() {
             onClick={() => setMobileOpen((p) => !p)}
             aria-label="Toggle mobile menu"
             aria-expanded={mobileOpen}
-            className="flex h-[44px] min-w-[44px] items-center gap-1.5 rounded-full px-3.5 md:hidden"
+            className="flex h-[44px] w-[44px] items-center justify-center rounded-full text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)] md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            <span className="text-[13.5px]">Menu</span>
           </button>
         </nav>
 
@@ -489,7 +524,7 @@ export function Navbar() {
               {[
                 { label: 'Home', href: '/#home' },
                 { label: 'Works', href: '/#work' },
-                { label: 'Experiments (Cartivern)', href: '/#experiments' },
+                { label: 'Experiments', href: '/#experiments' },
                 { label: 'About & Journey', href: '/#about' },
                 { label: 'My Stack', href: '/#stack' },
                 { label: 'Articles', href: '/articles' },
