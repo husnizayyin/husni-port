@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { ImageGenerationHandle } from 'img-fx';
 import { useTheme } from '@/context/ThemeProvider';
+import { isWebGLAvailable } from '@/lib/webgl';
 import { cn } from '@/lib/utils';
 
 const BotAvatarDynamic = dynamic(
@@ -125,6 +126,16 @@ export function LiquidMetalCircle({
   className?: string;
 }) {
   const { theme } = useTheme();
+  const [webglReady, setWebglReady] = useState(false);
+
+  useEffect(() => {
+    setWebglReady(isWebGLAvailable());
+  }, []);
+
+  if (!webglReady) {
+    return <span className={cn('inline-flex', className)}>{children}</span>;
+  }
+
   return (
     <MetalFxDynamic
       variant="circle"
@@ -159,11 +170,13 @@ export function EditorialImageReveal({
 }) {
   const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [webglReady, setWebglReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const handleRef = useRef<ImageGenerationHandle | null>(null);
 
   useEffect(() => {
     setMounted(true);
+    setWebglReady(isWebGLAvailable());
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -173,12 +186,12 @@ export function EditorialImageReveal({
   }, []);
 
   useEffect(() => {
-    if (!mounted || reducedMotion) return;
+    if (!mounted || !webglReady || reducedMotion) return;
     const timer = window.setTimeout(() => {
       handleRef.current?.triggerReveal({ hold: 'manual' });
     }, 180);
     return () => window.clearTimeout(timer);
-  }, [mounted, reducedMotion, src]);
+  }, [mounted, webglReady, reducedMotion, src]);
 
   const fallbackImg = (
     // eslint-disable-next-line @next/next/no-img-element
@@ -194,7 +207,7 @@ export function EditorialImageReveal({
     />
   );
 
-  if (!mounted || reducedMotion) {
+  if (!mounted || !webglReady || reducedMotion) {
     return (
       <div
         className={cn('relative overflow-hidden', className)}

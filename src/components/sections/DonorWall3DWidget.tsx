@@ -3,6 +3,7 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import * as THREE from 'three';
+import { isWebGLAvailable } from '@/lib/webgl';
 import {
   ArrowDown,
   ArrowLeft,
@@ -956,6 +957,11 @@ function HallThreeCanvas({
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
+
+    if (!isWebGLAvailable()) {
+      setWebglError(true);
+      return;
+    }
 
     let renderer: THREE.WebGLRenderer;
     try {
