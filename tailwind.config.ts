@@ -11,10 +11,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-saans)', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['var(--font-saans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['var(--font-saans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-saans-mono)', 'var(--font-ibm-mono)', '"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['var(--font-saans)', 'var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['var(--font-saans)', 'var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
         hand: ['var(--font-reenie)', '"Reenie Beanie"', 'cursive'],
       },
       colors: {

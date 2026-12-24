@@ -41,8 +41,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
-    font-family: var(--font-saans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.005em;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    letter-spacing: normal;
     background-color: var(--p-bg);
     color: var(--p-fg);
   }
@@ -50,8 +50,18 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-saans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     font-weight: 500;
     letter-spacing: -0.02em;
+  }
+
+  pre,
+  code,
+  kbd,
+  samp,
+  pre.font-mono,
+  code.font-mono {
+    font-family: var(--font-saans-mono), var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
   }
 
   section[id],
@@ -60,6 +70,7 @@
   }
 
   body {
+    font-weight: 400;
     background-color: var(--p-bg);
     color: var(--p-fg);
   }

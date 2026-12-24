@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Reenie_Beanie } from 'next/font/google';
+import { IBM_Plex_Mono, Inter, Reenie_Beanie } from 'next/font/google';
 import localFont from 'next/font/local';
 import Script from 'next/script';
 import './globals.css';
@@ -38,6 +38,13 @@ const saansMono = localFont({
   ],
   display: 'swap',
   variable: '--font-saans-mono',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-inter',
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -172,7 +179,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`relative dark ${saans.variable} ${saansMono.variable} ${ibmPlexMono.variable} ${reenieBeanie.variable}`}
+      className={`relative dark ${inter.variable} ${saans.variable} ${saansMono.variable} ${ibmPlexMono.variable} ${reenieBeanie.variable}`}
       suppressHydrationWarning
     >
       <body className="relative min-h-screen bg-[#ffffff] font-sans text-[#0a0a0a] antialiased selection:bg-[#adfa1d] selection:text-[#0a0a0a] dark:bg-[#0a0a0a] dark:text-[#fafafa]">

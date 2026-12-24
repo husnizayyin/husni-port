@@ -26,7 +26,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   - Accent (`--brand`, `--brand-text`): `#adfa1d` (15.53:1 on `#0a0a0a`)
 
 ## Typography
-- **Display & Body**: `Saans` (refined neo-grotesque, medium-weight `500` headings, `-0.02em` display tracking, `-0.005em` body tracking) loaded locally via `next/font/local` for crisp, calm editorial hierarchy across dense technical case studies and articles.
+- **Display & Headings (`h1`–`h3`)**: `Saans` (refined neo-grotesque, medium-weight `500`, `-0.02em` tracking) loaded locally via `next/font/local` for strong editorial display hierarchy.
+- **Body & UI**: `Inter` (`400 / 500 / 600`, `normal` tracking) loaded via `next/font/google` for clean readability across long-form technical articles, descriptions, and controls.
 - **Technical Metadata**: `Saans Mono` (with `IBM Plex Mono` fallback) for timestamps, stack tags, code metrics, and section labels.
 - **Signature Accent**: `Reenie Beanie` reserved exclusively for the single closing quote in the footer.
 
