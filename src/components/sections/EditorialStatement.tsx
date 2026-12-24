@@ -2,47 +2,15 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, RefreshCw, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
 import { ZMusicWidget } from './ZMusicWidget';
+import { DonorWall3DWidget } from './DonorWall3DWidget';
 
 const CARTIVERN_SLOTS = [
   { time: '11:00 – 12:00', booked: 4, limit: 10 },
   { time: '14:00 – 14:30', booked: 7, limit: 10 },
   { time: '17:00 – 18:00', booked: 10, limit: 10 },
-] as const;
-
-const BRANCH_SYNC_DATA = [
-  {
-    id: 'hq',
-    label: 'Retail HQ',
-    system: 'Daily Enterprise ERP',
-    records: '428 staff shifts',
-    db: 'MS SQL Server',
-    latency: '24ms',
-  },
-  {
-    id: 'bandung',
-    label: 'Store Bandung',
-    system: 'Triwarna & RKM Apps',
-    records: '1,240 loyalty syncs',
-    db: 'Laravel API · MySQL',
-    latency: '31ms',
-  },
-  {
-    id: 'mining',
-    label: 'Mining Site A',
-    system: 'Biometric HRIS & Payroll',
-    records: '312 face check-ins',
-    db: 'PostgreSQL',
-    latency: '19ms',
-  },
-] as const;
-
-const ISR_STEPS = [
-  { step: 'Payload CMS hook fires on publish', metric: '12ms' },
-  { step: 'Next.js on-demand ISR revalidates route', metric: '38ms' },
-  { step: 'Cloudflare edge serves fresh HTML', metric: '19ms TTFB' },
 ] as const;
 
 export function EditorialStatement() {
@@ -53,16 +21,9 @@ export function EditorialStatement() {
   // Card 2: Cartivern order fulfillment record
   const [slipKey, setSlipKey] = useState(0);
 
-  // Card 3: Next.js + Payload ISR revalidation flow
-  const [isrRunKey, setIsrRunKey] = useState(0);
-
-  // Card 4: Multi-branch ERP & HRIS sync
-  const [branchIdx, setBranchIdx] = useState(0);
-
   const selectedSlot =
     CARTIVERN_SLOTS.find((s) => s.time === slotTime) ?? CARTIVERN_SLOTS[1];
   const generatedTag = `${slotMode}-2026-12-19-${slotTime.slice(0, 5).replace(':', '')}`;
-  const activeBranch = BRANCH_SYNC_DATA[branchIdx] ?? BRANCH_SYNC_DATA[0];
 
   return (
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
@@ -215,110 +176,8 @@ export function EditorialStatement() {
             </p>
           </div>
 
-          {/* 3. Next.js + Payload CMS v3 On-Demand ISR Flow */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
-                  Next.js + Payload CMS · ISR Pipeline
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setIsrRunKey((k) => k + 1)}
-                  className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[var(--p-border)] px-3 py-1 font-mono text-[10.5px] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)] sm:min-h-0 sm:py-0.5"
-                >
-                  <RefreshCw className="h-3 w-3" />
-                  <span>Simulate publish</span>
-                </button>
-              </div>
-
-              <div className="mt-4 space-y-2.5 rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4">
-                {ISR_STEPS.map((item, idx) => (
-                  <motion.div
-                    key={`${isrRunKey}-${item.step}`}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.35, delay: idx * 0.14 }}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-[var(--p-border)] bg-[var(--p-card)] px-3 py-2 text-[12px]"
-                  >
-                    <div className="flex items-center gap-2 text-[var(--p-fg)]">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-[#adfa1d]" />
-                      <span>{item.step}</span>
-                    </div>
-                    <span className="shrink-0 font-mono text-[11px] text-[var(--p-muted)]">
-                      {item.metric}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            <p className="mt-4 text-[13.5px] leading-[1.55] text-[var(--p-muted)]">
-              Powers production media and community portals in Singapore with instant editor updates and low edge latency.
-            </p>
-          </div>
-
-          {/* 4. Multi-Branch Retail ERP & HRIS Sync */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
-                  Mobile ERP &amp; HRIS · Sample Sync
-                </span>
-                <span className="rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-2.5 py-0.5 font-mono text-[10px] tracking-normal text-[var(--p-muted)]">
-                  FLUTTER · LARAVEL
-                </span>
-              </div>
-
-              <div className="mt-4 rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {BRANCH_SYNC_DATA.map((branch, idx) => (
-                    <button
-                      key={branch.id}
-                      type="button"
-                      onClick={() => setBranchIdx(idx)}
-                      className={`min-h-[44px] rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-colors sm:min-h-0 sm:py-1 ${
-                        branchIdx === idx
-                          ? 'border-[var(--p-fg)] bg-[var(--p-fg)] text-[var(--p-bg)]'
-                          : 'border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] hover:text-[var(--p-fg)]'
-                      }`}
-                    >
-                      {branch.label}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="mt-3.5 grid grid-cols-2 gap-2.5 rounded-lg border border-[var(--p-border)] bg-[var(--p-card)] p-3 font-mono text-[11px]">
-                  <div>
-                    <div className="text-[10px] uppercase text-[var(--p-muted)]">System</div>
-                    <div className="mt-0.5 font-sans text-[12.5px] font-medium text-[var(--p-fg)]">
-                      {activeBranch.system}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] uppercase text-[var(--p-muted)]">Synced Batch</div>
-                    <div className="mt-0.5 font-sans text-[12.5px] font-medium text-[var(--p-fg)]">
-                      {activeBranch.records}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] uppercase text-[var(--p-muted)]">Backend</div>
-                    <div className="mt-0.5 text-[var(--p-fg)]">{activeBranch.db}</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] uppercase text-[var(--p-muted)]">API Status</div>
-                    <div className="mt-0.5 font-medium text-emerald-700 dark:text-[#adfa1d]">
-                      200 OK · {activeBranch.latency}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <p className="mt-4 text-[13.5px] leading-[1.55] text-[var(--p-muted)]">
-              Connects Flutter and React Native field apps to centralized retail POS, biometric attendance, and payroll systems.
-            </p>
-          </div>
+          {/* 3. SGAT Interactive 3D Donor Wall & Copper Brick Reservation */}
+          <DonorWall3DWidget />
         </div>
       </section>
     </div>

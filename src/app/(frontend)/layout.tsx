@@ -212,7 +212,7 @@ export default async function RootLayout({
         />
         <Script
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <noscript>
           <iframe

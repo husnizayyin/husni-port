@@ -10,6 +10,7 @@ import {
   ChatArticleCards,
   ChatMessageContent,
 } from '@/components/shell/ChatMessageContent';
+import { AiBotAvatar, AiThinkingOrb } from '@/components/ui/LibrariesFx';
 import { cn } from '@/lib/utils';
 
 const SPY_SECTIONS = [
@@ -233,10 +234,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               aria-label="Ask about Husni"
             >
               <div className="flex items-center justify-between border-b border-[var(--p-border)] px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-surface)] text-[11px] font-semibold text-[var(--p-fg)]">
-                    H
-                  </span>
+                <div className="flex items-center gap-2.5">
+                  <AiBotAvatar working={chatLoading} size={28} />
                   <span className="text-[14px] font-medium text-[var(--p-fg)]">
                     Ask about Husni
                   </span>
@@ -272,6 +271,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     )}
                   </div>
                 ))}
+                {chatLoading && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="mr-4 flex items-center gap-2.5 rounded-2xl rounded-tl-sm border border-[var(--p-border)] bg-[var(--p-surface)] px-3.5 py-2.5 text-[var(--p-muted)]"
+                  >
+                    <AiThinkingOrb size={20} />
+                    <span className="font-mono text-[12px]">Thinking...</span>
+                  </div>
+                )}
               </div>
 
               {/* 4 Suggested Prompt Pills */}

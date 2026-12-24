@@ -51,7 +51,10 @@ export function FeaturedArticles({ articles }: { articles: CmsArticle[] }) {
                     <img
                       src={article.heroImage.src}
                       alt={article.heroImage.alt}
+                      width={1200}
+                      height={675}
                       loading="lazy"
+                      decoding="async"
                       className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>

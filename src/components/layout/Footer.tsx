@@ -85,6 +85,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
           <div className="md:col-span-5">
             <Link
               href="#home"
+              aria-label="Back to top"
               className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--p-border)] bg-[var(--p-card)] text-[18px] font-semibold text-[var(--p-fg)]"
             >
               H.

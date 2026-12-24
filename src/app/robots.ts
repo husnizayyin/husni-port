@@ -38,6 +38,41 @@ export default function robots(): MetadataRoute.Robots {
         allow: ['/', '/api/media/file/'],
         disallow: SHARED_DISALLOW,
       },
+      {
+        userAgent: 'ChatGPT-User',
+        allow: ['/', '/api/media/file/'],
+        disallow: SHARED_DISALLOW,
+      },
+      {
+        userAgent: 'Applebot-Extended',
+        allow: ['/', '/api/media/file/'],
+        disallow: SHARED_DISALLOW,
+      },
+      {
+        userAgent: 'anthropic-ai',
+        allow: ['/', '/api/media/file/'],
+        disallow: SHARED_DISALLOW,
+      },
+      {
+        userAgent: 'FacebookBot',
+        allow: ['/', '/api/media/file/'],
+        disallow: SHARED_DISALLOW,
+      },
+      {
+        userAgent: 'Amazonbot',
+        allow: ['/', '/api/media/file/'],
+        disallow: SHARED_DISALLOW,
+      },
+      {
+        userAgent: 'Bytespider',
+        allow: ['/', '/api/media/file/'],
+        disallow: SHARED_DISALLOW,
+      },
+      {
+        userAgent: 'CCBot',
+        allow: ['/', '/api/media/file/'],
+        disallow: SHARED_DISALLOW,
+      },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

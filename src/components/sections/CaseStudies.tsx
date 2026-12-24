@@ -56,6 +56,7 @@ const EXPERIMENTS = [
     desc: "Intentional web-based creative crafting engine built with TypeScript for digital artists, UI designers, and interactive media workflows.",
     image: "/studio/exp-artcraft.jpg",
     href: "https://github.com/husnizayyin/artcraft",
+    ctaLabel: "View ArtCraft repo",
     isExternal: true,
     badge: "TypeScript · Canvas",
   },
@@ -64,6 +65,7 @@ const EXPERIMENTS = [
     desc: "Flutter smart-home mirror interface delivering real-time environmental telemetry, modular widgets, and automated morning routines.",
     image: "/studio/exp-iot-mirror.jpg",
     href: "https://github.com/husnizayyin/mymirror",
+    ctaLabel: "View MyMirror repo",
     isExternal: true,
     badge: "Flutter · IoT",
   },
@@ -72,6 +74,7 @@ const EXPERIMENTS = [
     desc: "Short-form video & reels web platform engineered in TypeScript for streamlined vertical playback and creator publishing workflows.",
     image: "/articles/viralreels-studio.jpg",
     href: "https://github.com/husnizayyin/virals_reels",
+    ctaLabel: "View ViralReels repo",
     isExternal: true,
     badge: "Media · Web App",
   },
@@ -80,7 +83,8 @@ const EXPERIMENTS = [
     desc: "Remote full-stack engineering stack combining Cloudflare Tunnels, Zero Trust access policies, and R2 media pipelines.",
     image:
       "/articles/cloudflare-dev-environment/03-cloudflare-tunnel-architecture.jpg",
-    href: "/articles",
+    href: "/articles/cloudflare-developer-environment-r2-tunnels-zero-trust-database",
+    ctaLabel: "Read Cloudflare guide",
     isExternal: false,
     badge: "DevOps · Edge",
   },
@@ -89,7 +93,8 @@ const EXPERIMENTS = [
     desc: "Production architecture blueprint for Next.js Local API, PostgreSQL connection pooling, on-demand ISR, and Cloudflare R2.",
     image:
       "/articles/payload-cms-scalability-production/hero-payload-scalability.png",
-    href: "/articles",
+    href: "/articles/how-payload-handles-scalability-high-traffic-production",
+    ctaLabel: "Read scalability guide",
     isExternal: false,
     badge: "Next.js · Payload v3",
   },
@@ -370,7 +375,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
         {viewMode === "showcase" && (
           <div className="mt-12 space-y-20">
             {filtered.map((project, pIdx) => (
-              <div key={project.id}>
+              <div key={project.id} id={`work-${project.id}`} className="scroll-mt-28">
                 {pIdx > 0 && (
                   <div className="mb-16">
                     <SectionDividerTicks />
@@ -395,9 +400,13 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                     {/* Atmospheric Blurred Backdrop */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/studio/backdrop-slate.jpg"
+                      src="/studio/backdrop-slate.webp"
                       alt=""
                       aria-hidden="true"
+                      width={1200}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
                       className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"
                     />
                     <div
@@ -434,7 +443,10 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                             <img
                               src={currentSlide.url}
                               alt={currentSlide.alt || project.title}
+                              width={1200}
+                              height={750}
                               loading="lazy"
+                              decoding="async"
                               className={cn(
                                 "aspect-[16/10] w-full transition-all duration-300",
                                 isGalleryScreen
@@ -522,7 +534,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                           className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[var(--p-fg)] pl-2.5 pr-5 py-2.5 text-[14px] font-medium text-[var(--p-bg)] transition-transform hover:scale-[1.03]"
                         >
                           <DotGridBadge inverted size="sm" />
-                          <span>{project.ctaLabel ?? "View project"}</span>
+                          <span>{project.ctaLabel ?? `Open ${project.title}`}</span>
                         </a>
                       ) : (
                         <Link
@@ -530,7 +542,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                           className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[var(--p-fg)] pl-2.5 pr-5 py-2.5 text-[14px] font-medium text-[var(--p-bg)] transition-transform hover:scale-[1.03]"
                         >
                           <DotGridBadge inverted size="sm" />
-                          <span>{project.ctaLabel ?? "View project"}</span>
+                          <span>{project.ctaLabel ?? `Read ${project.title}`}</span>
                         </Link>
                       )}
 
@@ -591,7 +603,10 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                     <img
                       src={project.previewImage}
                       alt={project.title}
+                      width={1200}
+                      height={750}
                       loading="lazy"
+                      decoding="async"
                       className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <span className="absolute left-3 top-3 rounded-full bg-black/80 px-2.5 py-0.5 font-mono text-[11px] tracking-normal text-white">
@@ -630,16 +645,16 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-full bg-[var(--p-fg)] px-4 py-2 text-[13px] font-medium text-[var(--p-bg)]"
                     >
-                      <span>View project</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <span>{project.ctaLabel ?? "Open live project"}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   ) : (
                     <Link
                       href={project.href}
                       className="inline-flex items-center gap-1.5 rounded-full bg-[var(--p-fg)] px-4 py-2 text-[13px] font-medium text-[var(--p-bg)]"
                     >
-                      <span>View project</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <span>{project.ctaLabel ?? "Read case study"}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   )}
                 </div>
@@ -684,7 +699,10 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                   <img
                     src={exp.image}
                     alt={exp.title}
+                    width={1200}
+                    height={675}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                   <span className="absolute left-3 top-3 rounded-full bg-black/80 px-2.5 py-0.5 font-mono text-[10.5px] tracking-normal text-white/95">
@@ -708,16 +726,16 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] px-4 py-1.5 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
                   >
-                    <span>Give it a try</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <span>{exp.ctaLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 ) : (
                   <Link
                     href={exp.href}
                     className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] px-4 py-1.5 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
                   >
-                    <span>Give it a try</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <span>{exp.ctaLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 )}
               </div>

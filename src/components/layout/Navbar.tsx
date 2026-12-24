@@ -210,6 +210,8 @@ export function Navbar() {
           {/* Work Dropdown Trigger */}
           <button
             type="button"
+            aria-label="Work menu"
+            aria-expanded={openMenu === 'work'}
             onClick={() => {
               setOpenMenu((prev) => (prev === 'work' ? null : 'work'));
               setHoverIdx(0);
@@ -255,6 +257,8 @@ export function Navbar() {
           {/* Experiments Dropdown Trigger */}
           <button
             type="button"
+            aria-label="Experiments menu"
+            aria-expanded={openMenu === 'experiments'}
             onClick={() => {
               setOpenMenu((prev) => (prev === 'experiments' ? null : 'experiments'));
               setHoverIdx(0);
@@ -419,6 +423,9 @@ export function Navbar() {
                   <img
                     src={activePreview}
                     alt="Preview"
+                    width={400}
+                    height={260}
+                    decoding="async"
                     className="h-full min-h-[168px] w-full object-cover transition-all duration-300"
                   />
                 </div>

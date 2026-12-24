@@ -259,9 +259,12 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/husni-portrait-hd.jpg"
+                src="/husni-portrait-hd.webp"
                 alt="Husni Zayyin Ansori"
+                width={900}
+                height={1125}
                 loading="lazy"
+                decoding="async"
                 className="h-[280px] w-full object-cover object-top sm:h-[340px]"
               />
             </motion.div>
@@ -282,7 +285,10 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               <img
                 src="/studio/husni-coding-desk.jpg"
                 alt="Husni Zayyin Ansori coding at desk"
+                width={800}
+                height={1000}
                 loading="lazy"
+                decoding="async"
                 className="h-[240px] w-full object-cover object-center sm:h-[340px]"
               />
             </motion.div>
@@ -302,7 +308,10 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               <img
                 src="/articles/career-journey/anyar-retail-photo.jpg"
                 alt="Anyar Retail Indonesia engineering journey"
+                width={1000}
+                height={750}
                 loading="lazy"
+                decoding="async"
                 className="h-[240px] w-full object-cover sm:h-[340px]"
               />
             </motion.div>
@@ -322,7 +331,10 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               <img
                 src="/articles/career-journey/stars-global-photo.jpg"
                 alt="Mining HRIS & Enterprise Engineering"
+                width={1200}
+                height={750}
                 loading="lazy"
+                decoding="async"
                 className="h-[240px] w-full object-cover sm:h-[280px]"
               />
             </motion.div>

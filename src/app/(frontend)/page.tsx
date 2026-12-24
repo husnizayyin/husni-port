@@ -61,6 +61,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       type: 'website',
+      locale: 'en_US',
+      alternateLocale: ['id_ID'],
       url: SITE_URL,
       siteName: profile.name,
       title,

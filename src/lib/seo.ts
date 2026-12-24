@@ -60,9 +60,9 @@ export const SITE_FAQS: SiteFaqItem[] = [
 
 export const DEFAULT_OG_IMAGE = {
   url: `${SITE_URL}/og-image.jpg`,
-  width: 1983,
-  height: 793,
-  alt: 'Husni Zayyin Ansori — Software Engineer | Web, Mobile & Enterprise Systems',
+  width: 1200,
+  height: 630,
+  alt: 'Husni Zayyin Ansori | Senior Full-Stack Software Engineer',
 };
 
 export function toAbsoluteUrl(src: string): string {
@@ -100,8 +100,8 @@ export function buildOgImageFromCms(
   if (fallbackSrc) {
     return {
       url: toAbsoluteUrl(fallbackSrc),
-      width: 1600,
-      height: 900,
+      width: 1200,
+      height: 630,
       alt: fallbackAlt || DEFAULT_OG_IMAGE.alt,
     };
   }
@@ -310,21 +310,34 @@ export function buildHomePageJsonLd(
       {
         '@type': 'ItemList',
         '@id': `${SITE_URL}/#case-studies`,
-        name: `Selected Engineering Case Studies — ${profile.name}`,
-        itemListElement: caseStudies.map((cs, idx) => ({
-          '@type': 'ListItem',
-          position: idx + 1,
-          item: {
-            '@type': 'CreativeWork',
-            name: cs.title,
-            description: cs.meta?.description || cs.summary,
-            url: `${SITE_URL}/#work`,
-            creator: {
-              '@id': `${SITE_URL}/#person`,
+        name: `Selected Engineering Case Studies by ${profile.name}`,
+        itemListElement: caseStudies.map((cs, idx) => {
+          const metaDesc = cs.meta?.description?.trim();
+          const hasTruncatedMeta =
+            Boolean(metaDesc) &&
+            (metaDesc!.endsWith('…') || metaDesc!.endsWith('...'));
+          const cleanDescription =
+            metaDesc && !hasTruncatedMeta ? metaDesc : cs.summary;
+          const itemUrl = cs.id
+            ? `${SITE_URL}/#work-${cs.id}`
+            : `${SITE_URL}/#work-${idx + 1}`;
+
+          return {
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: itemUrl,
+            item: {
+              '@type': 'CreativeWork',
+              name: cs.title,
+              description: cleanDescription,
+              url: itemUrl,
+              creator: {
+                '@id': `${SITE_URL}/#person`,
+              },
+              keywords: cs.tags.join(', '),
             },
-            keywords: cs.tags.join(', '),
-          },
-        })),
+          };
+        }),
       },
     ],
   };
