@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeProvider';
 import { PROFILE } from '@/data/profile';
 import type { WeatherScene } from '@/components/three/HeroWeatherThree';
+import { LiquidMetalCircle } from '@/components/ui/LibrariesFx';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
@@ -122,15 +123,17 @@ export function HeroSection() {
         <div className="flex flex-col items-start">
           <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
             <span>Jakarta &amp; Singapore · 5+ yrs</span>
-            <button
-              type="button"
-              onClick={() => setRolePaused((p) => !p)}
-              aria-label={rolePaused ? 'Resume role rotation' : 'Pause role rotation'}
-              aria-pressed={rolePaused}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
-            >
-              {rolePaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-            </button>
+            <LiquidMetalCircle strength={0.85}>
+              <button
+                type="button"
+                onClick={() => setRolePaused((p) => !p)}
+                aria-label={rolePaused ? 'Resume role rotation' : 'Pause role rotation'}
+                aria-pressed={rolePaused}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+              >
+                {rolePaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+              </button>
+            </LiquidMetalCircle>
           </div>
 
           <h1 className="text-[clamp(34px,3.8vw,48px)] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--p-fg)]">

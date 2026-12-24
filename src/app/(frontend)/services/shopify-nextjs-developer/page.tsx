@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Check, Layers, ShoppingBag, Smartphone } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { MonochromeBorderBeam } from '@/components/ui/LibrariesFx';
 import { getSiteProfile } from '@/lib/cms';
 import {
   SITE_FAQS,
@@ -312,11 +313,12 @@ export default async function ShopifyNextjsDeveloperPage() {
               </h2>
             </div>
 
-            {CAPABILITIES.map((cap) => (
-              <article
-                key={cap.index}
-                className="rounded-[28px] border border-[#ECEEF2] bg-[#F8F9FA] p-6 sm:p-9 lg:p-10 dark:border-zinc-800/80 dark:bg-zinc-900/50"
-              >
+            {CAPABILITIES.map((cap, idx) => {
+              const card = (
+                <article
+                  key={cap.index}
+                  className="rounded-[28px] border border-[#ECEEF2] bg-[#F8F9FA] p-6 sm:p-9 lg:p-10 dark:border-zinc-800/80 dark:bg-zinc-900/50"
+                >
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
                   <div className="lg:col-span-7">
                     <div className="flex items-center gap-3">
@@ -400,8 +402,16 @@ export default async function ShopifyNextjsDeveloperPage() {
                     </div>
                   </div>
                 </div>
-              </article>
-            ))}
+                </article>
+              );
+              return idx === 0 ? (
+                <MonochromeBorderBeam key={cap.index} borderRadius={28} strength={0.75}>
+                  {card}
+                </MonochromeBorderBeam>
+              ) : (
+                card
+              );
+            })}
           </section>
 
           {/* FAQ Section (GEO Answer Blocks matching JSON-LD FAQPage) */}

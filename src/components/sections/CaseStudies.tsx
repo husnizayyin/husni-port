@@ -16,6 +16,10 @@ import {
 import type { CmsCaseStudy } from "@/lib/cms-types";
 import { SectionDividerTicks } from "@/components/shell/SiteShell";
 import { DotGridBadge } from "@/components/layout/Navbar";
+import {
+  EditorialImageReveal,
+  MonochromeBorderBeam,
+} from "@/components/ui/LibrariesFx";
 import { cn } from "@/lib/utils";
 
 type ViewMode = "showcase" | "grid";
@@ -396,102 +400,131 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                 {/* 2-Column Bento Row */}
                 <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
                   {/* Left Visual Card: Blurred Backdrop + Centered 16:10 UI + Floating Prompt Bar */}
-                  <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border border-[var(--p-border)] p-5 sm:min-h-[460px] sm:p-6 lg:col-span-7">
-                    {/* Atmospheric Blurred Backdrop */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/studio/backdrop-slate.webp"
-                      alt=""
-                      aria-hidden="true"
-                      width={1200}
-                      height={800}
-                      loading="lazy"
-                      decoding="async"
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-black/35"
-                    />
+                  {(() => {
+                    const visualCard = (
+                      <div className="relative flex min-h-[380px] h-full flex-col justify-between overflow-hidden rounded-2xl border border-[var(--p-border)] p-5 sm:min-h-[460px] sm:p-6">
+                        {/* Atmospheric Blurred Backdrop */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/studio/backdrop-slate.webp"
+                          alt=""
+                          aria-hidden="true"
+                          width={1200}
+                          height={800}
+                          loading="lazy"
+                          decoding="async"
+                          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-black/35"
+                        />
 
-                    {/* Centered 16:10 Rounded UI Preview */}
-                    {(() => {
-                      const slides = project.gallery?.length
-                        ? [
-                            {
-                              url: project.previewImage,
-                              label: "Cover",
-                              alt: project.title,
-                            },
-                            ...project.gallery,
-                          ]
-                        : [
-                            {
-                              url: project.previewImage,
-                              label: "Cover",
-                              alt: project.title,
-                            },
-                          ];
-                      const activeIdx = activeSlideByProject[project.id] ?? 0;
-                      const currentSlide = slides[activeIdx] ?? slides[0];
-                      const isGalleryScreen = activeIdx > 0;
+                        {/* Centered 16:10 Rounded UI Preview */}
+                        {(() => {
+                          const slides = project.gallery?.length
+                            ? [
+                                {
+                                  url: project.previewImage,
+                                  label: "Cover",
+                                  alt: project.title,
+                                },
+                                ...project.gallery,
+                              ]
+                            : [
+                                {
+                                  url: project.previewImage,
+                                  label: "Cover",
+                                  alt: project.title,
+                                },
+                              ];
+                          const activeIdx = activeSlideByProject[project.id] ?? 0;
+                          const currentSlide = slides[activeIdx] ?? slides[0];
+                          const isGalleryScreen = activeIdx > 0;
 
-                      return (
-                        <div className="relative z-10 my-auto">
-                          <div className="overflow-hidden rounded-xl border border-white/15 bg-[#0d0d0d] shadow-2xl">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={currentSlide.url}
-                              alt={currentSlide.alt || project.title}
-                              width={1200}
-                              height={750}
-                              loading="lazy"
-                              decoding="async"
-                              className={cn(
-                                "aspect-[16/10] w-full transition-all duration-300",
-                                isGalleryScreen
-                                  ? "bg-[#0b121b] object-contain p-2"
-                                  : "object-cover",
+                          return (
+                            <div className="relative z-10 my-auto">
+                              <div className="overflow-hidden rounded-xl border border-white/15 bg-[#0d0d0d] shadow-2xl">
+                                {pIdx === 0 && !isGalleryScreen ? (
+                                  <EditorialImageReveal
+                                    src={currentSlide.url}
+                                    alt={currentSlide.alt || project.title}
+                                    width={1200}
+                                    height={750}
+                                    borderRadius={12}
+                                    imgClassName="aspect-[16/10] w-full object-cover transition-all duration-300"
+                                  />
+                                ) : (
+                                  /* eslint-disable-next-line @next/next/no-img-element */
+                                  <img
+                                    src={currentSlide.url}
+                                    alt={currentSlide.alt || project.title}
+                                    width={1200}
+                                    height={750}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className={cn(
+                                      "aspect-[16/10] w-full transition-all duration-300",
+                                      isGalleryScreen
+                                        ? "bg-[#0b121b] object-contain p-2"
+                                        : "object-cover",
+                                    )}
+                                  />
+                                )}
+                              </div>
+
+                              {slides.length > 1 && (
+                                <div className="mt-3 flex flex-wrap gap-1.5">
+                                  {slides.map((slide, sIdx) => (
+                                    <button
+                                      key={`${project.id}-${slide.label}`}
+                                      type="button"
+                                      onClick={() =>
+                                        setActiveSlideByProject((prev) => ({
+                                          ...prev,
+                                          [project.id]: sIdx,
+                                        }))
+                                      }
+                                      className={cn(
+                                        "rounded-full border px-2.5 py-1 font-mono text-[10.5px] tracking-normal transition-colors",
+                                        activeIdx === sIdx
+                                          ? "border-[#adfa1d] bg-black/80 text-[#adfa1d]"
+                                          : "border-white/15 bg-black/50 text-white/75 hover:border-white/35 hover:text-white",
+                                      )}
+                                    >
+                                      {slide.label}
+                                    </button>
+                                  ))}
+                                </div>
                               )}
-                            />
-                          </div>
-
-                          {slides.length > 1 && (
-                            <div className="mt-3 flex flex-wrap gap-1.5">
-                              {slides.map((slide, sIdx) => (
-                                <button
-                                  key={`${project.id}-${slide.label}`}
-                                  type="button"
-                                  onClick={() =>
-                                    setActiveSlideByProject((prev) => ({
-                                      ...prev,
-                                      [project.id]: sIdx,
-                                    }))
-                                  }
-                                  className={cn(
-                                    "rounded-full border px-2.5 py-1 font-mono text-[10.5px] tracking-normal transition-colors",
-                                    activeIdx === sIdx
-                                      ? "border-[#adfa1d] bg-black/80 text-[#adfa1d]"
-                                      : "border-white/15 bg-black/50 text-white/75 hover:border-white/35 hover:text-white",
-                                  )}
-                                >
-                                  {slide.label}
-                                </button>
-                              ))}
                             </div>
-                          )}
-                        </div>
-                      );
-                    })()}
+                          );
+                        })()}
 
-                    {/* Bottom Metadata Bar */}
-                    <div className="relative z-10 mt-4 flex items-center justify-between font-mono text-[11px] tracking-normal text-white/75">
-                      <span>{project.client}</span>
-                      <span>
-                        {project.category} · {project.year}
-                      </span>
-                    </div>
-                  </div>
+                        {/* Bottom Metadata Bar */}
+                        <div className="relative z-10 mt-4 flex items-center justify-between font-mono text-[11px] tracking-normal text-white/75">
+                          <span>{project.client}</span>
+                          <span>
+                            {project.category} · {project.year}
+                          </span>
+                        </div>
+                      </div>
+                    );
+
+                    return pIdx === 0 ? (
+                      <div className="lg:col-span-7">
+                        <MonochromeBorderBeam
+                          borderRadius={16}
+                          strength={0.75}
+                          className="h-full"
+                        >
+                          {visualCard}
+                        </MonochromeBorderBeam>
+                      </div>
+                    ) : (
+                      <div className="lg:col-span-7">{visualCard}</div>
+                    );
+                  })()}
 
                   {/* Right Narrative Card */}
                   <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 sm:p-6 lg:col-span-5">

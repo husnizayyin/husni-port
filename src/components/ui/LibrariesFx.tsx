@@ -31,11 +31,6 @@ const ImageGenerationDynamic = dynamic(
   { ssr: false }
 );
 
-const LiquidDynamic = dynamic(
-  () => import('liquid-gooey').then((mod) => mod.Liquid),
-  { ssr: false }
-);
-
 export function AiBotAvatar({
   working = false,
   size = 28,

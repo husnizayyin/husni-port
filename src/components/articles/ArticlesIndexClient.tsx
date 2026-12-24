@@ -5,6 +5,10 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, Search, X } from 'lucide-react';
 import type { CmsArticle, CmsCategory } from '@/lib/cms-types';
+import {
+  EditorialImageReveal,
+  LiquidCategoryTabs,
+} from '@/components/ui/LibrariesFx';
 import { cn } from '@/lib/utils';
 
 interface ArticlesIndexClientProps {
@@ -79,41 +83,13 @@ export function ArticlesIndexClient({
             </div>
           </div>
 
-          {/* Minimal Underline Category Tabs + Quiet Search Input */}
+          {/* Liquid Gooey Category Tabs + Quiet Search Input */}
           <div className="mt-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-            <div
-              className="flex flex-wrap items-center gap-x-6 gap-y-2.5"
-              role="tablist"
-              aria-label="Filter articles by category"
-            >
-              {categoryTabs.map((cat) => {
-                const active = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={cn(
-                      'relative pb-2 text-[13px] font-medium transition-colors',
-                      active
-                        ? 'text-[#111318] dark:text-white'
-                        : 'text-[#646973] hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white'
-                    )}
-                  >
-                    {cat}
-                    {active && (
-                      <motion.span
-                        layoutId="articles-underline-tab"
-                        transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                        className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#111318] dark:bg-white"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+            <LiquidCategoryTabs
+              tabs={categoryTabs}
+              selected={selectedCategory}
+              onSelect={setSelectedCategory}
+            />
 
             <div className="relative w-full lg:w-64">
               <label
@@ -229,11 +205,14 @@ export function ArticlesIndexClient({
                   href={`/articles/${leadArticle.slug}`}
                   className="group block overflow-hidden rounded-[20px] border border-[#E5E7EB]/80 bg-white shadow-[0_12px_36px_-18px_rgba(17,19,24,0.12)] lg:col-span-6 dark:border-zinc-800 dark:bg-zinc-950"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <EditorialImageReveal
                     src={leadArticle.heroImage.src}
                     alt={leadArticle.heroImage.alt}
-                    className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
+                    width={1200}
+                    height={675}
+                    borderRadius={20}
+                    priority
+                    imgClassName="transition-transform duration-500 group-hover:scale-[1.015]"
                   />
                 </Link>
               )}
