@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Download, Moon, Sun, X } from 'lucide-react';
 import type { CmsArticle } from '@/lib/cms-types';
 import { trackEvent } from '@/lib/analytics';
+import { AiThinkingOrb } from '@/components/ui/LibrariesFx';
 
 interface StoryShareModalProps {
   article: CmsArticle;
@@ -357,12 +358,24 @@ export function StoryShareModal({ article, authorName, open, onClose }: StorySha
         </div>
 
         {/* Live 9:16 Canvas Preview */}
-        <div className="mt-4 flex flex-1 items-center justify-center overflow-hidden rounded-[20px] bg-[#F4F5F7] p-3 dark:bg-zinc-900">
+        <div className="relative mt-4 flex flex-1 items-center justify-center overflow-hidden rounded-[20px] bg-[#F4F5F7] p-3 dark:bg-zinc-900">
           <canvas
             ref={canvasRef}
             className="max-h-[58vh] w-auto rounded-[14px] border border-[#E5E7EB] shadow-md dark:border-zinc-800"
             style={{ aspectRatio: '9 / 16' }}
           />
+          {rendering && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 bg-white/80 backdrop-blur-xs dark:bg-zinc-950/80"
+            >
+              <AiThinkingOrb size={32} />
+              <span className="font-mono text-[11px] text-[#525660] dark:text-zinc-300">
+                Rendering frame...
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Controls: Light / Dark Story Frame + Download PNG */}
@@ -400,7 +413,11 @@ export function StoryShareModal({ article, authorName, open, onClose }: StorySha
             onClick={handleDownload}
             className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] disabled:opacity-50 dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
           >
-            <Download className="h-3.5 w-3.5" />
+            {rendering ? (
+              <AiThinkingOrb size={20} />
+            ) : (
+              <Download className="h-3.5 w-3.5" />
+            )}
             <span>{rendering ? 'Rendering...' : 'Download PNG'}</span>
           </button>
         </div>

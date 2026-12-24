@@ -5,6 +5,7 @@ import { Check, Link2, Share2 } from 'lucide-react';
 import { FaInstagram, FaLinkedinIn, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
 import type { CmsArticle } from '@/lib/cms-types';
 import { trackEvent } from '@/lib/analytics';
+import { LiquidActionGroup } from '@/components/ui/LibrariesFx';
 import { StoryShareModal } from './StoryShareModal';
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://husnizayn.com').replace(/\/$/, '');
@@ -106,7 +107,7 @@ export function ShareArticleBar({ article, authorName, variant = 'compact' }: Sh
         <span className="mr-1 text-xs font-medium text-[#8B919E]">Share</span>
       )}
 
-      <div className="flex flex-wrap items-center gap-2">
+      <LiquidActionGroup>
         {platforms.map(({ name, href, Icon }) => (
           <a
             key={name}
@@ -164,7 +165,7 @@ export function ShareArticleBar({ article, authorName, variant = 'compact' }: Sh
             <Share2 className="h-3.5 w-3.5" />
           </button>
         )}
-      </div>
+      </LiquidActionGroup>
 
       <StoryShareModal
         article={article}

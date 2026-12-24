@@ -338,3 +338,53 @@ export function LiquidCategoryTabs({
     </LiquidGroup>
   );
 }
+
+export function LiquidActionGroup({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const { theme } = useTheme();
+  const [LiquidMod, setLiquidMod] = useState<
+    typeof import('liquid-gooey').Liquid | null
+  >(null);
+
+  useEffect(() => {
+    let active = true;
+    import('liquid-gooey').then((mod) => {
+      if (active) setLiquidMod(() => mod.Liquid);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!LiquidMod) {
+    return (
+      <div className={cn('flex flex-wrap items-center gap-2', className)}>
+        {children}
+      </div>
+    );
+  }
+
+  const LiquidGroup = LiquidMod;
+  const LiquidItem = LiquidMod.Item;
+  const items = React.Children.toArray(children).filter(Boolean);
+
+  return (
+    <LiquidGroup
+      blur={4}
+      contrast={15}
+      fill={theme === 'dark' ? '#171717' : '#f4f5f7'}
+      className={cn('flex flex-wrap items-center gap-2', className)}
+    >
+      {items.map((child, idx) => (
+        <LiquidItem key={idx} effect="morph" observe>
+          {child}
+        </LiquidItem>
+      ))}
+    </LiquidGroup>
+  );
+}

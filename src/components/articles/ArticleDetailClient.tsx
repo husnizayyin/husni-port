@@ -3,11 +3,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, Check, Globe } from 'lucide-react';
+import { ArrowLeft, ArrowUp, ArrowUpRight, Check, Globe } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import type { CmsArticle } from '@/lib/cms-types';
 import { extractTocHeadings } from '@/lib/lexical-utils';
 import { trackEvent } from '@/lib/analytics';
+import {
+  EditorialImageReveal,
+  LiquidMetalCircle,
+  MonochromeBorderBeam,
+} from '@/components/ui/LibrariesFx';
 import { ShareArticleBar } from './ShareArticleBar';
 import { LexicalArticleRenderer } from './LexicalArticleRenderer';
 
@@ -168,6 +173,23 @@ export function ArticleDetailClient({
                   ))}
                 </div>
               </div>
+
+              <div className="hidden items-center gap-3 border-t border-[#ECEEF2] pt-6 lg:flex dark:border-zinc-800">
+                <LiquidMetalCircle strength={0.85}>
+                  <button
+                    type="button"
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    aria-label="Back to top"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E2E5EB] bg-white text-[#525660] transition-colors hover:border-[#111318] hover:text-[#111318] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-white dark:hover:text-white"
+                  >
+                    <ArrowUp className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </LiquidMetalCircle>
+                <div className="font-mono text-[11px] text-[#646973] dark:text-zinc-400">
+                  <div>{Math.round(readProgress * 100)}% read</div>
+                  <div className="text-[10px] opacity-75">Back to top</div>
+                </div>
+              </div>
             </div>
           </aside>
 
@@ -260,11 +282,13 @@ export function ArticleDetailClient({
                 className="mt-8"
               >
                 <div className="overflow-hidden rounded-[22px] border border-[#ECEEF2] bg-[#F4F5F7] dark:border-zinc-800 dark:bg-zinc-900/60">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <EditorialImageReveal
                     src={article.heroImage.src}
                     alt={article.heroImage.alt}
-                    className="block h-auto w-full object-cover"
+                    width={1200}
+                    height={675}
+                    borderRadius={22}
+                    priority
                   />
                 </div>
                 {article.heroImage.caption && (
@@ -360,29 +384,31 @@ export function ArticleDetailClient({
             </div>
 
             {/* Services Pillar Internal Link Callout */}
-            <section
-              aria-label="Engineering Services"
-              className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[24px] border border-[#ECEEF2] bg-[#F8F9FA] p-6 sm:flex-row sm:items-center sm:p-7 dark:border-zinc-800/80 dark:bg-zinc-900/50"
-            >
-              <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#646973] dark:text-zinc-400">
-                  Shopify Apps · Next.js &amp; Payload CMS · Flutter
-                </div>
-                <h2 className="mt-1 font-serif text-[22px] font-medium leading-snug text-[#111318] dark:text-white">
-                  Building a custom Shopify app or Next.js platform?
-                </h2>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-[#525660] dark:text-zinc-400">
-                  Explore scope, timelines (3–6 weeks), and production architecture services.
-                </p>
-              </div>
-              <Link
-                href="/services/shopify-nextjs-developer"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+            <MonochromeBorderBeam borderRadius={24} strength={0.75} className="mt-10">
+              <section
+                aria-label="Engineering Services"
+                className="flex flex-col items-start justify-between gap-5 rounded-[24px] border border-[#ECEEF2] bg-[#F8F9FA] p-6 sm:flex-row sm:items-center sm:p-7 dark:border-zinc-800/80 dark:bg-zinc-900/50"
               >
-                <span>View Services</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </section>
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#646973] dark:text-zinc-400">
+                    Shopify Apps · Next.js &amp; Payload CMS · Flutter
+                  </div>
+                  <h2 className="mt-1 font-serif text-[22px] font-medium leading-snug text-[#111318] dark:text-white">
+                    Building a custom Shopify app or Next.js platform?
+                  </h2>
+                  <p className="mt-1 text-[13.5px] leading-relaxed text-[#525660] dark:text-zinc-400">
+                    Explore scope, timelines (3–6 weeks), and production architecture services.
+                  </p>
+                </div>
+                <Link
+                  href="/services/shopify-nextjs-developer"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+                >
+                  <span>View Services</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </section>
+            </MonochromeBorderBeam>
 
             {/* Continue Reading — Clean Hairline Editorial Links */}
             <section

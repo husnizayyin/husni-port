@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Mono, Reenie_Beanie } from 'next/font/google';
+import localFont from 'next/font/local';
 import Script from 'next/script';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeProvider';
@@ -18,6 +19,26 @@ import {
 } from '@/lib/seo';
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PR75M5X4';
+
+const saans = localFont({
+  src: [
+    { path: './fonts/saans/Saans-TRIAL-Regular.otf', weight: '400', style: 'normal' },
+    { path: './fonts/saans/Saans-TRIAL-Medium.otf', weight: '500', style: 'normal' },
+    { path: './fonts/saans/Saans-TRIAL-SemiBold.otf', weight: '600', style: 'normal' },
+    { path: './fonts/saans/Saans-TRIAL-Bold.otf', weight: '700', style: 'normal' },
+  ],
+  display: 'swap',
+  variable: '--font-saans',
+});
+
+const saansMono = localFont({
+  src: [
+    { path: './fonts/saans/SaansMono-TRIAL-Regular.otf', weight: '400', style: 'normal' },
+    { path: './fonts/saans/SaansMono-TRIAL-Medium.otf', weight: '500', style: 'normal' },
+  ],
+  display: 'swap',
+  variable: '--font-saans-mono',
+});
 
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
@@ -151,22 +172,9 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`relative dark ${ibmPlexMono.variable} ${reenieBeanie.variable}`}
+      className={`relative dark ${saans.variable} ${saansMono.variable} ${ibmPlexMono.variable} ${reenieBeanie.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="preload"
-          as="style"
-          href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,400..700&display=swap"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,400..700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body className="relative min-h-screen bg-[#ffffff] font-sans text-[#0a0a0a] antialiased selection:bg-[#adfa1d] selection:text-[#0a0a0a] dark:bg-[#0a0a0a] dark:text-[#fafafa]">
         <JsonLd data={personJsonLd} />
         <Script

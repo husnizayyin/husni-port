@@ -26,8 +26,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   - Accent (`--brand`, `--brand-text`): `#adfa1d` (15.53:1 on `#0a0a0a`)
 
 ## Typography
-- **Display & Body**: `TikTok Sans` (tight geometric sans, `-0.04em` display tracking) chosen for crisp, compact editorial hierarchy across dense technical case studies.
-- **Technical Metadata**: `IBM Plex Mono` for timestamps, stack tags, code metrics, and section labels.
+- **Display & Body**: `Saans` (refined neo-grotesque, medium-weight `500` headings, `-0.02em` display tracking, `-0.005em` body tracking) loaded locally via `next/font/local` for crisp, calm editorial hierarchy across dense technical case studies and articles.
+- **Technical Metadata**: `Saans Mono` (with `IBM Plex Mono` fallback) for timestamps, stack tags, code metrics, and section labels.
 - **Signature Accent**: `Reenie Beanie` reserved exclusively for the single closing quote in the footer.
 
 ## Surface, Glass, & Motion Rules
