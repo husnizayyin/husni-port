@@ -31,15 +31,6 @@ const saans = localFont({
   variable: '--font-saans',
 });
 
-const saansMono = localFont({
-  src: [
-    { path: './fonts/saans/SaansMono-TRIAL-Regular.otf', weight: '400', style: 'normal' },
-    { path: './fonts/saans/SaansMono-TRIAL-Medium.otf', weight: '500', style: 'normal' },
-  ],
-  display: 'swap',
-  variable: '--font-saans-mono',
-});
-
 const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
@@ -179,7 +170,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`relative dark ${inter.variable} ${saans.variable} ${saansMono.variable} ${ibmPlexMono.variable} ${reenieBeanie.variable}`}
+      className={`relative dark ${inter.variable} ${saans.variable} ${ibmPlexMono.variable} ${reenieBeanie.variable}`}
       suppressHydrationWarning
     >
       <body className="relative min-h-screen bg-[#ffffff] font-sans text-[#0a0a0a] antialiased selection:bg-[#adfa1d] selection:text-[#0a0a0a] dark:bg-[#0a0a0a] dark:text-[#fafafa]">

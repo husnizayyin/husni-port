@@ -61,7 +61,7 @@
   samp,
   pre.font-mono,
   code.font-mono {
-    font-family: var(--font-saans-mono), var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
   }
 
   section[id],

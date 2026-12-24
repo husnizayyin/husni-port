@@ -28,7 +28,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 ## Typography
 - **Display & Headings (`h1`–`h3`)**: `Saans` (refined neo-grotesque, medium-weight `500`, `-0.02em` tracking) loaded locally via `next/font/local` for strong editorial display hierarchy.
 - **Body & UI**: `Inter` (`400 / 500 / 600`, `normal` tracking) loaded via `next/font/google` for clean readability across long-form technical articles, descriptions, and controls.
-- **Technical Metadata**: `Saans Mono` (with `IBM Plex Mono` fallback) for timestamps, stack tags, code metrics, and section labels.
+- **Code Blocks (`<pre>`, `<code>`)**: `IBM Plex Mono` for code snippets only; all small UI labels, tags, and badges use `Inter`.
 - **Signature Accent**: `Reenie Beanie` reserved exclusively for the single closing quote in the footer.
 
 ## Surface, Glass, & Motion Rules
