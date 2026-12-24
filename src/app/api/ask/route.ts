@@ -185,7 +185,9 @@ async function buildKnowledgeBase(): Promise<{
 function extractArticlePreviews(
   answerText: string | null,
   sources: { title: string; url: string }[],
-  articleBySlug: Map<string, ChatArticlePreview>
+  articleBySlug: Map<string, ChatArticlePreview>,
+  topChunks: RagChunk[] = [],
+  question = ''
 ): ChatArticlePreview[] {
   const seen = new Set<string>();
   const previews: ChatArticlePreview[] = [];
@@ -211,7 +213,50 @@ function extractArticlePreviews(
     if (m?.[1]) addSlug(m[1]);
   }
 
+  const asksForArticles = /\b(article|articles|artikel|blog|post|posts|essay|essays|tulisan|wrote|written|tulis|baca)\b/i.test(
+    question
+  );
+
+  for (const chunk of topChunks) {
+    if (chunk.source !== 'Article' || !chunk.url) continue;
+    const m = chunk.url.match(/^\/articles\/([a-zA-Z0-9_-]+)$/);
+    if (m?.[1]) addSlug(m[1]);
+  }
+
+  if (asksForArticles && previews.length < 4) {
+    for (const slug of articleBySlug.keys()) {
+      addSlug(slug);
+      if (previews.length >= 4) break;
+    }
+  }
+
   return previews;
+}
+
+function stripDuplicateArticleLinks(
+  text: string,
+  articles: ChatArticlePreview[]
+): string {
+  if (!articles.length) return text;
+
+  const lines = text.split('\n');
+  const cleaned = lines
+    .map((line) => {
+      // Remove standalone bullet/list lines that are just an article link
+      if (/^\s*([-*•]|\d+\.)?\s*\[[^\]]+\]\(\/articles\/[a-zA-Z0-9_-]+\)\s*$/.test(line)) {
+        return '';
+      }
+      // Replace inline markdown article links with plain title text (cards below handle clicks)
+      return line.replace(/\[([^\]]+)\]\(\/articles\/[a-zA-Z0-9_-]+\)/g, '$1');
+    })
+    .filter((line, idx, arr) => {
+      if (line.trim() !== '') return true;
+      return idx > 0 && arr[idx - 1].trim() !== '';
+    })
+    .join('\n')
+    .trim();
+
+  return cleaned || 'Husni writes technical notes and architecture breakdowns from real production systems, covering Next.js, Payload CMS v3, custom Shopify apps, and his remote software engineering journey. Feel free to explore his published articles in the cards below.';
 }
 
 export async function POST(req: Request) {
@@ -264,12 +309,12 @@ export async function POST(req: Request) {
     const systemInstruction = `You speak on behalf of Husni Zayyin Ansori's portfolio website (husnizayn.com) in a natural, warm, concise, human tone.
 
 STRICT GROUNDING & STYLE RULES:
-1. NEVER sound robotic or refer to yourself as an AI, language model, or RAG system. Write naturally like a helpful studio representative (e.g., "Here are the articles Husni has published:" rather than "Husni has written several insightful articles...").
+1. NEVER sound robotic or refer to yourself as an AI, language model, or RAG system. Write naturally like a helpful studio representative with a warm, engaging opening (2-3 sentences).
 2. ONLY answer questions directly related to Husni Zayyin Ansori, his profile, career experience, shipped projects (such as Cartivern, ParentGuide SG, Anyar Group ERP/mobile apps, Mining HRIS), his tech stack, his published articles on this website, his open-source repositories, and how to contact or hire him.
 3. NEVER answer general-knowledge, off-topic, news, math, or unrelated questions outside Husni's website. If someone asks something off-topic, politely redirect them in 1-2 natural sentences to ask about Husni's work, articles, or contact info.
 4. NEVER invent facts, URLs, prices, or metrics not present in the context.
-5. Whenever you mention an article, project, or section, ALWAYS format it as a clean markdown link like [Article Title](/articles/slug) or [Selected Work](/#work) — do NOT wrap links in extra **bold** asterisks around the brackets.
-6. Keep answers crisp (2-4 sentences or short clean bullet points). Match the visitor's language (English by default, Indonesian if they ask in Indonesian).
+5. IMPORTANT FOR ARTICLES: The UI automatically displays clickable visual article cards right below your reply. Therefore, when answering about Husni's articles, write a warm 2-3 sentence introduction summarizing the topics he writes about (e.g., Next.js, Payload CMS v3, custom Shopify apps, and his remote engineering journey) and invite the visitor to pick a card below. Do NOT output a bullet list of /articles/... links or raw article URLs. For non-article sections, you may still use clean markdown links like [Selected Work](/#work) or [Services](/services/shopify-nextjs-developer).
+6. Keep answers crisp (2-4 sentences). Match the visitor's language (English by default, Indonesian if they ask in Indonesian).
 
 === CORE PROFILE & CONTACT (ALWAYS AVAILABLE) ===
 ${coreProfileText}
@@ -347,7 +392,9 @@ ${retrievedContext}`;
     const referencedArticles = extractArticlePreviews(
       answerText,
       rawSources,
-      articleBySlug
+      articleBySlug,
+      topChunks,
+      question
     );
     const articleUrlSet = new Set(referencedArticles.map((a) => a.url));
     const sources = rawSources.filter((s) => !articleUrlSet.has(s.url));
@@ -369,8 +416,13 @@ ${retrievedContext}`;
       );
     }
 
+    const finalAnswer = stripDuplicateArticleLinks(
+      answerText,
+      referencedArticles
+    );
+
     return NextResponse.json({
-      answer: answerText,
+      answer: finalAnswer,
       sources,
       articles: referencedArticles,
     });
