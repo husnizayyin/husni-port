@@ -4,15 +4,12 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Cpu,
   Database,
   Globe,
   Layers,
   LayoutGrid,
   Lock,
-  ShieldCheck,
   Smartphone,
-  Store,
 } from "lucide-react";
 import type { CmsCaseStudy } from "@/lib/cms-types";
 import { SectionDividerTicks } from "@/components/shell/SiteShell";
@@ -33,9 +30,7 @@ interface ShowcaseProject {
   year: string;
   role: string;
   category:
-    | "Open Source"
     | "Next.js & CMS"
-    | "Shopify App"
     | "Mobile Apps"
     | "Enterprise ERP";
   tags: string[];
@@ -43,11 +38,12 @@ interface ShowcaseProject {
   impact: string;
   previewImage: string;
   gallery?: { url: string; label: string; caption?: string; alt?: string }[];
-  href: string;
+  href?: string;
   ctaLabel?: string;
   liveUrl?: string;
   liveLabel?: string;
   isExternal?: boolean;
+  isInternal?: boolean;
   highlights: {
     icon: React.ComponentType<{ className?: string }>;
     title: string;
@@ -118,131 +114,11 @@ const EXPERIMENTS: ExperimentItem[] = [
 ];
 
 function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
-  const zMusicFlagship: ShowcaseProject = {
-    id: "z-music-flagship",
-    index: "01",
-    title: "Z Music: Open-Source YouTube Music Alternative",
-    client: "Open Source · Web App",
-    year: "2026",
-    role: "Creator & Full-Stack Engineer",
-    category: "Open Source",
-    tags: ["#OpenSource", "#React19", "#ThreeJS", "#PayloadCMS"],
-    summary:
-      "An open-source YouTube Music alternative built for the web with synchronized lyrics, custom Three.js WebGL scenes, regional charts across seven markets, and Payload CMS v3 + Neon PostgreSQL accounts. Native React Native mobile app in active development.",
-    impact: "Web-only open source · React Native next",
-    previewImage:
-      "/articles/z-music/z-music-open-source-youtube-music-alternative-stage-dark.png",
-    gallery: [
-      {
-        url: "/articles/z-music/z-music-webgl-aurora-stage-player-dark.png",
-        label: "WebGL Stage",
-        alt: "Z Music Stage player with Three.js WebGL Aurora shader background",
-      },
-      {
-        url: "/articles/z-music/z-music-discover-regional-charts-dark.png",
-        label: "Discover",
-        alt: "Z Music Discover hub showing regional charts across seven countries",
-      },
-      {
-        url: "/articles/z-music/z-music-playlist-queue-drawer-auto-next.png",
-        label: "Queue",
-        alt: "Z Music slide-over Playlist and Next to Play queue drawer with Auto Next switch",
-      },
-      {
-        url: "/articles/z-music/z-music-community-listeners-activity-feed.png",
-        label: "Community",
-        alt: "Z Music Community activity feed and listeners directory",
-      },
-    ],
-    href: "/articles/z-music-open-source-youtube-music-alternative-web-app",
-    ctaLabel: "Read architecture note",
-    liveUrl: "https://z-music-tau.vercel.app",
-    liveLabel: "Open Web App",
-    highlights: [
-      {
-        icon: Globe,
-        title: "Web Listening Room",
-        desc: "Synced LRCLIB lyrics with manual timing offset, Cmd+K YouTube Music catalog search, and regional charts across seven markets.",
-      },
-      {
-        icon: Layers,
-        title: "Three.js WebGL Scenes",
-        desc: "Four custom GLSL shaders (Aurora, Rain, Snow, God Rays) reacting to pointer movement and pausing when the tab is hidden.",
-      },
-      {
-        icon: Database,
-        title: "Payload CMS v3 + Neon",
-        desc: "HTTP-only cookie sessions, public/private playlists, synced queues, community feeds, and dynamic role-and-module RBAC.",
-      },
-      {
-        icon: Smartphone,
-        title: "React Native Next",
-        desc: "Native Android and iOS app under active development with Expo Router, Zustand, and a foreground media audio bridge.",
-      },
-    ],
-  };
-
-  const cartivernFlagship: ShowcaseProject = {
-    id: "cartivern-flagship",
-    index: "02",
-    title: "Cartivern: Pickup & Delivery",
-    client: "Shopify App Store",
-    year: "2026",
-    role: "Creator & Full-Stack Engineer",
-    category: "Shopify App",
-    tags: ["#ShopifyOS2", "#Remix", "#TypeScript", "#Prisma"],
-    summary:
-      "A Shopify app for managing local delivery and store pickup across any retail business. Customers choose a date and time slot in the cart, backed by per-location schedules, lead times, and order limits.",
-    impact: "Enforced slot limits & automated order tagging",
-    previewImage: "/articles/cartivern/screen-dashboard.png",
-    href: "/articles/building-cartivern-shopify-pickup-and-local-delivery-app",
-    ctaLabel: "Read case study",
-    highlights: [
-      {
-        icon: Store,
-        title: "Cart & Drawer Picker",
-        desc: "Native Online Store 2.0 block for cart pages and slide-out drawers. Installs without editing theme code.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "Slot Capacity Limits",
-        desc: "Set order caps per time slot or day to prevent overbooking across any store or fulfillment schedule.",
-      },
-      {
-        icon: Database,
-        title: "Zones & Lead Times",
-        desc: "Restrict local delivery by postal code and enforce order cutoffs, preparation times, and blackout dates.",
-      },
-      {
-        icon: Cpu,
-        title: "Order Fulfillment",
-        desc: "Automatic Shopify order tags, printable packing lists, and CSV exports built directly into Shopify Admin.",
-      },
-    ],
-  };
-
-  const zMusicFromCms = caseStudies.find((cs) => cs.id.includes("z-music"));
-  const zMusicProject: ShowcaseProject = zMusicFromCms
-    ? {
-        ...zMusicFlagship,
-        title: zMusicFromCms.title || zMusicFlagship.title,
-        client: zMusicFromCms.client || zMusicFlagship.client,
-        role: zMusicFromCms.role || zMusicFlagship.role,
-        summary: zMusicFromCms.summary || zMusicFlagship.summary,
-        previewImage:
-          zMusicFromCms.coverImage?.url || zMusicFlagship.previewImage,
-        gallery:
-          zMusicFromCms.gallery && zMusicFromCms.gallery.length > 0
-            ? zMusicFromCms.gallery
-            : zMusicFlagship.gallery,
-      }
-    : zMusicFlagship;
-
-  const remainingCaseStudies = caseStudies.filter(
-    (cs) => !cs.id.includes("z-music"),
+  const workCaseStudies = caseStudies.filter(
+    (cs) => !cs.id.includes("z-music") && !cs.id.includes("cartivern"),
   );
 
-  const mapped: ShowcaseProject[] = remainingCaseStudies.map((cs, idx) => {
+  return workCaseStudies.map((cs, idx) => {
     const isSg = cs.id.includes("archangel");
     const isAnyar = cs.id.includes("anyar");
     const isMining = cs.id.includes("stars") || cs.id.includes("mining");
@@ -269,9 +145,12 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
       ? "2026"
       : (cs.period.match(/\d{4}(?!.*\d{4})/)?.[0] ?? "2025");
 
+    const primaryLink = cs.deliverables.find((d) => d.url);
+    const hasPublicUrl = Boolean(primaryLink?.url);
+
     return {
       id: cs.id,
-      index: String(idx + 3).padStart(2, "0"),
+      index: String(idx + 1).padStart(2, "0"),
       title: cs.title,
       client: cs.client,
       year: extractedYear,
@@ -279,11 +158,17 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
       category,
       tags: cs.tags.slice(0, 4).map((t) => `#${t.replace(/\s+/g, "")}`),
       summary: cs.summary,
-      impact: `${cs.heroMetric} shipped · ${cs.location}`,
+      impact: `${cs.heroMetric} · ${cs.location}`,
       previewImage,
       gallery: cs.gallery && cs.gallery.length > 0 ? cs.gallery : undefined,
-      href: cs.deliverables.find((d) => d.url)?.url || "#experience",
-      isExternal: Boolean(cs.deliverables.find((d) => d.url)?.url),
+      href: hasPublicUrl ? primaryLink?.url : undefined,
+      ctaLabel: hasPublicUrl
+        ? primaryLink?.linkType === "play"
+          ? "View on Google Play"
+          : `Visit ${primaryLink?.name}`
+        : "Internal Use Only",
+      isExternal: hasPublicUrl,
+      isInternal: !hasPublicUrl,
       highlights: cs.deliverables.slice(0, 4).map((d, hIdx) => ({
         icon: [Globe, Smartphone, Layers, Database][hIdx % 4],
         title: d.name,
@@ -291,8 +176,6 @@ function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
       })),
     };
   });
-
-  return [zMusicProject, cartivernFlagship, ...mapped];
 }
 
 export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
@@ -342,6 +225,9 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
         <h2 className="text-[32px] font-medium leading-[42px] tracking-[-0.04em] text-[var(--p-fg)]">
           Works.
         </h2>
+        <p className="mt-1.5 text-[15px] text-[var(--p-muted)]">
+          Production applications I built and shipped across engineering roles in Singapore and Indonesia.
+        </p>
 
         {/* Toolbar Row: Category Filter Pills (single-row scroll on mobile) + 2-Mode View Switcher */}
         <div className="mt-6 flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
@@ -472,7 +358,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                                     width={1200}
                                     height={750}
                                     borderRadius={12}
-                                    imgClassName="aspect-[16/10] w-full object-cover transition-all duration-300"
+                                    imgClassName="aspect-[16/10] w-full bg-[#0b121b] object-contain transition-all duration-300"
                                   />
                                 ) : (
                                   /* eslint-disable-next-line @next/next/no-img-element */
@@ -484,10 +370,8 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                                     loading="lazy"
                                     decoding="async"
                                     className={cn(
-                                      "aspect-[16/10] w-full transition-all duration-300",
-                                      isGalleryScreen
-                                        ? "bg-[#0b121b] object-contain p-2"
-                                        : "object-cover",
+                                      "aspect-[16/10] w-full bg-[#0b121b] object-contain transition-all duration-300",
+                                      isGalleryScreen && "p-2",
                                     )}
                                   />
                                 )}
@@ -579,7 +463,12 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                     </div>
 
                     <div className="mt-8 flex flex-wrap items-center gap-2.5">
-                      {project.isExternal ? (
+                      {project.isInternal || !project.href ? (
+                        <span className="inline-flex min-h-[44px] cursor-default items-center gap-2 rounded-full border border-[var(--p-border)] px-4 py-2 text-[13.5px] font-medium text-[var(--p-muted)]">
+                          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{project.ctaLabel ?? "Internal Use Only"}</span>
+                        </span>
+                      ) : project.isExternal ? (
                         <a
                           href={project.href}
                           target="_blank"
@@ -660,7 +549,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                       height={750}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="aspect-[16/10] w-full bg-[#0b121b] object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <span className="absolute left-3 top-3 rounded-full bg-black/80 px-2.5 py-0.5 font-mono text-[11px] tracking-normal text-white">
                       {project.index}
@@ -691,7 +580,12 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                 </div>
 
                 <div className="mt-5">
-                  {project.isExternal ? (
+                  {project.isInternal || !project.href ? (
+                    <span className="inline-flex min-h-[44px] cursor-default items-center gap-2 rounded-full border border-[var(--p-border)] px-4 py-2 text-[13.5px] font-medium text-[var(--p-muted)]">
+                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{project.ctaLabel ?? "Internal Use Only"}</span>
+                    </span>
+                  ) : project.isExternal ? (
                     <a
                       href={project.href}
                       target="_blank"
