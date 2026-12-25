@@ -13,16 +13,17 @@ export function AnalyticsDashboardBanner() {
           style={{
             width: 38,
             height: 38,
-            borderRadius: 10,
-            background: 'rgba(16, 185, 129, 0.14)',
-            color: '#10b981',
+            borderRadius: 8,
+            background: 'var(--cms-controls-bg, var(--theme-elevation-100))',
+            border: '1px solid var(--cms-border, var(--theme-elevation-150))',
+            color: 'var(--cms-text-main, var(--theme-text))',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             flexShrink: 0,
           }}
         >
-          <BarChart3 size={19} />
+          <BarChart3 size={18} aria-hidden="true" />
         </div>
         <div>
           <div style={{ fontWeight: 700, fontSize: 14 }}>Google Analytics</div>

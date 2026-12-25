@@ -96,14 +96,12 @@ body {
 }
 
 /* ==========================================================================
-   1. Login Page (/admin/login) — Ambient Dark Glass Card + Blue Gradient CTA
+   1. Login Page (/admin/login) — Clean Monochrome Architectural Card
    ========================================================================== */
 .template-minimal:has(.login) {
-  min-height: 100vh;
-  background-color: #0b0f17 !important;
-  background-image:
-    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%) !important;
+  min-height: 100dvh;
+  background-color: var(--cms-bg-main) !important;
+  background-image: none !important;
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -112,57 +110,63 @@ body {
 
 .template-minimal:has(.login) .template-minimal__wrap {
   width: 100%;
-  max-width: 440px !important;
+  max-width: 420px !important;
   margin: 0 auto !important;
-  padding: 2.25rem 2rem !important;
-  border-radius: 14px !important;
-  background: #18181b !important;
-  border: 1px solid #27272a !important;
-  box-shadow:
-    0 20px 45px -10px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.05) !important;
-  backdrop-filter: blur(16px);
-  color: #f4f4f5 !important;
+  padding: 2rem 1.75rem !important;
+  border-radius: 12px !important;
+  background: var(--cms-card-bg) !important;
+  border: 1px solid var(--cms-border) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  color: var(--cms-text-main) !important;
 }
 
 .login__form input[type='email'],
 .login__form input[type='password'],
 .login__form input[type='text'] {
-  height: 42px !important;
-  background: #0f0f12 !important;
-  border: 1px solid #27272a !important;
+  min-height: 44px !important;
+  height: auto !important;
+  background: var(--cms-input-bg) !important;
+  border: 1px solid var(--cms-border) !important;
   border-radius: 8px !important;
-  color: #f4f4f5 !important;
-  font-size: 13px !important;
+  color: var(--cms-text-main) !important;
+  font-size: 16px !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.login__form input:focus {
-  border-color: #3b82f6 !important;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18) !important;
-  outline: none !important;
+.login__form input:focus-visible {
+  border-color: var(--cms-text-main) !important;
+  outline: 2px solid var(--cms-text-main) !important;
+  outline-offset: 2px !important;
 }
 
 .login__form .field-label {
-  color: #d4d4d8 !important;
-  font-size: 12.5px !important;
+  color: var(--cms-text-secondary) !important;
+  font-size: 13px !important;
   font-weight: 500 !important;
 }
 
 .login__form button[type='submit'] {
   width: 100% !important;
-  height: 42px !important;
+  min-height: 44px !important;
+  height: auto !important;
+  padding: 0.65rem 1rem !important;
   border-radius: 8px !important;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  color: #ffffff !important;
+  background: var(--cms-primary-bg) !important;
+  border: 1px solid transparent !important;
+  color: var(--cms-primary-fg) !important;
   font-weight: 600 !important;
-  font-size: 13.5px !important;
-  transition: opacity 0.2s ease, transform 0.15s ease;
+  font-size: 14px !important;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
 .login__form button[type='submit']:hover {
-  opacity: 0.94;
+  opacity: 0.9;
+}
+
+.login__form button[type='submit']:focus-visible {
+  outline: 2px solid var(--cms-text-main) !important;
+  outline-offset: 2px !important;
 }
 
 /* ==========================================================================
@@ -315,9 +319,9 @@ body {
 }
 
 .cms-module-plus {
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 6px;
   background: var(--cms-controls-bg);
   border: 1px solid var(--cms-border);
   color: var(--cms-text-main);
@@ -327,11 +331,12 @@ body {
   text-decoration: none;
   font-size: 14px;
   line-height: 1;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .cms-module-plus:hover {
   background: var(--cms-active-item);
+  border-color: var(--cms-text-muted);
 }
 
 .cms-module-bottom {
@@ -347,6 +352,9 @@ body {
 }
 
 .cms-module-manage {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   color: var(--cms-text-main);
   font-weight: 600;
   text-decoration: underline;
@@ -360,7 +368,8 @@ body {
   background: var(--cms-card-bg) !important;
   border: 1px solid var(--cms-border) !important;
   border-radius: 8px !important;
-  overflow: hidden !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
 }
 
 .table table {
@@ -423,10 +432,10 @@ body {
   font-size: 13px !important;
 }
 
-.field-type input:focus,
-.field-type textarea:focus {
-  border-color: #3b82f6 !important;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18) !important;
+.field-type input:focus-visible,
+.field-type textarea:focus-visible {
+  border-color: var(--cms-text-main) !important;
+  box-shadow: 0 0 0 2px rgba(128, 128, 128, 0.22) !important;
 }
 
 /* Document Edit Sidebar & Controls */
@@ -451,4 +460,55 @@ body {
   background: var(--cms-primary-bg) !important;
   color: var(--cms-primary-fg) !important;
   border-radius: 6px !important;
+  min-height: 44px !important;
+}
+
+/* ==========================================================================
+   5. Mobile Responsiveness & 44px Touch Targets (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .template-minimal:has(.login) {
+    padding: 1rem !important;
+  }
+
+  .template-minimal:has(.login) .template-minimal__wrap {
+    padding: 1.5rem 1.25rem !important;
+  }
+
+  .nav__link {
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .cms-module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cms-welcome-card {
+    padding: 1rem 1.15rem;
+  }
+
+  .cms-module-plus {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .cms-module-manage {
+    min-height: 44px;
+    padding: 0 4px;
+  }
+
+  .btn--style-primary,
+  .btn--style-secondary,
+  .btn--style-pill {
+    min-height: 44px !important;
+  }
+
+  .field-type input:not([type='checkbox']):not([type='radio']),
+  .field-type textarea,
+  .search-filter__input {
+    min-height: 44px !important;
+    font-size: 16px !important;
+  }
 }

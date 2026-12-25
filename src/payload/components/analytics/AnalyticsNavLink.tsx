@@ -16,7 +16,7 @@ export function AnalyticsNavLink() {
         href="/admin/analytics"
         className={`ga-nav-link ${isActive ? 'is-active' : ''}`}
       >
-        <BarChart3 size={16} color="#10b981" />
+        <BarChart3 size={16} aria-hidden="true" />
         <span>Google Analytics</span>
       </Link>
     </div>

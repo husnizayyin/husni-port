@@ -87,20 +87,6 @@
   height: 7px;
   border-radius: 50%;
   background: #10b981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  animation: ga-pulse 2s infinite;
-}
-
-@keyframes ga-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
-  }
-  70% {
-    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-  }
 }
 
 .ga-controls {
@@ -122,12 +108,19 @@
   border: none;
   background: transparent;
   color: var(--ga-muted);
+  min-height: 36px;
   padding: 6px 12px;
   border-radius: 7px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ga-segmented button:focus-visible,
+.ga-btn:focus-visible {
+  outline: 2px solid var(--ga-text);
+  outline-offset: 2px;
 }
 
 .ga-segmented button.is-active {
@@ -139,6 +132,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 36px;
   padding: 8px 13px;
   border-radius: 10px;
   border: 1px solid var(--ga-border);
@@ -456,6 +450,7 @@
   line-height: 1.4;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   min-width: 165px;
+  max-width: calc(100vw - 32px);
   transform: translate(-50%, calc(-100% - 12px));
 }
 
@@ -524,9 +519,9 @@
   gap: 16px;
   flex-wrap: wrap;
   padding: 16px 18px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.1));
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 12px;
+  background: var(--ga-surface-2);
+  border: 1px solid var(--ga-border);
   margin-bottom: 16px;
 }
 
@@ -596,12 +591,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  min-height: 44px;
+  padding: 10px 16px;
   border-radius: 8px;
   background: var(--theme-elevation-800);
   color: var(--theme-bg);
   text-decoration: none;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -620,5 +616,23 @@
   }
   50% {
     opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-skeleton {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .ga-card {
+    padding: 16px;
+  }
+
+  .ga-segmented button,
+  .ga-btn,
+  .ga-nav-link {
+    min-height: 44px;
   }
 }

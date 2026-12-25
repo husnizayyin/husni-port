@@ -187,17 +187,18 @@ export async function AdminDashboardOverview(props: AdminViewServerProps) {
             display: 'inline-flex',
             alignItems: 'center',
             gap: 6,
-            padding: '7px 14px',
+            minHeight: 44,
+            padding: '10px 16px',
             borderRadius: 6,
             background: 'var(--cms-primary-bg)',
             color: 'var(--cms-primary-fg)',
-            fontSize: 12.5,
+            fontSize: 13,
             fontWeight: 600,
             textDecoration: 'none',
           }}
         >
           <span>View Live Site</span>
-          <ArrowRight size={14} />
+          <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>
 
@@ -222,9 +223,10 @@ export async function AdminDashboardOverview(props: AdminViewServerProps) {
                       <Link
                         href={item.createHref}
                         title={`Create new ${item.title}`}
+                        aria-label={`Create new ${item.title}`}
                         className="cms-module-plus"
                       >
-                        <Plus size={14} />
+                        <Plus size={14} aria-hidden="true" />
                       </Link>
                     )}
                   </div>
@@ -232,7 +234,7 @@ export async function AdminDashboardOverview(props: AdminViewServerProps) {
                   <div className="cms-module-bottom">
                     <span className="cms-module-count">{item.countLabel}</span>
                     <Link href={item.href} className="cms-module-manage">
-                      Manage →
+                      Manage
                     </Link>
                   </div>
                 </div>
