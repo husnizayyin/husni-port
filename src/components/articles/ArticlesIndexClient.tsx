@@ -3,13 +3,15 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import type { CmsArticle, CmsCategory } from '@/lib/cms-types';
 import {
   EditorialImageReveal,
   LiquidCategoryTabs,
 } from '@/components/ui/LibrariesFx';
 import { cn } from '@/lib/utils';
+
+const PAGE_SIZE = 10;
 
 interface ArticlesIndexClientProps {
   articles: CmsArticle[];
@@ -22,6 +24,7 @@ export function ArticlesIndexClient({
 }: ArticlesIndexClientProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [query, setQuery] = useState<string>('');
+  const [currentPage, setCurrentPage] = useState<number>(1);
 
   const activeCategoryObj = useMemo(
     () => categories.find((c) => c.name === selectedCategory),
@@ -49,9 +52,40 @@ export function ArticlesIndexClient({
     });
   }, [articles, selectedCategory, query]);
 
-  const showLeadFeature = selectedCategory === 'All' && query.trim() === '' && filtered.length > 0;
-  const leadArticle = showLeadFeature ? filtered[0] : null;
-  const listArticles = showLeadFeature ? filtered.slice(1) : filtered;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIdx = (safePage - 1) * PAGE_SIZE;
+  const pageArticles = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+  const showLeadFeature =
+    safePage === 1 &&
+    selectedCategory === 'All' &&
+    query.trim() === '' &&
+    pageArticles.length > 0;
+  const leadArticle = showLeadFeature ? pageArticles[0] : null;
+  const listArticles = showLeadFeature ? pageArticles.slice(1) : pageArticles;
+
+  const rangeStart = filtered.length === 0 ? 0 : startIdx + 1;
+  const rangeEnd = Math.min(startIdx + PAGE_SIZE, filtered.length);
+
+  const handleSelectCategory = (cat: string) => {
+    setSelectedCategory(cat);
+    setCurrentPage(1);
+  };
+
+  const handleQueryChange = (val: string) => {
+    setQuery(val);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    const clamped = Math.max(1, Math.min(totalPages, nextPage));
+    if (clamped === safePage) return;
+    setCurrentPage(clamped);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <main
@@ -88,7 +122,7 @@ export function ArticlesIndexClient({
             <LiquidCategoryTabs
               tabs={categoryTabs}
               selected={selectedCategory}
-              onSelect={setSelectedCategory}
+              onSelect={handleSelectCategory}
             />
 
             <div className="relative w-full lg:w-64">
@@ -104,7 +138,7 @@ export function ArticlesIndexClient({
                   id="articles-search-input"
                   type="text"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => handleQueryChange(e.target.value)}
                   placeholder="Search articles or stack..."
                   className="min-h-[44px] w-full border-b border-[#E2E5EB] bg-transparent py-2 pl-6 pr-10 text-[13px] text-[#111318] placeholder:text-[#595959] focus:border-[#111318] dark:border-zinc-800 dark:text-white dark:placeholder:text-zinc-400 dark:focus:border-white"
                 />
@@ -112,7 +146,7 @@ export function ArticlesIndexClient({
                   <button
                     type="button"
                     aria-label="Clear search"
-                    onClick={() => setQuery('')}
+                    onClick={() => handleQueryChange('')}
                     className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-[#595959] hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -222,9 +256,11 @@ export function ArticlesIndexClient({
 
         {/* Editorial Archive Rows */}
         <section aria-label="All Articles" className="mt-8 sm:mt-12">
-          <div className="mb-2 flex items-center justify-between text-xs text-[#8B919E]">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#646973] dark:text-zinc-400">
             <span>
-              {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
+              {filtered.length > PAGE_SIZE
+                ? `Showing ${rangeStart}–${rangeEnd} of ${filtered.length} articles`
+                : `${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}`}
               {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
             </span>
             {activeCategoryObj && (
@@ -348,6 +384,73 @@ export function ArticlesIndexClient({
                 ))}
               </AnimatePresence>
             </div>
+          )}
+
+          {/* Accessible Pagination Controls (10 articles per page) */}
+          {totalPages > 1 && (
+            <nav
+              aria-label="Article pagination"
+              className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#ECEEF2] pt-8 sm:flex-row dark:border-zinc-800/80"
+            >
+              <p className="font-mono text-xs text-[#646973] dark:text-zinc-400">
+                Page {safePage} of {totalPages} · {filtered.length} articles
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handlePageChange(safePage - 1)}
+                  disabled={safePage <= 1}
+                  aria-label="Previous page"
+                  className={cn(
+                    'inline-flex min-h-[44px] items-center gap-1 rounded-full border px-4 text-xs font-medium transition-colors',
+                    safePage <= 1
+                      ? 'cursor-not-allowed border-[#ECEEF2] text-[#9CA3AF] opacity-50 dark:border-zinc-800 dark:text-zinc-600'
+                      : 'border-[#E2E5EB] text-[#111318] hover:border-[#111318] hover:bg-[#111318] hover:text-white dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111318]'
+                  )}
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Previous</span>
+                </button>
+
+                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => {
+                  const isActive = pageNum === safePage;
+                  return (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => handlePageChange(pageNum)}
+                      aria-current={isActive ? 'page' : undefined}
+                      aria-label={`Page ${pageNum}`}
+                      className={cn(
+                        'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border font-mono text-xs font-medium transition-colors',
+                        isActive
+                          ? 'border-[#111318] bg-[#111318] text-white dark:border-white dark:bg-white dark:text-[#111318]'
+                          : 'border-[#E2E5EB] text-[#525660] hover:border-[#111318] hover:text-[#111318] dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-white dark:hover:text-white'
+                      )}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  onClick={() => handlePageChange(safePage + 1)}
+                  disabled={safePage >= totalPages}
+                  aria-label="Next page"
+                  className={cn(
+                    'inline-flex min-h-[44px] items-center gap-1 rounded-full border px-4 text-xs font-medium transition-colors',
+                    safePage >= totalPages
+                      ? 'cursor-not-allowed border-[#ECEEF2] text-[#9CA3AF] opacity-50 dark:border-zinc-800 dark:text-zinc-600'
+                      : 'border-[#E2E5EB] text-[#111318] hover:border-[#111318] hover:bg-[#111318] hover:text-white dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111318]'
+                  )}
+                >
+                  <span>Next</span>
+                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </nav>
           )}
         </section>
       </div>
