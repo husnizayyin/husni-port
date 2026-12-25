@@ -342,7 +342,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               </span>
               <div>
                 <p className="text-[22px] font-medium text-[var(--p-fg)]">
-                  Archangel Digital (SG)
+                  Archangel Digital Studios
                 </p>
                 <p className="mt-1 text-[14px] text-[var(--p-muted)]">
                   Remote Software Engineer · Web, Mobile &amp; Shopify · {profile.location}

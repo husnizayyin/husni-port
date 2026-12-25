@@ -5,10 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowRight,
   BookOpen,
   Briefcase,
-  ChevronDown,
   FlaskConical,
   Home,
   Layers,
@@ -29,54 +27,6 @@ const NAV_SECTION_IDS: NavSectionId[] = [
   'stack',
   'articles',
 ];
-
-const WORK_MENU_ITEMS = [
-  {
-    title: 'Cartivern: Pickup & Delivery',
-    subtitle: 'Shopify App Store · OS 2.0 & Functions',
-    href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
-    preview: '/articles/cartivern/screen-dashboard.png',
-    isExternal: false,
-  },
-  {
-    title: 'ParentGuide SG Platform',
-    subtitle: 'Next.js 15 · Payload CMS v3 · ISR',
-    href: '/articles/engineering-parentguide-sg-education-discovery-platform',
-    preview: '/articles/parentguide-sg.png',
-    isExternal: false,
-  },
-  {
-    title: 'Anyar Group Retail ERP & Apps',
-    subtitle: 'Flutter · React Native · Laravel',
-    href: '/articles/clean-flutter-architecture-mvvm-riverpod-vs-bloc-pos',
-    preview: '/articles/daily-a-team/cover.png',
-    isExternal: false,
-  },
-] as const;
-
-const EXPERIMENT_MENU_ITEMS = [
-  {
-    title: 'Cartivern Slot Engine',
-    subtitle: 'Interactive Shopify date & capacity picker',
-    href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
-    preview: '/studio/exp-cartivern.jpg',
-    isExternal: false,
-  },
-  {
-    title: 'ArtCraft Crafting Engine',
-    subtitle: 'TypeScript web canvas & design tools',
-    href: 'https://github.com/husnizayyin/artcraft',
-    preview: '/studio/exp-artcraft.jpg',
-    isExternal: true,
-  },
-  {
-    title: 'MyMirror Smart IoT',
-    subtitle: 'Flutter smart-home telemetry mirror',
-    href: 'https://github.com/husnizayyin/mymirror',
-    preview: '/studio/exp-iot-mirror.jpg',
-    isExternal: true,
-  },
-] as const;
 
 /** Circular dot-arrow badge (6-dot right chevron) */
 export function DotGridBadge({
@@ -119,8 +69,6 @@ export function Navbar() {
   const isArticlesRoute = pathname?.startsWith('/articles');
   const [expanded, setExpanded] = useState(false);
   const [activeNav, setActiveNav] = useState<NavSectionId>('home');
-  const [openMenu, setOpenMenu] = useState<'work' | 'experiments' | null>(null);
-  const [hoverIdx, setHoverIdx] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   // Scroll-reactive morphing + active section pill tracking
@@ -148,22 +96,17 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', updateOnScroll);
   }, [isHome]);
 
-  // Close mega-menu or mobile drawer on Escape
+  // Close mobile drawer on Escape
   useEffect(() => {
-    if (!openMenu && !mobileOpen) return;
+    if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setOpenMenu(null);
         setMobileOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [openMenu, mobileOpen]);
-
-  const activeItems =
-    openMenu === 'experiments' ? EXPERIMENT_MENU_ITEMS : WORK_MENU_ITEMS;
-  const activePreview = activeItems[hoverIdx]?.preview ?? activeItems[0].preview;
+  }, [mobileOpen]);
 
   const renderActivePill = (id: NavSectionId) =>
     (isHome && activeNav === id) || (isArticlesRoute && id === 'articles') ? (
@@ -176,10 +119,7 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        onMouseLeave={() => setOpenMenu(null)}
-        className="fixed left-1/2 top-6 z-50 flex -translate-x-1/2 items-center gap-2"
-      >
+      <header className="fixed left-1/2 top-6 z-50 flex -translate-x-1/2 items-center gap-2">
         {/* Main Floating Liquid-Glass Pill (h-[52px] on mobile/tablet for 44px tap targets) */}
         <nav
           aria-label="Primary"
@@ -189,7 +129,6 @@ export function Navbar() {
           <Link
             href={isHome ? '#home' : '/'}
             onClick={() => {
-              setOpenMenu(null);
               setMobileOpen(false);
               if (isHome) setActiveNav('home');
             }}
@@ -249,26 +188,16 @@ export function Navbar() {
             <BookOpen className="h-[15px] w-[15px] shrink-0" />
           </Link>
 
-          {/* Work Dropdown Trigger */}
-          <button
-            type="button"
-            aria-label="Work menu"
-            aria-expanded={openMenu === 'work'}
+          {/* Work */}
+          <Link
+            href={isHome ? '#work' : '/#work'}
             onClick={() => {
-              setOpenMenu((prev) => (prev === 'work' ? null : 'work'));
-              setHoverIdx(0);
-              if (isHome) {
-                setActiveNav('work');
-                document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
-              }
+              if (isHome) setActiveNav('work');
             }}
-            onMouseEnter={() => {
-              setOpenMenu('work');
-              setHoverIdx(0);
-            }}
+            aria-label="Work"
             className={cn(
               'relative z-10 hidden h-[38px] items-center justify-center rounded-full transition-all duration-300 lg:flex',
-              expanded || openMenu === 'work' ? 'px-3' : 'w-[38px] px-0',
+              expanded ? 'px-3' : 'w-[38px] px-0',
               activeNav === 'work' && isHome
                 ? 'text-[var(--p-fg)] font-medium'
                 : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -279,43 +208,23 @@ export function Navbar() {
             <span
               className={cn(
                 'overflow-hidden whitespace-nowrap transition-all duration-300',
-                expanded || openMenu === 'work'
-                  ? 'ml-1.5 max-w-[54px] opacity-100'
-                  : 'ml-0 max-w-0 opacity-0'
+                expanded ? 'ml-1.5 max-w-[54px] opacity-100' : 'ml-0 max-w-0 opacity-0'
               )}
             >
               Work
             </span>
-            {(expanded || openMenu === 'work') && (
-              <ChevronDown
-                className={cn(
-                  'ml-1 h-3 w-3 opacity-70 transition-transform duration-200',
-                  openMenu === 'work' && 'rotate-180'
-                )}
-              />
-            )}
-          </button>
+          </Link>
 
-          {/* Experiments Dropdown Trigger */}
-          <button
-            type="button"
-            aria-label="Experiments menu"
-            aria-expanded={openMenu === 'experiments'}
+          {/* Experiments */}
+          <Link
+            href={isHome ? '#experiments' : '/#experiments'}
             onClick={() => {
-              setOpenMenu((prev) => (prev === 'experiments' ? null : 'experiments'));
-              setHoverIdx(0);
-              if (isHome) {
-                setActiveNav('experiments');
-                document.getElementById('experiments')?.scrollIntoView({ behavior: 'smooth' });
-              }
+              if (isHome) setActiveNav('experiments');
             }}
-            onMouseEnter={() => {
-              setOpenMenu('experiments');
-              setHoverIdx(0);
-            }}
+            aria-label="Experiments"
             className={cn(
               'relative z-10 hidden h-[38px] items-center justify-center rounded-full transition-all duration-300 lg:flex',
-              expanded || openMenu === 'experiments' ? 'px-3' : 'w-[38px] px-0',
+              expanded ? 'px-3' : 'w-[38px] px-0',
               activeNav === 'experiments' && isHome
                 ? 'text-[var(--p-fg)] font-medium'
                 : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -326,28 +235,17 @@ export function Navbar() {
             <span
               className={cn(
                 'overflow-hidden whitespace-nowrap transition-all duration-300',
-                expanded || openMenu === 'experiments'
-                  ? 'ml-1.5 max-w-[92px] opacity-100'
-                  : 'ml-0 max-w-0 opacity-0'
+                expanded ? 'ml-1.5 max-w-[92px] opacity-100' : 'ml-0 max-w-0 opacity-0'
               )}
             >
               Experiments
             </span>
-            {(expanded || openMenu === 'experiments') && (
-              <ChevronDown
-                className={cn(
-                  'ml-1 h-3 w-3 opacity-70 transition-transform duration-200',
-                  openMenu === 'experiments' && 'rotate-180'
-                )}
-              />
-            )}
-          </button>
+          </Link>
 
           {/* About */}
           <Link
             href={isHome ? '#about' : '/#about'}
             onClick={() => {
-              setOpenMenu(null);
               if (isHome) setActiveNav('about');
             }}
             className={cn(
@@ -375,7 +273,6 @@ export function Navbar() {
           <Link
             href={isHome ? '#stack' : '/#stack'}
             onClick={() => {
-              setOpenMenu(null);
               if (isHome) setActiveNav('stack');
             }}
             className={cn(
@@ -402,7 +299,6 @@ export function Navbar() {
           {/* Articles (direct to /articles, also tracks #articles sliding pill on Home) */}
           <Link
             href="/articles"
-            onClick={() => setOpenMenu(null)}
             className={cn(
               'relative z-10 hidden h-[38px] items-center justify-center rounded-full transition-all duration-300 lg:flex',
               expanded || isArticlesRoute ? 'px-3' : 'w-[38px] px-0',
@@ -446,99 +342,6 @@ export function Navbar() {
           <DotGridBadge inverted size="md" />
           <span className="whitespace-nowrap">Services</span>
         </Link>
-
-        {/* Mega-Menu Popover (2-column card with live hover-reactive preview) */}
-        <AnimatePresence>
-          {openMenu && (
-            <motion.div
-              initial={{ opacity: 0, y: 10, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-              className="absolute left-1/2 top-[58px] w-[560px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] shadow-2xl"
-            >
-              <div className="grid grid-cols-12 gap-4 p-4">
-                {/* Left Live Hover Preview Thumbnail */}
-                <div className="col-span-5 overflow-hidden rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={activePreview}
-                    alt="Preview"
-                    width={400}
-                    height={260}
-                    decoding="async"
-                    className="h-full min-h-[168px] w-full object-cover transition-all duration-300"
-                  />
-                </div>
-
-                {/* Right Item List */}
-                <div className="col-span-7 flex flex-col justify-between gap-1">
-                  {activeItems.map((item, idx) =>
-                    item.isExternal ? (
-                      <a
-                        key={item.title}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onMouseEnter={() => setHoverIdx(idx)}
-                        onClick={() => setOpenMenu(null)}
-                        className={cn(
-                          'rounded-xl px-3 py-2.5 transition-colors',
-                          idx === hoverIdx
-                            ? 'bg-[var(--p-surface)] text-[var(--p-fg)]'
-                            : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
-                        )}
-                      >
-                        <div className="text-[14px] font-medium text-[var(--p-fg)]">
-                          {item.title}
-                        </div>
-                        <div className="mt-0.5 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
-                          {item.subtitle}
-                        </div>
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.title}
-                        href={item.href}
-                        onMouseEnter={() => setHoverIdx(idx)}
-                        onClick={() => setOpenMenu(null)}
-                        className={cn(
-                          'rounded-xl px-3 py-2.5 transition-colors',
-                          idx === hoverIdx
-                            ? 'bg-[var(--p-surface)] text-[var(--p-fg)]'
-                            : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
-                        )}
-                      >
-                        <div className="text-[14px] font-medium text-[var(--p-fg)]">
-                          {item.title}
-                        </div>
-                        <div className="mt-0.5 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
-                          {item.subtitle}
-                        </div>
-                      </Link>
-                    )
-                  )}
-                </div>
-              </div>
-
-              {/* Bottom Monospace Bar */}
-              <Link
-                href={openMenu === 'experiments' ? '/#experiments' : '/#work'}
-                onClick={() => setOpenMenu(null)}
-                className="flex items-center justify-between border-t border-[var(--p-border)] bg-[var(--p-card-deep)] px-4 py-2.5 font-mono text-[12px] tracking-normal text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
-              >
-                <span>
-                  {openMenu === 'experiments'
-                    ? 'View all experiments'
-                    : 'View all production case studies'}
-                </span>
-                <span className="inline-flex items-center gap-1 text-[var(--p-fg)]">
-                  See them here <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
       {/* Mobile & Tablet Drawer */}
