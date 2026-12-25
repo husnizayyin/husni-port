@@ -20,3 +20,28 @@ gen-lang-client-*.json
 # Graphify knowledge graph outputs & temp files
 graphify-out/
 .graphify_*
+
+# Extra secret & environment protection
+.env
+!.env.example
+*.key
+*.p12
+*.pfx
+
+# AI agent configs, skills & instruction files
+.agent/
+.agents/
+.claude/
+.codex/
+AGENTS.md
+CLAUDE.md
+.antislop-pixel/
+
+# Internal audit, planning, design & prep files
+ACTION-PLAN.md
+FULL-AUDIT-REPORT.md
+DESIGN.md
+cartivern-prep-sheet-*.csv
+
+# Local seed scripts
+src/payload/seeds/
