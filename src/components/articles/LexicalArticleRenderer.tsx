@@ -33,13 +33,13 @@ function renderInlineNodes(nodes?: LexicalNode[]): React.ReactNode {
 
       if (fmt & IS_CODE) {
         el = (
-          <code className="rounded bg-[#F4F5F7] px-1.5 py-0.5 font-mono text-[13.5px] text-[#111318] dark:bg-zinc-900 dark:text-zinc-200">
+          <code className="rounded border border-[var(--p-border)] bg-[var(--p-card)] px-1.5 py-0.5 font-mono text-[13.5px] text-[var(--p-fg)]">
             {el}
           </code>
         );
       }
       if (fmt & IS_BOLD) {
-        el = <strong className="font-semibold text-[#111318] dark:text-white">{el}</strong>;
+        el = <strong className="font-semibold text-[var(--p-fg)]">{el}</strong>;
       }
       if (fmt & IS_ITALIC) {
         el = <em>{el}</em>;
@@ -63,7 +63,7 @@ function renderInlineNodes(nodes?: LexicalNode[]): React.ReactNode {
           href={href}
           target={newTab ? '_blank' : undefined}
           rel={newTab ? 'noopener noreferrer' : undefined}
-          className="font-medium text-[#111318] underline decoration-[#D0D4DC] underline-offset-4 transition-colors hover:decoration-[#111318] dark:text-white dark:decoration-zinc-600 dark:hover:decoration-white"
+          className="font-medium text-[var(--p-fg)] underline decoration-[var(--p-border)] underline-offset-4 transition-colors hover:decoration-[var(--p-fg)]"
         >
           {renderInlineNodes(node.children)}
         </a>
@@ -113,7 +113,7 @@ export function LexicalArticleRenderer({
       return (
         <h3
           key={idx}
-          className="font-serif text-[22px] font-medium leading-[1.24] tracking-[-0.01em] text-[#111318] sm:text-[26px] dark:text-white"
+          className="text-[20px] font-medium leading-[1.28] tracking-[-0.025em] text-[var(--p-fg)] sm:text-[23px]"
         >
           {renderInlineNodes(node.children)}
         </h3>
@@ -126,7 +126,7 @@ export function LexicalArticleRenderer({
       return (
         <p
           key={idx}
-          className="text-[16px] leading-[1.82] text-[#2F333B] dark:text-zinc-300"
+          className="text-[16px] leading-[1.82] text-[var(--p-fg)]/85"
         >
           {renderInlineNodes(node.children)}
         </p>
@@ -138,14 +138,14 @@ export function LexicalArticleRenderer({
       const ListTag = isOrdered ? 'ol' : 'ul';
       const listClass = isOrdered
         ? 'list-decimal space-y-3 pl-5'
-        : 'space-y-3 border-l-2 border-[#111318] pl-5 dark:border-zinc-600';
+        : 'space-y-3 border-l-2 border-[var(--p-border)] pl-5';
 
       return (
         <ListTag key={idx} className={listClass}>
           {(node.children ?? []).map((item, liIdx) => (
             <li
               key={liIdx}
-              className="text-[15px] leading-[1.72] text-[#3B3F47] dark:text-zinc-300"
+              className="text-[15.5px] leading-[1.74] text-[var(--p-fg)]/85"
             >
               {renderInlineNodes(item.children)}
             </li>
@@ -158,7 +158,7 @@ export function LexicalArticleRenderer({
       return (
         <blockquote
           key={idx}
-          className="border-l-2 border-[#111318] pl-5 text-[16px] italic leading-[1.8] text-[#525660] dark:border-zinc-600 dark:text-zinc-400"
+          className="border-l-2 border-[var(--brand-text)] pl-5 text-[16px] italic leading-[1.8] text-[var(--p-muted)]"
         >
           {renderInlineNodes(node.children)}
         </blockquote>
@@ -228,17 +228,17 @@ export function LexicalArticleRenderer({
         return (
           <div key={idx} className="mt-6 space-y-6">
             <figure>
-              <div className="overflow-hidden rounded-[20px] border border-[#ECEEF2] bg-[#F4F5F7] p-2 dark:border-zinc-800 dark:bg-zinc-900/60">
+              <div className="overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={src}
                   alt={alt}
                   loading="lazy"
-                  className="block h-auto w-full rounded-[14px]"
+                  className="block h-auto w-full rounded-xl"
                 />
               </div>
               {caption && (
-                <figcaption className="mt-2.5 text-xs leading-relaxed text-[#646973] dark:text-zinc-400">
+                <figcaption className="mt-2.5 text-xs leading-relaxed text-[var(--p-muted)]">
                   {caption}
                 </figcaption>
               )}
@@ -260,7 +260,7 @@ export function LexicalArticleRenderer({
           className="scroll-mt-28 space-y-5"
         >
           {sec.heading && (
-            <h2 className="font-serif text-[28px] font-medium leading-[1.18] tracking-[-0.015em] text-[#111318] sm:text-[34px] dark:text-white">
+            <h2 className="text-[26px] font-medium leading-[1.2] tracking-[-0.03em] text-[var(--p-fg)] sm:text-[30px]">
               {sec.heading}
             </h2>
           )}

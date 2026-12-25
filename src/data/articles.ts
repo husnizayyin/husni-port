@@ -60,7 +60,7 @@ export const ARTICLES: Article[] = [
     slug: 'perjalanan-karir-software-engineer-dari-bandung-jakarta-hingga-singapura',
     title: 'Dari Toko Material hingga Pertambangan dan Singapura: Perjalanan Karir Saya Sebagai Software Engineer',
     subtitle:
-      'Catatan jujur perjalanan lebih dari lima tahun membangun perangkat lunak produksi—dari aplikasi logistik dan ekosistem retail Anyar Group di Bandung, melewati masa transisi berat ke sektor pertambangan nikel Sinar Terang Mandiri Tbk di Jakarta, hingga berkarya secara remote untuk klien Singapura.',
+      'Catatan jujur perjalanan lebih dari lima tahun membangun perangkat lunak produksi, dari aplikasi logistik dan ekosistem retail Anyar Group di Bandung, melewati masa transisi berat ke sektor pertambangan nikel Sinar Terang Mandiri Tbk di Jakarta, hingga berkarya secara remote untuk klien Singapura.',
     excerpt:
       'Kisah lengkap perjalanan karir Husni Zayyin Ansori sebagai Software Engineer: profil perusahaan tempat bertumbuh, produk nyata yang dirilis ke produksi, masa sulit saat berpindah industri, dan dampak terukur yang ditinggalkan di setiap fase.',
     category: 'Full-Stack & DevOps',
@@ -74,9 +74,9 @@ export const ARTICLES: Article[] = [
     liveCtaLabel: 'Lihat Profil Lengkap di LinkedIn',
     heroImage: {
       src: '/husni-portrait-hd.jpg',
-      alt: 'Husni Zayyin Ansori — Software Engineer dengan pengalaman lebih dari 5 tahun di sistem Web, Mobile, dan Enterprise',
+      alt: 'Husni Zayyin Ansori: Software Engineer dengan pengalaman lebih dari 5 tahun di sistem Web, Mobile, dan Enterprise',
       caption:
-        'Husni Zayyin Ansori — Perjalanan lima tahun lebih menapaki dunia rekayasa perangkat lunak lintas industri: logistik, retail modern, pertambangan nikel, hingga produk digital internasional di Singapura.',
+        'Husni Zayyin Ansori: Perjalanan lima tahun lebih menapaki dunia rekayasa perangkat lunak lintas industri: logistik, retail modern, pertambangan nikel, hingga produk digital internasional di Singapura.',
     },
     tags: [
       'Karir Software Engineer',
@@ -96,9 +96,9 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Awal Perjalanan Engineering',
         paragraphs: [
-          'Ketika orang melihat profil [LinkedIn saya](https://www.linkedin.com/in/husnizayn/) hari ini—deretan proyek web dan mobile yang berjalan di produksi, pengalaman bekerja lintas kota dari Surabaya, Tasikmalaya, Bandung, Jakarta, hingga bekerja jarak jauh untuk perusahaan di Singapura—sering kali yang terlihat hanyalah garis lurus yang tampak rapi. Padahal, realitas di balik layar jauh dari kata mulus. Di balik setiap baris kode yang akhirnya hidup di tangan ribuan pengguna, ada malam-malam panjang mengejar tenggat waktu, keraguan saat mengambil keputusan karir besar, hingga fase adaptasi yang benar-benar menguji mental.',
-          'Fondasi perjalanan saya dimulai di bangku kuliah Teknik Informatika, **Universitas 17 Agustus 1945 Surabaya**. Sejak awal, saya tidak terlalu tertarik pada kode yang hanya berhenti di tugas praktikum atau mockup presentasi. Saya selalu penasaran dengan satu pertanyaan sederhana: bagaimana perangkat lunak benar-benar menyelesaikan masalah operasional di lapangan? Pertanyaan itulah yang akhirnya mengarahkan tugas akhir saya pada perancangan sistem terintegrasi **Warehouse Management System (WMS)** dan **Courier Management System**—sebuah pilihan yang kelak membentuk cara saya memandang arsitektur perangkat lunak hingga hari ini.',
-          'Bagi saya, menjadi Software Engineer bukan sekadar menghafal sintaks bahasa pemrograman atau mengejar framework terbaru. Pekerjaan ini adalah tentang memahami alur kerja manusia—bagaimana kasir melayani antrean, bagaimana kurir melacak paket, bagaimana tim HR menghitung lembur pekerja tambang di lokasi terpencil, hingga bagaimana pemilik bisnis di luar negeri melayani pelanggan mereka secara daring.',
+          'Ketika orang melihat profil [LinkedIn saya](https://www.linkedin.com/in/husnizayn/) hari ini, deretan proyek web dan mobile yang berjalan di produksi, pengalaman bekerja lintas kota dari Surabaya, Tasikmalaya, Bandung, Jakarta, hingga bekerja jarak jauh untuk perusahaan di Singapura, sering kali yang terlihat hanyalah garis lurus yang tampak rapi. Padahal, realitas di balik layar jauh dari kata mulus. Di balik setiap baris kode yang akhirnya hidup di tangan ribuan pengguna, ada malam-malam panjang mengejar tenggat waktu, keraguan saat mengambil keputusan karir besar, hingga fase adaptasi yang benar-benar menguji mental.',
+          'Fondasi perjalanan saya dimulai di bangku kuliah Teknik Informatika, **Universitas 17 Agustus 1945 Surabaya**. Sejak awal, saya tidak terlalu tertarik pada kode yang hanya berhenti di tugas praktikum atau mockup presentasi. Saya selalu penasaran dengan satu pertanyaan sederhana: bagaimana perangkat lunak benar-benar menyelesaikan masalah operasional di lapangan? Pertanyaan itulah yang akhirnya mengarahkan tugas akhir saya pada perancangan sistem terintegrasi **Warehouse Management System (WMS)** dan **Courier Management System**, sebuah pilihan yang kelak membentuk cara saya memandang arsitektur perangkat lunak hingga hari ini.',
+          'Bagi saya, menjadi Software Engineer bukan sekadar menghafal sintaks bahasa pemrograman atau mengejar framework terbaru. Pekerjaan ini adalah tentang memahami alur kerja manusia, bagaimana kasir melayani antrean, bagaimana kurir melacak paket, bagaimana tim HR menghitung lembur pekerja tambang di lokasi terpencil, hingga bagaimana pemilik bisnis di luar negeri melayani pelanggan mereka secara daring.',
         ],
         quote:
           'Kode terbaik bukanlah kode yang paling rumit dibaca oleh sesama programmer, melainkan kode yang diam-diam membuat pekerjaan puluhan hingga ribuan orang di lapangan menjadi jauh lebih ringan setiap harinya.',
@@ -107,7 +107,7 @@ export const ARTICLES: Article[] = [
         heading: 'Langkah Pertama di Industri',
         paragraphs: [
           'Pelajaran pertama saya di dunia kerja nyata datang pada **Juli hingga Desember 2019** saat menjalani program magang sebagai Mobile Developer di **PT Media Baru Digital, Jakarta**. Di sana, saya terjun langsung mengembangkan aplikasi **Bosbis Ticket App** menggunakan **Kotlin** secara native di Android SDK. Untuk pertama kalinya, saya belajar bahwa aplikasi yang berjalan mulus di emulator laptop bisa berperilaku sangat berbeda saat dipakai penumpang bus antar-kota di jaringan seluler yang tidak stabil. Saya belajar merancang pemilihan kursi yang responsif di berbagai ukuran layar serta menangani error handling REST API dengan disiplin.',
-          'Setahun kemudian, pada **Juli hingga Desember 2020**, saya melanjutkan pengalaman magang sebagai Full Stack Developer di **PT HS Budiman, Tasikmalaya**—salah satu operator transportasi dan logistik yang sudah sangat dikenal di Jawa Barat. Di sini, skala tanggung jawab saya meluas dari sisi antarmuka ke tulang punggung operasional. Saya membangun **Warehouse Management System (WMS)** dan **Courier Management System** berbasis **Laravel dan MySQL**, sekaligus mengintegrasikan REST API backend dengan aplikasi mobile E-Ticketing armada bus.',
+          'Setahun kemudian, pada **Juli hingga Desember 2020**, saya melanjutkan pengalaman magang sebagai Full Stack Developer di **PT HS Budiman, Tasikmalaya**, salah satu operator transportasi dan logistik yang sudah sangat dikenal di Jawa Barat. Di sini, skala tanggung jawab saya meluas dari sisi antarmuka ke tulang punggung operasional. Saya membangun **Warehouse Management System (WMS)** dan **Courier Management System** berbasis **Laravel dan MySQL**, sekaligus mengintegrasikan REST API backend dengan aplikasi mobile E-Ticketing armada bus.',
           'Lebih dari sekadar menulis kode, pengalaman di PT HS Budiman mengajarkan satu keterampilan krusial yang sering diremehkan oleh engineer muda: **dokumentasi dan tata kelola operasional**. Saya ikut menyusun Functional Specification Document (FSD) serta Standard Operating Procedure (SOP) agar tim gudang dan operasional bisa mengadopsi sistem baru tanpa kebingungan. Dari dua fase awal ini, saya membawa pulang tiga produk produksi nyata dan keyakinan penuh untuk meniti karir secara profesional.',
         ],
       },
@@ -115,7 +115,7 @@ export const ARTICLES: Article[] = [
         heading: 'Tiga Tahun di Anyar Group',
         paragraphs: [
           'Babak terpanjang dan paling membentuk karakter profesional saya dimulai pada **Mei 2022**, ketika saya bergabung dengan **PT Anyar Retail Indonesia** ([Anyar Group](https://anyargroup.co.id/)) di Bandung sebagai Mobile Developer. Bagi yang tinggal di Jawa Barat dan sekitarnya, nama Anyar Group bukan nama asing. Berawal dari sebuah toko besi sederhana di kawasan Cicadas, Bandung pada era 1970-an, perusahaan ini tumbuh konsisten hingga resmi terkonsolidasi sebagai Anyar Group pada 2007 dan berbadan hukum PT Anyar Retail Indonesia pada 2014.',
-          'Hari ini, [Anyar Group](https://anyargroup.co.id/) berdiri sebagai salah satu jaringan retail dan distribusi material bangunan modern terbesar dengan puluhan cabang di Jawa Barat, Jawa Tengah, dan sekitarnya—menaungi berbagai lini bisnis kuat seperti **RKM (Ritel Keramik & Material)**, **Triwarna** (spesialis cat dan finishing), **Lantai & Dinding**, **ABM (Anyar Building Material)**, serta **ABJ (Anyar Baja)**. Perusahaan ini juga memegang teguh budaya kerja **A-T.E.A.M** (Achievement, Team Work, Engagement, Adaptif, Motivation) yang benar-benar terasa dalam keseharian tim IT.',
+          'Hari ini, [Anyar Group](https://anyargroup.co.id/) berdiri sebagai salah satu jaringan retail dan distribusi material bangunan modern terbesar dengan puluhan cabang di Jawa Barat, Jawa Tengah, dan sekitarnya, menaungi berbagai lini bisnis kuat seperti **RKM (Ritel Keramik & Material)**, **Triwarna** (spesialis cat dan finishing), **Lantai & Dinding**, **ABM (Anyar Building Material)**, serta **ABJ (Anyar Baja)**. Perusahaan ini juga memegang teguh budaya kerja **A-T.E.A.M** (Achievement, Team Work, Engagement, Adaptif, Motivation) yang benar-benar terasa dalam keseharian tim IT.',
           'Selama **3 tahun 3 bulan** (Mei 2022 – Agustus 2025) di sana, peran saya berkembang jauh melampaui sekadar menulis tampilan aplikasi. Saya dipercaya memimpin pengembangan mobile dan integrasi API lintas **4 produk inti** yang menopang operasional toko setiap hari sekaligus loyalitas pelanggan di seluruh cabang:',
         ],
         bullets: [
@@ -129,7 +129,7 @@ export const ARTICLES: Article[] = [
             src: '/articles/career-journey/anyar-retail-photo.jpg',
             alt: 'Momen kebersamaan Husni Zayyin Ansori bersama seluruh tim IT PT Anyar Retail Indonesia (Anyar Group / RKM) di Bandung',
             caption:
-              'Momen penuh kehangatan bersama rekan-rekan tim IT PT Anyar Retail Indonesia (Anyar Group) di Bandung—tempat saya bertumbuh selama lebih dari tiga tahun membangun ekosistem aplikasi retail RKM, Triwarna, dan Daily A Team.',
+              'Momen penuh kehangatan bersama rekan-rekan tim IT PT Anyar Retail Indonesia (Anyar Group) di Bandung, tempat saya bertumbuh selama lebih dari tiga tahun membangun ekosistem aplikasi retail RKM, Triwarna, dan Daily A Team.',
           },
         ],
       },
@@ -137,18 +137,18 @@ export const ARTICLES: Article[] = [
         heading: 'Dampak Nyata di Ekosistem Retail',
         paragraphs: [
           'Sebelum ekosistem aplikasi mobile ini matang dan terintegrasi erat dengan Daily Enterprise ERP, banyak proses di cabang retail bahan bangunan masih sangat bergantung pada verifikasi manual, kartu member fisik yang mudah hilang, dan rekap kehadiran lintas toko yang memakan waktu berhari-hari setiap akhir bulan. Ketika sebuah jaringan retail memiliki puluhan cabang aktif dengan ratusan karyawan dan ribuan transaksi harian, keterlambatan sinkronisasi data berarti kehilangan visibilitas bisnis.',
-          'Setelah [Daily A Team](https://play.google.com/store/apps/details?id=id.co.anyargroup.hris), [Triwarna Member](https://play.google.com/store/apps/details?id=id.co.triwarna.member), dan [RKM Member](https://play.google.com/store/apps/details?id=id.co.rkm.member) berjalan stabil di Google Play Store dan terhubung langsung ke basis data MS SQL Server dan MySQL milik ERP pusat, perubahan operasionalnya sangat terasa. Tim cabang dan HR memperoleh data kehadiran serta jadwal shift secara terpusat tanpa rekap manual yang rawan selisih. Di sisi konsumen, program loyalitas pelanggan menjadi jauh lebih modern, transparan, dan mudah diakses langsung dari ponsel—mendorong retensi belanja berulang di gerai RKM maupun Triwarna.',
+          'Setelah [Daily A Team](https://play.google.com/store/apps/details?id=id.co.anyargroup.hris), [Triwarna Member](https://play.google.com/store/apps/details?id=id.co.triwarna.member), dan [RKM Member](https://play.google.com/store/apps/details?id=id.co.rkm.member) berjalan stabil di Google Play Store dan terhubung langsung ke basis data MS SQL Server dan MySQL milik ERP pusat, perubahan operasionalnya sangat terasa. Tim cabang dan HR memperoleh data kehadiran serta jadwal shift secara terpusat tanpa rekap manual yang rawan selisih. Di sisi konsumen, program loyalitas pelanggan menjadi jauh lebih modern, transparan, dan mudah diakses langsung dari ponsel, mendorong retensi belanja berulang di gerai RKM maupun Triwarna.',
           'Lebih dari pencapaian teknis, tiga tahun di Anyar Group memberi saya sesuatu yang sangat berharga: tim yang solid, lingkungan kerja yang suportif, dan rasa memiliki yang kuat. Justru karena rasa nyaman dan kehangatan itulah, keputusan untuk melangkah keluar menjadi salah satu momen paling berat dalam perjalanan karir saya.',
         ],
       },
       {
         heading: 'Masa Sulit Saat Berpindah Industri',
         paragraphs: [
-          'Pada **Agustus 2025**, saya mengambil keputusan besar yang tidak pernah mudah: berpamitan dari PT Anyar Retail Indonesia di Bandung untuk menerima tantangan baru di Jakarta sebagai Full Stack Developer di **PT Stars Global Resources Indonesia**—entitas dalam grup perusahaan yang sama dengan **[PT Sinar Terang Mandiri Tbk](https://www.sinarterangmandiri.com/)**.',
-          'Jujur saja, minggu-minggu pertama masa transisi ini adalah salah satu **fase paling sulit dalam karir saya**. Saya bukan sekadar berpindah kantor atau pindah kota dari Bandung ke Jakarta. Saya berpindah total dari zona nyaman yang sudah saya kuasai selama lebih dari tiga tahun—ekosistem retail modern dengan tim yang sudah sangat saya kenal—ke dunia **korporasi pertambangan nikel berskala publik (Tbk)** dengan ritme kerja, ekspektasi manajemen, dan kompleksitas bisnis yang sama sekali berbeda.',
-          'Ada beberapa tekanan nyata yang datang bersamaan pada masa itu. Pertama, **tekanan ekspektasi dan adaptasi domain**. Di industri pertambangan, struktur shift kerja lapangan, aturan lembur, tunjangan lokasi site, potongan pajak, dan kedisiplinan kehadiran memiliki tingkat kerumitan yang jauh lebih ketat dibandingkan retail biasa. Kesalahan kecil dalam logika perhitungan payroll bukan sekadar bug tampilan—itu menyangkut hak dan penghasilan ratusan hingga ribuan pekerja lapangan.',
+          'Pada **Agustus 2025**, saya mengambil keputusan besar yang tidak pernah mudah: berpamitan dari PT Anyar Retail Indonesia di Bandung untuk menerima tantangan baru di Jakarta sebagai Full Stack Developer di **PT Stars Global Resources Indonesia**, entitas dalam grup perusahaan yang sama dengan **[PT Sinar Terang Mandiri Tbk](https://www.sinarterangmandiri.com/)**.',
+          'Jujur saja, minggu-minggu pertama masa transisi ini adalah salah satu **fase paling sulit dalam karir saya**. Saya bukan sekadar berpindah kantor atau pindah kota dari Bandung ke Jakarta. Saya berpindah total dari zona nyaman yang sudah saya kuasai selama lebih dari tiga tahun, ekosistem retail modern dengan tim yang sudah sangat saya kenal, ke dunia **korporasi pertambangan nikel berskala publik (Tbk)** dengan ritme kerja, ekspektasi manajemen, dan kompleksitas bisnis yang sama sekali berbeda.',
+          'Ada beberapa tekanan nyata yang datang bersamaan pada masa itu. Pertama, **tekanan ekspektasi dan adaptasi domain**. Di industri pertambangan, struktur shift kerja lapangan, aturan lembur, tunjangan lokasi site, potongan pajak, dan kedisiplinan kehadiran memiliki tingkat kerumitan yang jauh lebih ketat dibandingkan retail biasa. Kesalahan kecil dalam logika perhitungan payroll bukan sekadar bug tampilan, itu menyangkut hak dan penghasilan ratusan hingga ribuan pekerja lapangan.',
           'Kedua, **pergeseran peran teknis secara mendadak**. Setelah bertahun-tahun fokus utama saya berada di ranah Mobile Engineering (Flutter dan React Native), kini saya harus langsung tancap gas sebagai Full Stack Developer yang memegang arsitektur backend **Laravel dan PostgreSQL**, integrasi **biometrik pengenalan wajah (facial recognition)**, hingga perancangan RESTful API pelaporan untuk level manajemen. Tidak ada ruang untuk adaptasi yang lambat; sistem dituntut segera menjawab kebutuhan operasional perusahaan.',
-          'Ketiga, **beban mental meninggalkan lingkungan yang hangat**. Di malam-malam awal di Jakarta, sempat terlintas pertanyaan klasik yang hampir pasti pernah dirasakan setiap profesional saat mengambil risiko besar: "Apakah keputusan saya meninggalkan tempat yang sudah sangat nyaman ini benar?" Namun dari fase penuh tekanan itulah saya belajar prinsip manajemen yang sempat tertulis jelas di papan tulis ruang rapat kami saat orientasi di lapangan: **POAC** dan **"Trust, But Verify"**—bangun kepercayaan lewat eksekusi nyata, dan verifikasi setiap detail sistem dengan data.',
+          'Ketiga, **beban mental meninggalkan lingkungan yang hangat**. Di malam-malam awal di Jakarta, sempat terlintas pertanyaan klasik yang hampir pasti pernah dirasakan setiap profesional saat mengambil risiko besar: "Apakah keputusan saya meninggalkan tempat yang sudah sangat nyaman ini benar?" Namun dari fase penuh tekanan itulah saya belajar prinsip manajemen yang sempat tertulis jelas di papan tulis ruang rapat kami saat orientasi di lapangan: **POAC** dan **"Trust, But Verify"**, bangun kepercayaan lewat eksekusi nyata, dan verifikasi setiap detail sistem dengan data.',
         ],
         quote:
           'Zona nyaman membuat kita merasa aman, tetapi fase transisi yang paling tidak nyamanlah yang diam-diam menaikkan kapasitas kita sebagai seorang engineer.',
@@ -157,14 +157,14 @@ export const ARTICLES: Article[] = [
             src: '/articles/career-journey/stars-global-photo.jpg',
             alt: 'Husni Zayyin Ansori bersama tim di sesi penyelarasan budaya dan target kerja PT Stars Global Resources Indonesia / Sinar Terang Mandiri Tbk',
             caption:
-              'Sesi penyelarasan visi, ekspektasi, dan prinsip POAC ("Trust But Verify") bersama tim di PT Stars Global Resources Indonesia / PT Sinar Terang Mandiri Tbk—momen krusial yang membentuk ketangguhan saya di lingkungan korporasi pertambangan.',
+              'Sesi penyelarasan visi, ekspektasi, dan prinsip POAC ("Trust But Verify") bersama tim di PT Stars Global Resources Indonesia / PT Sinar Terang Mandiri Tbk, momen krusial yang membentuk ketangguhan saya di lingkungan korporasi pertambangan.',
           },
         ],
       },
       {
         heading: 'Kontribusi di Sinar Terang Mandiri Tbk',
         paragraphs: [
-          'Untuk memahami seberapa besar bobot sistem yang kami bangun, penting melihat skala perusahaan ini. **[PT Sinar Terang Mandiri Tbk](https://www.sinarterangmandiri.com/)** (yang beroperasi bersama entitas **PT Stars Global Resources Indonesia**) berawal dari CV Sinar Terang di Manado sejak 1997, resmi menjadi PT pada 2004, dan mencatatkan sejarah penting dengan resmi melantai di Bursa Efek Indonesia (IPO) pada **10 Maret 2025**. Berkantor pusat di Treasury Tower, District 8 SCBD Jakarta Selatan, perusahaan ini merupakan penyedia jasa penunjang pertambangan terintegrasi berpengalaman lebih dari 20 tahun—khususnya di komoditas **nikel**.',
+          'Untuk memahami seberapa besar bobot sistem yang kami bangun, penting melihat skala perusahaan ini. **[PT Sinar Terang Mandiri Tbk](https://www.sinarterangmandiri.com/)** (yang beroperasi bersama entitas **PT Stars Global Resources Indonesia**) berawal dari CV Sinar Terang di Manado sejak 1997, resmi menjadi PT pada 2004, dan mencatatkan sejarah penting dengan resmi melantai di Bursa Efek Indonesia (IPO) pada **10 Maret 2025**. Berkantor pusat di Treasury Tower, District 8 SCBD Jakarta Selatan, perusahaan ini merupakan penyedia jasa penunjang pertambangan terintegrasi berpengalaman lebih dari 20 tahun, khususnya di komoditas **nikel**.',
           'Portofolio operasional mereka mencakup proyek-proyek tambang nikel strategis di kawasan timur Indonesia, mulai dari **PT Weda Bay Nickel** (Maluku Utara), **PT Sulawesi Cahaya Mineral / IMIP Morowali**, **PT Hengjaya Mineralindo** (Sulawesi Tengah), hingga rekam jejak kerja sama di wilayah operasional PT Aneka Tambang Tbk (Antam). Ketika sebuah perusahaan tambang melangkah menjadi emiten publik (Tbk), standar transparansi data SDM, akurasi kehadiran lapangan, dan kecepatan pelaporan finansial otomatis naik ke level tertinggi.',
           'Di tengah masa transisi yang menantang tersebut, saya memfokuskan seluruh energi untuk mengeksekusi **2 sistem enterprise terintegrasi** yang langsung menyentuh titik paling krusial operasional HR dan keuangan:',
         ],
@@ -177,15 +177,15 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Peningkatan Efisiensi Hingga 30%',
         paragraphs: [
-          'Hasil dari kerja keras di fase transisi ini terbayar dengan dampak operasional yang sangat terukur. Sebelum otomatisasi diterapkan, proses verifikasi absensi dan perhitungan payroll dengan variabel shift tambang yang kompleks menyita waktu dan energi luar biasa dari tim HR setiap periode tutup buku—sekaligus menyimpan risiko kesalahan hitung manusia (human error).',
-          'Setelah sistem Biometric HRIS dan Automated Payroll berbasis Laravel dan PostgreSQL resmi berjalan di produksi, **efisiensi operasional pengolahan penggajian meningkat hingga 30%**. Verifikasi kehadiran yang dulunya terpecah kini terhubung langsung dengan kalkulasi gaji, sementara laporan manajemen yang sebelumnya harus dikompilasi manual kini tersedia secara terstruktur melalui REST API. Pengalaman intensif di PT Stars Global Resources Indonesia / PT Sinar Terang Mandiri Tbk inilah yang mematangkan saya sebagai Full Stack Engineer sejati—mampu bekerja di bawah tekanan korporasi publik dan tetap melahirkan sistem yang presisi.',
+          'Hasil dari kerja keras di fase transisi ini terbayar dengan dampak operasional yang sangat terukur. Sebelum otomatisasi diterapkan, proses verifikasi absensi dan perhitungan payroll dengan variabel shift tambang yang kompleks menyita waktu dan energi luar biasa dari tim HR setiap periode tutup buku, sekaligus menyimpan risiko kesalahan hitung manusia (human error).',
+          'Setelah sistem Biometric HRIS dan Automated Payroll berbasis Laravel dan PostgreSQL resmi berjalan di produksi, **efisiensi operasional pengolahan penggajian meningkat hingga 30%**. Verifikasi kehadiran yang dulunya terpecah kini terhubung langsung dengan kalkulasi gaji, sementara laporan manajemen yang sebelumnya harus dikompilasi manual kini tersedia secara terstruktur melalui REST API. Pengalaman intensif di PT Stars Global Resources Indonesia / PT Sinar Terang Mandiri Tbk inilah yang mematangkan saya sebagai Full Stack Engineer sejati, mampu bekerja di bawah tekanan korporasi publik dan tetap melahirkan sistem yang presisi.',
         ],
       },
       {
         heading: 'Melangkah ke Skala Internasional',
         paragraphs: [
           'Berbekal ketangguhan dari ekosistem retail Anyar Group dan disiplin sistem enterprise di Sinar Terang Mandiri Tbk, pintu berikutnya terbuka pada **Oktober 2025**. Saya bergabung secara remote full-time sebagai Software Engineer di **[Archangel Digital Studios](https://archangeldigitalstudios.com/)**, sebuah agensi pertumbuhan digital dan konsultansi teknologi berbasis di **Singapura** yang menyandang status resmi **Google Partner** dan **Meta Partner**.',
-          '[Archangel Digital Studios](https://archangeldigitalstudios.com/) melayani beragam sektor bisnis bernilai tinggi di Singapura dan kawasan regional—mulai dari grup restoran F&B, institusi pendidikan, layanan kesehatan dan active ageing, hingga komunitas dan properti. Di lingkungan internasional ini, standar kualitasnya sangat jelas: waktu muat halaman harus secepat kilat, arsitektur Technical SEO harus rapi hingga level metadata, pengalaman pengguna (UX) harus bersih di perangkat mobile, dan time-to-market harus cepat tanpa mengorbankan kualitas kode.',
+          '[Archangel Digital Studios](https://archangeldigitalstudios.com/) melayani beragam sektor bisnis bernilai tinggi di Singapura dan kawasan regional, mulai dari grup restoran F&B, institusi pendidikan, layanan kesehatan dan active ageing, hingga komunitas dan properti. Di lingkungan internasional ini, standar kualitasnya sangat jelas: waktu muat halaman harus secepat kilat, arsitektur Technical SEO harus rapi hingga level metadata, pengalaman pengguna (UX) harus bersih di perangkat mobile, dan time-to-market harus cepat tanpa mengorbankan kualitas kode.',
           'Sejak bergabung di Archangel Digital Studios hingga hari ini, saya telah merancang, membangun, dan meluncurkan **lebih dari 6 produk digital produksi** lintas stack modern (**Next.js, React, TypeScript, Payload CMS, PostgreSQL, Flutter, Shopify Liquid, hingga Wix Studio Velo**):',
         ],
         bullets: [
@@ -206,26 +206,26 @@ export const ARTICLES: Article[] = [
             src: '/articles/parentguide-sg.png',
             alt: 'Tampilan produksi ParentGuide.sg yang dibangun menggunakan Next.js, Payload CMS, dan PostgreSQL',
             caption:
-              'Salah satu produk unggulan yang saya bangun di Singapura: ParentGuide.sg — platform discovery edukasi dan keluarga berbasis Next.js, Payload CMS, dan PostgreSQL.',
+              'Salah satu produk unggulan yang saya bangun di Singapura: ParentGuide.sg: platform discovery edukasi dan keluarga berbasis Next.js, Payload CMS, dan PostgreSQL.',
           },
           {
             src: '/articles/tora-bento-shopify.png',
             alt: 'Tampilan produksi Tora Tora Tora Delivery berbasis custom Shopify Liquid untuk katering korporasi Singapura',
             caption:
-              'Tora Tora Tora Delivery — kustomisasi Shopify Liquid untuk operasional dapur restoran dan katering korporasi dengan slot waktu pengiriman ketat.',
+              'Tora Tora Tora Delivery: kustomisasi Shopify Liquid untuk operasional dapur restoran dan katering korporasi dengan slot waktu pengiriman ketat.',
           },
         ],
       },
       {
         heading: 'Pelajaran dan Prinsip Engineering',
         paragraphs: [
-          'Melihat kembali perjalanan dari aplikasi tiket bus pertama di Jakarta, gudang logistik di Tasikmalaya, puluhan cabang toko bahan bangunan Anyar Group di Bandung, kerasnya transisi ke sektor pertambangan nikel Sinar Terang Mandiri Tbk, hingga kini merilis platform web dan mobile untuk klien internasional di Singapura—semuanya membentuk **lebih dari 15 sistem produksi nyata** yang saya syukuri setiap prosesnya.',
-          'Jika ada beberapa pelajaran terpenting yang ingin saya bagikan kepada sesama Software Engineer—terutama mereka yang saat ini sedang berada di persimpangan karir atau merasa gentar menghadapi transisi besar—maka inilah prinsip yang selalu saya pegang:',
+          'Melihat kembali perjalanan dari aplikasi tiket bus pertama di Jakarta, gudang logistik di Tasikmalaya, puluhan cabang toko bahan bangunan Anyar Group di Bandung, kerasnya transisi ke sektor pertambangan nikel Sinar Terang Mandiri Tbk, hingga kini merilis platform web dan mobile untuk klien internasional di Singapura, semuanya membentuk **lebih dari 15 sistem produksi nyata** yang saya syukuri setiap prosesnya.',
+          'Jika ada beberapa pelajaran terpenting yang ingin saya bagikan kepada sesama Software Engineer, terutama mereka yang saat ini sedang berada di persimpangan karir atau merasa gentar menghadapi transisi besar, maka inilah prinsip yang selalu saya pegang:',
         ],
         bullets: [
           '**Pahami Bisnisnya, Bukan Hanya Kodenya:** Nilai seorang engineer melesat drastis saat ia memahami bagaimana bisnis menghasilkan pendapatan dan di mana titik kemacetan operasionalnya berada.',
           '**Jangan Takut Keluar dari Zona Nyaman:** Masa transisi dari Anyar Retail ke Stars Global Resources Indonesia sempat terasa sangat berat, tetapi tanpa keberanian melewati fase itu, kapasitas full-stack dan ketangguhan mental saya tidak akan pernah terbentuk seperti sekarang.',
-          '**Fokus pada Dampak Terukur:** Baik itu sinkronisasi ERP puluhan cabang, peningkatan efisiensi payroll sebesar 30%, maupun kecepatan muat halaman SEO di Singapura—selalu ukur keberhasilan perangkat lunak dari perubahan nyata yang dirasakan penggunanya.',
+          '**Fokus pada Dampak Terukur:** Baik itu sinkronisasi ERP puluhan cabang, peningkatan efisiensi payroll sebesar 30%, maupun kecepatan muat halaman SEO di Singapura, selalu ukur keberhasilan perangkat lunak dari perubahan nyata yang dirasakan penggunanya.',
           '**Bangun Reputasi Lewat Konsistensi:** Di dunia teknologi yang berubah cepat, framework boleh berganti setiap dua tahun, tetapi integritas, kepemilikan tanggung jawab (ownership), dan kemampuan menuntaskan proyek hingga live produksi akan selalu dicari di pasar lokal maupun global.',
         ],
       },
@@ -235,7 +235,7 @@ export const ARTICLES: Article[] = [
     slug: 'payload-cms-in-production-corporate-scale-lessons',
     title: 'Running Payload CMS at Corporate Scale: Lessons from Four Live Production Platforms',
     subtitle:
-      'Why we standardized on Payload CMS 3.0, Next.js App Router, and PostgreSQL across Singapore’s ParentGuide.sg, RetireWell.com.sg, the SGAT Digital Portal, and this very portfolio—and what breaks when real editorial teams take the wheel.',
+      'Why we standardized on Payload CMS 3.0, Next.js App Router, and PostgreSQL across Singapore’s ParentGuide.sg, RetireWell.com.sg, the SGAT Digital Portal, and this very portfolio, and what breaks when real editorial teams take the wheel.',
     excerpt:
       'A senior engineer’s field report on shipping four live production systems with Payload CMS: code-first PostgreSQL schemas, zero-hop Local API reads, Cloudflare R2 media pipelines, on-demand ISR hooks, and honest trade-offs learned in corporate environments.',
     category: 'Next.js Platforms',
@@ -251,7 +251,7 @@ export const ARTICLES: Article[] = [
       src: '/articles/payload-cms/payload-live-preview.webp',
       alt: 'Payload CMS 3.0 Admin Panel displaying structured collections alongside real-time split-screen Live Preview',
       caption:
-        'Payload CMS 3.0 Admin Panel with native Lexical rich text and real-time split-screen Live Preview — the exact editorial workflow we deploy for corporate teams who demand instant visual confidence before hitting Publish.',
+        'Payload CMS 3.0 Admin Panel with native Lexical rich text and real-time split-screen Live Preview: the exact editorial workflow we deploy for corporate teams who demand instant visual confidence before hitting Publish.',
     },
     tags: [
       'Payload CMS',
@@ -272,7 +272,7 @@ export const ARTICLES: Article[] = [
         heading: 'The Corporate CMS Trap That Pushed Us Toward Payload',
         paragraphs: [
           'If you have shipped enough web platforms for mid-market and enterprise clients across Southeast Asia, you eventually recognize a recurring architectural tragedy. A project starts with clean Next.js code and ambitious performance targets. Six weeks in, someone asks how the marketing team, community managers, or temple committee will edit pages without filing a Jira ticket. That is usually the moment a team bolts on either a legacy monolithic CMS that fights modern React every step of the way, or a proprietary SaaS headless CMS whose pricing tier quietly triples the moment the client adds localization, draft previews, or a twentieth editor seat.',
-          'Over the past year, while architecting and shipping production platforms for organizations in Singapore alongside my own engineering journal, I had the opportunity to pressure-test [Payload CMS](https://payloadcms.com/) across four radically different live environments: [ParentGuide.sg](https://parentguide.sg/), [RetireWell.com.sg](https://retirewell.com.sg/), the [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage), and this very portfolio at [husnizayn.com](https://husnizayn.com/). Each project carried a completely different content topology—from hyper-local SEO directories and real-time senior community event schedules to multi-level cultural institutions and technical long-form publishing.',
+          'Over the past year, while architecting and shipping production platforms for organizations in Singapore alongside my own engineering journal, I had the opportunity to pressure-test [Payload CMS](https://payloadcms.com/) across four radically different live environments: [ParentGuide.sg](https://parentguide.sg/), [RetireWell.com.sg](https://retirewell.com.sg/), the [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage), and this very portfolio at [husnizayn.com](https://husnizayn.com/). Each project carried a completely different content topology, from hyper-local SEO directories and real-time senior community event schedules to multi-level cultural institutions and technical long-form publishing.',
           'This article is not a beginner tutorial or a feature checklist copied from documentation. It is a candid architectural field report written from the perspective of an engineer who has debugged Drizzle migrations at midnight, tuned ISR cache invalidation for impatient editorial teams, and watched non-technical stakeholders run live production sites on Payload without breaking layout integrity.',
         ],
         quote:
@@ -282,15 +282,15 @@ export const ARTICLES: Article[] = [
             src: '/articles/payload-cms/unsplash-singapore-enterprise.jpg',
             alt: 'Singapore central business district skyline representing corporate digital platforms operating at scale',
             caption:
-              'Corporate digital platforms in Singapore demand predictable uptime, clean SEO semantics, and strict data governance—areas where self-hosted TypeScript infrastructure outshines opaque SaaS tiers. Photo via Unsplash.',
+              'Corporate digital platforms in Singapore demand predictable uptime, clean SEO semantics, and strict data governance, areas where self-hosted TypeScript infrastructure outshines opaque SaaS tiers. Photo via Unsplash.',
           },
         ],
       },
       {
         heading: 'Why Payload 3.0 Changed Our Architecture Baseline',
         paragraphs: [
-          'Traditional headless CMS platforms introduce an invisible tax that teams rarely budget for upfront: **serialization drift and network overhead**. Your frontend lives in one repository, your content types live in a web UI hosted in another cloud region, and every Next.js Server Component render has to pay an HTTP round-trip—often with GraphQL query bloat or REST over-fetching—just to assemble a single landing page. When a schema field is renamed in the CMS dashboard, production builds silently break until someone regenerates types manually.',
-          'Payload 3.0 flipped that entire topology by becoming natively installable inside the Next.js App Router. Instead of provisioning a separate Node.js CMS server and wiring up cross-origin webhooks, Payload mounts directly under `src/app/(payload)` while your public web application lives cleanly under `src/app/(frontend)`. Both share the exact same TypeScript compilation unit, the exact same environment configuration, and—most importantly—direct in-process access to PostgreSQL through Payload’s **Local API**.',
+          'Traditional headless CMS platforms introduce an invisible tax that teams rarely budget for upfront: **serialization drift and network overhead**. Your frontend lives in one repository, your content types live in a web UI hosted in another cloud region, and every Next.js Server Component render has to pay an HTTP round-trip, often with GraphQL query bloat or REST over-fetching, just to assemble a single landing page. When a schema field is renamed in the CMS dashboard, production builds silently break until someone regenerates types manually.',
+          'Payload 3.0 flipped that entire topology by becoming natively installable inside the Next.js App Router. Instead of provisioning a separate Node.js CMS server and wiring up cross-origin webhooks, Payload mounts directly under `src/app/(payload)` while your public web application lives cleanly under `src/app/(frontend)`. Both share the exact same TypeScript compilation unit, the exact same environment configuration, and, most importantly, direct in-process access to PostgreSQL through Payload’s **Local API**.',
           'In practice, calling `payload.find()` inside a Next.js Server Component executes a parameterized SQL query directly against PostgreSQL with zero HTTP serialization overhead. Combined with automatic TypeScript type generation (`payload generate:types`), renaming a single field on a collection immediately flags every affected React component at compile time. For a senior engineer managing multiple client codebases simultaneously, that single guarantee eliminates an entire class of Friday-afternoon production regressions.',
         ],
         images: [
@@ -305,36 +305,36 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Four Live Production Systems Powered by Payload CMS',
         paragraphs: [
-          'Architectural opinions only matter once they survive real traffic, real editors, and real business constraints. Below is how we structured Payload CMS across four live production platforms—and why each domain forced us to lean on different strengths of the framework.',
-          '**1. ParentGuide.sg — Hyper-Local SEO Editorial & Discovery Engine:** Built for families across Singapore, [ParentGuide.sg](https://parentguide.sg/) combines magazine-grade parenting journalism with structured neighborhood directories across Education, Travel, Entertainment, Dining, and Shopping. Using Payload’s relational collections, we modeled Singapore planning areas (Marine Parade, Queenstown, Bukit Merah, Toa Payoh) alongside editorial categories and merchant partner profiles. Editors publish long-form student care comparisons in Lexical rich text while Next.js pre-renders canonical SEO metadata, structured OpenGraph cards, and district-level taxonomy pages with sub-second First Contentful Paint.',
-          '**2. RetireWell.com.sg — 365-Day Active Ageing, Events & Healthcare Directory:** Operating as Singapore’s active-ageing ecosystem, [RetireWell.com.sg](https://retirewell.com.sg/) serves seniors, caregivers, and allied-health partners across Health, Wealth, and Lifestyle pillars. Here, Payload manages both evidence-based wellness articles and a vetted clinical directory (audiology, cardiac wellness, dental, and memory care) alongside community events hosted at Community Clubs islandwide. Crucially, we decoupled cacheable CMS editorial copy from transactional seat-capacity counters in PostgreSQL, ensuring community managers can update venue schedules and partner listings freely without touching booking integrity.',
-          '**3. SGAT Digital Portal — Cultural Institution & Multi-Channel Content Hub:** The [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage) serves the Sree Guruvayoorappan Ayyappan Temple community in Singapore, presenting interactive floor-by-floor architectural walkthroughs, festival calendars, committee governance, press releases, and pooja offering catalogs. Because SGAT also runs a companion Flutter mobile application, Payload’s automatic REST endpoints act as the single source of truth for both the Next.js web portal and native iOS/Android clients—eliminating duplicate content entry during major festival seasons.',
-          '**4. HusniZayn.com — Engineering Portfolio & Technical Publishing Platform:** Even this portfolio at [husnizayn.com](https://husnizayn.com/) runs on the exact same production stack: Payload 3.94, Next.js 15 App Router, Neon Serverless PostgreSQL, and Cloudflare R2 object storage. Every section you browse—from the `site-profile` global and career timeline to case studies, curated repositories, and the technical articles you are reading right now—is managed through Payload with draft/publish versioning, custom Lexical blocks for syntax-highlighted code snippets and captioned figures, and deterministic CLI seeding.',
+          'Architectural opinions only matter once they survive real traffic, real editors, and real business constraints. Below is how we structured Payload CMS across four live production platforms, and why each domain forced us to lean on different strengths of the framework.',
+          '**1. ParentGuide.sg: Hyper-Local SEO Editorial & Discovery Engine:** Built for families across Singapore, [ParentGuide.sg](https://parentguide.sg/) combines magazine-grade parenting journalism with structured neighborhood directories across Education, Travel, Entertainment, Dining, and Shopping. Using Payload’s relational collections, we modeled Singapore planning areas (Marine Parade, Queenstown, Bukit Merah, Toa Payoh) alongside editorial categories and merchant partner profiles. Editors publish long-form student care comparisons in Lexical rich text while Next.js pre-renders canonical SEO metadata, structured OpenGraph cards, and district-level taxonomy pages with sub-second First Contentful Paint.',
+          '**2. RetireWell.com.sg: 365-Day Active Ageing, Events & Healthcare Directory:** Operating as Singapore’s active-ageing ecosystem, [RetireWell.com.sg](https://retirewell.com.sg/) serves seniors, caregivers, and allied-health partners across Health, Wealth, and Lifestyle pillars. Here, Payload manages both evidence-based wellness articles and a vetted clinical directory (audiology, cardiac wellness, dental, and memory care) alongside community events hosted at Community Clubs islandwide. Crucially, we decoupled cacheable CMS editorial copy from transactional seat-capacity counters in PostgreSQL, ensuring community managers can update venue schedules and partner listings freely without touching booking integrity.',
+          '**3. SGAT Digital Portal: Cultural Institution & Multi-Channel Content Hub:** The [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage) serves the Sree Guruvayoorappan Ayyappan Temple community in Singapore, presenting interactive floor-by-floor architectural walkthroughs, festival calendars, committee governance, press releases, and pooja offering catalogs. Because SGAT also runs a companion Flutter mobile application, Payload’s automatic REST endpoints act as the single source of truth for both the Next.js web portal and native iOS/Android clients, eliminating duplicate content entry during major festival seasons.',
+          '**4. HusniZayn.com: Engineering Portfolio & Technical Publishing Platform:** Even this portfolio at [husnizayn.com](https://husnizayn.com/) runs on the exact same production stack: Payload 3.94, Next.js 15 App Router, Neon Serverless PostgreSQL, and Cloudflare R2 object storage. Every section you browse, from the `site-profile` global and career timeline to case studies, curated repositories, and the technical articles you are reading right now, is managed through Payload with draft/publish versioning, custom Lexical blocks for syntax-highlighted code snippets and captioned figures, and deterministic CLI seeding.',
         ],
         images: [
           {
             src: '/articles/parentguide-sg.png',
             alt: 'ParentGuide.sg live production Singapore family and education discovery platform',
             caption:
-              'Live Production #1 — ParentGuide.sg (https://parentguide.sg/): Hyper-local Singapore education and family discovery platform powered by relational Payload collections and ISR.',
+              'Live Production #1: ParentGuide.sg (https://parentguide.sg/): Hyper-local Singapore education and family discovery platform powered by relational Payload collections and ISR.',
           },
           {
             src: '/articles/retirewell-sg.png',
             alt: 'RetireWell.com.sg live production active ageing events and healthcare directory platform',
             caption:
-              'Live Production #2 — RetireWell.com.sg (https://retirewell.com.sg/): 365-day active ageing directory uniting accessible editorial publishing, vetted allied-health listings, and community events.',
+              'Live Production #2: RetireWell.com.sg (https://retirewell.com.sg/): 365-day active ageing directory uniting accessible editorial publishing, vetted allied-health listings, and community events.',
           },
           {
             src: '/articles/sgat-portal.png',
             alt: 'SGAT Digital Portal live production institutional temple platform in Singapore',
             caption:
-              'Live Production #3 — SGAT Digital Portal (https://sgat-ten.vercel.app/homepage): Institutional web platform feeding structured cultural, governance, and festival content to web and mobile channels.',
+              'Live Production #3: SGAT Digital Portal (https://sgat-ten.vercel.app/homepage): Institutional web platform feeding structured cultural, governance, and festival content to web and mobile channels.',
           },
           {
             src: '/og-image.jpg',
             alt: 'HusniZayn.com live production software engineering portfolio powered by Payload CMS',
             caption:
-              'Live Production #4 — HusniZayn.com (https://husnizayn.com/): Full-stack engineering portfolio and publishing journal running Payload 3.x, Neon PostgreSQL, and Cloudflare R2.',
+              'Live Production #4: HusniZayn.com (https://husnizayn.com/): Full-stack engineering portfolio and publishing journal running Payload 3.x, Neon PostgreSQL, and Cloudflare R2.',
           },
         ],
       },
@@ -342,7 +342,7 @@ export const ARTICLES: Article[] = [
         heading: 'Production Pattern 1: Zero-Latency On-Demand ISR via Collection Hooks',
         paragraphs: [
           'Corporate stakeholders have zero patience for "wait 15 minutes for the cache to expire" after correcting a typo in a press release or updating an event venue. At the same time, disabling caching and hitting PostgreSQL on every anonymous page view wastes compute and hurts Core Web Vitals under traffic spikes.',
-          'Payload’s lifecycle hooks solve this cleanly. On every public-facing collection—whether `articles` on [husnizayn.com](https://husnizayn.com/), neighborhood guides on [ParentGuide.sg](https://parentguide.sg/), or service listings on [RetireWell.com.sg](https://retirewell.com.sg/)—we attach an `afterChange` and `afterDelete` hook that triggers Next.js `revalidatePath` and `revalidateTag` only when a document transitions to or from `_status: "published"`.',
+          'Payload’s lifecycle hooks solve this cleanly. On every public-facing collection, whether `articles` on [husnizayn.com](https://husnizayn.com/), neighborhood guides on [ParentGuide.sg](https://parentguide.sg/), or service listings on [RetireWell.com.sg](https://retirewell.com.sg/), we attach an `afterChange` and `afterDelete` hook that triggers Next.js `revalidatePath` and `revalidateTag` only when a document transitions to or from `_status: "published"`.',
           'That distinction matters more than it looks. When an editor saves a draft twenty times while refining a headline, zero cache invalidations fire and public traffic keeps hitting warm edge responses. The exact millisecond they click **Publish**, only the affected detail route and its index listing purge and regenerate on the next request. Readers get static-grade latency; editors get instant gratification.',
         ],
         code: {
@@ -388,9 +388,9 @@ export const Articles: CollectionConfig = {
       {
         heading: 'Production Pattern 2: Cloudflare R2 Media Pipelines & Structured Lexical Blocks',
         paragraphs: [
-          'One of the fastest ways to burn through a corporate hosting budget—or break deployments on serverless platforms like Vercel—is leaving media uploads on local ephemeral filesystems. Across our Payload deployments, we pair `@payloadcms/storage-s3` with **Cloudflare R2** and `sharp` image processing. Every hero banner, partner logo, and inline article figure is uploaded through Payload’s Media collection directly into R2 with zero egress fees and served via a clean CDN domain.',
-          'Equally important is constraining the rich-text editor so content stays visually cohesive two years after handoff. Giving non-technical authors arbitrary HTML embeds or font-color pickers is a guaranteed path to broken dark-mode contrast and erratic spacing. Instead, we configure Payload’s **Lexical** editor with a deliberately curated toolbar—headings (`h2`, `h3`), semantic emphasis, links, lists, blockquotes—plus strongly typed custom **Blocks** (`codeBlock` and `articleImage`).',
-          'Because custom blocks serialize to clean JSON AST nodes in PostgreSQL, our frontend renderer automatically extracts every `h2` node to build a sticky Table of Contents, renders responsive captioned figures with lazy loading, and adds one-click clipboard buttons to code blocks—without editors ever touching a line of JSX or CSS.',
+          'One of the fastest ways to burn through a corporate hosting budget, or break deployments on serverless platforms like Vercel, is leaving media uploads on local ephemeral filesystems. Across our Payload deployments, we pair `@payloadcms/storage-s3` with **Cloudflare R2** and `sharp` image processing. Every hero banner, partner logo, and inline article figure is uploaded through Payload’s Media collection directly into R2 with zero egress fees and served via a clean CDN domain.',
+          'Equally important is constraining the rich-text editor so content stays visually cohesive two years after handoff. Giving non-technical authors arbitrary HTML embeds or font-color pickers is a guaranteed path to broken dark-mode contrast and erratic spacing. Instead, we configure Payload’s **Lexical** editor with a deliberately curated toolbar, headings (`h2`, `h3`), semantic emphasis, links, lists, blockquotes, plus strongly typed custom **Blocks** (`codeBlock` and `articleImage`).',
+          'Because custom blocks serialize to clean JSON AST nodes in PostgreSQL, our frontend renderer automatically extracts every `h2` node to build a sticky Table of Contents, renders responsive captioned figures with lazy loading, and adds one-click clipboard buttons to code blocks, without editors ever touching a line of JSX or CSS.',
         ],
         code: {
           filename: 'src/payload.config.ts',
@@ -442,11 +442,11 @@ export default buildConfig({
         paragraphs: [
           'Any senior engineer who tells you a framework has zero rough edges has never maintained it in production. Shipping Payload CMS across four corporate and institutional sites taught us several hard-won operational rules that we now enforce on day one of every build.',
           'First, **always build an idempotent seed pipeline early**. Staging environments get wiped, new engineers join the team, and editorial migrations happen under tight launch deadlines. Writing a repeatable `tsx src/payload/seed.ts` script that checks existing slugs, uploads local assets to R2 without duplicating filenames, and converts structured content into valid Lexical JSON lets you spin up a faithful production clone in under sixty seconds.',
-          'Second, **treat PostgreSQL migrations and connection pooling seriously**. Serverless platforms like Vercel spawn concurrent lambdas quickly; pairing Payload’s `postgresAdapter` with Neon’s pooled connection string (`-pooler`) prevents connection exhaustion under burst traffic. And never rely on schema auto-push in production—generate explicit Drizzle migrations before deploying breaking collection changes.',
-          'Third, **know when Payload is the right tool—and when it is not**. Payload shines when your team owns a TypeScript/Next.js stack, needs deep relational modeling, wants custom business logic co-located with content, and refuses to pay recurring per-seat SaaS rent. Conversely, if a client only needs a 5-page marketing brochure managed by an agency with zero TypeScript engineers on retainer, a simpler hosted tool may cost less in long-term maintenance.',
+          'Second, **treat PostgreSQL migrations and connection pooling seriously**. Serverless platforms like Vercel spawn concurrent lambdas quickly; pairing Payload’s `postgresAdapter` with Neon’s pooled connection string (`-pooler`) prevents connection exhaustion under burst traffic. And never rely on schema auto-push in production, generate explicit Drizzle migrations before deploying breaking collection changes.',
+          'Third, **know when Payload is the right tool, and when it is not**. Payload shines when your team owns a TypeScript/Next.js stack, needs deep relational modeling, wants custom business logic co-located with content, and refuses to pay recurring per-seat SaaS rent. Conversely, if a client only needs a 5-page marketing brochure managed by an agency with zero TypeScript engineers on retainer, a simpler hosted tool may cost less in long-term maintenance.',
         ],
         bullets: [
-          '**Live Production Directory:** Explore all four live Payload-backed implementations directly — [ParentGuide.sg](https://parentguide.sg/), [RetireWell.com.sg](https://retirewell.com.sg/), [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage), and [HusniZayn.com](https://husnizayn.com/).',
+          '**Live Production Directory:** Explore all four live Payload-backed implementations directly: [ParentGuide.sg](https://parentguide.sg/), [RetireWell.com.sg](https://retirewell.com.sg/), [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage), and [HusniZayn.com](https://husnizayn.com/).',
           '**Strict Read/Write Access Control:** Never leave default open read access on collections with drafts; always gate unauthenticated reads to published documents only and enforce role checks for corporate editors versus admins.',
           '**Bundle Discipline:** Keep heavy admin-only dependencies isolated inside `(payload)` route groups and custom admin components so public `(frontend)` bundles remain lean and Lighthouse-friendly.',
           '**Graceful Fallbacks During Cold Boots:** Wrap public data loaders in defensive fallback layers so a transient database blip during maintenance never renders an unstyled 500 error to visitors.',
@@ -456,18 +456,18 @@ export default buildConfig({
         heading: 'Closing Thoughts: Owning Your Content Infrastructure Long-Term',
         paragraphs: [
           'Looking back across [ParentGuide.sg](https://parentguide.sg/), [RetireWell.com.sg](https://retirewell.com.sg/), the [SGAT Digital Portal](https://sgat-ten.vercel.app/homepage), and [husnizayn.com](https://husnizayn.com/), the biggest win of adopting Payload CMS was not any single flashy feature. It was architectural calm. Our PostgreSQL schemas live in Git. Our media lives in our own Cloudflare R2 buckets. Our frontend Server Components query data with full TypeScript autocomplete and zero third-party API rate limits. And our clients’ editorial teams get a fast, uncluttered admin workspace that feels purpose-built for their exact domain.',
-          'In corporate software engineering, the best infrastructure decisions are the ones that stay boring two years after launch—quietly serving thousands of readers, scaling effortlessly as new content verticals emerge, and never holding your business hostage to an external vendor’s pricing page. Payload CMS has earned its permanent place in our production stack.',
+          'In corporate software engineering, the best infrastructure decisions are the ones that stay boring two years after launch, quietly serving thousands of readers, scaling effortlessly as new content verticals emerge, and never holding your business hostage to an external vendor’s pricing page. Payload CMS has earned its permanent place in our production stack.',
         ],
       },
     ],
   },
   {
     slug: 'building-cartivern-shopify-pickup-and-local-delivery-app',
-    title: 'Building Cartivern — Easy Delivery & Pickup: A Local Delivery & Store Pickup App for the Shopify App Store',
+    title: 'Building Cartivern: Easy Delivery & Pickup: A Local Delivery & Store Pickup App for the Shopify App Store',
     subtitle:
-      'Why native Shopify local delivery falls short for bakeries, florists, and multi-outlet retailers—and how I built Cartivern — Easy Delivery & Pickup with Online Store 2.0 cart drawer embeds, server-side Checkout Functions, and one-click kitchen prep sheets.',
+      'Why native Shopify local delivery falls short for bakeries, florists, and multi-outlet retailers, and how I built Cartivern: Easy Delivery & Pickup with Online Store 2.0 cart drawer embeds, server-side Checkout Functions, and one-click kitchen prep sheets.',
     excerpt:
-      'Inside the product and engineering design of Cartivern — Easy Delivery & Pickup, a Shopify App Store application that lets shoppers pick exact delivery dates and 15-minute pickup slots right in the cart while protecting checkout on Shopify’s servers.',
+      'Inside the product and engineering design of Cartivern: Easy Delivery & Pickup, a Shopify App Store application that lets shoppers pick exact delivery dates and 15-minute pickup slots right in the cart while protecting checkout on Shopify’s servers.',
     category: 'E-Commerce & F&B',
     publishedAt: '28 Nov 2026',
     publishedIso: '2026-11-28',
@@ -476,13 +476,13 @@ export default buildConfig({
     accent: '#005F56',
     heroImage: {
       src: '/articles/cartivern/screen-dashboard.png',
-      alt: 'Cartivern — Easy Delivery & Pickup embedded dashboard inside Shopify Admin showing scheduled orders, revenue, delivery vs pickup split, and storefront widget status',
+      alt: 'Cartivern: Easy Delivery & Pickup embedded dashboard inside Shopify Admin showing scheduled orders, revenue, delivery vs pickup split, and storefront widget status',
       caption:
-        'Cartivern — Easy Delivery & Pickup running natively inside Shopify Admin — tracking 7-day scheduled order volume, Delivery vs. Store Pickup split, and live storefront/checkout extension status across multiple outlets.',
+        'Cartivern: Easy Delivery & Pickup running natively inside Shopify Admin: tracking 7-day scheduled order volume, Delivery vs. Store Pickup split, and live storefront/checkout extension status across multiple outlets.',
     },
     tags: [
       'Cartivern',
-      'Cartivern — Easy Delivery & Pickup',
+      'Cartivern: Easy Delivery & Pickup',
       'Shopify App',
       'Shopify Functions',
       'Online Store 2.0',
@@ -491,38 +491,38 @@ export default buildConfig({
       'Store Pickup',
     ],
     keyTakeaways: [
-      'Mounts directly inside both standard Cart pages and slide-out AJAX Cart Drawers via Shopify Online Store 2.0 App Embeds—requiring zero Liquid theme edits from merchants.',
+      'Mounts directly inside both standard Cart pages and slide-out AJAX Cart Drawers via Shopify Online Store 2.0 App Embeds, requiring zero Liquid theme edits from merchants.',
       'Uses server-side Shopify Cart & Checkout Validation Functions and Delivery Customization Functions so customers cannot bypass date/time selection or minimum order thresholds on any Shopify plan.',
       'Connects storefront slot selection to daily store operations with 6-digit postal code prefix filtering, real-time slot capacity limits in Neon PostgreSQL, automatic order tagging, and printable Kitchen Prep Sheets.',
     ],
     sections: [
       {
-        heading: 'Why I Started Building Cartivern — Easy Delivery & Pickup',
+        heading: 'Why I Started Building Cartivern: Easy Delivery & Pickup',
         paragraphs: [
           'After building custom Shopify storefronts for food, catering, and retail businesses in Singapore, I kept running into the exact same operational headache. Shopify’s built-in Local Delivery and Local Pickup settings work fine if you sell t-shirts or dry goods that can arrive "sometime in the next two business days." They break down almost immediately when you sell sourdough bread, fresh flower bouquets, chilled butcher cuts, or festive hampers.',
           'When customers buy perishable food or gifts, timing is part of the product itself. A shopper ordering pastry boxes for a noon office meeting needs to know whether the 12:00 PM – 12:15 PM window is still open before paying. Meanwhile, the merchant needs hard guardrails: someone ordering at 11:15 PM cannot expect a freshly baked cake at 8:30 AM the next morning, vans cannot deliver single $12 orders to distant postal zones at a loss, and a small counter team cannot handle twenty walk-in pickups arriving at the exact same minute.',
-          'Without a proper scheduling layer, store owners end up spending hours on WhatsApp and email chasing customers after checkout just to confirm delivery dates. Existing plugins on the market often force merchants to edit fragile Liquid theme files, break inside modern slide-out cart drawers, or rely purely on browser JavaScript that shoppers accidentally skip with express checkout buttons. I started building Cartivern — Easy Delivery & Pickup—currently preparing for listing on the Shopify App Store—to solve those exact gaps cleanly in one native app.',
+          'Without a proper scheduling layer, store owners end up spending hours on WhatsApp and email chasing customers after checkout just to confirm delivery dates. Existing plugins on the market often force merchants to edit fragile Liquid theme files, break inside modern slide-out cart drawers, or rely purely on browser JavaScript that shoppers accidentally skip with express checkout buttons. I started building Cartivern: Easy Delivery & Pickup, currently preparing for listing on the Shopify App Store, to solve those exact gaps cleanly in one native app.',
         ],
         images: [
           {
             src: '/articles/cartivern/logo-light-bg.png',
-            alt: 'Cartivern — Easy Delivery & Pickup official Shopify app brand identity and wordmark',
+            alt: 'Cartivern: Easy Delivery & Pickup official Shopify app brand identity and wordmark',
             caption:
-              'Cartivern — Easy Delivery & Pickup brand identity — designed for speed, clarity, and effortless local delivery & store pickup scheduling on Shopify.',
+              'Cartivern: Easy Delivery & Pickup brand identity: designed for speed, clarity, and effortless local delivery & store pickup scheduling on Shopify.',
           },
           {
             src: '/articles/cartivern/screen-theme-editor.png',
-            alt: 'Shopify Theme Editor showing Cartivern — Easy Delivery & Pickup Drawer Embed toggled on with live slide-out cart drawer preview',
+            alt: 'Shopify Theme Editor showing Cartivern: Easy Delivery & Pickup Drawer Embed toggled on with live slide-out cart drawer preview',
             caption:
-              'Merchants enable Cartivern — Easy Delivery & Pickup in Shopify’s Theme Editor with a single toggle. The scheduler mounts cleanly inside slide-out Cart Drawers and standard Cart pages with postal code checks and free-delivery progress hints.',
+              'Merchants enable Cartivern: Easy Delivery & Pickup in Shopify’s Theme Editor with a single toggle. The scheduler mounts cleanly inside slide-out Cart Drawers and standard Cart pages with postal code checks and free-delivery progress hints.',
           },
         ],
       },
       {
         heading: 'No-Code Cart Drawer Integration & Real-Time Postal Checks',
         paragraphs: [
-          'Most modern Shopify themes—starting with Dawn and extending across popular commercial themes—no longer send shoppers to a dedicated /cart page by default. Instead, clicking "Add to cart" opens a slide-out cart drawer. A huge source of support tickets for merchants is installing a delivery date app only to discover it requires a developer to paste custom snippets into main-cart-items.liquid or hook into theme-specific AJAX events.',
-          'Cartivern — Easy Delivery & Pickup is built on Shopify Online Store 2.0 Theme App Extensions with two drop-in targets: a Cart Delivery Block for classic cart pages and a lightweight App Embed designed specifically for slide-out drawers. Once toggled on in the Theme Editor, Cartivern observes cart mutations automatically and renders a clean switch between Local Delivery and Store Pickup right above the checkout button.',
+          'Most modern Shopify themes, starting with Dawn and extending across popular commercial themes, no longer send shoppers to a dedicated /cart page by default. Instead, clicking "Add to cart" opens a slide-out cart drawer. A huge source of support tickets for merchants is installing a delivery date app only to discover it requires a developer to paste custom snippets into main-cart-items.liquid or hook into theme-specific AJAX events.',
+          'Cartivern: Easy Delivery & Pickup is built on Shopify Online Store 2.0 Theme App Extensions with two drop-in targets: a Cart Delivery Block for classic cart pages and a lightweight App Embed designed specifically for slide-out drawers. Once toggled on in the Theme Editor, Cartivern observes cart mutations automatically and renders a clean switch between Local Delivery and Store Pickup right above the checkout button.',
           'Before a customer even picks a date, the widget validates whether their address is eligible. For Local Delivery, shoppers enter their postal code (such as 6-digit Singapore sectors like 238801 in Orchard or 408734 in Ubi) and get instant feedback on whether delivery is supported, along with a live banner showing how close their basket is to unlocking Free Local Delivery. Switching to Store Pickup swaps the postal input for an outlet selector showing exact store addresses and available collection windows.',
         ],
       },
@@ -530,8 +530,8 @@ export default buildConfig({
         heading: 'Server-Side Checkout Protection on Every Shopify Plan',
         paragraphs: [
           'Relying on cart-page JavaScript alone has a well-known flaw: if a customer clicks a dynamic "Buy It Now" button on a product page, uses a cached `/checkout` link, or checks out on a slow mobile connection before scripts finish loading, the order goes through without a delivery date or below the store’s minimum delivery basket.',
-          'Previously, blocking invalid checkouts on the server required Shopify Plus and deprecated Checkout Scripts. For Cartivern — Easy Delivery & Pickup, I built two native Shopify Functions extensions that run directly on Shopify’s checkout infrastructure across all standard Shopify plans: a Cart & Checkout Validation Function and a Delivery Customization Function.',
-          'Whenever a shopper attempts to proceed to payment, the validation function reads Cartivern’s rules from shop metafields and verifies cart attributes on the server. If the delivery date or time slot is missing—or if a Local Delivery cart sits below the merchant’s required minimum (for example, SGD 50.00)—Shopify stops the checkout cleanly and asks the customer to pick a valid slot. At the same time, the Delivery Customization Function hides mismatched shipping rates so a customer who chose Store Pickup in the cart is never accidentally charged a Local Delivery fee at checkout.',
+          'Previously, blocking invalid checkouts on the server required Shopify Plus and deprecated Checkout Scripts. For Cartivern: Easy Delivery & Pickup, I built two native Shopify Functions extensions that run directly on Shopify’s checkout infrastructure across all standard Shopify plans: a Cart & Checkout Validation Function and a Delivery Customization Function.',
+          'Whenever a shopper attempts to proceed to payment, the validation function reads Cartivern’s rules from shop metafields and verifies cart attributes on the server. If the delivery date or time slot is missing, or if a Local Delivery cart sits below the merchant’s required minimum (for example, SGD 50.00), Shopify stops the checkout cleanly and asks the customer to pick a valid slot. At the same time, the Delivery Customization Function hides mismatched shipping rates so a customer who chose Store Pickup in the cart is never accidentally charged a Local Delivery fee at checkout.',
         ],
         code: {
           filename: 'extensions/fulfill-checkout-validator/src/index.js',
@@ -571,9 +571,9 @@ export default buildConfig({
         images: [
           {
             src: '/articles/cartivern/screen-rates.png',
-            alt: 'Cartivern — Easy Delivery & Pickup Rates and Checkout Rules screen inside Shopify Admin',
+            alt: 'Cartivern: Easy Delivery & Pickup Rates and Checkout Rules screen inside Shopify Admin',
             caption:
-              'Rates & Checkout Rules inside Cartivern — Easy Delivery & Pickup — merchants activate server-side Shopify Checkout Functions, match shipping rates to the chosen fulfillment method, and configure minimum order and free-delivery thresholds.',
+              'Rates & Checkout Rules inside Cartivern: Easy Delivery & Pickup: merchants activate server-side Shopify Checkout Functions, match shipping rates to the chosen fulfillment method, and configure minimum order and free-delivery thresholds.',
           },
         ],
       },
@@ -582,23 +582,23 @@ export default buildConfig({
         paragraphs: [
           'Retail operations rarely follow one uniform schedule across every branch. A brand might run a central kitchen and roastery in Ubi that dispatches islandwide deliveries in 15-minute windows, an ION Orchard flagship offering same-day Click & Collect with a two-hour preparation lead time, and a Marina Bay Sands boutique that only allows in-store pickup with extended weekend hours.',
           'Inside Cartivern’s Locations editor, merchants import their existing Shopify locations in one click and configure independent rules per outlet. Store teams can keep hours identical every day or customize slots for each day of the week, auto-generate 15, 30, or 60-minute intervals, restrict specific postal prefixes (such as allowing central sectors while excluding offshore islands), set daily cut-off times so late-night orders roll over properly, and block out public holidays like Chinese New Year.',
-          'Behind the scenes, Cartivern pairs Shopify webhooks with a Neon Serverless PostgreSQL database to track exact order caps per time slot. As soon as an order is paid, webhook handlers decrement remaining capacity for that window in real time—preventing two shoppers from overbooking the final Friday evening delivery slot during festive rushes.',
+          'Behind the scenes, Cartivern pairs Shopify webhooks with a Neon Serverless PostgreSQL database to track exact order caps per time slot. As soon as an order is paid, webhook handlers decrement remaining capacity for that window in real time, preventing two shoppers from overbooking the final Friday evening delivery slot during festive rushes.',
         ],
         images: [
           {
             src: '/articles/cartivern/screen-locations.png',
-            alt: 'Cartivern — Easy Delivery & Pickup Location Editor showing Singapore postal prefix validation, 15-minute slot configuration, and holiday blackout dates',
+            alt: 'Cartivern: Easy Delivery & Pickup Location Editor showing Singapore postal prefix validation, 15-minute slot configuration, and holiday blackout dates',
             caption:
-              'Per-location scheduling controls — supporting 6-digit postal prefix rules, quick-fill 15/30/60-minute slot generators, daily cut-off rollover, and public holiday blackouts.',
+              'Per-location scheduling controls: supporting 6-digit postal prefix rules, quick-fill 15/30/60-minute slot generators, daily cut-off rollover, and public holiday blackouts.',
           },
         ],
       },
       {
         heading: 'Closing the Operational Loop: Order Tags, Customer Receipts & Kitchen Prep Sheets',
         paragraphs: [
-          'Capturing a date in the cart is only half the job; what happens right after payment determines whether the merchant’s team actually saves time. On the customer side, Cartivern — Easy Delivery & Pickup includes a Checkout & Customer Account UI Extension that displays the confirmed fulfillment method, outlet or postal code, date, and time window right on Shopify’s Thank You and Order Status pages, alongside ready-to-paste email receipt blocks. Giving buyers clear visual confirmation immediately cuts down "When will my order arrive?" support messages.',
+          'Capturing a date in the cart is only half the job; what happens right after payment determines whether the merchant’s team actually saves time. On the customer side, Cartivern: Easy Delivery & Pickup includes a Checkout & Customer Account UI Extension that displays the confirmed fulfillment method, outlet or postal code, date, and time window right on Shopify’s Thank You and Order Status pages, alongside ready-to-paste email receipt blocks. Giving buyers clear visual confirmation immediately cuts down "When will my order arrive?" support messages.',
           'On the merchant side, every scheduled order is automatically tagged in Shopify Admin with the chosen time window, date, day of week, and workflow state (for example, 12:00 - 12:15 PM and Cartivern: Scheduled) so Shopify Flow automations and staff filters work out of the box. Inside the Cartivern Orders queue, staff can filter today’s dispatches by outlet, reschedule a slot in one click if a customer calls in, and step orders through clear operational stages: Scheduled, Preparing, Ready for Pickup, Out for Delivery, and Completed.',
-          'Finally, because kitchens and packing benches think in total batch quantities rather than individual order invoices, I built a dedicated Reports & Kitchen Prep Sheet view. Instead of opening thirty-four separate orders each morning, bakers, florists, and packing teams get an instant consolidated tally—summing exact product and variant counts needed for today’s or tomorrow’s fulfillment windows, alongside peak slot utilization bars and one-click printing or CSV export.',
+          'Finally, because kitchens and packing benches think in total batch quantities rather than individual order invoices, I built a dedicated Reports & Kitchen Prep Sheet view. Instead of opening thirty-four separate orders each morning, bakers, florists, and packing teams get an instant consolidated tally, summing exact product and variant counts needed for today’s or tomorrow’s fulfillment windows, alongside peak slot utilization bars and one-click printing or CSV export.',
         ],
         bullets: [
           'Post-Purchase Clarity: Dedicated Thank You & Order Status UI Extension confirms exact pickup store or delivery window immediately after payment.',
@@ -609,15 +609,15 @@ export default buildConfig({
         images: [
           {
             src: '/articles/cartivern/screen-orders.png',
-            alt: 'Cartivern — Easy Delivery & Pickup Scheduled Orders dispatch table showing auto-synced tags and fulfillment status workflow',
+            alt: 'Cartivern: Easy Delivery & Pickup Scheduled Orders dispatch table showing auto-synced tags and fulfillment status workflow',
             caption:
-              'The Scheduled Orders dispatch view — filterable by method, outlet, and date, with auto-synced Shopify tags and one-click status updates from Preparing to Ready for Pickup or Out for Delivery.',
+              'The Scheduled Orders dispatch view: filterable by method, outlet, and date, with auto-synced Shopify tags and one-click status updates from Preparing to Ready for Pickup or Out for Delivery.',
           },
           {
             src: '/articles/cartivern/screen-prepsheet.png',
-            alt: 'Cartivern — Easy Delivery & Pickup Reports and Printable Kitchen Prep Sheet summing exact product quantities across scheduled orders',
+            alt: 'Cartivern: Easy Delivery & Pickup Reports and Printable Kitchen Prep Sheet summing exact product quantities across scheduled orders',
             caption:
-              'Daily Kitchen & Packing Prep Sheet — automatically sums exact item quantities across all scheduled orders for the day alongside busiest time-slot utilization metrics.',
+              'Daily Kitchen & Packing Prep Sheet: automatically sums exact item quantities across all scheduled orders for the day alongside busiest time-slot utilization metrics.',
           },
         ],
       },
@@ -642,7 +642,7 @@ export default buildConfig({
       src: '/articles/parentguide-sg.png',
       alt: 'ParentGuide.sg Singapore family and education discovery platform',
       caption:
-        'ParentGuide.sg — SEO-first Next.js education, enrichment, and family discovery portal built for Singapore parents.',
+        'ParentGuide.sg: SEO-first Next.js education, enrichment, and family discovery portal built for Singapore parents.',
     },
     tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Technical SEO', 'AI Advisor'],
     keyTakeaways: [
@@ -655,7 +655,7 @@ export default buildConfig({
         heading: 'Product Vision: Bridging Parental Curiosity and Trusted Quality',
         paragraphs: [
           'Choosing the right student care centre, preschool enrichment programme, or weekend family activity in Singapore involves sifting through fragmented forum threads, outdated directories, and generic aggregator pages. When engineering ParentGuide.sg, our core product mission was clear: craft a modern standard in educational and family discovery that connects busy parents with vetted, neighborhood-specific insights.',
-          'Rather than treating ParentGuide as a static blog, we designed the platform around five everyday family verticals—Education, Travel, Entertainment, Dining, and Shopping. Within Education alone, parents search with strong geographic intent: a family living in the East wants to compare homework supervision and enrichment quality in Marine Parade, while another household needs trusted student care options in Bukit Merah, Queenstown, or Toa Payoh. Every architectural decision on ParentGuide.sg was shaped around serving that local intent instantaneously on mobile and desktop devices.',
+          'Rather than treating ParentGuide as a static blog, we designed the platform around five everyday family verticals, Education, Travel, Entertainment, Dining, and Shopping. Within Education alone, parents search with strong geographic intent: a family living in the East wants to compare homework supervision and enrichment quality in Marine Parade, while another household needs trusted student care options in Bukit Merah, Queenstown, or Toa Payoh. Every architectural decision on ParentGuide.sg was shaped around serving that local intent instantaneously on mobile and desktop devices.',
           'At the same time, the platform needed to serve two distinct audiences simultaneously: parents looking for objective, readable guidance, and educational centres or family-focused brands applying to showcase their programmes through the "Get Featured" and "Get Listed" partner funnels.',
         ],
       },
@@ -663,7 +663,7 @@ export default buildConfig({
         heading: 'Next.js Server Rendering & Hyper-Local SEO Taxonomy',
         paragraphs: [
           'Content-rich media and directory platforms win or lose on Core Web Vitals and crawlability. If category pages or neighborhood roundups rely on client-side data fetching waterfalls, search crawlers see incomplete markup and mobile readers on commuter networks experience layout shifts before reading a single paragraph.',
-          'To guarantee sub-second First Contentful Paint (FCP) and clean indexing, we built ParentGuide.sg on Next.js using server-rendered route hierarchies and Incremental Static Regeneration (ISR). Articles and curated neighborhood guides—such as deep dives into student care centres across Marine Parade, Queenstown, Bukit Merah, and Toa Payoh—are pre-rendered into semantic HTML with structured OpenGraph metadata, canonical URLs, and clean heading hierarchies.',
+          'To guarantee sub-second First Contentful Paint (FCP) and clean indexing, we built ParentGuide.sg on Next.js using server-rendered route hierarchies and Incremental Static Regeneration (ISR). Articles and curated neighborhood guides, such as deep dives into student care centres across Marine Parade, Queenstown, Bukit Merah, and Toa Payoh, are pre-rendered into semantic HTML with structured OpenGraph metadata, canonical URLs, and clean heading hierarchies.',
           'We also engineered reusable content-card layouts that surface category context (for example, Student Care under Education) alongside scannable summaries so parents can compare multiple centres within seconds without pogo-sticking between slow tabs.',
         ],
         code: {
@@ -705,7 +705,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
         heading: 'Key Engineering Lessons & Production Impact',
         paragraphs: [
           'Shipping ParentGuide.sg reinforced how much typography, content hierarchy, and server-first rendering reinforce one another on modern editorial platforms. By keeping JavaScript payloads lean on article routes, enforcing consistent card aspect ratios to eliminate Cumulative Layout Shift (CLS), and structuring database queries around categories and Singapore neighborhoods, the platform scales smoothly as new guides and partner listings are published every week.',
-          'For families in Singapore, the result is a calm, trustworthy, one-stop destination to evaluate student care and family experiences—backed by a Next.js architecture built for long-term editorial growth.',
+          'For families in Singapore, the result is a calm, trustworthy, one-stop destination to evaluate student care and family experiences, backed by a Next.js architecture built for long-term editorial growth.',
         ],
       },
     ],
@@ -716,7 +716,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     subtitle:
       'Engineering an accessible Next.js ecosystem connecting Singapore’s silver generation with live community events, vetted allied-health providers, and retirement guides.',
     excerpt:
-      'How we designed and built RetireWell SG—combining real-time community event seat tracking, a trusted health & wealth provider directory, and senior-friendly UX accessibility.',
+      'How we designed and built RetireWell SG, combining real-time community event seat tracking, a trusted health & wealth provider directory, and senior-friendly UX accessibility.',
     category: 'Next.js Platforms',
     publishedAt: '22 Nov 2026',
     publishedIso: '2026-11-22',
@@ -729,11 +729,11 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       src: '/articles/retirewell-sg.png',
       alt: 'RetireWell.com.sg 365-day active ageing events and healthcare directory platform',
       caption:
-        'RetireWell.com.sg — accessible Next.js active ageing directory uniting 365-day community events and vetted allied-health providers.',
+        'RetireWell.com.sg: accessible Next.js active ageing directory uniting 365-day community events and vetted allied-health providers.',
     },
     tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Event Booking', 'Accessibility'],
     keyTakeaways: [
-      'Unified three active-ageing pillars—Health, Wealth, and Lifestyle—into one accessible Next.js web platform tailored for seniors and caregivers in Singapore.',
+      'Unified three active-ageing pillars, Health, Wealth, and Lifestyle, into one accessible Next.js web platform tailored for seniors and caregivers in Singapore.',
       'Engineered a live community Events engine displaying real-time remaining seat availability across Community Clubs and public venues.',
       'Built a searchable, vetted Services Directory connecting families with audiology, cardiac wellness, dental, pain management, and memory care specialists.',
     ],
@@ -742,16 +742,16 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
         heading: 'Designing Digital Infrastructure for Singapore’s Silver Generation',
         paragraphs: [
           'As Singapore’s population matures, older adults and their adult children increasingly look online for preventive health screenings, active community programmes, and trustworthy retirement planning advice. Yet many senior-oriented websites suffer from cramped text, confusing multi-tier navigation menus, low-contrast grey labels, or fragmented event registration forms that frustrate older readers.',
-          'RetireWell SG (retirewell.com.sg) was conceived as Southeast Asia’s premier 365-day active-ageing platform under the guiding promise: "Your Best Years, Well Planned." From an engineering and UX standpoint, every screen had to balance institutional credibility with effortless readability—high-contrast typography, generous click and touch targets, clear visual hierarchy, and straightforward top-level navigation across Events, Articles, Directory, About Us, and Partner onboarding.',
+          'RetireWell SG (retirewell.com.sg) was conceived as Southeast Asia’s premier 365-day active-ageing platform under the guiding promise: "Your Best Years, Well Planned." From an engineering and UX standpoint, every screen had to balance institutional credibility with effortless readability, high-contrast typography, generous click and touch targets, clear visual hierarchy, and straightforward top-level navigation across Events, Articles, Directory, About Us, and Partner onboarding.',
           'The platform organizes its entire data model around three interconnected pillars: Health (preventive screenings, exercise physiology, audiology, dental care, and clinical wellness), Wealth (CPF optimization, retirement income streams, healthcare cost literacy, and estate planning), and Lifestyle (creative arts, photography walks, and intergenerational social connection).',
         ],
       },
       {
         heading: 'Real-Time Event Capacity & Community Venue Scheduling',
         paragraphs: [
-          'Unlike static brochure websites, RetireWell SG powers ongoing physical programmes hosted across Singapore’s heartlands and iconic public spaces—including Intergenerational Gaming & Esports Tournaments at Sengkang Community Club, Hearing Health & Audiology Assessment Fairs at Clementi Community Club, and guided Photography Walks at Gardens by the Bay.',
-          'Every physical venue—from a 50-seat esports room to a 200-seat community hall—has strict safety and seating limits. When a senior or caregiver browses upcoming activities, displaying accurate real-time seat availability ("39 spots left", "199 spots left", "15 spots left") sets clear expectations and prevents over-registration when email newsletters go out. In Next.js and PostgreSQL, we separated cacheable event descriptions from live capacity counters and wrapped registrations in atomic database transactions so concurrent sign-ups never exceed venue limits.',
-          'Each event card also surfaces structured metadata—category tags like Creative Arts or Health Talk, localized Singapore dates and start/end times, exact building and room names, and a single unmistakable call to action—eliminating guesswork before attendees travel to the venue.',
+          'Unlike static brochure websites, RetireWell SG powers ongoing physical programmes hosted across Singapore’s heartlands and iconic public spaces, including Intergenerational Gaming & Esports Tournaments at Sengkang Community Club, Hearing Health & Audiology Assessment Fairs at Clementi Community Club, and guided Photography Walks at Gardens by the Bay.',
+          'Every physical venue, from a 50-seat esports room to a 200-seat community hall, has strict safety and seating limits. When a senior or caregiver browses upcoming activities, displaying accurate real-time seat availability ("39 spots left", "199 spots left", "15 spots left") sets clear expectations and prevents over-registration when email newsletters go out. In Next.js and PostgreSQL, we separated cacheable event descriptions from live capacity counters and wrapped registrations in atomic database transactions so concurrent sign-ups never exceed venue limits.',
+          'Each event card also surfaces structured metadata, category tags like Creative Arts or Health Talk, localized Singapore dates and start/end times, exact building and room names, and a single unmistakable call to action, eliminating guesswork before attendees travel to the venue.',
         ],
         code: {
           filename: 'services/eventRegistration.ts',
@@ -780,7 +780,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       {
         heading: 'Vetted Allied-Health Directory & Evidence-Based Editorial Hub',
         paragraphs: [
-          'Trust is paramount when recommending healthcare, rehabilitation, and financial services to seniors and their families. Alongside live events, we engineered the "Find Trusted Services" directory to showcase vetted clinical and allied-health organizations—including Apex Hearing Care Centre, the Acupuncture & Pain Management Association, Singapore Senior Dental Clinic, Heartline Cardiac Wellness, SilverFit Exercise Physiology, and specialized memory clinics.',
+          'Trust is paramount when recommending healthcare, rehabilitation, and financial services to seniors and their families. Alongside live events, we engineered the "Find Trusted Services" directory to showcase vetted clinical and allied-health organizations, including Apex Hearing Care Centre, the Acupuncture & Pain Management Association, Singapore Senior Dental Clinic, Heartline Cardiac Wellness, SilverFit Exercise Physiology, and specialized memory clinics.',
           'To connect educational reading directly with practical next steps, RetireWell’s Articles & Guides engine (featuring practical wellness topics such as the science of restorative sleep, mobility preservation, and retirement readiness) links readers naturally toward relevant upcoming health talks and verified directory specialists.',
         ],
         bullets: [
@@ -802,7 +802,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     slug: 'sgat-digital-sanctuary-portal-nextjs-singapore',
     title: 'Engineering the SGAT Digital Portal: Cultural Architecture, Pooja Bookings & Donor Systems',
     subtitle:
-      'Building the web platform for Singapore’s Sree Guruvayoorappan Ayyappan Temple (SGAT) complex—uniting multi-story facility walkthroughs, offerings, and community membership.',
+      'Building the web platform for Singapore’s Sree Guruvayoorappan Ayyappan Temple (SGAT) complex, uniting multi-story facility walkthroughs, offerings, and community membership.',
     excerpt:
       'A deep dive into architecting sgat-ten.vercel.app in Next.js: translating a multi-level temple complex, sacred rituals, donor fundraising, and member workflows into a serene digital experience.',
     category: 'Next.js Platforms',
@@ -817,7 +817,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       src: '/articles/sgat-portal.png',
       alt: 'SGAT Temple Singapore digital sanctuary web portal',
       caption:
-        'SGAT Digital Portal — institutional Next.js platform powering facility walkthroughs, pooja bookings, and community membership.',
+        'SGAT Digital Portal: institutional Next.js platform powering facility walkthroughs, pooja bookings, and community membership.',
     },
     tags: ['Next.js', 'React', 'TypeScript', 'Vercel', 'Booking Workflows', 'Institutional Portal'],
     keyTakeaways: [
@@ -830,7 +830,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
         heading: 'Translating Sacred Heritage into a Modern Institutional Web Platform',
         paragraphs: [
           'The Sree Guruvayoorappan Ayyappan Temple (SGAT) represents a landmark community project in Singapore: a newly planned Hindu temple complex dedicated as the joint abode of Lord Guruvayoorappan and Lord Ayyappan, steeped in traditional Kerala architectural proportions and sacred tantric ritual heritage. Because a new temple complex is built over years through collective community devotion, the official web platform (sgat-ten.vercel.app) needed to serve simultaneously as a spiritual sanctuary, an architectural blueprint showcase, a transparent fundraising hub, and a daily devotee service portal.',
-          'Large institutional and religious websites frequently accumulate cluttered navigation bars where visitors struggle to locate essential actions such as booking a pooja, verifying festival timings, or contributing to the building fund. From day one, our UX architecture balanced serene cultural aesthetics with crystal-clear task pathways—placing Donations, Volunteer & Membership registration, Sign In, and Poojas & Offerings one tap away on both desktop and mobile viewports.',
+          'Large institutional and religious websites frequently accumulate cluttered navigation bars where visitors struggle to locate essential actions such as booking a pooja, verifying festival timings, or contributing to the building fund. From day one, our UX architecture balanced serene cultural aesthetics with crystal-clear task pathways, placing Donations, Volunteer & Membership registration, Sign In, and Poojas & Offerings one tap away on both desktop and mobile viewports.',
         ],
       },
       {
@@ -890,7 +890,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     slug: 'custom-shopify-bento-catering-engine-tora-tora-tora-singapore',
     title: 'Tora Tora Tora Japanese Restaurant: Building the Bento & Corporate Catering Engine on Shopify Liquid',
     subtitle:
-      'Transforming Shopify into a perishable kitchen dispatch engine for Tora Tora Tora Japanese Restaurant in Singapore—with lunch & dinner delivery windows, $150 free-delivery incentives, and rapid corporate bento ordering.',
+      'Transforming Shopify into a perishable kitchen dispatch engine for Tora Tora Tora Japanese Restaurant in Singapore, with lunch & dinner delivery windows, $150 free-delivery incentives, and rapid corporate bento ordering.',
     excerpt:
       'How we engineered the online ordering and corporate bento catering platform for Tora Tora Tora Japanese Restaurant in Singapore using custom Shopify Liquid delivery timeslots, pickup/delivery routing, and high-AOV AJAX cart flows.',
     category: 'E-Commerce & F&B',
@@ -905,7 +905,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       src: '/articles/tora-bento-shopify.png',
       alt: 'Tora Tora Tora Japanese Restaurant Singapore custom Shopify Liquid bento catering storefront',
       caption:
-        'Tora Tora Tora Japanese Restaurant Delivery — custom Shopify Liquid bento catering and scheduled delivery storefront in Singapore.',
+        'Tora Tora Tora Japanese Restaurant Delivery: custom Shopify Liquid bento catering and scheduled delivery storefront in Singapore.',
     },
     tags: [
       'Tora Tora Tora Japanese Restaurant',
@@ -926,7 +926,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
         heading: 'Why Perishable Japanese Restaurant Delivery Demands Custom Shopify Engineering',
         paragraphs: [
           'Out-of-the-box Shopify themes are designed for apparel and packaged goods that ship from warehouses within several business days. When Tora Tora Tora Japanese Restaurant set out to scale its islandwide Japanese bento delivery and corporate lunch catering across Singapore via delivery.toratoratora.sg, standard retail assumptions had to be re-engineered from the ground up.',
-          'Freshly grilled Japanese bentos, air-flown sushi & maki platters, sharing platters, and party sets from Tora Tora Tora Japanese Restaurant are prepared to order around strict commercial kitchen service windows. Corporate admins ordering 30 labelled bento boxes for a boardroom meeting—or families ordering sushi platters for a dinner gathering—need absolute certainty over delivery time windows, dietary box labelling, pickup versus delivery fulfillment, and transparent delivery fee thresholds.',
+          'Freshly grilled Japanese bentos, air-flown sushi & maki platters, sharing platters, and party sets from Tora Tora Tora Japanese Restaurant are prepared to order around strict commercial kitchen service windows. Corporate admins ordering 30 labelled bento boxes for a boardroom meeting, or families ordering sushi platters for a dinner gathering, need absolute certainty over delivery time windows, dietary box labelling, pickup versus delivery fulfillment, and transparent delivery fee thresholds.',
         ],
       },
       {
@@ -963,7 +963,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
         paragraphs: [
           'Corporate buyers shop very differently from single-item consumers: an office manager typically combines individual main courses from Bento Boxes, adds centrepiece trays from Sushi & Maki Platters or Sharing Platters, tucks in Party Sets, Drinks, and Add-Ons, and checks whether the cart qualifies for free islandwide delivery.',
           'To make multi-category cart building effortless, we structured persistent horizontal and sidebar navigation across All, Bento Boxes, Sushi & Maki Platters, Sharing Platters, Party Sets, Drinks, Add-Ons, Ala-Carte, and Corporate Orders. Adding any item updates the slide-out AJAX shopping cart instantaneously without reloading the page, while real-time subtotal calculation nudges buyers toward the $150 Free Delivery milestone.',
-          'We also surfaced operational trust signals directly in the storefront layout—highlighting individually labelled bento boxes for effortless office distribution, variety of choices, islandwide Singapore delivery, and one-click WhatsApp support for custom bulk catering quotes.',
+          'We also surfaced operational trust signals directly in the storefront layout, highlighting individually labelled bento boxes for effortless office distribution, variety of choices, islandwide Singapore delivery, and one-click WhatsApp support for custom bulk catering quotes.',
         ],
         bullets: [
           'Dual Service Window Logic: Explicit Lunch and Dinner slot selection aligned with commercial kitchen prep schedules.',
@@ -985,7 +985,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     slug: 'hospitality-web-architecture-toratoratora-sg-rooftop-izakaya',
     title: 'Tora Tora Tora Japanese Restaurant: Rooftop Izakaya Web Experience & Reservation Funnel',
     subtitle:
-      'How we crafted the digital flagship for Tora Tora Tora Japanese Restaurant—East Singapore’s rooftop Izakaya & Sake Bar on Wix Studio—uniting table bookings, private dining, and delivery handoffs.',
+      'How we crafted the digital flagship for Tora Tora Tora Japanese Restaurant, East Singapore’s rooftop Izakaya & Sake Bar on Wix Studio, uniting table bookings, private dining, and delivery handoffs.',
     excerpt:
       'Inside the hospitality web architecture for Tora Tora Tora Japanese Restaurant in Singapore: selling rooftop izakaya atmosphere in three seconds while converting diners into confirmed table reservations, private event leads, and online bento orders.',
     category: 'Hospitality & Web',
@@ -1000,7 +1000,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       src: '/articles/tora-izakaya-web.png',
       alt: 'Tora Tora Tora Japanese Restaurant Singapore rooftop izakaya hospitality website',
       caption:
-        'Tora Tora Tora Japanese Restaurant Singapore — atmospheric rooftop izakaya brand experience and table reservation web platform.',
+        'Tora Tora Tora Japanese Restaurant Singapore: atmospheric rooftop izakaya brand experience and table reservation web platform.',
     },
     tags: [
       'Tora Tora Tora Japanese Restaurant',
@@ -1021,8 +1021,8 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       {
         heading: 'Capturing Tora Tora Tora Japanese Restaurant’s Rooftop Izakaya Culture Online',
         paragraphs: [
-          'Hidden on Level 11’s rooftop at Oxley Bizhub 2 in East Singapore, Tora Tora Tora Japanese Restaurant is known for its energetic modern Japanese Izakaya vibe—seasonal air-flown sashimi, sushi, charcoal-grilled signatures, and a curated collection of Japanese sakes and whiskies. Yet restaurant guests visiting a website on their phones rarely have patience for slow video splash screens or buried PDFs; within seconds, they want to inspect the menu, check current promos, book a table for tonight, or order bento delivery.',
-          'When building and refining www.toratoratora.sg on Wix Studio and Velo, our core objective was to capture the playful personality of Tora Tora Tora Japanese Restaurant’s physical rooftop venue while keeping high-intent conversion paths—Reserve a Table, Deliveries & Takeaway, Menu, Promos, Private Dining, and Corporate Events—immediately reachable above the fold.',
+          'Hidden on Level 11’s rooftop at Oxley Bizhub 2 in East Singapore, Tora Tora Tora Japanese Restaurant is known for its energetic modern Japanese Izakaya vibe, seasonal air-flown sashimi, sushi, charcoal-grilled signatures, and a curated collection of Japanese sakes and whiskies. Yet restaurant guests visiting a website on their phones rarely have patience for slow video splash screens or buried PDFs; within seconds, they want to inspect the menu, check current promos, book a table for tonight, or order bento delivery.',
+          'When building and refining www.toratoratora.sg on Wix Studio and Velo, our core objective was to capture the playful personality of Tora Tora Tora Japanese Restaurant’s physical rooftop venue while keeping high-intent conversion paths, Reserve a Table, Deliveries & Takeaway, Menu, Promos, Private Dining, and Corporate Events, immediately reachable above the fold.',
           'Every visual section was structured to mirror how diners evaluate a destination Japanese restaurant: an immediate sense of rooftop ambiance, proof of culinary freshness through sashimi and robatayaki showcases, and zero-dead-end navigation whether a visitor is booking a table for two or planning a forty-person corporate celebration.',
         ],
       },
@@ -1030,7 +1030,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
         heading: 'Orchestrating Dine-In Reservations, Private Events & Cross-Domain Delivery',
         paragraphs: [
           'A successful F&B flagship website acts as a traffic router for multiple revenue centers. Evening diners need frictionless table reservation integration; corporate HR teams planning team dinners or sake tastings need dedicated Private Dining and Corporate Events inquiry flows; and daytime office customers looking for takeaway bentos need an instant bridge to the e-commerce ordering engine.',
-          'Rather than duplicating product catalogs across two databases, we connected www.toratoratora.sg cleanly to delivery.toratoratora.sg via dedicated navigation and hero CTAs. Dine-in storytelling, seasonal promotions, and visual galleries live on Wix Studio—where the marketing team can publish new sashimi specials or festive promos in minutes—while transactional cart and timeslot logic stays cleanly isolated on Shopify.',
+          'Rather than duplicating product catalogs across two databases, we connected www.toratoratora.sg cleanly to delivery.toratoratora.sg via dedicated navigation and hero CTAs. Dine-in storytelling, seasonal promotions, and visual galleries live on Wix Studio, where the marketing team can publish new sashimi specials or festive promos in minutes, while transactional cart and timeslot logic stays cleanly isolated on Shopify.',
         ],
         code: {
           filename: 'velo/reservationAndRouting.js',
@@ -1053,7 +1053,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
         heading: 'Local SEO for Tora Tora Tora Japanese Restaurant & Mobile-First Diner Ergonomics',
         paragraphs: [
           'Over 75% of restaurant discovery traffic in Singapore originates from mobile searches ("Tora Tora Tora Japanese Restaurant", "Japanese restaurant East Singapore", "rooftop izakaya Singapore", "sake bar Ubi"). To maximize organic discovery and mobile conversion, we focused heavily on semantic heading structure, responsive viewport scaling, accessible keyboard/tab menu navigation, and fast image compression across culinary galleries.',
-          'Clear venue wayfinding—surfacing exact rooftop unit details (#11-19 Oxley Bizhub 2), lunch and dinner operating hours, direct WhatsApp/phone contact, and one-tap reservation triggers—eliminated friction for first-time guests.',
+          'Clear venue wayfinding, surfacing exact rooftop unit details (#11-19 Oxley Bizhub 2), lunch and dinner operating hours, direct WhatsApp/phone contact, and one-tap reservation triggers, eliminated friction for first-time guests.',
         ],
         bullets: [
           'Dual-CTA Hero Architecture: Side-by-side "Reserve a Table" and "Deliveries & Takeaway" actions serving both dine-in and off-premise guests immediately.',
@@ -1077,7 +1077,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     subtitle:
       'Translating Deliciae’s gala catering craftsmanship into an effortless, occasion-driven Shopify storefront for boardroom lunches, tea breaks, and home celebrations.',
     excerpt:
-      'How we structured Delish.sg ("Good Food. Zero Fuss.") around real customer occasions—The Boardroom, The Tea Break, and The Home Party—using custom Shopify Liquid sections.',
+      'How we structured Delish.sg ("Good Food. Zero Fuss.") around real customer occasions, The Boardroom, The Tea Break, and The Home Party, using custom Shopify Liquid sections.',
     category: 'E-Commerce & F&B',
     publishedAt: '15 Nov 2026',
     publishedIso: '2026-11-15',
@@ -1090,7 +1090,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       src: '/articles/delish-sg.png',
       alt: 'Delish Singapore occasion-driven Shopify catering storefront',
       caption:
-        'Delish Singapore — occasion-driven Shopify Liquid catering storefront optimized for corporate, wedding, and festive orders.',
+        'Delish Singapore: occasion-driven Shopify Liquid catering storefront optimized for corporate, wedding, and festive orders.',
     },
     tags: ['Shopify Liquid', 'E-Commerce UX', 'Custom Theme Sections', 'JavaScript', 'Catering Flow'],
     keyTakeaways: [
@@ -1102,14 +1102,14 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       {
         heading: 'From Grand Gala Catering to "Good Food, Zero Fuss" Online Ordering',
         paragraphs: [
-          'For years, the culinary team at Deliciae Catering Co. in Singapore built an enviable reputation cooking for formal galas, embassies, and grand celebrations. When launching Delish (delish.sg), the strategic vision was captured in four words: "Good Food. Zero Fuss." The team wanted to bring those exact chef standards—fresh ingredients, handcrafted preparation made from scratch every morning, and artisanal presentation like their signature Jardin de Versailles grazing box—to everyday gatherings without weeks of back-and-forth event coordination.',
+          'For years, the culinary team at Deliciae Catering Co. in Singapore built an enviable reputation cooking for formal galas, embassies, and grand celebrations. When launching Delish (delish.sg), the strategic vision was captured in four words: "Good Food. Zero Fuss." The team wanted to bring those exact chef standards, fresh ingredients, handcrafted preparation made from scratch every morning, and artisanal presentation like their signature Jardin de Versailles grazing box, to everyday gatherings without weeks of back-and-forth event coordination.',
           'Conventional catering websites force busy customers to submit an inquiry form and wait days for a PDF quotation, whereas generic food-delivery apps dump dozens of individual dishes onto a screen with zero guidance on how to feed twelve people in a client meeting. On Delish.sg, every layout and Liquid template decision focused on removing decision fatigue so an executive assistant or home host can assemble a polished spread in minutes.',
         ],
       },
       {
         heading: 'Occasion-Driven Merchandising & Modular Shopify 2.0 Architecture',
         paragraphs: [
-          'Instead of greeting visitors with raw SKU grids, we anchored the storefront experience around how hosts actually plan food: "What’s the occasion?" Right from the homepage, shoppers step into curated occasion pathways—The Boardroom (executive bento boxes and polished client lunch sets), The Tea Break (handcrafted savoury and pastry platters for afternoon sessions), and The Home Party (generous sharing platters and artisanal cheese & charcuterie grazing boxes)—alongside timely seasonal spotlights such as Christmas party menus.',
+          'Instead of greeting visitors with raw SKU grids, we anchored the storefront experience around how hosts actually plan food: "What’s the occasion?" Right from the homepage, shoppers step into curated occasion pathways, The Boardroom (executive bento boxes and polished client lunch sets), The Tea Break (handcrafted savoury and pastry platters for afternoon sessions), and The Home Party (generous sharing platters and artisanal cheese & charcuterie grazing boxes), alongside timely seasonal spotlights such as Christmas party menus.',
           'Under the hood, we engineered custom Shopify Online Store 2.0 Liquid sections driven by structured JSON schemas. This architecture gives the Delish culinary and marketing team full autonomy in the Shopify Theme Editor: they can spotlight signature creations like The Jardin de Versailles, publish seasonal festive collections, reorder occasion cards, and update editorial copy ("The craft of catering. The ease of Delish.") without touching code or risking responsive layout regressions.',
         ],
         code: {
@@ -1150,7 +1150,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       {
         heading: 'Results in Production',
         paragraphs: [
-          'Delish.sg demonstrates how custom Shopify Liquid engineering and thoughtful editorial UX can elevate an online food storefront into a refined culinary brand—giving Singapore offices and hosts chef-crafted catering in a few effortless clicks while giving the Deliciae kitchen a streamlined digital order pipeline.',
+          'Delish.sg demonstrates how custom Shopify Liquid engineering and thoughtful editorial UX can elevate an online food storefront into a refined culinary brand, giving Singapore offices and hosts chef-crafted catering in a few effortless clicks while giving the Deliciae kitchen a streamlined digital order pipeline.',
         ],
       },
     ],
@@ -1174,7 +1174,7 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
       src: '/articles/viralreels-studio.jpg',
       alt: 'ViralReels Studio local-first 9:16 vertical video and AI captioning workstation',
       caption:
-        'ViralReels Studio — local-first 9:16 video pipeline combining Whisper.cpp transcription, FFmpeg rendering, and frame-accurate captions.',
+        'ViralReels Studio: local-first 9:16 video pipeline combining Whisper.cpp transcription, FFmpeg rendering, and frame-accurate captions.',
     },
     tags: ['TypeScript', 'Whisper.cpp', 'BullMQ', 'Redis', 'FFmpeg', 'h264_qsv'],
     keyTakeaways: [
@@ -1250,7 +1250,7 @@ export const videoWorker = new Worker(
       src: '/articles/flutter-pos-architecture.jpg',
       alt: 'Flutter Clean Architecture MVVM Riverpod and POS mobile inventory screens',
       caption:
-        'Flutter Clean Architecture — production mobile POS and inventory patterns comparing MVVM + Riverpod with BLoC.',
+        'Flutter Clean Architecture: production mobile POS and inventory patterns comparing MVVM + Riverpod with BLoC.',
     },
     tags: ['Flutter', 'Dart', 'Riverpod', 'BLoC', 'Firebase', 'Supabase', 'MVVM'],
     keyTakeaways: [
@@ -1262,8 +1262,8 @@ export const videoWorker = new Worker(
       {
         heading: 'Matching State Architecture to Product Complexity',
         paragraphs: [
-          'Over 5+ years of building cross-platform mobile apps—from multi-branch retail ecosystems to lightweight indie starters—one lesson stands out: there is no single silver-bullet state manager, only clear boundaries.',
-          'Across two open-source repositories—flutter_mvvm_riverpod (paired with Supabase and go_router) and pos_firebase / SimplePOS (paired with BLoC and Cloud Firestore)—I refined two complementary blueprints.',
+          'Over 5+ years of building cross-platform mobile apps, from multi-branch retail ecosystems to lightweight indie starters, one lesson stands out: there is no single silver-bullet state manager, only clear boundaries.',
+          'Across two open-source repositories, flutter_mvvm_riverpod (paired with Supabase and go_router) and pos_firebase / SimplePOS (paired with BLoC and Cloud Firestore), I refined two complementary blueprints.',
         ],
       },
       {
@@ -1323,7 +1323,7 @@ export const videoWorker = new Worker(
       src: '/articles/malikago-api-docs.jpg',
       alt: 'MalikaGo interactive REST API documentation portal on desktop',
       caption:
-        'MalikaGo API Documentation — structured REST API contracts and interactive reference portal for logistics and HRIS integrations.',
+        'MalikaGo API Documentation: structured REST API contracts and interactive reference portal for logistics and HRIS integrations.',
     },
     tags: ['React', 'Vite', 'REST API Specs', 'HRIS Workflows', 'Vercel'],
     keyTakeaways: [
@@ -1394,7 +1394,7 @@ export const videoWorker = new Worker(
       src: '/articles/learnjs-v3-docker.jpg',
       alt: 'LearnJS v3 Dockerized full-stack React, Express, and Prisma learning platform',
       caption:
-        'LearnJS v3 — containerized full-stack TypeScript platform built with React, Express, Prisma, and Docker Compose.',
+        'LearnJS v3: containerized full-stack TypeScript platform built with React, Express, Prisma, and Docker Compose.',
     },
     tags: ['React 18', 'Express', 'Prisma ORM', 'MySQL 8', 'Docker Compose', 'Tailwind CSS'],
     keyTakeaways: [

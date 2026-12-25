@@ -17,30 +17,6 @@ interface ContributionDay {
 const YEARS = ['2026', '2025', '2024', '2023', '2022'] as const;
 const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
 
-function buildDeterministicYear(year: number): ContributionDay[] {
-  const days: ContributionDay[] = [];
-  const start = new Date(Date.UTC(year, 0, 1));
-  const end = new Date(Date.UTC(year, 11, 31));
-  let seed = year * 1337;
-  const nextRand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-
-  for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
-    const y = d.getUTCFullYear();
-    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
-    const day = String(d.getUTCDate()).padStart(2, '0');
-    const r = nextRand();
-    const isWeekend = d.getUTCDay() === 0 || d.getUTCDay() === 6;
-    const activeChance = year >= 2025 ? (isWeekend ? 0.45 : 0.78) : isWeekend ? 0.25 : 0.52;
-    const count = r < activeChance ? Math.floor(nextRand() * 11) + 1 : 0;
-    const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 8 ? 3 : 4;
-    days.push({ date: `${y}-${m}-${day}`, count, level });
-  }
-  return days;
-}
-
 function formatReadableDate(isoDate: string): string {
   const parts = isoDate.split('-').map(Number);
   if (parts.length !== 3) return isoDate;
@@ -105,13 +81,8 @@ export function OpenSourceTelemetry({
 
   const [selectedYear, setSelectedYear] = useState<string>('2026');
   const [waveTick, setWaveTick] = useState<number>(0);
-  const [contribMap, setContribMap] = useState<Record<string, ContributionDay[]>>(() => {
-    const map: Record<string, ContributionDay[]> = {};
-    YEARS.forEach((yr) => {
-      map[yr] = buildDeterministicYear(Number(yr));
-    });
-    return map;
-  });
+  const [contribStatus, setContribStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading');
+  const [contribMap, setContribMap] = useState<Record<string, ContributionDay[]>>({});
   const [totals, setTotals] = useState<Record<string, number>>(fallbackTotals);
   const [hoveredCell, setHoveredCell] = useState<{
     w: number;
@@ -127,20 +98,26 @@ export function OpenSourceTelemetry({
     fetch(`https://github-contributions-api.jogruber.de/v4/${githubHandle}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
-        if (!active || !json?.contributions) return;
+        if (!active) return;
+        if (!json?.contributions) {
+          setContribStatus('unavailable');
+          return;
+        }
         const grouped: Record<string, ContributionDay[]> = {};
         YEARS.forEach((yr) => {
-          const filtered = (json.contributions as ContributionDay[]).filter((c) =>
+          grouped[yr] = (json.contributions as ContributionDay[]).filter((c) =>
             c.date.startsWith(yr)
           );
-          grouped[yr] = filtered.length > 200 ? filtered : buildDeterministicYear(Number(yr));
         });
         setContribMap(grouped);
         if (json.total) {
           setTotals((prev) => ({ ...prev, ...json.total }));
         }
+        setContribStatus('ready');
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setContribStatus('unavailable');
+      });
 
     fetch(`https://api.github.com/users/${githubHandle}/repos?sort=updated&per_page=30`)
       .then((r) => (r.ok ? r.json() : null))
@@ -226,7 +203,7 @@ export function OpenSourceTelemetry({
     };
   }, [days]);
 
-  const targetTotal = totals[selectedYear] ?? 1200;
+  const targetTotal = totals[selectedYear] ?? 0;
   const animatedTotal = useAnimatedNumber(targetTotal);
   const animatedStreak = useAnimatedNumber(stats.longestStreak, 420);
   const animatedActiveDays = useAnimatedNumber(stats.activeDays, 460);
@@ -356,6 +333,26 @@ export function OpenSourceTelemetry({
               className="mt-6 overflow-x-auto rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4 sm:p-5"
               onMouseLeave={() => setHoveredCell(null)}
             >
+            {contribStatus === 'loading' ? (
+              <div className="flex min-h-[132px] items-center justify-center font-mono text-[12px] text-[var(--p-muted)]">
+                Loading live GitHub contributions for {selectedYear}...
+              </div>
+            ) : contribStatus === 'unavailable' || weeks.length === 0 ? (
+              <div className="flex min-h-[132px] flex-col items-center justify-center gap-2 text-center">
+                <p className="font-mono text-[12px] text-[var(--p-muted)]">
+                  Live GitHub contribution telemetry is temporarily unavailable.
+                </p>
+                <a
+                  href={`https://github.com/${githubHandle}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[12px] font-medium text-[var(--p-fg)] underline underline-offset-4"
+                >
+                  <span>Inspect live profile on GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            ) : (
             <div className="w-full min-w-[720px]">
               <div className="mb-2 flex items-center gap-2.5">
                 <div className="w-7 shrink-0" aria-hidden="true" />
@@ -438,6 +435,7 @@ export function OpenSourceTelemetry({
                 </div>
               </div>
             </div>
+            )}
           </div>
 
           {/* Bottom Metrics + Intensity Legend */}

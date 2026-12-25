@@ -36,18 +36,21 @@ const WORK_MENU_ITEMS = [
     subtitle: 'Shopify App Store · OS 2.0 & Functions',
     href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
     preview: '/articles/cartivern/screen-dashboard.png',
+    isExternal: false,
   },
   {
     title: 'ParentGuide SG Platform',
     subtitle: 'Next.js 15 · Payload CMS v3 · ISR',
-    href: '/#work',
+    href: '/articles/engineering-parentguide-sg-education-discovery-platform',
     preview: '/articles/parentguide-sg.png',
+    isExternal: false,
   },
   {
     title: 'Anyar Group Retail ERP & Apps',
     subtitle: 'Flutter · React Native · Laravel',
-    href: '/#work',
+    href: '/articles/clean-flutter-architecture-mvvm-riverpod-vs-bloc-pos',
     preview: '/articles/daily-a-team/cover.png',
+    isExternal: false,
   },
 ] as const;
 
@@ -55,20 +58,23 @@ const EXPERIMENT_MENU_ITEMS = [
   {
     title: 'Cartivern Slot Engine',
     subtitle: 'Interactive Shopify date & capacity picker',
-    href: '/#experiments',
+    href: '/articles/building-cartivern-shopify-pickup-and-local-delivery-app',
     preview: '/studio/exp-cartivern.jpg',
+    isExternal: false,
   },
   {
     title: 'ArtCraft Crafting Engine',
     subtitle: 'TypeScript web canvas & design tools',
-    href: '/#experiments',
+    href: 'https://github.com/husnizayyin/artcraft',
     preview: '/studio/exp-artcraft.jpg',
+    isExternal: true,
   },
   {
     title: 'MyMirror Smart IoT',
     subtitle: 'Flutter smart-home telemetry mirror',
-    href: '/#experiments',
+    href: 'https://github.com/husnizayyin/mymirror',
     preview: '/studio/exp-iot-mirror.jpg',
+    isExternal: true,
   },
 ] as const;
 
@@ -432,14 +438,14 @@ export function Navbar() {
           </button>
         </nav>
 
-        {/* Primary Inverted CTA Pill ("Book a Call") */}
-        <a
-          href={`mailto:${PROFILE.email}`}
+        {/* Primary Inverted CTA Pill ("Services") */}
+        <Link
+          href="/services/shopify-nextjs-developer"
           className="hidden h-[48px] items-center gap-3 rounded-full bg-[var(--p-fg)] pl-1.5 pr-5 text-[14px] font-medium text-[var(--p-bg)] shadow-[0_8px_30px_rgba(0,0,0,0.16)] transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] lg:inline-flex"
         >
           <DotGridBadge inverted size="md" />
-          <span className="whitespace-nowrap">Book a Call</span>
-        </a>
+          <span className="whitespace-nowrap">Services</span>
+        </Link>
 
         {/* Mega-Menu Popover (2-column card with live hover-reactive preview) */}
         <AnimatePresence>
@@ -467,27 +473,51 @@ export function Navbar() {
 
                 {/* Right Item List */}
                 <div className="col-span-7 flex flex-col justify-between gap-1">
-                  {activeItems.map((item, idx) => (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      onMouseEnter={() => setHoverIdx(idx)}
-                      onClick={() => setOpenMenu(null)}
-                      className={cn(
-                        'rounded-xl px-3 py-2.5 transition-colors',
-                        idx === hoverIdx
-                          ? 'bg-[var(--p-surface)] text-[var(--p-fg)]'
-                          : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
-                      )}
-                    >
-                      <div className="text-[14px] font-medium text-[var(--p-fg)]">
-                        {item.title}
-                      </div>
-                      <div className="mt-0.5 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
-                        {item.subtitle}
-                      </div>
-                    </Link>
-                  ))}
+                  {activeItems.map((item, idx) =>
+                    item.isExternal ? (
+                      <a
+                        key={item.title}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onMouseEnter={() => setHoverIdx(idx)}
+                        onClick={() => setOpenMenu(null)}
+                        className={cn(
+                          'rounded-xl px-3 py-2.5 transition-colors',
+                          idx === hoverIdx
+                            ? 'bg-[var(--p-surface)] text-[var(--p-fg)]'
+                            : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+                        )}
+                      >
+                        <div className="text-[14px] font-medium text-[var(--p-fg)]">
+                          {item.title}
+                        </div>
+                        <div className="mt-0.5 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
+                          {item.subtitle}
+                        </div>
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.title}
+                        href={item.href}
+                        onMouseEnter={() => setHoverIdx(idx)}
+                        onClick={() => setOpenMenu(null)}
+                        className={cn(
+                          'rounded-xl px-3 py-2.5 transition-colors',
+                          idx === hoverIdx
+                            ? 'bg-[var(--p-surface)] text-[var(--p-fg)]'
+                            : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+                        )}
+                      >
+                        <div className="text-[14px] font-medium text-[var(--p-fg)]">
+                          {item.title}
+                        </div>
+                        <div className="mt-0.5 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
+                          {item.subtitle}
+                        </div>
+                      </Link>
+                    )
+                  )}
                 </div>
               </div>
 
@@ -499,7 +529,7 @@ export function Navbar() {
               >
                 <span>
                   {openMenu === 'experiments'
-                    ? 'Explore all live experiments'
+                    ? 'View all experiments'
                     : 'View all production case studies'}
                 </span>
                 <span className="inline-flex items-center gap-1 text-[var(--p-fg)]">
@@ -528,6 +558,7 @@ export function Navbar() {
                 { label: 'About & Journey', href: '/#about' },
                 { label: 'My Stack', href: '/#stack' },
                 { label: 'Articles', href: '/articles' },
+                { label: 'Services', href: '/services/shopify-nextjs-developer' },
               ].map((item) => (
                 <Link
                   key={item.label}
@@ -543,7 +574,7 @@ export function Navbar() {
                 className="mt-2 flex min-h-[44px] items-center justify-center gap-2.5 rounded-full bg-[var(--p-fg)] py-2 pl-2 pr-5 text-[14px] font-medium text-[var(--p-bg)]"
               >
                 <DotGridBadge inverted size="sm" />
-                <span>Book a Call</span>
+                <span>Email Husni</span>
               </a>
             </div>
           </motion.div>

@@ -90,64 +90,67 @@ export function ArticlesIndexClient({
   return (
     <main
       id="main-content"
-      className="bg-white pb-20 pt-28 sm:pb-28 sm:pt-32 dark:bg-[#0A0A0A]"
+      className="bg-[var(--p-bg)] pb-20 pt-28 text-[var(--p-fg)] sm:pb-28 sm:pt-32"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)] px-6 sm:px-10">
         {/* Minimal Editorial Back Link */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#646973] transition-colors hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
+          className="inline-flex min-h-[44px] items-center gap-2 font-mono text-[12px] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Portfolio</span>
         </Link>
 
         {/* Editorial Masthead */}
-        <header className="mt-8 border-b border-[#ECEEF2] pb-10 dark:border-zinc-800/80">
+        <header className="mt-4 border-b border-[var(--p-border)] pb-10">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <h1 className="font-serif text-[46px] font-medium leading-[1.02] tracking-[-0.02em] text-[#111318] sm:text-[60px] lg:text-[68px] dark:text-white">
+              <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
+                Writing
+              </p>
+              <h1 className="mt-2 text-[clamp(36px,4.5vw,56px)] font-medium leading-[1.06] tracking-[-0.04em] text-[var(--p-fg)]">
                 Engineering Journal
               </h1>
             </div>
             <div className="lg:col-span-5 lg:pb-1">
-              <p className="text-[14.5px] leading-[1.7] text-[#525660] dark:text-zinc-400">
+              <p className="text-[15px] leading-[1.68] text-[var(--p-muted)]">
                 Architecture breakdowns, production trade-offs, and technical notes from live web platforms, mobile apps, and Shopify engines across Singapore and Indonesia.
               </p>
             </div>
           </div>
 
-          {/* Liquid Gooey Category Tabs + Quiet Search Input */}
-          <div className="mt-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          {/* Category Tabs + Quiet Search Input */}
+          <div className="mt-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
             <LiquidCategoryTabs
               tabs={categoryTabs}
               selected={selectedCategory}
               onSelect={handleSelectCategory}
             />
 
-            <div className="relative w-full lg:w-64">
+            <div className="relative w-full shrink-0 lg:w-64">
               <label
                 htmlFor="articles-search-input"
-                className="mb-1 block font-mono text-[10.5px] uppercase tracking-normal text-[#595959] dark:text-zinc-400"
+                className="mb-1 block font-mono text-[10.5px] uppercase tracking-normal text-[var(--p-muted)]"
               >
                 Search articles
               </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#595959] dark:text-zinc-400" />
+                <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--p-muted)]" />
                 <input
                   id="articles-search-input"
                   type="text"
                   value={query}
                   onChange={(e) => handleQueryChange(e.target.value)}
                   placeholder="Search articles or stack..."
-                  className="min-h-[44px] w-full border-b border-[#E2E5EB] bg-transparent py-2 pl-6 pr-10 text-[13px] text-[#111318] placeholder:text-[#595959] focus:border-[#111318] dark:border-zinc-800 dark:text-white dark:placeholder:text-zinc-400 dark:focus:border-white"
+                  className="min-h-[44px] w-full border-b border-[var(--p-border)] bg-transparent py-2 pl-6 pr-10 text-[13.5px] text-[var(--p-fg)] placeholder:text-[var(--p-muted)] focus:border-[var(--p-fg)] focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     aria-label="Clear search"
                     onClick={() => handleQueryChange('')}
-                    className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-[#595959] hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
+                    className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-[var(--p-muted)] hover:text-[var(--p-fg)]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -164,21 +167,21 @@ export function ArticlesIndexClient({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
             aria-label="Featured Article"
-            className="mt-10 overflow-hidden rounded-[28px] bg-[#F4F5F7] p-6 sm:p-8 lg:p-10 dark:bg-zinc-900/65"
+            className="mt-10 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-6 sm:p-8 lg:p-10"
           >
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="flex flex-col justify-between lg:col-span-6">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#646973] dark:text-zinc-400">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11.5px] text-[var(--p-muted)]">
                     {leadArticle.categoryObj ? (
                       <Link
                         href={`/articles/category/${leadArticle.categoryObj.slug}`}
-                        className="font-semibold text-[#111318] underline-offset-4 hover:underline dark:text-white"
+                        className="font-medium text-[var(--p-fg)] underline-offset-4 hover:underline"
                       >
                         Latest · {leadArticle.categoryObj.name}
                       </Link>
                     ) : (
-                      <span className="font-semibold text-[#111318] dark:text-white">
+                      <span className="font-medium text-[var(--p-fg)]">
                         Latest · {leadArticle.category}
                       </span>
                     )}
@@ -189,12 +192,12 @@ export function ArticlesIndexClient({
                   </div>
 
                   <Link href={`/articles/${leadArticle.slug}`} className="group mt-4 block">
-                    <h2 className="font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.015em] text-[#111318] transition-opacity group-hover:opacity-75 sm:text-[38px] dark:text-white">
+                    <h2 className="text-[28px] font-medium leading-[1.15] tracking-[-0.03em] text-[var(--p-fg)] transition-colors group-hover:text-[var(--brand-text)] sm:text-[34px]">
                       {leadArticle.title}
                     </h2>
                   </Link>
 
-                  <p className="mt-4 text-[14.5px] leading-[1.7] text-[#525660] dark:text-zinc-400">
+                  <p className="mt-4 text-[14.5px] leading-[1.7] text-[var(--p-muted)]">
                     {leadArticle.subtitle}
                   </p>
 
@@ -203,7 +206,7 @@ export function ArticlesIndexClient({
                       <Link
                         key={tag.slug}
                         href={`/articles/tag/${tag.slug}`}
-                        className="rounded-full bg-white/80 px-2.5 py-0.5 font-mono text-[11px] text-[#525660] transition-colors hover:bg-[#111318] hover:text-white dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-white dark:hover:text-[#111318]"
+                        className="rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
                       >
                         #{tag.name}
                       </Link>
@@ -214,9 +217,9 @@ export function ArticlesIndexClient({
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <Link
                     href={`/articles/${leadArticle.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--p-fg)] px-5 py-2.5 text-[13px] font-medium text-[var(--p-bg)] transition-opacity hover:opacity-90"
                   >
-                    <span>Read More</span>
+                    <span>Read article</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
 
@@ -225,7 +228,7 @@ export function ArticlesIndexClient({
                       href={leadArticle.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#525660] underline-offset-4 transition-colors hover:text-[#111318] hover:underline dark:text-zinc-400 dark:hover:text-white"
+                      className="inline-flex min-h-[44px] items-center gap-1 text-[13px] font-medium text-[var(--p-muted)] underline-offset-4 transition-colors hover:text-[var(--p-fg)] hover:underline"
                     >
                       <span>{leadArticle.liveDomain ?? 'Live Demo'}</span>
                       <ArrowUpRight className="h-3 w-3" />
@@ -237,14 +240,14 @@ export function ArticlesIndexClient({
               {leadArticle.heroImage && (
                 <Link
                   href={`/articles/${leadArticle.slug}`}
-                  className="group block overflow-hidden rounded-[20px] border border-[#E5E7EB]/80 bg-white shadow-[0_12px_36px_-18px_rgba(17,19,24,0.12)] lg:col-span-6 dark:border-zinc-800 dark:bg-zinc-950"
+                  className="group block overflow-hidden rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] lg:col-span-6"
                 >
                   <EditorialImageReveal
                     src={leadArticle.heroImage.src}
                     alt={leadArticle.heroImage.alt}
                     width={1200}
                     height={675}
-                    borderRadius={20}
+                    borderRadius={12}
                     priority
                     imgClassName="transition-transform duration-500 group-hover:scale-[1.015]"
                   />
@@ -256,7 +259,7 @@ export function ArticlesIndexClient({
 
         {/* Editorial Archive Rows */}
         <section aria-label="All Articles" className="mt-8 sm:mt-12">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#646973] dark:text-zinc-400">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[12px] text-[var(--p-muted)]">
             <span>
               {filtered.length > PAGE_SIZE
                 ? `Showing ${rangeStart}–${rangeEnd} of ${filtered.length} articles`
@@ -266,7 +269,7 @@ export function ArticlesIndexClient({
             {activeCategoryObj && (
               <Link
                 href={`/articles/category/${activeCategoryObj.slug}`}
-                className="inline-flex items-center gap-1 font-medium text-[#111318] underline-offset-4 hover:underline dark:text-zinc-200"
+                className="inline-flex min-h-[44px] items-center gap-1 font-medium text-[var(--p-fg)] underline-offset-4 hover:underline"
               >
                 <span>Open {activeCategoryObj.name} archive</span>
                 <ArrowUpRight className="h-3 w-3" />
@@ -275,8 +278,8 @@ export function ArticlesIndexClient({
           </div>
 
           {listArticles.length === 0 && !leadArticle ? (
-            <div className="border-t border-[#ECEEF2] py-16 text-center dark:border-zinc-800">
-              <p className="font-serif text-2xl text-[#111318] dark:text-white">
+            <div className="border-t border-[var(--p-border)] py-16 text-center">
+              <p className="text-[22px] font-medium tracking-[-0.02em] text-[var(--p-fg)]">
                 No matching articles found.
               </p>
               <button
@@ -285,13 +288,13 @@ export function ArticlesIndexClient({
                   setSelectedCategory('All');
                   setQuery('');
                 }}
-                className="mt-4 text-xs font-medium text-[#111318] underline underline-offset-4 dark:text-white"
+                className="mt-4 inline-flex min-h-[44px] items-center text-[13px] font-medium text-[var(--p-fg)] underline underline-offset-4"
               >
                 Reset filters
               </button>
             </div>
           ) : (
-            <div className="divide-y divide-[#ECEEF2] border-t border-[#ECEEF2] dark:divide-zinc-800/80 dark:border-zinc-800/80">
+            <div className="divide-y divide-[var(--p-border)] border-t border-[var(--p-border)]">
               <AnimatePresence mode="popLayout">
                 {listArticles.map((article) => (
                   <motion.article
@@ -307,13 +310,15 @@ export function ArticlesIndexClient({
                     <div className="md:col-span-4">
                       <Link
                         href={`/articles/${article.slug}`}
-                        className="block overflow-hidden rounded-[18px] border border-[#ECEEF2] bg-[#F4F5F7] dark:border-zinc-800 dark:bg-zinc-900"
+                        className="block overflow-hidden rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)]"
                       >
                         {article.heroImage && (
                           /* eslint-disable-next-line @next/next/no-img-element */
                           <img
                             src={article.heroImage.src}
                             alt={article.heroImage.alt}
+                            width={800}
+                            height={500}
                             loading="lazy"
                             className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           />
@@ -323,38 +328,36 @@ export function ArticlesIndexClient({
 
                     {/* Center Editorial Content */}
                     <div className="md:col-span-7">
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#646973] dark:text-zinc-400">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11.5px] text-[var(--p-muted)]">
                         {article.categoryObj ? (
                           <Link
                             href={`/articles/category/${article.categoryObj.slug}`}
-                            className="font-medium text-[#111318] underline-offset-4 hover:underline dark:text-zinc-200"
+                            className="font-medium text-[var(--p-fg)] underline-offset-4 hover:underline"
                           >
                             {article.categoryObj.name}
                           </Link>
                         ) : (
-                          <span className="font-medium text-[#111318] dark:text-zinc-200">
+                          <span className="font-medium text-[var(--p-fg)]">
                             {article.category}
                           </span>
                         )}
                         <span>·</span>
                         <span>{article.publishedAt}</span>
                         <span>·</span>
-                        <span className="font-mono text-[11px] text-[#8B919E]">
-                          {article.readTime}
-                        </span>
+                        <span>{article.readTime}</span>
                       </div>
 
                       <Link href={`/articles/${article.slug}`} className="mt-2.5 block">
-                        <h2 className="font-serif text-[25px] font-medium leading-[1.18] tracking-[-0.015em] text-[#111318] transition-opacity group-hover:opacity-70 sm:text-[29px] dark:text-white">
+                        <h2 className="text-[22px] font-medium leading-[1.22] tracking-[-0.025em] text-[var(--p-fg)] transition-colors group-hover:text-[var(--brand-text)] sm:text-[26px]">
                           {article.title}
                         </h2>
                       </Link>
-                      <p className="mt-2.5 line-clamp-2 text-[14px] leading-[1.66] text-[#525660] dark:text-zinc-400">
+                      <p className="mt-2.5 line-clamp-2 text-[14px] leading-[1.66] text-[var(--p-muted)]">
                         {article.subtitle}
                       </p>
-                      <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[#8B919E]">
+                      <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[var(--p-muted)]">
                         {article.liveDomain && (
-                          <span className="mr-1 text-[#111318] dark:text-zinc-300">
+                          <span className="mr-1 text-[var(--p-fg)]">
                             {article.liveDomain}
                           </span>
                         )}
@@ -362,7 +365,7 @@ export function ArticlesIndexClient({
                           <Link
                             key={tag.slug}
                             href={`/articles/tag/${tag.slug}`}
-                            className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11px] text-[#525660] transition-colors hover:bg-[#111318] hover:text-white dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-white dark:hover:text-[#111318]"
+                            className="rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2.5 py-0.5 text-[11px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
                           >
                             #{tag.name}
                           </Link>
@@ -375,7 +378,7 @@ export function ArticlesIndexClient({
                       <Link
                         href={`/articles/${article.slug}`}
                         aria-label={`Read ${article.title}`}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E5EB] text-[#111318] transition-all group-hover:border-[#111318] group-hover:bg-[#111318] group-hover:text-white dark:border-zinc-800 dark:text-zinc-200 dark:group-hover:border-white dark:group-hover:bg-white dark:group-hover:text-[#111318]"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] text-[var(--p-fg)] transition-all group-hover:border-[var(--p-fg)] group-hover:bg-[var(--p-fg)] group-hover:text-[var(--p-bg)]"
                       >
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </Link>
@@ -390,9 +393,9 @@ export function ArticlesIndexClient({
           {totalPages > 1 && (
             <nav
               aria-label="Article pagination"
-              className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#ECEEF2] pt-8 sm:flex-row dark:border-zinc-800/80"
+              className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[var(--p-border)] pt-8 sm:flex-row"
             >
-              <p className="font-mono text-xs text-[#646973] dark:text-zinc-400">
+              <p className="font-mono text-xs text-[var(--p-muted)]">
                 Page {safePage} of {totalPages} · {filtered.length} articles
               </p>
 
@@ -405,8 +408,8 @@ export function ArticlesIndexClient({
                   className={cn(
                     'inline-flex min-h-[44px] items-center gap-1 rounded-full border px-4 text-xs font-medium transition-colors',
                     safePage <= 1
-                      ? 'cursor-not-allowed border-[#ECEEF2] text-[#9CA3AF] opacity-50 dark:border-zinc-800 dark:text-zinc-600'
-                      : 'border-[#E2E5EB] text-[#111318] hover:border-[#111318] hover:bg-[#111318] hover:text-white dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111318]'
+                      ? 'cursor-not-allowed border-[var(--p-border)] text-[var(--p-muted)] opacity-50'
+                      : 'border-[var(--p-border)] text-[var(--p-fg)] hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]'
                   )}
                 >
                   <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -425,8 +428,8 @@ export function ArticlesIndexClient({
                       className={cn(
                         'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border font-mono text-xs font-medium transition-colors',
                         isActive
-                          ? 'border-[#111318] bg-[#111318] text-white dark:border-white dark:bg-white dark:text-[#111318]'
-                          : 'border-[#E2E5EB] text-[#525660] hover:border-[#111318] hover:text-[#111318] dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-white dark:hover:text-white'
+                          ? 'border-[var(--p-fg)] bg-[var(--p-fg)] text-[var(--p-bg)]'
+                          : 'border-[var(--p-border)] text-[var(--p-muted)] hover:border-[var(--p-fg)] hover:text-[var(--p-fg)]'
                       )}
                     >
                       {pageNum}
@@ -442,8 +445,8 @@ export function ArticlesIndexClient({
                   className={cn(
                     'inline-flex min-h-[44px] items-center gap-1 rounded-full border px-4 text-xs font-medium transition-colors',
                     safePage >= totalPages
-                      ? 'cursor-not-allowed border-[#ECEEF2] text-[#9CA3AF] opacity-50 dark:border-zinc-800 dark:text-zinc-600'
-                      : 'border-[#E2E5EB] text-[#111318] hover:border-[#111318] hover:bg-[#111318] hover:text-white dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111318]'
+                      ? 'cursor-not-allowed border-[var(--p-border)] text-[var(--p-muted)] opacity-50'
+                      : 'border-[var(--p-border)] text-[var(--p-fg)] hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]'
                   )}
                 >
                   <span>Next</span>

@@ -84,8 +84,8 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
         <div className="grid grid-cols-1 gap-10 px-6 py-12 sm:px-10 sm:py-16 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link
-              href="#home"
-              aria-label="Back to top"
+              href="/#home"
+              aria-label="Back to home"
               className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--p-border)] bg-[var(--p-card)] text-[18px] font-semibold text-[var(--p-fg)]"
             >
               H.
@@ -199,12 +199,12 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
         </div>
       </div>
 
-      {/* Giant Edge-to-Edge Cropped Watermark ("husni") */}
+      {/* Giant Edge-to-Edge Watermark ("husni") */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none overflow-hidden pt-4 text-center"
+        className="pointer-events-none select-none overflow-hidden pb-4 pt-4 text-center sm:pb-6"
       >
-        <div className="-mb-[0.16em] text-[28vw] font-bold leading-[0.78] tracking-[-0.06em] text-[var(--p-fg)]/[0.04]">
+        <div className="text-[28vw] font-bold leading-none tracking-[-0.06em] text-[var(--p-fg)]/[0.04]">
           husni
         </div>
       </div>

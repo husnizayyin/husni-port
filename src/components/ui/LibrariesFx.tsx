@@ -256,86 +256,33 @@ export function LiquidCategoryTabs({
   selected: string;
   onSelect: (tab: string) => void;
 }) {
-  const { theme } = useTheme();
-  const [LiquidMod, setLiquidMod] = useState<
-    typeof import('liquid-gooey').Liquid | null
-  >(null);
-
-  useEffect(() => {
-    let active = true;
-    import('liquid-gooey').then((mod) => {
-      if (active) setLiquidMod(() => mod.Liquid);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (!LiquidMod) {
-    return (
-      <div
-        className="flex flex-wrap items-center gap-2"
-        role="tablist"
-        aria-label="Filter articles by category"
-      >
-        {tabs.map((cat) => {
-          const active = selected === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => onSelect(cat)}
-              className={cn(
-                'min-h-[44px] rounded-full px-4 py-2 text-[13px] font-medium transition-colors',
-                active
-                  ? 'bg-[#111318] text-white dark:bg-[#adfa1d] dark:text-[#0a0a0a]'
-                  : 'text-[#595959] hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white'
-              )}
-            >
-              {cat}
-            </button>
-          );
-        })}
-      </div>
-    );
-  }
-
-  const LiquidGroup = LiquidMod;
-  const LiquidItem = LiquidMod.Item;
-
   return (
-    <LiquidGroup
-      blur={5}
-      contrast={16}
-      fill={theme === 'dark' ? '#262626' : '#f0f1f4'}
-      className="flex flex-wrap items-center gap-2"
+    <div
+      className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
       role="tablist"
       aria-label="Filter articles by category"
     >
       {tabs.map((cat) => {
         const active = selected === cat;
         return (
-          <LiquidItem key={cat} effect="morph" observe>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => onSelect(cat)}
-              className={cn(
-                'relative min-h-[44px] rounded-full px-4 py-2 text-[13px] font-medium transition-colors',
-                active
-                  ? 'bg-[#111318] text-white dark:bg-[#adfa1d] dark:text-[#0a0a0a]'
-                  : 'text-[#595959] hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white'
-              )}
-            >
-              {cat}
-            </button>
-          </LiquidItem>
+          <button
+            key={cat}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onSelect(cat)}
+            className={cn(
+              'relative inline-flex h-9 min-w-[52px] items-center justify-center whitespace-nowrap rounded-full border px-3.5 text-[13px] font-medium leading-none transition-colors after:absolute after:-inset-y-1 after:inset-x-0 after:content-[""] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318] focus-visible:ring-offset-2 dark:focus-visible:ring-[#adfa1d] dark:focus-visible:ring-offset-[#0a0a0a]',
+              active
+                ? 'border-[#111318] bg-[#111318] text-white dark:border-[#adfa1d] dark:bg-[#adfa1d] dark:text-[#0a0a0a]'
+                : 'border-[#E2E5EB] bg-[#F7F8FA] text-[#525660] hover:border-[#C5CAD3] hover:text-[#111318] dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-white'
+            )}
+          >
+            {cat}
+          </button>
         );
       })}
-    </LiquidGroup>
+    </div>
   );
 }
 

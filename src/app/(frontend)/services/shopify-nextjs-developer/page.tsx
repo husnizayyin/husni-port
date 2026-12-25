@@ -219,66 +219,60 @@ export default async function ShopifyNextjsDeveloperPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-white dark:bg-[#0B0C0F]">
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--p-bg)] text-[var(--p-fg)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       <Navbar />
 
-      <main id="main-content" className="pb-16 pt-10 sm:pb-24 sm:pt-14">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <main id="main-content" className="pb-16 pt-28 sm:pb-24 sm:pt-32">
+        <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)] px-6 sm:px-10">
           {/* Back Breadcrumb */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#646973] transition-colors hover:text-[#111318] dark:text-zinc-400 dark:hover:text-white"
+            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-[12px] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Home</span>
           </Link>
 
           {/* Editorial Hero & Answer-First Positioning */}
-          <header className="mt-6 rounded-[32px] bg-[#F4F5F7] p-7 sm:p-11 lg:p-14 dark:bg-zinc-900/65">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#111318] shadow-[0_1px_2px_rgba(17,19,24,0.04)] dark:bg-zinc-950 dark:text-zinc-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <span>Singapore (SGT) · APAC &amp; Global Remote Engineering</span>
-            </div>
+          <header className="mt-4 rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-6 sm:p-10 lg:p-12">
+            <p className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--brand-text)]">
+              Singapore (SGT) · APAC &amp; Global Remote Engineering
+            </p>
 
-            <h1 className="mt-6 max-w-4xl font-serif text-[38px] font-medium leading-[1.06] tracking-[-0.02em] text-[#111318] sm:text-[50px] lg:text-[58px] dark:text-white">
+            <h1 className="mt-4 max-w-4xl text-[clamp(32px,4.2vw,52px)] font-medium leading-[1.08] tracking-[-0.04em] text-[var(--p-fg)]">
               Custom Shopify App &amp; Next.js Full-Stack Development Services
             </h1>
 
-            <p className="mt-5 max-w-3xl text-[15.5px] leading-[1.75] text-[#3B3F47] sm:text-[16.5px] dark:text-zinc-300">
-              <strong className="font-semibold text-[#111318] dark:text-white">
+            <p className="mt-5 max-w-3xl text-[15.5px] leading-[1.72] text-[var(--p-muted)] sm:text-[16.5px]">
+              <strong className="font-medium text-[var(--p-fg)]">
                 Husni Zayyin Ansori
               </strong>{' '}
               is a Senior Full-Stack &amp; Shopify App Engineer with{' '}
-              <strong className="font-semibold text-[#111318] dark:text-white">
+              <strong className="font-medium text-[var(--p-fg)]">
                 5+ years of experience shipping 15+ production platforms
               </strong>
-              , delivering{' '}
-              <strong className="font-semibold text-[#111318] dark:text-white">
-                2x faster time-to-market
-              </strong>{' '}
-              by owning custom Shopify apps, Next.js + Payload CMS v3 platforms, and Flutter enterprise systems end-to-end for Singapore and global teams.
+              , owning custom Shopify apps, Next.js + Payload CMS v3 platforms, and Flutter enterprise systems end-to-end for Singapore and global teams.
             </p>
 
             {/* Key Proof Metrics */}
-            <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+            <div className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
               {[
                 { value: '15+', label: 'Production Platforms Shipped' },
                 { value: '5+ Yrs', label: 'Senior Full-Stack Delivery' },
-                { value: '2x', label: 'Faster Time-to-Market' },
                 { value: '3–6 Wks', label: 'Typical Shopify App Build' },
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-[20px] bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(17,19,24,0.03)] dark:bg-zinc-950/90"
+                  className="rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4 sm:p-5"
                 >
-                  <div className="text-[26px] font-bold leading-none tracking-[-0.03em] text-[#111318] sm:text-[30px] dark:text-white">
+                  <div className="text-[26px] font-semibold leading-none tracking-[-0.03em] text-[var(--p-fg)] sm:text-[30px]">
                     {stat.value}
                   </div>
-                  <div className="mt-2 text-[12px] font-medium text-[#646973] dark:text-zinc-400">
+                  <div className="mt-2 text-[12.5px] font-medium text-[var(--p-muted)]">
                     {stat.label}
                   </div>
                 </div>
@@ -286,29 +280,29 @@ export default async function ShopifyNextjsDeveloperPage() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
-              >
-                <span>Book A Call</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
               <a
                 href={`mailto:${profile.email}?subject=Shopify%20%2F%20Next.js%20Engineering%20Inquiry`}
-                className="inline-flex items-center gap-2 rounded-full border border-[#D8DCE4] bg-white px-5 py-3 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:border-zinc-500"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--p-fg)] px-6 py-2.5 text-[13.5px] font-medium text-[var(--p-bg)] transition-opacity hover:opacity-90"
               >
-                <span>{profile.email}</span>
+                <span>Email project scope</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
+              <Link
+                href="/articles"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-5 py-2.5 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40"
+              >
+                <span>Read engineering notes</span>
+              </Link>
             </div>
           </header>
 
           {/* 3 Core Capability Sections */}
           <section aria-label="Core Engineering Capabilities" className="mt-14 space-y-8 sm:mt-16">
             <div className="max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#646973] dark:text-zinc-400">
+              <div className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--p-muted)]">
                 Core Capabilities
               </div>
-              <h2 className="mt-2 font-serif text-[34px] font-medium leading-[1.1] tracking-[-0.02em] text-[#111318] sm:text-[42px] dark:text-white">
+              <h2 className="mt-2 text-[clamp(28px,3.2vw,38px)] font-medium leading-[1.14] tracking-[-0.035em] text-[var(--p-fg)]">
                 Production-Proven Engineering Pillars
               </h2>
             </div>
@@ -317,24 +311,24 @@ export default async function ShopifyNextjsDeveloperPage() {
               const card = (
                 <article
                   key={cap.index}
-                  className="rounded-[28px] border border-[#ECEEF2] bg-[#F8F9FA] p-6 sm:p-9 lg:p-10 dark:border-zinc-800/80 dark:bg-zinc-900/50"
+                  className="rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-6 sm:p-9 lg:p-10"
                 >
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
                   <div className="lg:col-span-7">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#111318] text-white dark:bg-white dark:text-[#111318]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--p-fg)] text-[var(--p-bg)]">
                         <CapabilityIcon kind={cap.icon} />
                       </span>
-                      <span className="font-mono text-xs font-medium text-[#8B919E]">
+                      <span className="font-mono text-xs font-medium text-[var(--p-muted)]">
                         PILLAR {cap.index}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-serif text-[28px] font-medium leading-[1.14] tracking-[-0.015em] text-[#111318] sm:text-[34px] dark:text-white">
+                    <h3 className="mt-5 text-[24px] font-medium leading-[1.2] tracking-[-0.03em] text-[var(--p-fg)] sm:text-[30px]">
                       {cap.title}
                     </h3>
 
-                    <p className="mt-4 text-[14.5px] leading-[1.72] text-[#454A54] dark:text-zinc-300">
+                    <p className="mt-4 text-[14.5px] leading-[1.72] text-[var(--p-muted)]">
                       {cap.summary}
                     </p>
 
@@ -342,9 +336,9 @@ export default async function ShopifyNextjsDeveloperPage() {
                       {cap.highlights.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-[#111318] dark:text-zinc-200"
+                          className="flex items-start gap-2.5 text-[14px] leading-relaxed text-[var(--p-fg)]/90"
                         >
-                          <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#111318] text-white dark:bg-white dark:text-[#111318]">
+                          <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--p-fg)] text-[var(--p-bg)]">
                             <Check className="h-2.5 w-2.5 stroke-[3]" />
                           </span>
                           <span>{item}</span>
@@ -356,7 +350,7 @@ export default async function ShopifyNextjsDeveloperPage() {
                       {cap.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-[11px] font-medium text-[#525660] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                          className="rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3 py-1 font-mono text-[11px] text-[var(--p-muted)]"
                         >
                           {tech}
                         </span>
@@ -365,12 +359,12 @@ export default async function ShopifyNextjsDeveloperPage() {
                   </div>
 
                   {/* Linked Production Case Studies */}
-                  <div className="flex flex-col justify-between rounded-[22px] bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(17,19,24,0.03)] lg:col-span-5 dark:bg-zinc-950/90">
+                  <div className="flex flex-col justify-between rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-5 sm:p-6 lg:col-span-5">
                     <div>
-                      <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8B919E]">
+                      <div className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
                         Production Case Studies
                       </div>
-                      <div className="mt-4 divide-y divide-[#ECEEF2] dark:divide-zinc-800/80">
+                      <div className="mt-4 divide-y divide-[var(--p-border)]">
                         {cap.caseStudies.map((cs) => (
                           <Link
                             key={cs.href}
@@ -378,34 +372,34 @@ export default async function ShopifyNextjsDeveloperPage() {
                             className="group flex items-start justify-between gap-3 py-3.5 first:pt-0 last:pb-0"
                           >
                             <div>
-                              <div className="font-mono text-[10.5px] text-[#8B919E]">
+                              <div className="font-mono text-[10.5px] text-[var(--p-muted)]">
                                 {cs.tag}
                               </div>
-                              <div className="mt-0.5 text-[14px] font-medium leading-snug text-[#111318] transition-opacity group-hover:opacity-70 dark:text-zinc-100">
+                              <div className="mt-0.5 text-[14px] font-medium leading-snug text-[var(--p-fg)] transition-colors group-hover:text-[var(--brand-text)]">
                                 {cs.title}
                               </div>
                             </div>
-                            <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#646973] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#111318] dark:text-zinc-400 dark:group-hover:text-white" />
+                            <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[var(--p-muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--p-fg)]" />
                           </Link>
                         ))}
                       </div>
                     </div>
 
-                    <div className="mt-6 border-t border-[#ECEEF2] pt-4 dark:border-zinc-800/80">
-                      <Link
-                        href="#contact"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111318] underline-offset-4 hover:underline dark:text-white"
+                    <div className="mt-6 border-t border-[var(--p-border)] pt-4">
+                      <a
+                        href={`mailto:${profile.email}?subject=${encodeURIComponent(`Project inquiry: ${cap.title}`)}`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-medium text-[var(--p-fg)] underline-offset-4 hover:underline"
                       >
                         <span>Discuss a similar build</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 </div>
                 </article>
               );
               return idx === 0 ? (
-                <MonochromeBorderBeam key={cap.index} borderRadius={28} strength={0.75}>
+                <MonochromeBorderBeam key={cap.index} borderRadius={16} strength={0.75}>
                   {card}
                 </MonochromeBorderBeam>
               ) : (
@@ -421,28 +415,26 @@ export default async function ShopifyNextjsDeveloperPage() {
             className="mt-16 sm:mt-20"
           >
             <div className="max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#646973] dark:text-zinc-400">
+              <div className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--p-muted)]">
                 Engineering FAQ
               </div>
-              <h2 className="mt-2 font-serif text-[34px] font-medium leading-[1.1] tracking-[-0.02em] text-[#111318] sm:text-[42px] dark:text-white">
+              <h2 className="mt-2 text-[clamp(28px,3.2vw,38px)] font-medium leading-[1.14] tracking-[-0.035em] text-[var(--p-fg)]">
                 Timelines, Architecture &amp; Remote Availability
               </h2>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="mt-8 divide-y divide-[var(--p-border)] border-y border-[var(--p-border)]">
               {SITE_FAQS.map((faq) => (
                 <div
                   key={faq.question}
-                  className="flex flex-col justify-between rounded-[24px] border border-[#ECEEF2] bg-[#F4F5F7]/70 p-6 sm:p-7 dark:border-zinc-800/80 dark:bg-zinc-900/60"
+                  className="grid grid-cols-1 gap-3 py-6 lg:grid-cols-12 lg:gap-8"
                 >
-                  <div>
-                    <h3 className="font-serif text-[22px] font-medium leading-[1.24] text-[#111318] dark:text-white">
-                      {faq.question}
-                    </h3>
-                    <p className="mt-3.5 text-[14px] leading-[1.72] text-[#454A54] dark:text-zinc-300">
-                      {faq.answer}
-                    </p>
-                  </div>
+                  <h3 className="text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--p-fg)] lg:col-span-5">
+                    {faq.question}
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.72] text-[var(--p-muted)] lg:col-span-7">
+                    {faq.answer}
+                  </p>
                 </div>
               ))}
             </div>

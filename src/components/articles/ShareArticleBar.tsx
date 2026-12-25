@@ -89,22 +89,22 @@ export function ShareArticleBar({ article, authorName, variant = 'compact' }: Sh
     <div
       className={
         variant === 'footer'
-          ? 'flex flex-col justify-between gap-4 border-t border-[#ECEEF2] pt-8 sm:flex-row sm:items-center dark:border-zinc-800/80'
+          ? 'flex flex-col justify-between gap-4 border-t border-[var(--p-border)] pt-8 sm:flex-row sm:items-center'
           : 'flex flex-wrap items-center gap-2'
       }
       aria-label="Share this article"
     >
       {variant === 'footer' ? (
         <div>
-          <div className="font-serif text-[22px] font-medium text-[#111318] dark:text-white">
+          <div className="text-[20px] font-medium tracking-[-0.025em] text-[var(--p-fg)]">
             Share this note
           </div>
-          <p className="mt-0.5 text-xs text-[#646973] dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-[var(--p-muted)]">
             Send to a teammate or save the link for reference.
           </p>
         </div>
       ) : (
-        <span className="mr-1 text-xs font-medium text-[#8B919E]">Share</span>
+        <span className="mr-1 font-mono text-[11.5px] text-[var(--p-muted)]">Share</span>
       )}
 
       <LiquidActionGroup>
@@ -117,9 +117,9 @@ export function ShareArticleBar({ article, authorName, variant = 'compact' }: Sh
             aria-label={`Share on ${name}`}
             title={`Share on ${name}`}
             onClick={() => recordShare(name.toLowerCase())}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E5EB] bg-white text-[#525660] transition-colors hover:border-[#111318] hover:bg-[#111318] hover:text-white dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111318]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
           >
-            <Icon className="h-3.5 w-3.5" />
+            <Icon className="h-4 w-4" />
           </a>
         ))}
 
@@ -131,7 +131,7 @@ export function ShareArticleBar({ article, authorName, variant = 'compact' }: Sh
           }}
           aria-label="Create 9:16 Instagram Story image"
           title="Download 9:16 Instagram Story OG Frame"
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#111318] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#232730] dark:bg-white dark:text-[#111318] dark:hover:bg-zinc-200"
+          className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 text-xs font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
         >
           <FaInstagram className="h-3.5 w-3.5" />
           <span>Instagram</span>
@@ -140,11 +140,11 @@ export function ShareArticleBar({ article, authorName, variant = 'compact' }: Sh
         <button
           type="button"
           onClick={handleCopyLink}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E2E5EB] bg-white px-3.5 text-xs font-medium text-[#111318] transition-colors hover:border-[#111318] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-white"
+          className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 text-xs font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Check className="h-3.5 w-3.5 text-[var(--brand-text)]" />
               <span>Copied</span>
             </>
           ) : (
@@ -160,9 +160,9 @@ export function ShareArticleBar({ article, authorName, variant = 'compact' }: Sh
             type="button"
             onClick={handleNativeShare}
             aria-label="More share options"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E5EB] bg-white text-[#525660] transition-colors hover:border-[#111318] hover:text-[#111318] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-white dark:hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)] hover:text-[var(--p-fg)]"
           >
-            <Share2 className="h-3.5 w-3.5" />
+            <Share2 className="h-4 w-4" />
           </button>
         )}
       </LiquidActionGroup>
