@@ -17,7 +17,8 @@
     "seed:zmusic": "tsx src/payload/seeds/seed-zmusic-article.ts",
     "seed:sgat-bricks": "tsx src/payload/seeds/seed-sgat-bricks-article.ts",
     "seed:nextjs-server-actions": "tsx src/payload/seeds/seed-nextjs-server-actions-vs-api-routes-article.ts",
-    "seed:payload-postgres-setup": "tsx src/payload/seeds/seed-payload-v3-postgresql-setup-article.ts"
+    "seed:payload-postgres-setup": "tsx src/payload/seeds/seed-payload-v3-postgresql-setup-article.ts",
+    "seed:why-shopify": "tsx src/payload/seeds/seed-why-shopify-ecommerce-article.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
