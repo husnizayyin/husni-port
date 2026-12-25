@@ -4,6 +4,9 @@ import { safeRevalidatePath, safeRevalidateTag } from '../revalidate';
 export const SiteProfile: GlobalConfig = {
   slug: 'site-profile',
   label: 'Site Profile',
+  admin: {
+    group: 'System',
+  },
   access: {
     read: () => true,
   },

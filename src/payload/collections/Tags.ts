@@ -9,6 +9,7 @@ export const Tags: CollectionConfig = {
     plural: 'Tags',
   },
   admin: {
+    group: 'Content & Editorial',
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'updatedAt'],
     description: 'Manage article tags and their individual SEO metadata.',

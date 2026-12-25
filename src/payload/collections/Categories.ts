@@ -9,6 +9,7 @@ export const Categories: CollectionConfig = {
     plural: 'Categories',
   },
   admin: {
+    group: 'Content & Editorial',
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'order', 'updatedAt'],
     description: 'Manage dynamic article categories and their individual SEO metadata.',

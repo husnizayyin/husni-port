@@ -4,6 +4,7 @@ import { revalidatePortfolioHome } from '../revalidate';
 export const Experiences: CollectionConfig = {
   slug: 'experiences',
   admin: {
+    group: 'Portfolio & Career',
     useAsTitle: 'company',
     defaultColumns: ['company', 'role', 'period', 'order'],
   },

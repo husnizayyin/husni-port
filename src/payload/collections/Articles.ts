@@ -20,6 +20,7 @@ import { revalidateArticleRoutes } from '../revalidate';
 export const Articles: CollectionConfig = {
   slug: 'articles',
   admin: {
+    group: 'Content & Editorial',
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishedIso', '_status'],
   },

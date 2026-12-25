@@ -4,6 +4,7 @@ import { revalidatePortfolioHome } from '../revalidate';
 export const Repositories: CollectionConfig = {
   slug: 'repositories',
   admin: {
+    group: 'Portfolio & Career',
     useAsTitle: 'name',
     defaultColumns: ['name', 'language', 'category', 'stars', 'order'],
   },

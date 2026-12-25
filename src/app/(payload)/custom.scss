@@ -177,6 +177,14 @@ body {
   border-right: 1px solid var(--cms-border) !important;
 }
 
+.nav__scroll {
+  padding: 1rem 1rem 2rem !important;
+}
+
+.nav-group {
+  margin-bottom: 1.15rem !important;
+}
+
 .nav-group__label {
   font-size: 11px !important;
   font-weight: 600 !important;
@@ -208,13 +216,25 @@ body {
 .app-header {
   background-color: var(--cms-header-bg) !important;
   border-bottom: 1px solid var(--cms-border) !important;
-  min-height: 52px !important;
+  min-height: 56px !important;
+}
+
+.app-header__content {
+  padding-inline: 1.5rem !important;
 }
 
 .step-nav {
   font-size: 12px !important;
   font-weight: 600 !important;
   color: var(--cms-text-muted) !important;
+}
+
+.step-nav__home {
+  overflow: visible !important;
+  width: auto !important;
+  min-width: 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
 }
 
 .step-nav a:hover,
@@ -232,9 +252,12 @@ body {
 }
 
 .cms-overview {
+  width: 100%;
+  max-width: 1320px;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  margin-top: 1.5rem;
   margin-bottom: 1.5rem;
 }
 
@@ -248,6 +271,25 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.cms-live-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--cms-primary-bg);
+  color: var(--cms-primary-fg);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.cms-live-btn:hover {
+  opacity: 0.9;
 }
 
 .cms-welcome-title {
@@ -265,29 +307,35 @@ body {
 }
 
 .cms-group-heading {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.75rem;
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   color: var(--cms-text-main);
 }
 
 .cms-module-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
+}
+
+@media (max-width: 1099px) {
+  .cms-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .cms-module-card {
   background: var(--cms-card-bg);
   border: 1px solid var(--cms-border);
   border-radius: 8px;
-  padding: 1.1rem 1.25rem;
+  padding: 1rem 1.15rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.1rem;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  gap: 0.9rem;
+  transition: border-color 0.15s ease;
 }
 
 .cms-module-card:hover {
@@ -299,6 +347,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  min-height: 36px;
 }
 
 .cms-module-title-wrap {
@@ -355,10 +404,15 @@ body {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  color: var(--cms-text-main);
+  color: var(--cms-text-muted);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.cms-module-card:hover .cms-module-manage,
+.cms-module-manage:hover {
+  color: var(--cms-text-main);
 }
 
 /* ==========================================================================
@@ -382,7 +436,8 @@ body {
   font-size: 12px !important;
   font-weight: 600 !important;
   border-bottom: 1px solid var(--cms-border) !important;
-  height: 40px !important;
+  height: 42px !important;
+  padding: 0.75rem 1rem !important;
 }
 
 .table tbody tr {
@@ -398,6 +453,7 @@ body {
 .table tbody td {
   font-size: 12.5px !important;
   color: var(--cms-text-main) !important;
+  padding: 0.75rem 1rem !important;
 }
 
 /* Primary Buttons (High-Contrast Monochrome Zinc/Slate) */
@@ -438,15 +494,40 @@ body {
   box-shadow: 0 0 0 2px rgba(128, 128, 128, 0.22) !important;
 }
 
+/* Collection List, Document Edit & Global View Padding */
+.collection-list__wrap {
+  padding-top: 1.5rem !important;
+  padding-bottom: 3rem !important;
+}
+
+.list-header {
+  margin-bottom: 1.25rem !important;
+}
+
+.list-controls {
+  margin-bottom: 1rem !important;
+}
+
 /* Document Edit Sidebar & Controls */
 .doc-controls {
   background-color: var(--cms-header-bg) !important;
   border-bottom: 1px solid var(--cms-border) !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+.document-fields__edit {
+  padding-top: 1.5rem !important;
+  padding-bottom: 3rem !important;
 }
 
 .document-fields__sidebar-wrap {
   background-color: var(--cms-card-bg) !important;
   border-left: 1px solid var(--cms-border) !important;
+}
+
+.document-fields__sidebar {
+  padding: 1.5rem !important;
 }
 
 /* Style the existing Analytics banner to blend seamlessly with Zinc cards */
@@ -467,6 +548,31 @@ body {
    5. Mobile Responsiveness & 44px Touch Targets (<= 768px)
    ========================================================================== */
 @media (max-width: 768px) {
+  .app-header__content {
+    padding-inline: 1rem !important;
+  }
+
+  .cms-overview {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    gap: 1.15rem;
+  }
+
+  .collection-list__wrap,
+  .document-fields__edit {
+    padding-top: 1rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  .document-fields__sidebar {
+    padding: 1rem !important;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 0.65rem 0.75rem !important;
+  }
+
   .template-minimal:has(.login) {
     padding: 1rem !important;
   }
@@ -483,6 +589,10 @@ body {
 
   .cms-module-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cms-live-btn {
+    min-height: 44px;
   }
 
   .cms-welcome-card {

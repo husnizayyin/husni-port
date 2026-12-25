@@ -4,6 +4,7 @@ import { revalidatePortfolioHome } from '../revalidate';
 export const CaseStudies: CollectionConfig = {
   slug: 'case-studies',
   admin: {
+    group: 'Portfolio & Career',
     useAsTitle: 'title',
     defaultColumns: ['indexLabel', 'title', 'client', 'order'],
   },

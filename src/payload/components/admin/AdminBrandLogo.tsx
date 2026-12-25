@@ -66,15 +66,18 @@ export function AdminNavIcon() {
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        width: 28,
-        height: 28,
+        width: 24,
+        height: 24,
+        minWidth: 24,
+        flexShrink: 0,
         borderRadius: 6,
         background: 'var(--cms-controls-bg, #0f0f12)',
         border: '1px solid var(--cms-border, #27272a)',
         color: 'var(--cms-text-main, #f4f4f5)',
-        fontSize: 12,
+        fontSize: 10.5,
         fontWeight: 800,
         letterSpacing: '-0.03em',
+        lineHeight: 1,
       }}
     >
       HZ

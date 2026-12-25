@@ -2,7 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import type { AdminViewServerProps } from 'payload';
 import {
-  ArrowRight,
   BarChart3,
   Briefcase,
   Cpu,
@@ -180,25 +179,8 @@ export async function AdminDashboardOverview(props: AdminViewServerProps) {
             <strong style={{ color: 'var(--cms-text-main)' }}>Husni CMS</strong>.
           </p>
         </div>
-        <Link
-          href="/"
-          target="_blank"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            minHeight: 44,
-            padding: '10px 16px',
-            borderRadius: 6,
-            background: 'var(--cms-primary-bg)',
-            color: 'var(--cms-primary-fg)',
-            fontSize: 13,
-            fontWeight: 600,
-            textDecoration: 'none',
-          }}
-        >
-          <span>View Live Site</span>
-          <ArrowRight size={14} aria-hidden="true" />
+        <Link href="/" target="_blank" className="cms-live-btn">
+          View Live Site
         </Link>
       </div>
 

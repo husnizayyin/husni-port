@@ -50,6 +50,7 @@ const plugins: Plugin[] = [
     },
     overrides: {
       admin: {
+        group: 'System',
         description:
           'Manage 301/302 URL redirects to prevent 404 dead links and preserve SEO equity.',
       },
@@ -203,7 +204,6 @@ export default buildConfig({
       beforeNavLinks: ['./payload/components/analytics/AnalyticsNavLink#AnalyticsNavLink'],
       beforeDashboard: [
         './payload/components/admin/AdminDashboardOverview#AdminDashboardOverview',
-        './payload/components/analytics/AnalyticsDashboardBanner#AnalyticsDashboardBanner',
       ],
       views: {
         analytics: {

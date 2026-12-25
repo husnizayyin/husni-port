@@ -39,6 +39,7 @@ export const TECH_ICON_KEYS = [
 export const TechStack: CollectionConfig = {
   slug: 'tech-stack',
   admin: {
+    group: 'Portfolio & Career',
     useAsTitle: 'name',
     defaultColumns: ['name', 'category', 'role', 'order'],
   },

@@ -12,11 +12,12 @@ export function AnalyticsNavLink() {
 
   return (
     <div className="ga-nav-section">
+      <div className="ga-nav-group-label">Insights</div>
       <Link
         href="/admin/analytics"
         className={`ga-nav-link ${isActive ? 'is-active' : ''}`}
       >
-        <BarChart3 size={16} aria-hidden="true" />
+        <BarChart3 size={15} aria-hidden="true" />
         <span>Google Analytics</span>
       </Link>
     </div>
