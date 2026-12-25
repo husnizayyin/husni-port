@@ -9,6 +9,7 @@ import {
   Globe,
   Layers,
   LayoutGrid,
+  Lock,
   ShieldCheck,
   Smartphone,
   Store,
@@ -54,55 +55,67 @@ interface ShowcaseProject {
   }[];
 }
 
-const EXPERIMENTS = [
+interface ExperimentItem {
+  title: string;
+  desc: string;
+  image: string;
+  imageFit?: "cover" | "contain";
+  href?: string;
+  ctaLabel: string;
+  isExternal?: boolean;
+  isPrivate?: boolean;
+}
+
+const EXPERIMENTS: ExperimentItem[] = [
   {
-    title: "ArtCraft: Crafting Engine",
-    desc: "Intentional web-based creative crafting engine built with TypeScript for digital artists, UI designers, and interactive media workflows.",
-    image: "/studio/exp-artcraft.jpg",
-    href: "https://github.com/husnizayyin/artcraft",
-    ctaLabel: "View ArtCraft repo",
-    isExternal: true,
-    badge: "TypeScript · Canvas",
+    title: "Cartivern",
+    desc: "Shopify pickup and local delivery app with Online Store 2.0 theme extensions, Checkout Validation Functions, and per-slot capacity limits.",
+    image: "/studio/exp-cartivern-logo.png",
+    imageFit: "contain",
+    ctaLabel: "Private Repo",
+    isPrivate: true,
   },
   {
-    title: "MyMirror: Smart IoT Client",
-    desc: "Flutter smart-home mirror interface delivering real-time environmental telemetry, modular widgets, and automated morning routines.",
+    title: "Z Music",
+    desc: "Open-source YouTube Music web player with synced lyrics, custom Three.js WebGL scenes, regional charts, and Payload CMS v3 accounts.",
+    image:
+      "/articles/z-music/z-music-open-source-youtube-music-alternative-stage-dark.png",
+    href: "https://github.com/husnizayyin/z-music",
+    ctaLabel: "View Z Music repo",
+    isExternal: true,
+  },
+  {
+    title: "Portfolio Web",
+    desc: "Personal engineering portfolio built with Next.js, Payload CMS v3, Cloudflare R2 media delivery, and interactive 3D and audio feedback.",
+    image: "/og-image.jpg",
+    href: "https://github.com/husnizayyin/husni-port",
+    ctaLabel: "View Portfolio repo",
+    isExternal: true,
+  },
+  {
+    title: "Kanso Rust",
+    desc: "Linux desktop app built with Rust, Tauri v2, scrcpy, and BlueZ HID to wake, unlock, and mirror phones with Stealth Screen-Off.",
+    image: "/studio/exp-kanso.jpg",
+    ctaLabel: "Private Repo",
+    isPrivate: true,
+  },
+  {
+    title: "MyMirror",
+    desc: "Flutter smart-home mirror client delivering real-time environmental telemetry, modular widgets, and automated morning routines.",
     image: "/studio/exp-iot-mirror.jpg",
     href: "https://github.com/husnizayyin/mymirror",
     ctaLabel: "View MyMirror repo",
     isExternal: true,
-    badge: "Flutter · IoT",
   },
   {
-    title: "ViralReels Studio",
-    desc: "Short-form video & reels web platform engineered in TypeScript for streamlined vertical playback and creator publishing workflows.",
+    title: "Viral Studios",
+    desc: "Short-form video and reels web app built in TypeScript for vertical playback, local captioning, and creator publishing workflows.",
     image: "/articles/viralreels-studio.jpg",
     href: "https://github.com/husnizayyin/virals_reels",
-    ctaLabel: "View ViralReels repo",
+    ctaLabel: "View Viral Studios repo",
     isExternal: true,
-    badge: "Media · Web App",
   },
-  {
-    title: "Cloudflare Zero-Trust Dev",
-    desc: "Remote full-stack engineering stack combining Cloudflare Tunnels, Zero Trust access policies, and R2 media pipelines.",
-    image:
-      "/articles/cloudflare-dev-environment/03-cloudflare-tunnel-architecture.jpg",
-    href: "/articles/cloudflare-developer-environment-r2-tunnels-zero-trust-database",
-    ctaLabel: "Read Cloudflare guide",
-    isExternal: false,
-    badge: "DevOps · Edge",
-  },
-  {
-    title: "Payload CMS v3 Scalability",
-    desc: "Production architecture blueprint for Next.js Local API, PostgreSQL connection pooling, on-demand ISR, and Cloudflare R2.",
-    image:
-      "/articles/payload-cms-scalability-production/hero-payload-scalability.png",
-    href: "/articles/how-payload-handles-scalability-high-traffic-production",
-    ctaLabel: "Read scalability guide",
-    isExternal: false,
-    badge: "Next.js · Payload v3",
-  },
-] as const;
+];
 
 function buildProjectsFromCms(caseStudies: CmsCaseStudy[]): ShowcaseProject[] {
   const zMusicFlagship: ShowcaseProject = {
@@ -717,8 +730,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
               Experiments
             </h2>
             <p className="mt-1 text-[15px] text-[var(--p-muted)]">
-              Products, Shopify apps, and technical experiments, including
-              Cartivern.
+              Products and experimental projects.
             </p>
           </div>
           <span className="font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
@@ -742,11 +754,12 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                     height={675}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    className={
+                      exp.imageFit === "contain"
+                        ? "aspect-video w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.04]"
+                        : "aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    }
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-black/80 px-2.5 py-0.5 font-mono text-[10.5px] tracking-normal text-white/95">
-                    {exp.badge}
-                  </span>
                 </div>
 
                 <h3 className="mt-4 text-[18px] font-medium text-[var(--p-fg)]">
@@ -758,7 +771,12 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
               </div>
 
               <div className="mt-5 flex justify-start sm:justify-end">
-                {exp.isExternal ? (
+                {exp.isPrivate || !exp.href ? (
+                  <span className="inline-flex min-h-[44px] cursor-default items-center gap-1.5 rounded-full border border-[var(--p-border)] px-4 py-2 text-[13.5px] font-medium text-[var(--p-muted)]">
+                    <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{exp.ctaLabel}</span>
+                  </span>
+                ) : exp.isExternal ? (
                   <a
                     href={exp.href}
                     target="_blank"
