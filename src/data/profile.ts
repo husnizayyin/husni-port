@@ -18,7 +18,7 @@ export const PROFILE = {
   ledger: [
     {
       label: 'Currently',
-      value: 'Archangel Digital (SG)',
+      value: 'Archangel Digital Studios',
       detail: 'Remote Software Engineer · Web, Mobile & Shopify',
     },
     {
