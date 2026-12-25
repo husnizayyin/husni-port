@@ -239,7 +239,7 @@ export default async function ShopifyNextjsDeveloperPage() {
 
           {/* Editorial Hero & Answer-First Positioning */}
           <header className="mt-4 rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-6 sm:p-10 lg:p-12">
-            <p className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--brand-text)]">
+            <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--brand-text)]">
               Singapore (SGT) · APAC &amp; Global Remote Engineering
             </p>
 
@@ -261,9 +261,9 @@ export default async function ShopifyNextjsDeveloperPage() {
             {/* Key Proof Metrics */}
             <div className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
               {[
-                { value: '15+', label: 'Production Platforms Shipped' },
-                { value: '5+ Yrs', label: 'Senior Full-Stack Delivery' },
-                { value: '3–6 Wks', label: 'Typical Shopify App Build' },
+                { value: '15+', label: 'Production Platforms' },
+                { value: '5+ Yrs', label: 'Senior Full-Stack Experience' },
+                { value: '3–6 Wks', label: 'Average Development Time' },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -299,7 +299,7 @@ export default async function ShopifyNextjsDeveloperPage() {
           {/* 3 Core Capability Sections */}
           <section aria-label="Core Engineering Capabilities" className="mt-14 space-y-8 sm:mt-16">
             <div className="max-w-2xl">
-              <div className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--p-muted)]">
+              <div className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
                 Core Capabilities
               </div>
               <h2 className="mt-2 text-[clamp(28px,3.2vw,38px)] font-medium leading-[1.14] tracking-[-0.035em] text-[var(--p-fg)]">
@@ -350,7 +350,7 @@ export default async function ShopifyNextjsDeveloperPage() {
                       {cap.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3 py-1 font-mono text-[11px] text-[var(--p-muted)]"
+                          className="rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3 py-1 font-mono text-[12px] text-[var(--p-muted)]"
                         >
                           {tech}
                         </span>
@@ -361,7 +361,7 @@ export default async function ShopifyNextjsDeveloperPage() {
                   {/* Linked Production Case Studies */}
                   <div className="flex flex-col justify-between rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-5 sm:p-6 lg:col-span-5">
                     <div>
-                      <div className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
+                      <div className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
                         Production Case Studies
                       </div>
                       <div className="mt-4 divide-y divide-[var(--p-border)]">
@@ -372,7 +372,7 @@ export default async function ShopifyNextjsDeveloperPage() {
                             className="group flex items-start justify-between gap-3 py-3.5 first:pt-0 last:pb-0"
                           >
                             <div>
-                              <div className="font-mono text-[10.5px] text-[var(--p-muted)]">
+                              <div className="font-mono text-[12px] text-[var(--p-muted)]">
                                 {cs.tag}
                               </div>
                               <div className="mt-0.5 text-[14px] font-medium leading-snug text-[var(--p-fg)] transition-colors group-hover:text-[var(--brand-text)]">
@@ -415,7 +415,7 @@ export default async function ShopifyNextjsDeveloperPage() {
             className="mt-16 sm:mt-20"
           >
             <div className="max-w-2xl">
-              <div className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--p-muted)]">
+              <div className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
                 Engineering FAQ
               </div>
               <h2 className="mt-2 text-[clamp(28px,3.2vw,38px)] font-medium leading-[1.14] tracking-[-0.035em] text-[var(--p-fg)]">

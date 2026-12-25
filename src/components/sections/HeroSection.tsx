@@ -126,7 +126,7 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-6 md:grid-cols-2 md:gap-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         {/* LEFT COLUMN: Rotating Role + Primary CTA */}
         <div className="flex flex-col items-start">
-          <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)] dark:text-neutral-300">
+          <div className="mb-3 flex items-center gap-3 font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)] dark:text-neutral-300">
             <span>Jakarta &amp; Singapore · 5+ yrs</span>
             <button
               type="button"

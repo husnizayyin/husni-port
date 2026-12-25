@@ -113,7 +113,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
           </div>
 
           <div className="md:col-span-3 md:col-start-7">
-            <p className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--p-muted)]">
+            <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
               Menu
             </p>
             <ul className="mt-4 flex flex-col divide-y divide-[var(--p-border)]">
@@ -123,7 +123,6 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
                 { label: 'Experiments', href: '/#experiments' },
                 { label: 'Articles', href: '/articles' },
                 { label: 'Services', href: '/services/shopify-nextjs-developer' },
-                { label: 'Sitemap', href: '/sitemap' },
               ].map((item) => (
                 <li key={item.label}>
                   <Link
@@ -138,7 +137,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
           </div>
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--p-muted)]">
+            <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
               Contact
             </p>
             <ul className="mt-4 flex flex-col divide-y divide-[var(--p-border)]">
@@ -189,7 +188,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
           <button
             type="button"
             onClick={() => setAgentMode((v) => !v)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 text-[11.5px] text-[var(--p-fg)] transition-colors hover:border-[var(--brand-text)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 text-[12px] text-[var(--p-fg)] transition-colors hover:border-[var(--brand-text)]"
           >
             <Bot className="h-3.5 w-3.5 text-[var(--brand-text)]" />
             <span>{agentMode ? 'Hide AI agent view' : 'View as AI agent'}</span>

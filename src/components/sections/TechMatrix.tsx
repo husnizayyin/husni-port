@@ -111,7 +111,7 @@ export function TechMatrix({ techStack }: { techStack: CmsTechItem[] }) {
                       {group.subtitle}
                     </p>
                   </div>
-                  <span className="shrink-0 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
+                  <span className="shrink-0 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
                     {String(items.length).padStart(2, '0')}
                   </span>
                 </div>
@@ -128,7 +128,7 @@ export function TechMatrix({ techStack }: { techStack: CmsTechItem[] }) {
                         <Icon className="h-4 w-4 shrink-0 text-[var(--p-muted)]" />
                         <span className="font-medium">{tech.name}</span>
                         {tech.role && (
-                          <span className="hidden font-mono text-[10.5px] tracking-normal text-[var(--p-muted)] sm:inline">
+                          <span className="hidden font-mono text-[12px] tracking-normal text-[var(--p-muted)] sm:inline">
                             · {tech.role}
                           </span>
                         )}

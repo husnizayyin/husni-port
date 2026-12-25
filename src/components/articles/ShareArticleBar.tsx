@@ -104,7 +104,7 @@ export function ShareArticleBar({ article, authorName, variant = 'compact' }: Sh
           </p>
         </div>
       ) : (
-        <span className="mr-1 font-mono text-[11.5px] text-[var(--p-muted)]">Share</span>
+        <span className="mr-1 font-mono text-[12px] text-[var(--p-muted)]">Share</span>
       )}
 
       <LiquidActionGroup>

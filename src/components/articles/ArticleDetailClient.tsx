@@ -139,13 +139,13 @@ export function ArticleDetailClient({
                   <span className="lg:hidden">·</span>
                   <span>{article.publishedAt}</span>
                   <span className="lg:hidden">·</span>
-                  <span className="text-[11px]">{article.readTime}</span>
+                  <span className="text-[12px]">{article.readTime}</span>
                 </div>
               </div>
 
               {tocHeadings.length > 0 && (
                 <div className="hidden border-t border-[var(--p-border)] pt-6 lg:block">
-                  <div className="font-mono text-[11px] font-medium uppercase tracking-normal text-[var(--p-muted)]">
+                  <div className="font-mono text-[12px] font-medium uppercase tracking-normal text-[var(--p-muted)]">
                     Contents
                   </div>
                   <nav
@@ -184,7 +184,7 @@ export function ArticleDetailClient({
               )}
 
               <div className="hidden border-t border-[var(--p-border)] pt-6 lg:block">
-                <div className="font-mono text-[11px] font-medium uppercase tracking-normal text-[var(--p-muted)]">
+                <div className="font-mono text-[12px] font-medium uppercase tracking-normal text-[var(--p-muted)]">
                   Topics
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -192,7 +192,7 @@ export function ArticleDetailClient({
                     <Link
                       key={tag.slug}
                       href={`/articles/tag/${tag.slug}`}
-                      className="rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2.5 py-1 font-mono text-[11px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
+                      className="rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2.5 py-1 font-mono text-[12px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
                     >
                       #{tag.name}
                     </Link>
@@ -211,9 +211,9 @@ export function ArticleDetailClient({
                     <ArrowUp className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </LiquidMetalCircle>
-                <div className="font-mono text-[11px] text-[var(--p-muted)]">
+                <div className="font-mono text-[12px] text-[var(--p-muted)]">
                   <div>{Math.round(readProgress * 100)}% read</div>
-                  <div className="text-[10px] opacity-75">Back to top</div>
+                  <div className="text-[12px] opacity-75">Back to top</div>
                 </div>
               </div>
             </div>
@@ -243,7 +243,7 @@ export function ArticleDetailClient({
                     <Link
                       key={tag.slug}
                       href={`/articles/tag/${tag.slug}`}
-                      className="rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2.5 py-1 font-mono text-[11px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
+                      className="rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2.5 py-1 font-mono text-[12px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
                     >
                       #{tag.name}
                     </Link>
@@ -338,7 +338,7 @@ export function ArticleDetailClient({
                 aria-label="Key Takeaways"
                 className="mt-12 rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-6 sm:p-7"
               >
-                <p className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--p-muted)]">
+                <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
                   Recap
                 </p>
                 <h2 className="mt-1.5 text-[20px] font-medium tracking-[-0.025em] text-[var(--p-fg)]">
@@ -367,7 +367,7 @@ export function ArticleDetailClient({
             >
               <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
                 <div className="max-w-xl">
-                  <p className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--brand-text)]">
+                  <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--brand-text)]">
                     Written by {authorName}
                   </p>
                   <h2 className="mt-1.5 text-[22px] font-medium leading-[1.25] tracking-[-0.03em] text-[var(--p-fg)]">
@@ -426,7 +426,7 @@ export function ArticleDetailClient({
                     className="group flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-6 transition-colors hover:border-[var(--p-fg)]/35"
                   >
                     <div>
-                      <div className="font-mono text-[11.5px] text-[var(--p-muted)]">
+                      <div className="font-mono text-[12px] text-[var(--p-muted)]">
                         {rel.category} · {rel.readTime}
                       </div>
                       <h3 className="mt-2.5 text-[19px] font-medium leading-[1.28] tracking-[-0.02em] text-[var(--p-fg)] transition-colors group-hover:text-[var(--brand-text)]">

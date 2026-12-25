@@ -41,7 +41,7 @@ export function TaxonomyArchiveClient({
 
         {/* Editorial Taxonomy Masthead */}
         <header className="mt-4 border-b border-[var(--p-border)] pb-10">
-          <div className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-normal text-[var(--p-muted)]">
+          <div className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
             {isTag ? (
               <Hash className="h-3.5 w-3.5" />
             ) : (
@@ -111,7 +111,7 @@ export function TaxonomyArchiveClient({
                     key={t.slug}
                     href={`/articles/tag/${t.slug}`}
                     className={cn(
-                      'rounded-full border px-3 py-1 font-mono text-[11.5px] font-medium transition-colors',
+                      'rounded-full border px-3 py-1 font-mono text-[12px] font-medium transition-colors',
                       active
                         ? 'border-[var(--p-fg)] bg-[var(--p-fg)] text-[var(--p-bg)]'
                         : 'border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]'
@@ -178,7 +178,7 @@ export function TaxonomyArchiveClient({
 
                   {/* Content */}
                   <div className="md:col-span-7">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11.5px] text-[var(--p-muted)]">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12px] text-[var(--p-muted)]">
                       {article.categoryObj ? (
                         <Link
                           href={`/articles/category/${article.categoryObj.slug}`}
@@ -217,7 +217,7 @@ export function TaxonomyArchiveClient({
                               key={tag.slug}
                               href={`/articles/tag/${tag.slug}`}
                               className={cn(
-                                'rounded-full border px-2.5 py-0.5 font-mono text-[11px] transition-colors',
+                                'rounded-full border px-2.5 py-0.5 font-mono text-[12px] transition-colors',
                                 isCurrentTag
                                   ? 'border-[var(--p-fg)] bg-[var(--p-fg)] text-[var(--p-bg)]'
                                   : 'border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]'

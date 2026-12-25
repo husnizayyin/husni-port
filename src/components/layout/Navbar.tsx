@@ -492,7 +492,7 @@ export function Navbar() {
                         <div className="text-[14px] font-medium text-[var(--p-fg)]">
                           {item.title}
                         </div>
-                        <div className="mt-0.5 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
+                        <div className="mt-0.5 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
                           {item.subtitle}
                         </div>
                       </a>
@@ -512,7 +512,7 @@ export function Navbar() {
                         <div className="text-[14px] font-medium text-[var(--p-fg)]">
                           {item.title}
                         </div>
-                        <div className="mt-0.5 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
+                        <div className="mt-0.5 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
                           {item.subtitle}
                         </div>
                       </Link>

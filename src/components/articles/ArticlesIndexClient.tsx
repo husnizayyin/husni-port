@@ -131,7 +131,7 @@ export function ArticlesIndexClient({
             <div className="relative w-full shrink-0 lg:w-64">
               <label
                 htmlFor="articles-search-input"
-                className="mb-1 block font-mono text-[10.5px] uppercase tracking-normal text-[var(--p-muted)]"
+                className="mb-1 block font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]"
               >
                 Search articles
               </label>
@@ -172,7 +172,7 @@ export function ArticlesIndexClient({
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="flex flex-col justify-between lg:col-span-6">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11.5px] text-[var(--p-muted)]">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-[var(--p-muted)]">
                     {leadArticle.categoryObj ? (
                       <Link
                         href={`/articles/category/${leadArticle.categoryObj.slug}`}
@@ -206,7 +206,7 @@ export function ArticlesIndexClient({
                       <Link
                         key={tag.slug}
                         href={`/articles/tag/${tag.slug}`}
-                        className="rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
+                        className="rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-2.5 py-0.5 font-mono text-[12px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
                       >
                         #{tag.name}
                       </Link>
@@ -328,7 +328,7 @@ export function ArticlesIndexClient({
 
                     {/* Center Editorial Content */}
                     <div className="md:col-span-7">
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11.5px] text-[var(--p-muted)]">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12px] text-[var(--p-muted)]">
                         {article.categoryObj ? (
                           <Link
                             href={`/articles/category/${article.categoryObj.slug}`}
@@ -355,7 +355,7 @@ export function ArticlesIndexClient({
                       <p className="mt-2.5 line-clamp-2 text-[14px] leading-[1.66] text-[var(--p-muted)]">
                         {article.subtitle}
                       </p>
-                      <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[var(--p-muted)]">
+                      <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-[12px] text-[var(--p-muted)]">
                         {article.liveDomain && (
                           <span className="mr-1 text-[var(--p-fg)]">
                             {article.liveDomain}
@@ -365,7 +365,7 @@ export function ArticlesIndexClient({
                           <Link
                             key={tag.slug}
                             href={`/articles/tag/${tag.slug}`}
-                            className="rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2.5 py-0.5 text-[11px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
+                            className="rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-2.5 py-0.5 text-[12px] text-[var(--p-muted)] transition-colors hover:border-[var(--p-fg)]/40 hover:text-[var(--p-fg)]"
                           >
                             #{tag.name}
                           </Link>

@@ -146,7 +146,7 @@ export default async function HtmlSitemapPage() {
             </Link>
 
             <div className="mt-4 max-w-3xl">
-              <p className="font-mono text-[11.5px] uppercase tracking-normal text-[var(--brand-text)]">
+              <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--brand-text)]">
                 HTML Sitemap · {articles.length + primaryPages.length} Indexed Destinations
               </p>
               <h1 className="mt-3 text-[clamp(32px,4.2vw,48px)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--p-fg)]">
@@ -186,7 +186,7 @@ export default async function HtmlSitemapPage() {
                         {item.description}
                       </p>
                     </div>
-                    <span className="mt-3 font-mono text-[11px] text-[var(--p-muted)]">
+                    <span className="mt-3 font-mono text-[12px] text-[var(--p-muted)]">
                       {item.href}
                     </span>
                   </Link>
@@ -214,7 +214,7 @@ export default async function HtmlSitemapPage() {
                         className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40"
                       >
                         <span>{cat.name}</span>
-                        <span className="font-mono text-[11.5px] text-[var(--p-muted)]">
+                        <span className="font-mono text-[12px] text-[var(--p-muted)]">
                           ({count})
                         </span>
                       </Link>
@@ -265,7 +265,7 @@ export default async function HtmlSitemapPage() {
                               <span className="text-[15.5px] font-medium text-[var(--p-fg)] underline-offset-4 group-hover:underline">
                                 {article.title}
                               </span>
-                              <span className="font-mono text-[11.5px] text-[var(--p-muted)]">
+                              <span className="font-mono text-[12px] text-[var(--p-muted)]">
                                 {article.publishedAt} · {article.readTime}
                               </span>
                             </div>

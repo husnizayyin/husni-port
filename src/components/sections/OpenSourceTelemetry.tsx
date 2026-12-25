@@ -441,19 +441,19 @@ export function OpenSourceTelemetry({
           {/* Bottom Metrics + Intensity Legend */}
           <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--p-muted)]">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-1.5 font-mono text-[12px] text-[var(--p-muted)]">
                 <Flame className="h-3.5 w-3.5 text-[var(--p-fg)]" />
                 <span>
                   Streak: <strong className="text-[var(--p-fg)]">{animatedStreak}d</strong>
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--p-muted)]">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-1.5 font-mono text-[12px] text-[var(--p-muted)]">
                 <Zap className="h-3.5 w-3.5 text-[var(--p-fg)]" />
                 <span>
                   Peak: <strong className="text-[var(--p-fg)]">{stats.peakCount}/day</strong>
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--p-muted)]">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-1.5 font-mono text-[12px] text-[var(--p-muted)]">
                 <GitCommitHorizontal className="h-3.5 w-3.5 text-[var(--p-fg)]" />
                 <span>
                   Active:{' '}
@@ -463,7 +463,7 @@ export function OpenSourceTelemetry({
             </div>
 
             <div
-              className="flex items-center gap-1 font-mono text-[10.5px] text-[var(--p-muted)]"
+              className="flex items-center gap-1 font-mono text-[12px] text-[var(--p-muted)]"
               onMouseLeave={() => setSpotlightLevel(null)}
             >
               <span>Less</span>
@@ -502,7 +502,7 @@ export function OpenSourceTelemetry({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-[var(--p-surface)] px-2.5 py-0.5 font-mono text-[11px] tracking-normal text-[var(--p-fg)]">
+                    <span className="rounded-full bg-[var(--p-surface)] px-2.5 py-0.5 font-mono text-[12px] tracking-normal text-[var(--p-fg)]">
                       {repo.language}
                     </span>
                     <div className="flex items-center gap-3 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
@@ -535,7 +535,7 @@ export function OpenSourceTelemetry({
                   {repo.topics.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-[var(--p-card-deep)] px-2.5 py-0.5 font-mono text-[10.5px] tracking-normal text-[var(--p-muted)]"
+                      className="rounded-full bg-[var(--p-card-deep)] px-2.5 py-0.5 font-mono text-[12px] tracking-normal text-[var(--p-muted)]"
                     >
                       #{t}
                     </span>

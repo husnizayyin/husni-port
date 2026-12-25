@@ -61,7 +61,7 @@ export function FeaturedArticles({ articles }: { articles: CmsArticle[] }) {
                 )}
 
                 <div className="p-5">
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] tracking-normal text-[var(--p-muted)]">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
                     <span>{article.publishedAt}</span>
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-3 w-3" />
@@ -79,7 +79,7 @@ export function FeaturedArticles({ articles }: { articles: CmsArticle[] }) {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-[var(--p-border)] px-5 py-3.5 font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
+              <div className="flex items-center justify-between border-t border-[var(--p-border)] px-5 py-3.5 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
                 <span>{article.category}</span>
                 <span className="inline-flex items-center gap-1 text-[var(--p-fg)]">
                   Read <ArrowUpRight className="h-3.5 w-3.5" />
