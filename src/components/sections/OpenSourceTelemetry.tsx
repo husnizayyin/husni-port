@@ -255,7 +255,7 @@ export function OpenSourceTelemetry({
       <section
         id="opensource"
         aria-label="GitHub Telemetry and Open Source Repositories"
-        className="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24"
+        className="scroll-mt-24 px-6 py-12 sm:px-10 sm:py-20 lg:py-24"
       >
         <div>
           {/* Header */}
@@ -276,7 +276,7 @@ export function OpenSourceTelemetry({
               href={`https://github.com/${githubHandle}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 self-start rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40 md:self-end"
+              className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40 md:self-end"
             >
               <SiGithub className="h-4 w-4" />
               <span>@{githubHandle}</span>
@@ -287,9 +287,9 @@ export function OpenSourceTelemetry({
           {/* Heatmap Container */}
           <div
             ref={cardRef}
-            className="relative mt-10 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 sm:p-6"
+            className="relative mt-8 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 sm:mt-10 sm:p-6"
           >
-            <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-start">
               <div>
                 <div className="flex flex-wrap items-baseline gap-3">
                   <span className="text-[34px] font-semibold leading-none tabular-nums tracking-[-0.04em] text-[var(--p-fg)]">
@@ -301,7 +301,6 @@ export function OpenSourceTelemetry({
                 </div>
 
                 <div className="mt-2 flex min-h-[1.25rem] items-center gap-2 font-mono text-[11.5px] tracking-normal text-[var(--p-muted)]">
-                  <span className="h-2 w-2 rounded-full bg-[#adfa1d]" />
                   {hoveredCell ? (
                     <span className="text-[var(--p-fg)]">
                       <strong>{hoveredCell.day.count}</strong>{' '}
@@ -311,13 +310,17 @@ export function OpenSourceTelemetry({
                   ) : spotlightLevel !== null ? (
                     <span>Highlighting intensity level {spotlightLevel}</span>
                   ) : (
-                    <span>Hover any day to inspect commit count, or switch year</span>
+                    <span>Tap or hover any day to inspect commits</span>
                   )}
                 </div>
               </div>
 
-              {/* Year Selector Pills */}
-              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Contribution year">
+              {/* Year Selector Pills (single-row scroll on mobile to avoid orphan 2022) */}
+              <div
+                className="ui-scroll flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+                role="tablist"
+                aria-label="Contribution year"
+              >
                 {YEARS.map((yr) => {
                   const active = selectedYear === yr;
                   return (
@@ -328,7 +331,7 @@ export function OpenSourceTelemetry({
                       aria-selected={active}
                       onClick={() => handleSelectYear(yr)}
                       className={cn(
-                        'relative rounded-full px-3.5 py-1.5 font-mono text-[12px] tracking-normal transition-colors',
+                        'relative inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full px-3.5 py-2 font-mono text-[12px] tracking-normal transition-colors sm:min-h-[36px] sm:py-1.5',
                         active
                           ? 'text-[var(--p-bg)]'
                           : 'border border-[var(--p-border)] bg-[var(--p-card-deep)] text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -439,30 +442,30 @@ export function OpenSourceTelemetry({
 
           {/* Bottom Metrics + Intensity Legend */}
           <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-mono text-[11px] text-[#525660] dark:bg-zinc-950 dark:text-zinc-300">
-                <Flame className="h-3.5 w-3.5 text-[#111318] dark:text-white" />
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--p-muted)]">
+                <Flame className="h-3.5 w-3.5 text-[var(--p-fg)]" />
                 <span>
-                  Streak: <strong className="text-[#111318] dark:text-white">{animatedStreak}d</strong>
+                  Streak: <strong className="text-[var(--p-fg)]">{animatedStreak}d</strong>
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-mono text-[11px] text-[#525660] dark:bg-zinc-950 dark:text-zinc-300">
-                <Zap className="h-3.5 w-3.5 text-[#111318] dark:text-white" />
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--p-muted)]">
+                <Zap className="h-3.5 w-3.5 text-[var(--p-fg)]" />
                 <span>
-                  Peak: <strong className="text-[#111318] dark:text-white">{stats.peakCount}/day</strong>
+                  Peak: <strong className="text-[var(--p-fg)]">{stats.peakCount}/day</strong>
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-mono text-[11px] text-[#525660] dark:bg-zinc-950 dark:text-zinc-300">
-                <GitCommitHorizontal className="h-3.5 w-3.5 text-[#111318] dark:text-white" />
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--p-muted)]">
+                <GitCommitHorizontal className="h-3.5 w-3.5 text-[var(--p-fg)]" />
                 <span>
                   Active:{' '}
-                  <strong className="text-[#111318] dark:text-white">{animatedActiveDays} days</strong>
+                  <strong className="text-[var(--p-fg)]">{animatedActiveDays} days</strong>
                 </span>
               </div>
             </div>
 
             <div
-              className="flex items-center gap-1.5 font-mono text-[10.5px] text-[#646973] dark:text-zinc-400"
+              className="flex items-center gap-1 font-mono text-[10.5px] text-[var(--p-muted)]"
               onMouseLeave={() => setSpotlightLevel(null)}
             >
               <span>Less</span>
@@ -473,12 +476,16 @@ export function OpenSourceTelemetry({
                   aria-label={`Highlight intensity level ${lvl}`}
                   onMouseEnter={() => setSpotlightLevel(lvl)}
                   onClick={() => setSpotlightLevel((prev) => (prev === lvl ? null : lvl))}
-                  className={cn(
-                    'h-3 w-3 rounded-[3px] transition-transform hover:scale-125',
-                    levelClasses[lvl],
-                    spotlightLevel === lvl && 'ring-2 ring-[#111318] dark:ring-white'
-                  )}
-                />
+                  className="inline-flex h-11 w-7 items-center justify-center rounded-md sm:h-7 sm:w-5"
+                >
+                  <span
+                    className={cn(
+                      'block h-3 w-3 rounded-[3px] transition-transform',
+                      levelClasses[lvl],
+                      spotlightLevel === lvl && 'scale-125 ring-2 ring-[#111318] dark:ring-white'
+                    )}
+                  />
+                </button>
               ))}
               <span>More</span>
             </div>

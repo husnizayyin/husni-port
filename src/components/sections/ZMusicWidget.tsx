@@ -428,43 +428,35 @@ export function ZMusicWidget() {
           />
 
           <div className="relative z-10 flex flex-col">
-            {/* Stage Top Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-white/55">
-                <span className="text-white/90">ROOM</span>
-                <span className="mx-2 text-white/35">/</span>
-                <span>Z MUSIC · LISTENING ROOM</span>
-              </div>
+            {/* Stage Top Bar (controls only — avoids duplicating outer card title) */}
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={handleTogglePlay}
+                aria-pressed={isPlaying}
+                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[36px] sm:py-1 ${
+                  isPlaying
+                    ? 'border-white/40 bg-white/15 text-white'
+                    : 'border-white/15 bg-white/[0.04] text-white/75 hover:border-white/30 hover:text-white'
+                }`}
+              >
+                {isPlaying ? (
+                  <Pause className="h-3 w-3" aria-hidden="true" />
+                ) : (
+                  <Play className="h-3 w-3" aria-hidden="true" />
+                )}
+                <span>Auto Preview</span>
+              </button>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleTogglePlay}
-                  aria-pressed={isPlaying}
-                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[32px] sm:py-1 ${
-                    isPlaying
-                      ? 'border-white/40 bg-white/15 text-white'
-                      : 'border-white/15 bg-white/[0.04] text-white/75 hover:border-white/30 hover:text-white'
-                  }`}
-                >
-                  {isPlaying ? (
-                    <Pause className="h-3 w-3" aria-hidden="true" />
-                  ) : (
-                    <Play className="h-3 w-3" aria-hidden="true" />
-                  )}
-                  <span>Auto Preview</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleCycleMood}
-                  aria-label={`Change stage mood, current: ${activeMood.label}`}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-3.5 py-1.5 font-mono text-[11px] text-white/90 transition-colors hover:border-white/45 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[32px] sm:py-1"
-                >
-                  <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
-                  <span>{activeMood.label}</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleCycleMood}
+                aria-label={`Change stage mood, current: ${activeMood.label}`}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-3.5 py-1.5 font-mono text-[11px] text-white/90 transition-colors hover:border-white/45 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[36px] sm:py-1"
+              >
+                <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
+                <span>{activeMood.label}</span>
+              </button>
             </div>
 
             {/* Center Stage: Large Synchronized Lyric Display */}
@@ -498,19 +490,21 @@ export function ZMusicWidget() {
 
             {/* Interactive Search Pill */}
             <div className="mx-auto mt-6 w-full max-w-md">
-              <div className="relative flex items-center rounded-full border border-white/15 bg-black/40 px-4 py-1.5 transition-colors focus-within:border-white/35">
+              <div className="relative flex items-center rounded-full border border-white/15 bg-black/40 px-4 py-1 transition-colors focus-within:border-white/35">
                 <Search className="h-4 w-4 shrink-0 text-white/50" aria-hidden="true" />
                 <input
                   ref={searchInputRef}
+                  id="zmusic-track-search"
+                  name="zmusicTrackSearch"
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => setShowCharts(true)}
-                  placeholder="Search a song or artist..."
+                  placeholder="Search tracks..."
                   aria-label="Search demo tracks"
-                  className="min-h-[36px] w-full bg-transparent px-3 text-[13.5px] text-white placeholder:text-white/45 focus:outline-none"
+                  className="min-h-[44px] w-full bg-transparent px-3 text-[13.5px] text-white placeholder:text-white/50 focus:outline-none"
                 />
-                <kbd className="shrink-0 rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-white/55">
+                <kbd className="hidden shrink-0 rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-white/55 sm:inline-flex">
                   ⌘K
                 </kbd>
               </div>
@@ -590,47 +584,53 @@ export function ZMusicWidget() {
               </button>
             </div>
 
-            {/* Slim Scrubber & Utility Bar */}
-            <div className="mx-auto mt-5 flex w-full max-w-xl items-center gap-3 border-t border-white/10 pt-4">
-              <span className="w-10 shrink-0 font-mono text-[10.5px] tabular-nums text-white/55">
-                {formatTime(currentTime, activeTrack.duration)}
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={activeTrack.duration}
-                step={0.1}
-                value={currentTime}
-                onChange={(e) => handleSeek(Number(e.target.value))}
-                aria-label="Seek track position"
-                className="h-1 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-[#adfa1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              />
-              <span className="w-10 shrink-0 text-right font-mono text-[10.5px] tabular-nums text-white/55">
-                {formatTime(activeTrack.duration, activeTrack.duration)}
-              </span>
+            {/* Slim Scrubber & Utility Bar (stacked cleanly on mobile so slider is full-width) */}
+            <div className="mx-auto mt-5 flex w-full max-w-xl flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center">
+              <div className="flex w-full items-center gap-3">
+                <span className="w-10 shrink-0 font-mono text-[10.5px] tabular-nums text-white/55">
+                  {formatTime(currentTime, activeTrack.duration)}
+                </span>
+                <input
+                  id="zmusic-seek-slider"
+                  name="zmusicSeekPosition"
+                  type="range"
+                  min={0}
+                  max={activeTrack.duration}
+                  step={0.1}
+                  value={currentTime}
+                  onChange={(e) => handleSeek(Number(e.target.value))}
+                  aria-label="Seek track position"
+                  className="min-h-[44px] w-full flex-1 cursor-pointer appearance-none bg-transparent accent-[#adfa1d] [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-white/20 [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[24px]"
+                />
+                <span className="w-10 shrink-0 text-right font-mono text-[10.5px] tabular-nums text-white/55">
+                  {formatTime(activeTrack.duration, activeTrack.duration)}
+                </span>
+              </div>
 
-              <button
-                type="button"
-                onClick={handleRestart}
-                aria-label="Restart track"
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white/65 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:min-h-[30px] sm:min-w-[30px]"
-              >
-                <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              </button>
+              <div className="flex items-center justify-end gap-2 sm:shrink-0">
+                <button
+                  type="button"
+                  onClick={handleRestart}
+                  aria-label="Restart track"
+                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white/65 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:min-h-[36px] sm:min-w-[36px]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setIsMuted((m) => !m)}
-                aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
-                aria-pressed={isMuted}
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white/65 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:min-h-[30px] sm:min-w-[30px]"
-              >
-                {isMuted ? (
-                  <VolumeX className="h-3 w-3" aria-hidden="true" />
-                ) : (
-                  <Volume2 className="h-3 w-3" aria-hidden="true" />
-                )}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setIsMuted((m) => !m)}
+                  aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+                  aria-pressed={isMuted}
+                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white/65 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:min-h-[36px] sm:min-w-[36px]"
+                >
+                  {isMuted ? (
+                    <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>

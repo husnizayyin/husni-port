@@ -50,7 +50,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
         <SectionDividerTicks />
 
         {/* Handwritten Quote in Reenie Beanie with Pen-Stroke Wipe Reveal */}
-        <div className="px-6 py-20 text-center sm:px-10 sm:py-24">
+        <div className="px-6 py-12 text-center sm:px-10 sm:py-20 lg:py-24">
           <p
             style={{ fontFamily: 'var(--font-reenie), "Reenie Beanie", cursive' }}
             className="animate-hw-wipe font-hand mx-auto max-w-2xl text-[32px] leading-[1.15] tracking-[-0.02em] text-[var(--p-fg)] sm:text-[40px]"
@@ -81,7 +81,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
         )}
 
         {/* Footer Nav Bar: Brand Mark Left + Menu & Contact Columns Right */}
-        <div className="grid grid-cols-1 gap-10 px-6 py-16 sm:px-10 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 px-6 py-12 sm:px-10 sm:py-16 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link
               href="#home"
@@ -96,7 +96,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
             <button
               type="button"
               onClick={handleCopy}
-              className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 font-mono text-[12px] tracking-normal text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 font-mono text-[12px] tracking-normal text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40"
             >
               {copied ? (
                 <>
@@ -128,7 +128,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="block py-2.5 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
+                    className="flex min-h-[44px] items-center py-2 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
                   >
                     {item.label}
                   </Link>
@@ -155,7 +155,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
                         destination_url: s.href,
                       })
                     }
-                    className="block py-2.5 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
+                    className="flex min-h-[44px] items-center py-2 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
                   >
                     {s.label}
                   </a>
@@ -173,7 +173,7 @@ Next.js 15 · React · TypeScript · Payload CMS v3 · Flutter · React Native �
                     });
                     trackEvent('click_resume', { location: 'footer' });
                   }}
-                  className="block py-2.5 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
+                  className="flex min-h-[44px] items-center py-2 text-[14.5px] text-[var(--p-fg)]/85 transition-colors hover:text-[var(--p-fg)]"
                 >
                   Download CV
                 </a>

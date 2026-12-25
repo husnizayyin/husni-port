@@ -17,3 +17,6 @@ gen-lang-client-*.json
 *-service-account*.json
 /patch 1
 
+# Graphify knowledge graph outputs & temp files
+graphify-out/
+.graphify_*

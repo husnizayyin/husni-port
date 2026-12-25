@@ -996,7 +996,7 @@ function HallThreeCanvas({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
 
     const ambient = new THREE.AmbientLight(0xffffff, 0.75);
@@ -1357,11 +1357,11 @@ export function DonorWall3DWidget() {
     <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 md:col-span-2">
       <div>
         {/* Card Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
-            SGAT · 3D Donor Wall &amp; Brick Reservation
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
+            SGAT · 3D Donor Wall
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <div className="hidden items-center gap-1.5 font-mono text-[10px] text-[var(--p-muted)] sm:flex">
               {stepMeta.map((s, idx) => {
                 const active = s.id === step;

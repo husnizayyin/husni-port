@@ -2,12 +2,11 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowUpRight, CloudRain, Download, Pause, Play, Snowflake, Sun, Wind } from 'lucide-react';
+import { CloudRain, Download, Pause, Play, Snowflake, Sun, Wind } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeProvider';
 import { PROFILE } from '@/data/profile';
 import type { WeatherScene } from '@/components/three/HeroWeatherThree';
-import { LiquidMetalCircle } from '@/components/ui/LibrariesFx';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
@@ -112,35 +111,39 @@ export function HeroSection() {
       onClick={(e) => {
         if (e.target === e.currentTarget) cycleWeather();
       }}
-      className="relative flex min-h-svh w-full items-center overflow-hidden bg-[var(--p-bg)] pt-28 pb-16"
+      className="relative flex w-full items-center overflow-hidden bg-[var(--p-bg)] pt-24 pb-20 lg:min-h-svh lg:pt-28 lg:pb-16"
     >
       {/* 4-Mode Three.js + Interactive Physics Weather Background */}
       <HeroWeatherThree scene={currentWeather} theme={theme} />
 
-      {/* 3-Column Hero Grid */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10">
-        {/* LEFT COLUMN: Rotating Vapor H1 + Press-and-Hold Liquid Button + Primary CTA */}
+      {/* Dark-mode contrast scrim so hero typography stays >= 4.5:1 over bright aurora */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] hidden dark:block dark:bg-[radial-gradient(ellipse_at_top,rgba(10,10,10,0.72)_0%,rgba(10,10,10,0.52)_55%,rgba(10,10,10,0.78)_100%)]"
+      />
+
+      {/* Responsive Hero Grid (1-col mobile, 2-col tablet, 3-col desktop) */}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-6 md:grid-cols-2 md:gap-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        {/* LEFT COLUMN: Rotating Role + Primary CTA */}
         <div className="flex flex-col items-start">
-          <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
+          <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)] dark:text-neutral-300">
             <span>Jakarta &amp; Singapore · 5+ yrs</span>
-            <LiquidMetalCircle strength={0.85}>
-              <button
-                type="button"
-                onClick={() => setRolePaused((p) => !p)}
-                aria-label={rolePaused ? 'Resume role rotation' : 'Pause role rotation'}
-                aria-pressed={rolePaused}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
-              >
-                {rolePaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-              </button>
-            </LiquidMetalCircle>
+            <button
+              type="button"
+              onClick={() => setRolePaused((p) => !p)}
+              aria-label={rolePaused ? 'Resume role rotation' : 'Pause role rotation'}
+              aria-pressed={rolePaused}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
+            >
+              {rolePaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            </button>
           </div>
 
-          <h1 className="text-[clamp(34px,3.8vw,48px)] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--p-fg)]">
+          <h1 className="text-[clamp(32px,3.8vw,48px)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--p-fg)]">
             Husni Zayyin Ansori
           </h1>
 
-          <div className="mt-2.5 min-h-[34px] sm:min-h-[38px]">
+          <div className="mt-2.5 min-h-[30px] sm:min-h-[38px]">
             <p
               key={ROTATING_ROLES[roleIdx]}
               className="text-[clamp(18px,2vw,23px)] font-medium leading-[1.25] tracking-[-0.02em] text-[var(--brand-text)]"
@@ -149,7 +152,7 @@ export function HeroSection() {
             </p>
           </div>
 
-          <p className="mt-3 max-w-md text-[14.5px] leading-[1.6] text-[var(--p-muted)]">
+          <p className="mt-3 max-w-md text-[14.5px] leading-[1.6] text-[var(--p-muted)] dark:text-neutral-200">
             Senior Full-Stack Software Engineer architecting scalable Next.js, Payload CMS v3, Flutter, and custom Shopify systems for Singapore and global teams.
           </p>
 
@@ -157,10 +160,9 @@ export function HeroSection() {
             {/* Primary Direct-Click CTA */}
             <a
               href="#work"
-              className="group inline-flex h-11 min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[var(--p-fg)] px-5 text-[14px] font-medium text-[var(--p-bg)] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex h-11 min-h-[44px] items-center justify-center rounded-full bg-[var(--p-fg)] px-5 text-[14px] font-medium text-[var(--p-bg)] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>View case studies</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
 
             {/* Secondary Direct-Click CTA */}
@@ -207,18 +209,18 @@ export function HeroSection() {
         </div>
 
         {/* RIGHT COLUMN: 3-Item Expandable Accordion */}
-        <div className="flex flex-col divide-y divide-[var(--p-border)] border-y border-[var(--p-border)]">
+        <div className="flex flex-col divide-y divide-[var(--p-border)] border-y border-[var(--p-border)] md:col-span-2 lg:col-span-1">
           {HERO_ACCORDION.map((item, idx) => {
             const isOpen = openAcc === idx;
             return (
-              <div key={item.title} className="py-4">
+              <div key={item.title} className="py-1.5">
                 <button
                   type="button"
                   onClick={() => setOpenAcc(idx)}
                   aria-expanded={isOpen}
                   className={cn(
-                    'flex w-full items-center justify-between text-left text-[18px] font-normal leading-[1.55] transition-colors',
-                    isOpen ? 'text-[var(--p-fg)]' : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
+                    'flex min-h-[44px] w-full items-center justify-between py-2 text-left text-[17px] font-normal leading-[1.45] transition-colors sm:text-[18px]',
+                    isOpen ? 'text-[var(--p-fg)]' : 'text-[var(--p-muted)] hover:text-[var(--p-fg)] dark:text-neutral-300'
                   )}
                 >
                   <span>{item.title}</span>

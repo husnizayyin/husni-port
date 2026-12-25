@@ -32,7 +32,7 @@ export function EditorialStatement() {
       {/* SECTION 2: PRODUCTION SYSTEM SNAPSHOTS (5 FOCUSED, REAL INTERACTIVE DEMOS) */}
       <section
         aria-label="Production system snapshots"
-        className="px-6 py-20 sm:px-10 sm:py-24"
+        className="px-6 py-12 sm:px-10 sm:py-20 lg:py-24"
       >
         <div className="max-w-3xl">
           <h2 className="text-[clamp(28px,3.6vw,44px)] font-medium leading-[1.18] tracking-[-0.04em] text-[var(--p-fg)]">
@@ -59,14 +59,14 @@ export function EditorialStatement() {
                 </span>
               </div>
 
-              <div className="mt-4 rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4">
-                <div className="grid grid-cols-2 gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] p-1 text-[12.5px]">
+              <div className="mt-4 rounded-xl bg-[var(--p-card-deep)] p-4">
+                <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[var(--p-card)] p-1 text-[12.5px]">
                   {(['pickup', 'delivery'] as const).map((mode) => (
                     <button
                       key={mode}
                       type="button"
                       onClick={() => setSlotMode(mode)}
-                      className={`rounded-full py-1.5 font-medium transition-colors ${
+                      className={`min-h-[44px] rounded-full px-2 py-2 font-medium transition-colors sm:min-h-[36px] sm:py-1.5 ${
                         slotMode === mode
                           ? 'bg-[var(--p-fg)] text-[var(--p-bg)]'
                           : 'text-[var(--p-muted)] hover:text-[var(--p-fg)]'
@@ -138,7 +138,7 @@ export function EditorialStatement() {
                 </button>
               </div>
 
-              <div className="mt-4 flex min-h-[158px] items-center justify-center overflow-hidden rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4">
+              <div className="mt-4 flex min-h-[158px] items-center justify-center overflow-hidden rounded-xl bg-[var(--p-card-deep)] p-4">
                 <motion.div
                   key={`${slipKey}-${slotMode}-${slotTime}`}
                   initial={{ y: -20, opacity: 0 }}
@@ -146,24 +146,24 @@ export function EditorialStatement() {
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="w-full max-w-[300px] rounded-lg border border-dashed border-[var(--p-border)] bg-[var(--p-card)] p-3.5 font-mono text-[11px] leading-[1.6] tracking-normal text-[var(--p-fg)] shadow-sm"
                 >
-                  <div className="flex items-center justify-between font-medium">
+                  <div className="flex items-center justify-between gap-2 font-medium">
                     <span>ORDER #1042</span>
                     <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-[#adfa1d]/15 dark:text-[#adfa1d]">
                       SCHEDULED
                     </span>
                   </div>
                   <div className="my-2 border-t border-dashed border-[var(--p-border)]" />
-                  <div className="flex justify-between text-[var(--p-muted)]">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[var(--p-muted)]">
                     <span>Method</span>
                     <span className="text-[var(--p-fg)]">
                       {slotMode === 'pickup' ? 'Store Pickup' : 'Local Delivery'}
                     </span>
                   </div>
-                  <div className="flex justify-between text-[var(--p-muted)]">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[var(--p-muted)]">
                     <span>Window</span>
                     <span className="text-[var(--p-fg)]">Sat 19 Dec · {slotTime}</span>
                   </div>
-                  <div className="flex justify-between text-[var(--p-muted)]">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[var(--p-muted)]">
                     <span>Postal Zone</span>
                     <span className="text-[var(--p-fg)]">238801 (Valid)</span>
                   </div>

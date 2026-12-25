@@ -293,6 +293,13 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
     Record<string, number>
   >({});
 
+  // Default to compact Grid view on mobile (< 768px) to avoid 10,000px+ scroll fatigue
+  React.useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setViewMode("grid");
+    }
+  }, []);
+
   const categories = useMemo(() => {
     const counts: Record<string, number> = { All: projects.length };
     projects.forEach((p) => {
@@ -317,15 +324,15 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
       <section
         id="work"
         aria-label="Selected Works"
-        className="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24"
+        className="scroll-mt-24 px-6 py-12 sm:px-10 sm:py-20 lg:py-24"
       >
         <h2 className="text-[32px] font-medium leading-[42px] tracking-[-0.04em] text-[var(--p-fg)]">
           Works.
         </h2>
 
-        {/* Toolbar Row: Category Filter Pills (Left) + 2-Mode View Switcher (Right) */}
-        <div className="mt-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap items-center gap-2">
+        {/* Toolbar Row: Category Filter Pills (single-row scroll on mobile) + 2-Mode View Switcher */}
+        <div className="mt-6 flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+          <div className="ui-scroll -mx-6 flex flex-nowrap items-center gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {categories.map(([cat, count]) => {
               const active = selectedCat === cat;
               return (
@@ -334,7 +341,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                   type="button"
                   onClick={() => setSelectedCat(cat)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13.5px] font-medium transition-colors",
+                    "inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[13.5px] font-medium transition-colors sm:min-h-[38px] sm:py-1.5",
                     active
                       ? "border-[var(--p-fg)] bg-[var(--p-fg)] text-[var(--p-bg)]"
                       : "border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-muted)] hover:text-[var(--p-fg)]",
@@ -362,7 +369,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                 type="button"
                 onClick={() => setViewMode(id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors",
+                  "inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2 font-medium transition-colors sm:min-h-[36px] sm:py-1.5",
                   viewMode === id
                     ? "bg-[var(--p-surface)] text-[var(--p-fg)]"
                     : "text-[var(--p-muted)] hover:text-[var(--p-fg)]",
@@ -474,7 +481,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                               </div>
 
                               {slides.length > 1 && (
-                                <div className="mt-3 flex flex-wrap gap-1.5">
+                                <div className="mt-3 flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
                                   {slides.map((slide, sIdx) => (
                                     <button
                                       key={`${project.id}-${slide.label}`}
@@ -486,7 +493,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                                         }))
                                       }
                                       className={cn(
-                                        "rounded-full border px-2.5 py-1 font-mono text-[10.5px] tracking-normal transition-colors",
+                                        "inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-normal transition-colors sm:min-h-[32px] sm:px-2.5 sm:py-1",
                                         activeIdx === sIdx
                                           ? "border-[#adfa1d] bg-black/80 text-[#adfa1d]"
                                           : "border-white/15 bg-black/50 text-white/75 hover:border-white/35 hover:text-white",
@@ -529,7 +536,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                   {/* Right Narrative Card */}
                   <div className="flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-5 sm:p-6 lg:col-span-5">
                     <div>
-                      <div className="rounded-xl border border-[var(--p-border)] bg-[var(--p-card-deep)] p-4">
+                      <div>
                         <p className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
                           Overview
                         </p>
@@ -676,7 +683,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                       href={project.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--p-fg)] px-4 py-2 text-[13px] font-medium text-[var(--p-bg)]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--p-fg)] px-4 py-2 text-[13px] font-medium text-[var(--p-bg)]"
                     >
                       <span>{project.ctaLabel ?? "Open live project"}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -684,10 +691,9 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                   ) : (
                     <Link
                       href={project.href}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--p-fg)] px-4 py-2 text-[13px] font-medium text-[var(--p-bg)]"
+                      className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--p-fg)] px-4 py-2 text-[13px] font-medium text-[var(--p-bg)]"
                     >
                       <span>{project.ctaLabel ?? "Read case study"}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   )}
                 </div>
@@ -699,11 +705,11 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
 
       <SectionDividerTicks />
 
-      {/* SECTION 5: EXPERIMENTS (OTHER REAL BUILDS, 3-COL 16:9 GRID) */}
+      {/* SECTION 5: EXPERIMENTS (OTHER REAL BUILDS, 2-COL TABLET / 3-COL DESKTOP) */}
       <section
         id="experiments"
         aria-label="Experiments and Flagship Builds"
-        className="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24"
+        className="scroll-mt-24 px-6 py-12 sm:px-10 sm:py-20 lg:py-24"
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -720,7 +726,7 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
           </span>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {EXPERIMENTS.map((exp) => (
             <article
               key={exp.title}
@@ -751,13 +757,13 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                 </p>
               </div>
 
-              <div className="mt-5 flex justify-end">
+              <div className="mt-5 flex justify-start sm:justify-end">
                 {exp.isExternal ? (
                   <a
                     href={exp.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] px-4 py-1.5 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--p-border)] px-4 py-2 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
                   >
                     <span>{exp.ctaLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -765,10 +771,9 @@ export function CaseStudies({ caseStudies }: { caseStudies: CmsCaseStudy[] }) {
                 ) : (
                   <Link
                     href={exp.href}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] px-4 py-1.5 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
+                    className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--p-border)] px-4 py-2 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)] hover:bg-[var(--p-fg)] hover:text-[var(--p-bg)]"
                   >
                     <span>{exp.ctaLabel}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 )}
               </div>

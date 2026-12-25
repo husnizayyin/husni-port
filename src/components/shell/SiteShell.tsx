@@ -48,10 +48,7 @@ export function generateHusniAiAnswer(question: string): string {
 
 export function SectionDividerTicks() {
   return (
-    <div className="relative h-px w-full bg-[var(--p-border)]" aria-hidden="true">
-      <span className="absolute -left-[1.5px] -top-[1.5px] h-[4px] w-[4px] rounded-full bg-black/40 dark:bg-white/60" />
-      <span className="absolute -right-[1.5px] -top-[1.5px] h-[4px] w-[4px] rounded-full bg-black/40 dark:bg-white/60" />
-    </div>
+    <div className="relative h-px w-full bg-[var(--p-border)]" aria-hidden="true" />
   );
 }
 
@@ -339,19 +336,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           )}
         </AnimatePresence>
 
-        <button
-          type="button"
-          onClick={() => setChatOpen((prev) => !prev)}
-          aria-label="Toggle AI assistant"
-          aria-expanded={chatOpen}
-          className="ml-auto flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)] shadow-md transition-transform duration-300 hover:scale-105 active:scale-95"
-        >
-          {chatOpen ? (
-            <X className="h-[18px] w-[18px]" />
-          ) : (
+        {!chatOpen && (
+          <button
+            type="button"
+            onClick={() => setChatOpen(true)}
+            aria-label="Open AI assistant"
+            aria-expanded={false}
+            className={cn(
+              'ml-auto flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-fg)] shadow-md transition-transform duration-300 hover:scale-105 active:scale-95',
+              activeSpy === 'about' && 'hidden sm:flex'
+            )}
+          >
             <MessageCircle className="h-[18px] w-[18px]" />
-          )}
-        </button>
+          </button>
+        )}
       </div>
     </div>
   );

@@ -16,7 +16,7 @@ export function FeaturedArticles({ articles }: { articles: CmsArticle[] }) {
       <section
         id="articles"
         aria-label="Engineering Notes and Articles"
-        className="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24"
+        className="scroll-mt-24 px-6 py-12 sm:px-10 sm:py-20 lg:py-24"
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -30,7 +30,7 @@ export function FeaturedArticles({ articles }: { articles: CmsArticle[] }) {
 
           <Link
             href="/articles"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-2 text-[13.5px] font-medium text-[var(--p-fg)] transition-colors hover:border-[var(--p-fg)]/40"
           >
             <span>All articles ({articles.length})</span>
             <ArrowRight className="h-3.5 w-3.5" />

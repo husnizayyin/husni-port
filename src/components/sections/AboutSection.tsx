@@ -6,7 +6,6 @@ import { motion } from 'framer-motion';
 import { ArrowUp, ArrowUpRight, Loader2, Plus } from 'lucide-react';
 import type { ChatArticlePreview, CmsProfile } from '@/lib/cms-types';
 import { SectionDividerTicks } from '@/components/shell/SiteShell';
-import { ThreeLiquidMetalRim } from '@/components/three/ThreeLiquidMetalRim';
 import {
   ChatArticleCards,
   ChatMessageContent,
@@ -89,11 +88,11 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
     <div className="mx-auto max-w-[1200px] border-x border-[var(--p-rail)]">
       <SectionDividerTicks />
 
-      {/* SECTION 6A: ASK ME ANYTHING (Multi-Turn Thread + Orbit Border-Glow Input) */}
+      {/* SECTION 6A: ASK ME ANYTHING (Multi-Turn Thread + Architectural Input) */}
       <section
         id="about"
         aria-label="Ask me anything and About Husni"
-        className="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24"
+        className="scroll-mt-24 px-6 py-12 sm:px-10 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-[720px]">
           <h2 className="text-[32px] font-medium leading-[42px] tracking-[-0.04em] text-[var(--p-fg)]">
@@ -152,58 +151,56 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             </div>
           )}
 
-          {/* Three.js Liquid Metal Shader Rim Input Box */}
+          {/* Crisp Architectural Monochrome Input Box */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleAsk(question);
             }}
-            className="mt-8"
+            className="mt-6 sm:mt-8"
           >
-            <ThreeLiquidMetalRim>
-              <div className="flex flex-col gap-3 rounded-[18.2px] bg-[var(--p-card)] px-4 py-3.5 focus-within:ring-2 focus-within:ring-[var(--brand-text)]">
-                <label
-                  htmlFor="ask-husni-input"
-                  className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]"
+            <div className="flex flex-col gap-2.5 rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] px-4 py-3.5 transition-colors focus-within:border-[var(--p-fg)]/45 focus-within:ring-2 focus-within:ring-[var(--brand-text)]/30">
+              <label
+                htmlFor="ask-husni-input"
+                className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]"
+              >
+                Ask about Husni&apos;s work
+              </label>
+              <input
+                id="ask-husni-input"
+                name="question"
+                type="text"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                placeholder="Ask about projects, Cartivern, or contact..."
+                className="min-h-[44px] w-full bg-transparent py-2 text-[15px] text-[var(--p-fg)] placeholder:text-[var(--p-muted)] focus:outline-none"
+              />
+
+              <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => setShowPresets((p) => !p)}
+                  aria-label="Toggle suggested prompts"
+                  aria-expanded={showPresets}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
                 >
-                  Ask about Husni&apos;s work
-                </label>
-                <input
-                  id="ask-husni-input"
-                  name="question"
-                  type="text"
-                  value={question}
-                  onChange={(e) => setQuestion(e.target.value)}
-                  placeholder="Ask about my work, articles, Cartivern, or contact..."
-                  className="w-full bg-transparent text-[15px] text-[var(--p-fg)] placeholder:text-[var(--p-muted)] focus:outline-none"
-                />
+                  <Plus className="h-4 w-4" />
+                </button>
 
-                <div className="flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setShowPresets((p) => !p)}
-                    aria-label="Toggle suggested prompts"
-                    aria-expanded={showPresets}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-card-deep)] text-[var(--p-muted)] transition-colors hover:text-[var(--p-fg)]"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
-
-                  <button
-                    type="submit"
-                    disabled={loading || !question.trim()}
-                    aria-label="Submit question"
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-fg)] text-[var(--p-bg)] transition-transform hover:scale-105 disabled:opacity-40"
-                  >
-                    {loading ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <ArrowUp className="h-4 w-4" />
-                    )}
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  disabled={loading || !question.trim()}
+                  aria-label="Submit question"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--p-border)] bg-[var(--p-fg)] text-[var(--p-bg)] transition-transform hover:scale-105 disabled:opacity-40"
+                >
+                  {loading ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <ArrowUp className="h-4 w-4" />
+                  )}
+                </button>
               </div>
-            </ThreeLiquidMetalRim>
+            </div>
           </form>
 
           {showPresets && (
@@ -227,7 +224,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
         </div>
 
         {/* SECTION 6B: ABOUT ME + ASYMMETRIC 3-PHOTO BENTO COLLAGE */}
-        <div className="mt-24">
+        <div className="mt-14 sm:mt-20">
           <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
             About me
           </p>
