@@ -228,26 +228,26 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
           <p className="font-mono text-[12px] uppercase tracking-normal text-[var(--p-muted)]">
             About me
           </p>
-          <h3 className="mt-4 max-w-3xl text-[26px] font-medium leading-[1.35] tracking-[-0.04em] text-[var(--p-fg)] sm:text-[32px]">
-            I’m {profile.name}, a {profile.role} crafting production web, mobile, and enterprise systems across Singapore and Indonesia.
+          <h3 className="mt-4 max-w-3xl text-[26px] font-medium leading-[1.24] tracking-[-0.03em] text-[var(--p-fg)] sm:text-[32px]">
+            I’m {profile.name}, a {profile.role} building web, mobile, and enterprise software for teams in Singapore and Indonesia.
           </h3>
 
-          <div className="mt-6 grid max-w-3xl grid-cols-1 gap-4 text-[15px] leading-[1.65] text-[var(--p-muted)] sm:grid-cols-2">
+          <div className="mt-6 grid max-w-3xl grid-cols-1 gap-5 text-[15px] leading-[1.65] text-[var(--p-muted)] sm:grid-cols-2 sm:gap-8">
             <p>
-              Full-stack engineer with a product designer&apos;s eye. Over 5+ years, I&apos;ve shipped 15+ production systems, from custom Shopify apps and Payload CMS portals to retail POS and HRIS.
+              For the past 5+ years, I’ve built and shipped 15+ production systems—from Shopify apps and Payload CMS portals to multi-branch retail POS and mining HRIS.
             </p>
             <p>
-              Currently building digital platforms remotely at Archangel Digital Studios in Singapore. Outside of client work, I write engineering notes on what I build and learn in production.
+              Today I work remotely as a Software Engineer at Archangel Digital Studios in Singapore. Outside client work, I write technical notes about what I build and run in production.
             </p>
           </div>
 
-          {/* Asymmetric 4-Photo Bento Collage with Blur-to-Sharp Reveal & Sibling Dim */}
+          {/* Asymmetric 4-Photo Bento Collage */}
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-12">
             <motion.div
-              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
-              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={() => setHoveredPhoto(0)}
               onMouseLeave={() => setHoveredPhoto(null)}
               className={`col-span-2 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-4 ${
@@ -268,10 +268,10 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
 
             {/* Center Candid Coding Photo */}
             <motion.div
-              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
-              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={() => setHoveredPhoto(3)}
               onMouseLeave={() => setHoveredPhoto(null)}
               className={`col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-3 ${
@@ -286,15 +286,15 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
                 height={1000}
                 loading="lazy"
                 decoding="async"
-                className="h-[240px] w-full object-cover object-center sm:h-[340px]"
+                className="h-[240px] w-full object-cover object-[65%_center] sm:h-[340px]"
               />
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
-              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={() => setHoveredPhoto(1)}
               onMouseLeave={() => setHoveredPhoto(null)}
               className={`col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-5 ${
@@ -304,7 +304,7 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/articles/career-journey/anyar-retail-photo.jpg"
-                alt="Anyar Retail Indonesia engineering journey"
+                alt="Anyar Retail Indonesia engineering team"
                 width={1000}
                 height={750}
                 loading="lazy"
@@ -314,20 +314,20 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, filter: 'blur(10px)', scale: 1.03 }}
-              whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={() => setHoveredPhoto(2)}
               onMouseLeave={() => setHoveredPhoto(null)}
-              className={`col-span-1 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-7 ${
+              className={`col-span-2 overflow-hidden rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] transition-opacity duration-300 md:col-span-7 ${
                 hoveredPhoto !== null && hoveredPhoto !== 2 ? 'opacity-50' : 'opacity-100'
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/articles/career-journey/stars-global-photo.jpg"
-                alt="Mining HRIS & Enterprise Engineering"
+                alt="PT Stars Global Resources engineering team"
                 width={1200}
                 height={750}
                 loading="lazy"
@@ -336,16 +336,20 @@ export function AboutSection({ profile }: { profile: CmsProfile }) {
               />
             </motion.div>
 
-            <div className="col-span-2 flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-surface)] p-6 md:col-span-5">
-              <span className="font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
-                CURRENTLY
-              </span>
-              <div>
-                <p className="text-[22px] font-medium text-[var(--p-fg)]">
+            <div className="col-span-2 flex flex-col justify-between rounded-2xl border border-[var(--p-border)] bg-[var(--p-surface)] p-6 sm:p-7 md:col-span-5">
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-normal text-[var(--p-muted)]">
+                <span>CURRENTLY</span>
+                <span>Oct 2025 – Present</span>
+              </div>
+              <div className="mt-8 md:mt-0">
+                <p className="text-[22px] font-medium tracking-[-0.02em] text-[var(--p-fg)]">
                   Archangel Digital Studios
                 </p>
-                <p className="mt-1 text-[14px] text-[var(--p-muted)]">
-                  Remote Software Engineer · Web, Mobile &amp; Shopify · {profile.location}
+                <p className="mt-1.5 text-[14px] leading-[1.55] text-[var(--p-muted)]">
+                  Remote Software Engineer · Web, Mobile &amp; Shopify
+                </p>
+                <p className="mt-2 font-mono text-[12px] tracking-normal text-[var(--p-muted)]">
+                  Singapore (Remote) · Based in {profile.location}
                 </p>
               </div>
             </div>

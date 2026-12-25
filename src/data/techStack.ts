@@ -82,7 +82,7 @@ export const TECH_STACK: TechItem[] = [
   { name: 'MongoDB', category: 'database', color: '#16A34A', role: 'Document Store', Icon: SiMongodb },
 
   { name: 'Shopify Liquid', category: 'platform', color: '#65A30D', role: 'Bespoke Storefronts', Icon: SiShopify },
-  { name: 'Wix Studio Velo', category: 'platform', color: '#2563EB', role: 'Custom Full-Stack Modules', Icon: SiWix },
+  { name: 'Wix', category: 'platform', color: '#2563EB', role: 'Custom Full-Stack Modules', Icon: SiWix },
 
   { name: 'Linux Headless CLI', category: 'tools', color: '#D97706', role: 'Kernel & Server Ops', Icon: SiLinux },
   { name: 'Docker', category: 'tools', color: '#2496ED', role: 'Containerized Environments', Icon: SiDocker },

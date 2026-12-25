@@ -182,7 +182,7 @@ export const CAREER_TIMELINE: CareerEntry[] = [
   {
     company: 'Archangel Digital Studios Singapore',
     location: 'Singapore',
-    workMode: 'Remote · Full-Time',
+    workMode: 'Remote',
     role: 'Software Engineer',
     period: 'Oct 2025 – Present',
     accent: '#FF5C1A',
@@ -205,7 +205,7 @@ export const CAREER_TIMELINE: CareerEntry[] = [
   {
     company: 'PT Stars Global Resources Indonesia',
     location: 'Jakarta, Indonesia',
-    workMode: 'On-Site · Full-Time',
+    workMode: 'On-Site',
     role: 'Full Stack Developer',
     period: 'Aug 2025 – Oct 2025',
     accent: '#7B6CF6',
@@ -226,7 +226,7 @@ export const CAREER_TIMELINE: CareerEntry[] = [
   {
     company: 'PT Anyar Retail Indonesia',
     location: 'Bandung, Indonesia',
-    workMode: 'Full-Time',
+    workMode: 'On-Site',
     role: 'Mobile Developer',
     period: 'May 2022 – Aug 2025',
     accent: '#3FA98A',
@@ -247,7 +247,7 @@ export const CAREER_TIMELINE: CareerEntry[] = [
   {
     company: 'PT HS Budiman',
     location: 'Tasikmalaya, Indonesia',
-    workMode: 'Internship',
+    workMode: 'On-Site',
     role: 'Full Stack Developer',
     period: 'Jul 2020 – Dec 2020',
     accent: '#F59E0B',
@@ -269,7 +269,7 @@ export const CAREER_TIMELINE: CareerEntry[] = [
   {
     company: 'PT Media Baru Digital',
     location: 'Jakarta, Indonesia',
-    workMode: 'Internship',
+    workMode: 'On-Site',
     role: 'Mobile Developer',
     period: 'Jul 2019 – Dec 2019',
     accent: '#EC4899',
