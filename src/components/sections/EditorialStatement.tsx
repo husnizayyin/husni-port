@@ -31,15 +31,15 @@ export function EditorialStatement() {
 
       {/* SECTION 2: PRODUCTION SYSTEM SNAPSHOTS (5 FOCUSED, REAL INTERACTIVE DEMOS) */}
       <section
-        aria-label="Production system snapshots"
+        aria-label="Interactive widgets and UI components"
         className="px-6 py-12 sm:px-10 sm:py-20 lg:py-24"
       >
         <div className="max-w-3xl">
           <h2 className="text-[clamp(28px,3.6vw,44px)] font-medium leading-[1.18] tracking-[-0.04em] text-[var(--p-fg)]">
-            Production systems I build, from storefront widgets to internal operations.
+            Interactive widgets and UI components, live in the browser.
           </h2>
           <p className="mt-3 text-[15.5px] leading-[1.6] text-[var(--p-muted)]">
-            Interactive sample previews of real modules I&apos;ve shipped across open-source media apps, Shopify apps, web platforms, mobile retail apps, and enterprise HRIS. Displayed counts and timings are illustrative demo values.
+            Working pieces you can click, toggle, and test right here—from a synced lyrics player and 3D canvas to Shopify pickup slots. Numbers and timings use sample data.
           </p>
         </div>
 
